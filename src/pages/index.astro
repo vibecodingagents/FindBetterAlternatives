@@ -1,24 +1,113 @@
 ---
+import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blocks from "~/components/public/Blocks.astro";
 import { SITE } from "~/lib/site";
+import { getPage, listCategories, listPages, resolveBlocks } from "~/lib/public/content";
+
+// Homepage content is a CMS page with template "home" (slug "home"); sections are editable blocks.
+const home = await getPage(env.DB, "home", "home");
+const [body, categories, guides] = await Promise.all([
+  resolveBlocks(env.DB, home?.body_blocks),
+  listCategories(env.DB),
+  listPages(env.DB, "guide", 6),
+]);
+const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 12);
 ---
 
-<BaseLayout title={SITE.name}>
+<BaseLayout
+  title={home?.seo_title || SITE.name}
+  description={home?.seo_description || home?.excerpt}
+  canonical="/"
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE.name,
+      url: "https://findbetteralternatives.com/",
+    },
+  ]}
+>
   <section class="bg-gradient-to-b from-brand-50 to-white">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
       <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-        Find better software alternatives
+        {home?.title || "Find better software alternatives"}
       </h1>
-      <p class="mt-4 max-w-2xl text-lg text-slate-700">{SITE.tagline}</p>
+      <p class="mt-4 max-w-2xl text-lg text-slate-700">{home?.excerpt || SITE.tagline}</p>
+      <form action="/search/" method="get" role="search" class="mt-8 flex max-w-xl">
+        <label for="home-search" class="sr-only">
+          Search software
+        </label>
+        <input
+          id="home-search"
+          name="q"
+          type="search"
+          placeholder="Which tool do you want to replace?"
+          class="flex-1 rounded-l border border-slate-300 px-4 py-3"
+        />
+        <button class="rounded-r bg-brand-700 px-5 py-3 font-medium text-white">Search</button>
+      </form>
     </div>
   </section>
-  <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="catalog-status">
-    <h2 id="catalog-status" class="text-xl font-semibold">
-      Our catalog
-    </h2>
-    <p class="mt-2 max-w-2xl text-slate-700">
-      Every profile is checked against official sources before it is published, with a last-verified date and source
-      links. Reviewed profiles and comparisons will appear here as soon as editors publish them.
-    </p>
-  </section>
+
+  {body.blocks.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-10">
+      <Blocks blocks={body.blocks} cards={body.cards} />
+    </section>
+  )}
+
+  {featured.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="browse">
+      <h2 id="browse" class="mb-4 text-2xl font-bold">
+        Browse by category
+      </h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((c) => (
+          <li>
+            <a
+              href={`/categories/${c.slug}/`}
+              class="block rounded border border-slate-200 bg-white p-4 hover:border-brand-600"
+            >
+              <span class="font-semibold">{c.name}</span>
+              <span class="block text-sm text-slate-500">{c.software_count} products</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4">
+        <a href="/categories/" class="text-brand-700 underline">
+          All categories
+        </a>
+      </p>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="guides">
+      <h2 id="guides" class="mb-4 text-2xl font-bold">
+        Latest guides
+      </h2>
+      <ul class="space-y-2">
+        {guides.map((g) => (
+          <li>
+            <a href={`/guides/${g.slug}/`} class="text-brand-700 underline">
+              {g.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {!home && featured.length === 0 && (
+    <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="catalog-status">
+      <h2 id="catalog-status" class="text-xl font-semibold">
+        Our catalog
+      </h2>
+      <p class="mt-2 max-w-2xl text-slate-700">
+        Every profile is checked against official sources before it is published, with a last-verified date and source
+        links. Reviewed profiles and comparisons will appear here as soon as editors publish them.
+      </p>
+    </section>
+  )}
 </BaseLayout>

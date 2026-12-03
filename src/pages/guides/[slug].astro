@@ -1,0 +1,12 @@
+---
+import { env } from "cloudflare:workers";
+import PageView from "~/components/public/views/PageView.astro";
+import { getPage } from "~/lib/public/content";
+import { loadPageView } from "~/lib/public/views";
+
+const page = await getPage(env.DB, "guide", Astro.params.slug ?? "");
+if (!page) return Astro.rewrite("/404/");
+const view = await loadPageView(env.DB, page, false);
+---
+
+<PageView view={view} />

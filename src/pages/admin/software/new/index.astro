@@ -1,0 +1,52 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import SoftwareForm from "~/components/admin/forms/SoftwareForm.astro";
+import { createRecord } from "~/lib/content/store";
+import { parseSoftwareForm, softwareFormEcho } from "~/lib/content/forms";
+import { categoryOptions } from "~/lib/admin/lookups";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import type { Row } from "~/lib/content/entities";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+let rec: Row = { needs_verification: 1, body_blocks: "[]", platforms: "[]", source_urls: "[]" };
+let categoryIds: number[] = [];
+let errors: Record<string, string> = {};
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    const parsed = parseSoftwareForm(form);
+    const id = await createRecord(env.DB, "software", parsed.values, await actorFrom(Astro.locals, Astro.request), {
+      categoryIds: parsed.categoryIds,
+    });
+    return Astro.redirect(`/admin/software/${id}/?created=1`, 303);
+  } catch (e) {
+    const f = toFailure(e);
+    errors = f.fieldErrors;
+    error = f.message;
+    Astro.response.status = f.status;
+    ({ rec, categoryIds } = softwareFormEcho(form));
+  }
+}
+const categories = await categoryOptions(env.DB);
+---
+
+<AdminLayout title="Add software" crumbs={[["Software", "/admin/software/"]]}>
+  <Alert
+    tone="info"
+    message="New profiles are saved as drafts. Nothing is public until it is reviewed, approved and published."
+  />
+  <Alert tone="error" message={error} />
+  <SoftwareForm
+    rec={rec}
+    categoryIds={categoryIds}
+    categories={categories}
+    errors={errors}
+    submitLabel="Create draft"
+  />
+</AdminLayout>

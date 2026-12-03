@@ -1,0 +1,91 @@
+---
+import { env } from "cloudflare:workers";
+import Alert from "./Alert.astro";
+import StatusBadge from "./StatusBadge.astro";
+import StatusTabs from "./StatusTabs.astro";
+import Pagination from "./Pagination.astro";
+import { listRecords, statusCounts } from "~/lib/content/store";
+import { ENTITIES, publicPaths, type EntityType } from "~/lib/content/entities";
+import { fmt } from "~/lib/admin/guard";
+import { can } from "~/lib/auth/permissions";
+import { isStatus } from "~/lib/workflow";
+
+interface Props {
+  type: EntityType;
+  newLabel: string;
+  extraFilter?: { template?: string };
+}
+const { type, newLabel, extraFilter = {} } = Astro.props;
+const def = ENTITIES[type];
+const sp = Astro.url.searchParams;
+const status = isStatus(sp.get("status")) ? (sp.get("status") as string) : "";
+const q = (sp.get("q") ?? "").slice(0, 100);
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const pageSize = 50;
+const [counts, list] = await Promise.all([
+  statusCounts(env.DB, type),
+  listRecords(env.DB, type, {
+    ...(status ? { status } : {}),
+    ...(q ? { q } : {}),
+    ...extraFilter,
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+  }),
+]);
+---
+
+<Alert tone="success" message={sp.has("deleted") ? "Moved to trash." : null} />
+<div class="mb-4 flex flex-wrap items-end gap-3">
+  {can(Astro.locals.user?.role, "content.edit") && (
+    <a href={`${def.adminBase}new/`} class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+      {newLabel}
+    </a>
+  )}
+  <form method="get" class="flex items-end gap-2 text-sm">
+    {status && <input type="hidden" name="status" value={status} />}
+    <label>
+      Search <input name="q" value={q} class="ml-1 rounded border border-slate-300 px-2 py-1" />
+    </label>
+    <button class="rounded border border-slate-300 bg-white px-3 py-1">Filter</button>
+  </form>
+</div>
+<StatusTabs counts={counts} current={status} />
+<div class="overflow-x-auto rounded-lg bg-white shadow">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50">
+      <tr>
+        <th class="p-3">Title</th>
+        <th class="p-3">URL</th>
+        <th class="p-3">Status</th>
+        <th class="p-3">Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {list.rows.map((r) => (
+        <tr class="border-t border-slate-100">
+          <td class="p-3">
+            <a class="font-medium text-brand-700 underline" href={`${def.adminBase}${r["id"]}/`}>
+              {r[def.titleColumn]}
+            </a>
+          </td>
+          <td class="p-3 text-xs text-slate-600">{publicPaths(type, r)[0]}</td>
+          <td class="p-3">
+            <StatusBadge status={String(r["status"])} />
+          </td>
+          <td class="p-3 whitespace-nowrap">
+            {fmt(r["updated_at"] as string)}
+            <span class="block text-xs text-slate-500">{r["updated_by_name"] ?? ""}</span>
+          </td>
+        </tr>
+      ))}
+      {list.rows.length === 0 && (
+        <tr>
+          <td colspan="4" class="p-6 text-center text-slate-600">
+            Nothing here yet.
+          </td>
+        </tr>
+      )}
+    </tbody>
+  </table>
+</div>
+<Pagination total={list.total} page={page} pageSize={pageSize} />

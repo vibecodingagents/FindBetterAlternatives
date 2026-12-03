@@ -1,0 +1,108 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import { listRedirects, normalizePath, redirectStatements } from "~/lib/redirects";
+import { auditStatement } from "~/lib/audit";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { can } from "~/lib/auth/permissions";
+import { int, str } from "~/lib/forms";
+
+const canManage = can(Astro.locals.user?.role, "content.publish");
+let message: string | null = null;
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  if (!canManage) return new Response("Forbidden", { status: 403 });
+  const form = await Astro.request.formData();
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  if (str(form, "op") === "delete") {
+    const id = int(form, "id") ?? 0;
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM redirects WHERE id = ?").bind(id),
+      auditStatement(env.DB, { actorId: actor.id, action: "redirect.delete", entityType: "redirect", entityId: id }),
+    ]);
+    message = "Redirect removed.";
+  } else {
+    const from = normalizePath(str(form, "from_path"));
+    const to = normalizePath(str(form, "to_path"));
+    if (!from || !to || from === to || from.startsWith("/admin/")) {
+      error = "Enter two different site paths starting with / (admin paths cannot be redirected).";
+      Astro.response.status = 422;
+    } else {
+      await env.DB.batch([
+        ...redirectStatements(env.DB, from, to, actor.id),
+        auditStatement(env.DB, {
+          actorId: actor.id,
+          action: "redirect.create",
+          entityType: "redirect",
+          summary: `${from} → ${to}`,
+        }),
+      ]);
+      message = "Redirect saved.";
+    }
+  }
+}
+const rows = await listRedirects(env.DB);
+---
+
+<AdminLayout title="Redirects">
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <p class="mb-4 text-sm text-slate-600">
+    Redirects are created automatically when the slug of published content changes. They apply only when no live page
+    exists at the old URL.
+  </p>
+  {canManage && (
+    <form method="post" class="mb-6 grid max-w-3xl gap-x-4 rounded-lg bg-white p-4 shadow md:grid-cols-[1fr_1fr_auto]">
+      <Csrf />
+      <Field name="from_path" label="From path" placeholder="/old-url/" />
+      <Field name="to_path" label="To path" placeholder="/new-url/" />
+      <button class="mt-6 mb-4 rounded bg-brand-700 px-4 py-2 text-sm text-white">Add 301</button>
+    </form>
+  )}
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">From</th>
+          <th class="p-3">To</th>
+          <th class="p-3">Code</th>
+          <th class="p-3">Created</th>
+          <th class="p-3">
+            <span class="sr-only">Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3 font-mono text-xs">{r.from_path}</td>
+            <td class="p-3 font-mono text-xs">{r.to_path}</td>
+            <td class="p-3">{r.status_code}</td>
+            <td class="p-3">{fmt(r.created_at)}</td>
+            <td class="p-3">
+              {canManage && (
+                <form method="post">
+                  <Csrf />
+                  <input type="hidden" name="op" value="delete" />
+                  <input type="hidden" name="id" value={String(r.id)} />
+                  <button class="text-xs text-red-700 underline">Delete</button>
+                </form>
+              )}
+            </td>
+          </tr>
+        ))}
+        {rows.length === 0 && (
+          <tr>
+            <td colspan="5" class="p-6 text-center text-slate-600">
+              No redirects.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>

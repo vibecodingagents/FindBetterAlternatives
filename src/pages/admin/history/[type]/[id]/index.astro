@@ -1,0 +1,108 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { getRecord, listRevisions, rollbackRecord } from "~/lib/content/store";
+import { ENTITIES, editableColumns, isEntityType } from "~/lib/content/entities";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt, idParam, notFound } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { can } from "~/lib/auth/permissions";
+import { editPermissionFor } from "~/lib/workflow";
+import { int } from "~/lib/forms";
+import { listAudit } from "~/lib/audit";
+
+const type = Astro.params.type;
+const id = idParam(Astro.params.id);
+if (!isEntityType(type) || !id) return notFound();
+let message: string | null = null;
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    await rollbackRecord(
+      env.DB,
+      type,
+      id,
+      int(form, "revision_id") ?? 0,
+      int(form, "version") ?? -1,
+      await actorFrom(Astro.locals, Astro.request),
+    );
+    message = "Rolled back. The restored content was saved as a new version; the publishing status was not changed.";
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    Astro.response.status = f.status;
+  }
+}
+const rec = await getRecord(env.DB, type, id);
+if (!rec) return notFound();
+const revisions = await listRevisions(env.DB, type, id);
+const audit = await listAudit(env.DB, { entityType: type, entityId: id, limit: 100 });
+const def = ENTITIES[type];
+const fields = editableColumns(type);
+// Changed fields between consecutive revisions.
+const changes = revisions.map((r, i) => {
+  const cur = JSON.parse(r.snapshot) as Record<string, unknown>;
+  const next = revisions[i + 1];
+  const prev = next ? (JSON.parse(next.snapshot) as Record<string, unknown>) : null;
+  const changed = prev
+    ? [...fields, "status", "category_ids"].filter((f) => JSON.stringify(cur[f]) !== JSON.stringify(prev[f]))
+    : ["created"];
+  return { ...r, changed, status: String(cur["status"] ?? "") };
+});
+const canRollback = !rec["deleted_at"] && can(Astro.locals.user?.role, editPermissionFor(String(rec["status"])));
+---
+
+<AdminLayout
+  title={`History: ${rec[def.titleColumn]}`}
+  crumbs={[
+    [def.plural, def.adminBase],
+    [String(rec[def.titleColumn]), `${def.adminBase}${id}/`],
+  ]}
+>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="rounded-lg bg-white p-4 shadow" aria-labelledby="rev">
+      <h2 id="rev" class="mb-3 text-lg font-semibold">
+        Revisions
+      </h2>
+      <ol class="space-y-2 text-sm">
+        {changes.map((r) => (
+          <li class="rounded border border-slate-200 p-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span>
+                <strong>v{r.version}</strong> · {fmt(r.created_at)} · {r.actor_name ?? "system"} ·{" "}
+                <span class="capitalize">{r.status.replace("_", " ")}</span>
+              </span>
+              {canRollback && r.version !== rec["version"] && (
+                <form method="post">
+                  <Csrf />
+                  <input type="hidden" name="revision_id" value={String(r.id)} />
+                  <input type="hidden" name="version" value={String(rec["version"])} />
+                  <button class="text-xs underline">Restore this version</button>
+                </form>
+              )}
+            </div>
+            <p class="mt-1 text-xs text-slate-600">Changed: {r.changed.join(", ") || "—"}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="rounded-lg bg-white p-4 shadow" aria-labelledby="aud">
+      <h2 id="aud" class="mb-3 text-lg font-semibold">
+        Audit trail
+      </h2>
+      <ul class="space-y-1 text-sm">
+        {audit.map((a) => (
+          <li>
+            <span class="text-slate-500">{fmt(a.created_at)}</span> · {a.actor_name ?? "—"} ·{" "}
+            <code class="text-xs">{a.action}</code> {a.summary && <span class="text-slate-600">: {a.summary}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</AdminLayout>

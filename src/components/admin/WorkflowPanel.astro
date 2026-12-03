@@ -1,0 +1,91 @@
+---
+import Csrf from "./Csrf.astro";
+import StatusBadge from "./StatusBadge.astro";
+import { availableActions, TRANSITIONS, editPermissionFor } from "~/lib/workflow";
+import { can } from "~/lib/auth/permissions";
+import { fmt } from "~/lib/admin/guard";
+import { publicPaths, type EntityType, type Row } from "~/lib/content/entities";
+
+interface Props {
+  type: EntityType;
+  rec: Row;
+  problems: string[];
+}
+const { type, rec, problems } = Astro.props;
+const role = Astro.locals.user?.role;
+const status = String(rec["status"]);
+const actions = role ? availableActions(status, role) : [];
+const canDelete = can(role, editPermissionFor(status));
+const isLive = status === "published" || status === "needs_update";
+const path = publicPaths(type, rec)[0];
+---
+
+<section class="rounded-lg bg-white p-4 shadow" aria-labelledby="wf-title">
+  <h2 id="wf-title" class="mb-2 text-sm font-semibold tracking-wide text-slate-600 uppercase">
+    Publishing
+  </h2>
+  <p class="mb-1">
+    <StatusBadge status={status} /> <span class="text-xs text-slate-500">v{rec["version"]}</span>
+  </p>
+  <dl class="mb-3 space-y-0.5 text-xs text-slate-600">
+    <div>Updated {fmt(rec["updated_at"] as string)}</div>
+    {rec["reviewed_at"] && <div>Reviewed {fmt(rec["reviewed_at"] as string)}</div>}
+    {rec["published_at"] && <div>Last published {fmt(rec["published_at"] as string)}</div>}
+  </dl>
+  <p class="mb-3 flex flex-wrap gap-3 text-sm">
+    <a class="text-brand-700 underline" href={`/preview/${type}/${rec["id"]}/`} target="_blank">
+      Preview
+    </a>
+    {isLive && path && (
+      <a class="text-brand-700 underline" href={path} target="_blank">
+        View live
+      </a>
+    )}
+    <a class="text-brand-700 underline" href={`/admin/history/${type}/${rec["id"]}/`}>
+      History
+    </a>
+  </p>
+  {problems.length > 0 && (
+    <div class="mb-3 rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
+      <p class="font-semibold">Before approval / publishing:</p>
+      <ul class="mt-1 list-disc pl-4">
+        {problems.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <div class="flex flex-wrap gap-2">
+    {actions.map((a) => (
+      <form method="post">
+        <Csrf />
+        <input type="hidden" name="op" value="workflow" />
+        <input type="hidden" name="action" value={a} />
+        <input type="hidden" name="version" value={String(rec["version"])} />
+        <button
+          class:list={[
+            "rounded px-3 py-1.5 text-sm font-medium",
+            a === "publish" ? "bg-green-700 text-white" : "border border-slate-300 bg-white",
+          ]}
+        >
+          {TRANSITIONS[a].label}
+        </button>
+      </form>
+    ))}
+  </div>
+  {actions.length === 0 && <p class="text-xs text-slate-500">No workflow actions available to your role.</p>}
+  {canDelete && (
+    <details class="mt-4 text-sm">
+      <summary class="cursor-pointer text-red-700">Move to trash…</summary>
+      <form method="post" class="mt-2">
+        <Csrf />
+        <input type="hidden" name="op" value="delete" />
+        <input type="hidden" name="version" value={String(rec["version"])} />
+        <p class="mb-2 text-xs text-slate-600">
+          The record is hidden immediately. An administrator can restore it from Trash.
+        </p>
+        <button class="rounded bg-red-700 px-3 py-1.5 text-white">Move to trash</button>
+      </form>
+    </details>
+  )}
+</section>

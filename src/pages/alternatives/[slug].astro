@@ -1,0 +1,14 @@
+---
+import { env } from "cloudflare:workers";
+import AlternativesView from "~/components/public/views/AlternativesView.astro";
+import { getSoftwareBySlug } from "~/lib/public/content";
+import { loadSoftwareView } from "~/lib/public/views";
+
+const sw = await getSoftwareBySlug(env.DB, Astro.params.slug ?? "");
+if (!sw) return Astro.rewrite("/404/");
+const view = await loadSoftwareView(env.DB, sw, false);
+// No published alternatives → no page (avoids thin, empty listings; SEO_CONTENT.md).
+if (view.alternatives.length === 0) return Astro.rewrite("/404/");
+---
+
+<AlternativesView view={view} />

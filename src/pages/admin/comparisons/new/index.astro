@@ -1,0 +1,39 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import ComparisonForm from "~/components/admin/forms/ComparisonForm.astro";
+import { parseComparisonForm } from "~/lib/content/forms";
+import { canonicalizeComparison } from "~/lib/content/comparisons";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { handleCreatePost, type EditState } from "~/lib/admin/edit-page";
+import { softwareOptions } from "~/lib/admin/lookups";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+let state: EditState | null = null;
+if (Astro.request.method === "POST") {
+  state = await handleCreatePost(
+    env.DB,
+    "comparison",
+    await Astro.request.formData(),
+    await actorFrom(Astro.locals, Astro.request),
+    (f) => canonicalizeComparison(env.DB, parseComparisonForm(f)),
+    "/admin/comparisons/",
+  );
+  if (state.redirect) return Astro.redirect(state.redirect, 303);
+  Astro.response.status = state.status;
+}
+const software = await softwareOptions(env.DB);
+---
+
+<AdminLayout title="Add comparison" crumbs={[["Comparisons", "/admin/comparisons/"]]}>
+  <Alert tone="error" message={state?.error} />
+  <ComparisonForm
+    rec={state?.echo ?? { body_blocks: "[]", source_urls: "[]" }}
+    errors={state?.errors ?? {}}
+    software={software}
+    submitLabel="Create draft"
+  />
+</AdminLayout>

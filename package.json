@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro build && wrangler dev",
-    "typecheck": "astro check && tsc --noEmit",
+    "typecheck": "astro check && tsc --noEmit && tsc -p tsconfig.client.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",

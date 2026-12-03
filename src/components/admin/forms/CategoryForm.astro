@@ -1,0 +1,73 @@
+---
+import Field from "../Field.astro";
+import BlockEditor from "../BlockEditor.astro";
+import Csrf from "../Csrf.astro";
+import SeoFields from "./SeoFields.astro";
+import type { Row } from "~/lib/content/entities";
+interface Props {
+  rec: Row;
+  errors: Record<string, string>;
+  categories: { id: number; name: string }[];
+  submitLabel: string;
+}
+const { rec, errors, categories, submitLabel } = Astro.props;
+const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+---
+
+<form method="post" class="space-y-6">
+  <Csrf />
+  <input type="hidden" name="op" value="save" />
+  {rec["version"] !== undefined && <input type="hidden" name="version" value={s("version")} />}
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Category</legend>
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <Field name="name" label="Name" value={s("name")} required maxlength={100} error={errors["name"]} />
+      <Field
+        name="slug"
+        label="URL slug"
+        value={s("slug")}
+        hint="/categories/{slug}/. Leave blank to generate."
+        error={errors["slug"]}
+      />
+    </div>
+    <Field
+      name="description"
+      label="Description"
+      type="textarea"
+      rows={3}
+      value={s("description")}
+      maxlength={2000}
+      error={errors["description"]}
+    />
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <div class="mb-4">
+        <label for="parent_id" class="block text-sm font-medium">
+          Parent category
+        </label>
+        <select
+          id="parent_id"
+          name="parent_id"
+          class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm"
+        >
+          <option value="">— none —</option>
+          {categories
+            .filter((c) => c.id !== rec["id"])
+            .map((c) => (
+              <option value={c.id} selected={rec["parent_id"] === c.id}>
+                {c.name}
+              </option>
+            ))}
+        </select>
+      </div>
+      <Field name="sort_order" label="Sort order" type="number" value={s("sort_order") || "0"} />
+    </div>
+    <BlockEditor
+      name="intro_blocks"
+      label="Intro content blocks"
+      value={s("intro_blocks")}
+      error={errors["intro_blocks"]}
+    />
+  </fieldset>
+  <SeoFields rec={rec} errors={errors} />
+  <button class="rounded bg-brand-700 px-5 py-2 font-medium text-white">{submitLabel}</button>
+</form>

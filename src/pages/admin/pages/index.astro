@@ -1,0 +1,21 @@
+---
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import RecordList from "~/components/admin/RecordList.astro";
+import { PAGE_TEMPLATES } from "~/lib/content/entities";
+const t = Astro.url.searchParams.get("template");
+const template = t && (PAGE_TEMPLATES as readonly string[]).includes(t) ? t : undefined;
+---
+
+<AdminLayout title="Pages & guides">
+  <nav class="mb-3 flex flex-wrap gap-3 text-sm" aria-label="Template filter">
+    <a href="/admin/pages/" class:list={["underline", !template && "font-semibold"]}>
+      All templates
+    </a>
+    {PAGE_TEMPLATES.map((x) => (
+      <a href={`?template=${x}`} class:list={["underline", template === x && "font-semibold"]}>
+        {x}
+      </a>
+    ))}
+  </nav>
+  <RecordList type="page" newLabel="Create new page" extraFilter={template ? { template } : {}} />
+</AdminLayout>

@@ -1,0 +1,15 @@
+---
+import { env } from "cloudflare:workers";
+import PageView from "~/components/public/views/PageView.astro";
+import { getPage } from "~/lib/public/content";
+import { loadPageView } from "~/lib/public/views";
+import { ROOT_COLLECTIONS } from "~/lib/content/entities";
+
+const slug = Astro.params.slug ?? "";
+if (ROOT_COLLECTIONS.has(slug)) return Astro.redirect(`/${slug}/`, 301);
+const page = await getPage(env.DB, "collection", slug);
+if (!page) return Astro.rewrite("/404/");
+const view = await loadPageView(env.DB, page, false);
+---
+
+<PageView view={view} />

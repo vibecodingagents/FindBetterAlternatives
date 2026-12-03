@@ -1,0 +1,17 @@
+---
+import { env } from "cloudflare:workers";
+import PageView from "~/components/public/views/PageView.astro";
+import CollectionFallback from "~/components/public/views/CollectionFallback.astro";
+import { getPage } from "~/lib/public/content";
+import { loadPageView } from "~/lib/public/views";
+import { ROOT_COLLECTIONS } from "~/lib/content/entities";
+
+/** Root-level CMS pages: general pages (About, Privacy, …) and the two root collections. */
+const slug = Astro.params.slug ?? "";
+const isCollection = ROOT_COLLECTIONS.has(slug);
+const page = await getPage(env.DB, isCollection ? "collection" : "page", slug);
+const view = page ? await loadPageView(env.DB, page, false) : null;
+if (!view && !isCollection) return Astro.rewrite("/404/");
+---
+
+{view ? <PageView view={view} /> : <CollectionFallback slug={slug} />}

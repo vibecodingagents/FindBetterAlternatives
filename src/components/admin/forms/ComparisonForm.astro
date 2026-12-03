@@ -1,0 +1,93 @@
+---
+import Field from "../Field.astro";
+import BlockEditor from "../BlockEditor.astro";
+import Csrf from "../Csrf.astro";
+import SeoFields from "./SeoFields.astro";
+import { jsonList } from "~/lib/admin/lookups";
+import { isoDate } from "~/lib/time";
+import type { Row } from "~/lib/content/entities";
+interface Props {
+  rec: Row;
+  errors: Record<string, string>;
+  software: { id: number; name: string; status: string }[];
+  submitLabel: string;
+}
+const { rec, errors, software, submitLabel } = Astro.props;
+const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+---
+
+<form method="post" class="space-y-6">
+  <Csrf />
+  <input type="hidden" name="op" value="save" />
+  {rec["version"] !== undefined && <input type="hidden" name="version" value={s("version")} />}
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Products</legend>
+    <p class="mb-3 text-sm text-slate-600">
+      The URL is generated as /compare/{"{a}"}-vs-{"{b}"}/ in alphabetical order; the reverse URL redirects.
+    </p>
+    <div class="grid gap-x-4 md:grid-cols-2">
+      {(["software_a_id", "software_b_id"] as const).map((k, i) => (
+        <div class="mb-4">
+          <label for={k} class="block text-sm font-medium">
+            Product {i + 1}
+          </label>
+          <select id={k} name={k} class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm">
+            <option value="">— choose —</option>
+            {software.map((sw) => (
+              <option value={sw.id} selected={rec[k] === sw.id}>
+                {sw.name}
+                {sw.status !== "published" ? ` (${sw.status})` : ""}
+              </option>
+            ))}
+          </select>
+          {errors[k] && <p class="mt-1 text-sm text-red-700">{errors[k]}</p>}
+        </div>
+      ))}
+    </div>
+  </fieldset>
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Comparison</legend>
+    <Field name="title" label="Title" value={s("title")} required maxlength={160} error={errors["title"]} />
+    <Field
+      name="summary"
+      label="Summary"
+      type="textarea"
+      rows={3}
+      value={s("summary")}
+      hint="Original, evidence-based comparison."
+      error={errors["summary"]}
+    />
+    <Field
+      name="verdict"
+      label="Verdict / who should choose which"
+      type="textarea"
+      rows={3}
+      value={s("verdict")}
+      error={errors["verdict"]}
+    />
+    <BlockEditor
+      name="body_blocks"
+      label="Content blocks (tables, FAQs…)"
+      value={s("body_blocks")}
+      error={errors["body_blocks"]}
+    />
+    <Field
+      name="source_urls"
+      label="Source URLs"
+      type="textarea"
+      rows={3}
+      value={jsonList(rec["source_urls"]).join("\n")}
+      hint="One per line."
+      error={errors["source_urls"]}
+    />
+    <Field
+      name="last_verified_at"
+      label="Last verified on"
+      type="date"
+      value={isoDate(rec["last_verified_at"] as string)}
+      error={errors["last_verified_at"]}
+    />
+  </fieldset>
+  <SeoFields rec={rec} errors={errors} />
+  <button class="rounded bg-brand-700 px-5 py-2 font-medium text-white">{submitLabel}</button>
+</form>

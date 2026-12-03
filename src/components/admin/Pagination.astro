@@ -1,0 +1,30 @@
+---
+interface Props {
+  total: number;
+  page: number;
+  pageSize: number;
+}
+const { total, page, pageSize } = Astro.props;
+const pages = Math.max(1, Math.ceil(total / pageSize));
+const href = (p: number) => {
+  const sp = new URLSearchParams(Astro.url.searchParams);
+  sp.set("page", String(p));
+  return `?${sp}`;
+};
+---
+
+<nav class="mt-4 flex items-center gap-4 text-sm" aria-label="Pagination">
+  <span class="text-slate-600">
+    {total} record{total === 1 ? "" : "s"} · page {page} of {pages}
+  </span>
+  {page > 1 && (
+    <a class="underline" href={href(page - 1)}>
+      ← Previous
+    </a>
+  )}
+  {page < pages && (
+    <a class="underline" href={href(page + 1)}>
+      Next →
+    </a>
+  )}
+</nav>

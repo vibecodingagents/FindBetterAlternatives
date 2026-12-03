@@ -1,10 +1,33 @@
 ---
 import { SITE } from "~/lib/site";
+import type { FooterGroup } from "~/lib/settings";
+interface Props {
+  groups: FooterGroup[];
+}
+const { groups } = Astro.props;
 const year = new Date().getUTCFullYear();
 ---
 
 <footer class="mt-16 border-t border-slate-200 bg-slate-50">
   <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-600">
+    {groups.length > 0 && (
+      <div class="mb-6 grid grid-cols-2 gap-6 md:grid-cols-4">
+        {groups.map((g) => (
+          <nav aria-label={g.title}>
+            <h2 class="mb-2 font-semibold text-slate-800">{g.title}</h2>
+            <ul class="space-y-1">
+              {g.links.map((l) => (
+                <li>
+                  <a href={l.href} class="hover:underline">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    )}
     <p>
       © {year} {SITE.name}. Independent editorial reviews; sponsored placements are always labeled.
     </p>

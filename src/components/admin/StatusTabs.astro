@@ -1,0 +1,39 @@
+---
+import type { StatusCounts } from "~/lib/content/store";
+interface Props {
+  counts: StatusCounts;
+  current: string;
+}
+const { counts, current } = Astro.props;
+const tabs: [string, string][] = [
+  ["", "All"],
+  ["draft", "Draft"],
+  ["in_review", "In review"],
+  ["approved", "Approved"],
+  ["published", "Published"],
+  ["needs_update", "Needs update"],
+  ["archived", "Archived"],
+];
+const href = (s: string) => {
+  const sp = new URLSearchParams(Astro.url.searchParams);
+  sp.delete("page");
+  if (s) sp.set("status", s);
+  else sp.delete("status");
+  return `?${sp}`;
+};
+---
+
+<nav aria-label="Filter by status" class="mb-4 flex flex-wrap gap-2 text-sm">
+  {tabs.map(([s, label]) => (
+    <a
+      href={href(s)}
+      aria-current={current === s ? "page" : undefined}
+      class:list={[
+        "rounded-full border px-3 py-1",
+        current === s ? "border-brand-700 bg-brand-700 text-white" : "border-slate-300 bg-white",
+      ]}
+    >
+      {label} ({s ? counts[s as keyof StatusCounts] : counts.total})
+    </a>
+  ))}
+</nav>

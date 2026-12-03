@@ -1,0 +1,32 @@
+---
+import type { Crumb } from "~/layouts/BaseLayout.astro";
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+const all = [{ label: "Home", href: "/" }, ...items];
+const origin = (Astro.site ?? new URL("https://findbetteralternatives.com")).origin;
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: origin + c.href })),
+}).replace(/</g, "\\u003c");
+---
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-4 text-sm text-slate-600">
+  <ol class="flex flex-wrap gap-1">
+    {all.map((c, i) => (
+      <li class="flex gap-1">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i === all.length - 1 ? (
+          <span aria-current="page">{c.label}</span>
+        ) : (
+          <a href={c.href} class="hover:underline">
+            {c.label}
+          </a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={ld} />

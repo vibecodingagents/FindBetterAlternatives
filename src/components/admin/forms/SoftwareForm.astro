@@ -1,0 +1,255 @@
+---
+import Field from "../Field.astro";
+import BlockEditor from "../BlockEditor.astro";
+import Csrf from "../Csrf.astro";
+import { PRICE_MODELS, PLATFORMS } from "~/lib/content/forms";
+import { SOFTWARE_CHECKLIST, CHECKLIST_KEYS, parseChecklist } from "~/lib/content/readiness";
+import { jsonList } from "~/lib/admin/lookups";
+import { isoDate } from "~/lib/time";
+import type { Row } from "~/lib/content/entities";
+
+interface Props {
+  rec: Row;
+  categoryIds: number[];
+  categories: { id: number; name: string; status: string }[];
+  errors: Record<string, string>;
+  submitLabel: string;
+}
+const { rec, categoryIds, categories, errors, submitLabel } = Astro.props;
+const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+const platforms = jsonList(rec["platforms"]);
+const checklist = parseChecklist(rec["review_checklist"]);
+const priceLabels: Record<string, string> = {
+  unknown: "Unknown / not stated",
+  free: "Free",
+  freemium: "Freemium",
+  paid: "Paid",
+  subscription: "Subscription",
+  one_time: "One-time purchase",
+  open_source: "Open source",
+  contact_sales: "Contact sales",
+};
+---
+
+<form method="post" class="space-y-6">
+  <Csrf />
+  <input type="hidden" name="op" value="save" />
+  {rec["version"] !== undefined && <input type="hidden" name="version" value={s("version")} />}
+  {errors["_form"] && (
+    <p class="text-sm text-red-700" role="alert">
+      {errors["_form"]}
+    </p>
+  )}
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Identity</legend>
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <Field name="name" label="Product name" value={s("name")} required maxlength={120} error={errors["name"]} />
+      <Field
+        name="slug"
+        label="URL slug"
+        value={s("slug")}
+        maxlength={80}
+        hint="Leave blank to generate from the name. /software/{slug}/"
+        error={errors["slug"]}
+      />
+    </div>
+    <Field
+      name="official_url"
+      label="Official website"
+      type="url"
+      value={s("official_url")}
+      hint="Verified official URL. Visitors' 'Visit website' buttons use this unless an approved affiliate link is set."
+      error={errors["official_url"]}
+    />
+    <Field name="tagline" label="Tagline" value={s("tagline")} maxlength={160} error={errors["tagline"]} />
+    <Field
+      name="summary"
+      label="Editorial summary"
+      type="textarea"
+      rows={5}
+      value={s("summary")}
+      maxlength={2000}
+      hint="Original writing only (min. 80 characters to publish). Do not copy vendor or competitor text."
+      error={errors["summary"]}
+    />
+  </fieldset>
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Categories, platforms and licence</legend>
+    <div class="mb-4">
+      <label for="primary_category_id" class="block text-sm font-medium">
+        Primary category
+      </label>
+      <select
+        id="primary_category_id"
+        name="primary_category_id"
+        class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm"
+      >
+        <option value="">— none —</option>
+        {categories.map((c) => (
+          <option value={c.id} selected={rec["primary_category_id"] === c.id}>
+            {c.name}
+            {c.status !== "published" ? ` (${c.status})` : ""}
+          </option>
+        ))}
+      </select>
+    </div>
+    <fieldset class="mb-4">
+      <legend class="text-sm font-medium">Also listed in</legend>
+      <div class="mt-1 grid max-h-48 grid-cols-2 gap-1 overflow-y-auto rounded border border-slate-200 p-2 text-sm md:grid-cols-3">
+        {categories.map((c) => (
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="category_ids" value={c.id} checked={categoryIds.includes(c.id)} />
+            {c.name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="mb-4">
+      <legend class="text-sm font-medium">Platforms (verified)</legend>
+      <div class="mt-1 flex flex-wrap gap-3 text-sm">
+        {PLATFORMS.map((p) => (
+          <label class="flex items-center gap-1">
+            <input type="checkbox" name="platforms" value={p} checked={platforms.includes(p)} />
+            {p.replace("_", " ")}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="grid gap-x-4 md:grid-cols-3">
+      <Field
+        name="license"
+        label="Licence"
+        value={s("license")}
+        placeholder="e.g. Proprietary, MIT, AGPL-3.0"
+        error={errors["license"]}
+      />
+      <label class="mt-6 flex items-center gap-2 text-sm">
+        <input type="checkbox" name="is_open_source" checked={rec["is_open_source"] === 1} /> Open source
+      </label>
+      <label class="mt-6 flex items-center gap-2 text-sm">
+        <input type="checkbox" name="self_hosted" checked={rec["self_hosted"] === 1} /> Can be self-hosted
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Pricing (verified facts only)</legend>
+    <div class="grid gap-x-4 md:grid-cols-3">
+      <div class="mb-4">
+        <label for="price_model" class="block text-sm font-medium">
+          Pricing model
+        </label>
+        <select
+          id="price_model"
+          name="price_model"
+          class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm"
+        >
+          {PRICE_MODELS.map((p) => (
+            <option value={p} selected={(rec["price_model"] ?? "unknown") === p}>
+              {priceLabels[p]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <Field
+        name="price_text"
+        label="Price text"
+        value={s("price_text")}
+        hint="Shown publicly only with a verification date."
+        error={errors["price_text"]}
+      />
+      <Field
+        name="price_verified_at"
+        label="Price verified on"
+        type="date"
+        value={isoDate(rec["price_verified_at"] as string)}
+        error={errors["price_verified_at"]}
+      />
+    </div>
+  </fieldset>
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Profile content</legend>
+    <BlockEditor
+      name="body_blocks"
+      label="Content blocks (use cases, features, pros/cons…)"
+      value={s("body_blocks")}
+      error={errors["body_blocks"]}
+    />
+  </fieldset>
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">Sources and verification</legend>
+    <Field
+      name="source_urls"
+      label="Source URLs"
+      type="textarea"
+      rows={3}
+      value={jsonList(rec["source_urls"]).join("\n")}
+      hint="One per line. Shown publicly as sources."
+      error={errors["source_urls"]}
+    />
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <Field
+        name="last_verified_at"
+        label="Last verified on"
+        type="date"
+        value={isoDate(rec["last_verified_at"] as string)}
+        error={errors["last_verified_at"]}
+      />
+      <label class="mt-6 flex items-center gap-2 text-sm">
+        <input type="checkbox" name="needs_verification" checked={rec["needs_verification"] !== 0} /> Needs verification
+      </label>
+    </div>
+    <fieldset class="mb-4">
+      <legend class="text-sm font-medium">Editorial review checklist</legend>
+      <ul class="mt-1 space-y-1 text-sm">
+        {CHECKLIST_KEYS.map((k) => (
+          <li>
+            <label class="flex items-start gap-2">
+              <input type="checkbox" name={`check_${k}`} checked={checklist[k]} class="mt-1" />
+              {SOFTWARE_CHECKLIST[k]}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </fieldset>
+    <Field
+      name="editorial_notes"
+      label="Private editorial notes"
+      type="textarea"
+      rows={3}
+      value={s("editorial_notes")}
+      hint="Never shown publicly."
+      error={errors["editorial_notes"]}
+    />
+  </fieldset>
+
+  <fieldset class="rounded-lg bg-white p-6 shadow">
+    <legend class="px-1 text-lg font-semibold">SEO</legend>
+    <Field
+      name="seo_title"
+      label="SEO title"
+      value={s("seo_title")}
+      maxlength={70}
+      hint="Defaults to the product name."
+      error={errors["seo_title"]}
+    />
+    <Field
+      name="seo_description"
+      label="Meta description"
+      type="textarea"
+      rows={2}
+      value={s("seo_description")}
+      maxlength={170}
+      error={errors["seo_description"]}
+    />
+    <label class="flex items-center gap-2 text-sm">
+      <input type="checkbox" name="noindex" checked={rec["noindex"] === 1} /> Hide from search engines (noindex)
+    </label>
+  </fieldset>
+
+  <button class="rounded bg-brand-700 px-5 py-2 font-medium text-white hover:bg-brand-900">{submitLabel}</button>
+</form>

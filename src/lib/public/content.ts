@@ -150,6 +150,16 @@ export async function getCategoryBySlug(db: D1Database, slug: string, preview = 
     .first<PublicCategory>();
 }
 
+export async function getCategoryById(db: D1Database, id: number, preview = false) {
+  return db
+    .prepare(
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at
+       FROM categories c WHERE c.id = ? AND ${live("c", preview)}`,
+    )
+    .bind(id)
+    .first<PublicCategory>();
+}
+
 export async function listCategories(db: D1Database) {
   return (
     await db
@@ -262,6 +272,17 @@ export async function getComparisonBySlug(db: D1Database, slug: string, preview 
     .first<PublicComparison>();
 }
 
+export async function getComparisonById(db: D1Database, id: number, preview = false) {
+  return db
+    .prepare(
+      `SELECT c.id, c.slug, c.title, c.summary, c.verdict, c.body_blocks, c.source_urls, c.last_verified_at, c.seo_title,
+              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at
+       FROM comparisons c WHERE c.id = ? AND ${live("c", preview)}`,
+    )
+    .bind(id)
+    .first<PublicComparison>();
+}
+
 export interface PublicPage {
   id: number;
   template: string;
@@ -287,6 +308,13 @@ export async function getPage(db: D1Database, template: string, slug: string, pr
   return db
     .prepare(`SELECT ${PAGE_COLS} FROM pages p WHERE p.template = ? AND p.slug = ? AND ${live("p", preview)}`)
     .bind(template, slug)
+    .first<PublicPage>();
+}
+
+export async function getPageById(db: D1Database, id: number, preview = false) {
+  return db
+    .prepare(`SELECT ${PAGE_COLS} FROM pages p WHERE p.id = ? AND ${live("p", preview)}`)
+    .bind(id)
     .first<PublicPage>();
 }
 

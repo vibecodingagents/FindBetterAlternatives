@@ -1,0 +1,65 @@
+---
+/**
+ * Typed content-block editor. Without JavaScript it is a JSON textarea (validated server-side);
+ * with JavaScript it becomes a visual editor that keeps the textarea in sync.
+ */
+interface Props {
+  name: string;
+  label: string;
+  value: string | null | undefined;
+  error?: string | undefined;
+}
+const { name, label, value, error } = Astro.props;
+const prettify = (v: string | null | undefined): string => {
+  try {
+    return JSON.stringify(JSON.parse(v || "[]"), null, 2);
+  } catch {
+    return v ?? "[]";
+  }
+};
+const pretty = prettify(value);
+const id = `be-${name}`;
+---
+
+<div class="mb-4" data-block-editor>
+  <p class="block text-sm font-medium" id={`${id}-label`}>
+    {label}
+  </p>
+  {error && (
+    <p class="mt-1 text-sm text-red-700" role="alert">
+      {error}
+    </p>
+  )}
+  <div data-blocks class="mt-2 space-y-3"></div>
+  <div data-toolbar hidden class="mt-3 flex flex-wrap items-center gap-2">
+    <label class="text-sm" for={`${id}-type`}>
+      Add block
+    </label>
+    <select id={`${id}-type`} data-add-type class="rounded border border-slate-300 px-2 py-1 text-sm">
+      <option value="heading">Heading</option>
+      <option value="rich_text">Text (Markdown)</option>
+      <option value="software_cards">Software cards</option>
+      <option value="comparison_table">Comparison table</option>
+      <option value="faq">FAQ</option>
+      <option value="cta">Call-to-action button</option>
+      <option value="callout">Callout</option>
+    </select>
+    <button type="button" data-add class="rounded border border-slate-300 bg-white px-3 py-1 text-sm">
+      Add
+    </button>
+  </div>
+  <details class="mt-3" data-json-details>
+    <summary class="cursor-pointer text-xs text-slate-600">Edit as JSON</summary>
+    <textarea
+      id={id}
+      name={name}
+      rows="10"
+      aria-labelledby={`${id}-label`}
+      class="mt-1 block w-full rounded border border-slate-300 bg-white px-3 py-2 font-mono text-xs"
+    >{pretty}</textarea>
+  </details>
+</div>
+
+<script>
+  import "../../client/block-editor";
+</script>

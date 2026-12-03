@@ -1,0 +1,68 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blocks from "../Blocks.astro";
+import SoftwareCard from "../SoftwareCard.astro";
+import type { CategoryView } from "~/lib/public/views";
+
+interface Props {
+  view: CategoryView;
+  preview?: { status: string; editHref: string } | null;
+}
+const { view, preview = null } = Astro.props;
+const { category, listing, intro, page, pages } = view;
+const base = `/categories/${category.slug}/`;
+const path = page > 1 ? `${base}?page=${page}` : base;
+const thin = listing.total === 0;
+---
+
+<BaseLayout
+  title={(category.seo_title || `${category.name} software`) + (page > 1 ? ` (page ${page})` : "")}
+  description={category.seo_description || category.description}
+  canonical={path}
+  noindex={category.noindex === 1 || thin}
+  breadcrumbs={[
+    { label: "Categories", href: "/categories/" },
+    { label: category.name, href: base },
+  ]}
+  preview={preview}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{category.name}</h1>
+    {category.description && <p class="mt-3 max-w-3xl text-lg text-slate-700">{category.description}</p>}
+    {page === 1 && intro.blocks.length > 0 && (
+      <div class="mt-6 max-w-3xl">
+        <Blocks blocks={intro.blocks} cards={intro.cards} />
+      </div>
+    )}
+    <h2 class="mt-10 mb-4 text-xl font-semibold">
+      {listing.total} product{listing.total === 1 ? "" : "s"} in {category.name}
+    </h2>
+    {thin && (
+      <p class="rounded bg-slate-50 p-4 text-slate-700">
+        Reviewed products for this category will appear here once published.
+      </p>
+    )}
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {listing.rows.map((c) => (
+        <SoftwareCard card={c} />
+      ))}
+    </div>
+    {pages > 1 && (
+      <nav aria-label="Pagination" class="mt-8 flex gap-4">
+        {page > 1 && (
+          <a rel="prev" href={page === 2 ? base : `${base}?page=${page - 1}`} class="text-brand-700 underline">
+            Previous
+          </a>
+        )}
+        <span>
+          Page {page} of {pages}
+        </span>
+        {page < pages && (
+          <a rel="next" href={`${base}?page=${page + 1}`} class="text-brand-700 underline">
+            Next
+          </a>
+        )}
+      </nav>
+    )}
+  </div>
+</BaseLayout>

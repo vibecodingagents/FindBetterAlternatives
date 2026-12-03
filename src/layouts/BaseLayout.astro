@@ -3,21 +3,36 @@ import "~/styles/global.css";
 import { env } from "cloudflare:workers";
 import SiteHeader from "~/components/common/SiteHeader.astro";
 import SiteFooter from "~/components/common/SiteFooter.astro";
+import Breadcrumbs from "~/components/public/Breadcrumbs.astro";
 import { SITE, isIndexable } from "~/lib/site";
+import { getSettings } from "~/lib/settings";
+
+export interface Crumb {
+  label: string;
+  href: string;
+}
 
 interface Props {
   title: string;
-  description?: string;
-  /** Canonical path (e.g. "/software/notion/"); defaults to the current path. */
-  canonicalPath?: string;
+  description?: string | null | undefined;
+  /** Canonical path (e.g. "/software/notion/") or absolute URL; defaults to the current path. */
+  canonical?: string | null | undefined;
   noindex?: boolean;
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  /** Admin preview of unpublished content. */
+  preview?: { status: string; editHref: string } | null;
 }
 
-const { title, description = SITE.defaultDescription, canonicalPath, noindex = false } = Astro.props;
+const { title, description, canonical, noindex = false, breadcrumbs = [], jsonLd = [], preview = null } = Astro.props;
 const siteUrl = Astro.site ?? new URL("https://findbetteralternatives.com");
-const canonical = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-const robots = noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
+const desc = description || SITE.defaultDescription;
+const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
+const settings = await getSettings(env.DB);
+// JSON-LD is a data block (not executed); "<" is escaped so content can never close the script element.
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -26,16 +41,19 @@ const robots = noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "ind
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonLd.map((o) => (
+      <script is:inline type="application/ld+json" set:html={ld(o)} />
+    ))}
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -44,10 +62,19 @@ const robots = noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "ind
     >
       Skip to content
     </a>
-    <SiteHeader />
+    {preview && (
+      <div role="status" class="bg-amber-400 px-4 py-2 text-center text-sm font-medium text-amber-950">
+        Preview: this content is <strong>{preview.status.replace("_", " ")}</strong> and is not public.
+        <a class="ml-2 underline" href={preview.editHref}>
+          Back to editor
+        </a>
+      </div>
+    )}
+    <SiteHeader navigation={settings.navigation} />
     <main id="main" class="flex-1">
+      {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter groups={settings.footer} />
   </body>
 </html>

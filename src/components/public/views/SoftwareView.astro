@@ -1,0 +1,198 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blocks from "../Blocks.astro";
+import Sources from "../Sources.astro";
+import { parseJsonArray } from "~/lib/public/content";
+import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { renderMarkdown, markdownToText } from "~/lib/markdown";
+import { safeHttpUrl } from "~/lib/validation";
+import type { SoftwareView } from "~/lib/public/views";
+
+interface Props {
+  view: SoftwareView;
+  preview?: { status: string; editHref: string } | null;
+}
+const { view, preview = null } = Astro.props;
+const { sw, categories, primary, alternatives, comparisons, body } = view;
+const platforms = parseJsonArray(sw.platforms);
+const sources = parseJsonArray(sw.source_urls);
+const official = safeHttpUrl(sw.official_url ?? "");
+const path = `/software/${sw.slug}/`;
+const description = sw.seo_description || sw.tagline || markdownToText(sw.summary ?? "");
+const crumbs = [
+  { label: "Categories", href: "/categories/" },
+  ...(primary ? [{ label: primary.name, href: `/categories/${primary.slug}/` }] : []),
+  { label: sw.name, href: path },
+];
+// Structured data: factual fields only. No ratings, reviews or prices we have not verified (CLAUDE.md rule 7).
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: sw.name,
+    ...(description ? { description } : {}),
+    ...(official ? { url: official } : {}),
+    ...(primary ? { applicationCategory: primary.name } : {}),
+    ...(platforms.length ? { operatingSystem: platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ") } : {}),
+  },
+];
+const topAlternatives = alternatives.slice(0, 6);
+---
+
+<BaseLayout
+  title={sw.seo_title || `${sw.name}: features, pricing model and alternatives`}
+  description={description}
+  canonical={path}
+  noindex={sw.noindex === 1}
+  breadcrumbs={crumbs}
+  jsonLd={jsonLd}
+  preview={preview}
+>
+  <article class="mx-auto max-w-6xl px-4 py-8">
+    <header class="border-b border-slate-200 pb-6">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{sw.name}</h1>
+      {sw.tagline && <p class="mt-2 text-lg text-slate-700">{sw.tagline}</p>}
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        {official && (
+          <a
+            href={official}
+            rel="noopener"
+            class="rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900"
+          >
+            Visit official website
+          </a>
+        )}
+        {alternatives.length > 0 && (
+          <a
+            href={`/alternatives/${sw.slug}/`}
+            class="rounded border border-brand-700 px-4 py-2 font-medium text-brand-700"
+          >
+            See {alternatives.length} alternative{alternatives.length === 1 ? "" : "s"}
+          </a>
+        )}
+      </div>
+    </header>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_18rem]">
+      <div class="space-y-8">
+        {sw.summary && (
+          <section aria-labelledby="overview">
+            <h2 id="overview" class="mb-3 text-2xl font-bold">
+              Overview
+            </h2>
+            <div class="space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(sw.summary)} />
+          </section>
+        )}
+        {body.blocks.length > 0 && <Blocks blocks={body.blocks} cards={body.cards} />}
+
+        {topAlternatives.length > 0 && (
+          <section aria-labelledby="alternatives">
+            <h2 id="alternatives" class="mb-3 text-2xl font-bold">
+              Alternatives to {sw.name}
+            </h2>
+            <ol class="space-y-3">
+              {topAlternatives.map((a) => (
+                <li class="rounded border border-slate-200 bg-white p-4">
+                  <a href={`/software/${a.slug}/`} class="font-semibold text-brand-700 underline">
+                    {a.name}
+                  </a>
+                  {a.best_for && <span class="text-slate-600"> — best for {a.best_for}</span>}
+                  <p class="mt-1 text-sm text-slate-700">{a.rationale}</p>
+                </li>
+              ))}
+            </ol>
+            {alternatives.length > topAlternatives.length && (
+              <p class="mt-3">
+                <a href={`/alternatives/${sw.slug}/`} class="text-brand-700 underline">
+                  All {alternatives.length} alternatives to {sw.name}
+                </a>
+              </p>
+            )}
+          </section>
+        )}
+
+        {comparisons.length > 0 && (
+          <section aria-labelledby="comparisons">
+            <h2 id="comparisons" class="mb-3 text-2xl font-bold">
+              Comparisons
+            </h2>
+            <ul class="list-disc space-y-1 pl-5">
+              {comparisons.map((c) => (
+                <li>
+                  <a href={`/compare/${c.slug}/`} class="text-brand-700 underline">
+                    {c.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <Sources urls={sources} verifiedAt={sw.last_verified_at} />
+      </div>
+
+      <aside aria-label="Key facts" class="h-fit rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
+        <h2 class="mb-3 font-semibold">Key facts</h2>
+        <dl class="space-y-2">
+          <div>
+            <dt class="text-slate-500">Pricing model</dt>
+            <dd>{PRICE_LABELS[sw.price_model] ?? sw.price_model}</dd>
+          </div>
+          {sw.price_text && (
+            <div>
+              <dt class="text-slate-500">Price</dt>
+              <dd>
+                {sw.price_text}
+                <span class="block text-xs text-slate-500">
+                  Checked {longDate(sw.price_verified_at)}; confirm on the vendor site.
+                </span>
+              </dd>
+            </div>
+          )}
+          {sw.license && (
+            <div>
+              <dt class="text-slate-500">License</dt>
+              <dd>{sw.license}</dd>
+            </div>
+          )}
+          <div>
+            <dt class="text-slate-500">Open source</dt>
+            <dd>{sw.is_open_source ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500">Self-hosting</dt>
+            <dd>{sw.self_hosted ? "Available" : "Not offered"}</dd>
+          </div>
+          {platforms.length > 0 && (
+            <div>
+              <dt class="text-slate-500">Platforms</dt>
+              <dd>{platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ")}</dd>
+            </div>
+          )}
+          {categories.length > 0 && (
+            <div>
+              <dt class="text-slate-500">Categories</dt>
+              <dd>
+                {categories.map((c, i) => (
+                  <>
+                    {i > 0 && ", "}
+                    <a href={`/categories/${c.slug}/`} class="text-brand-700 underline">
+                      {c.name}
+                    </a>
+                  </>
+                ))}
+              </dd>
+            </div>
+          )}
+          {sw.last_verified_at && (
+            <div>
+              <dt class="text-slate-500">Last verified</dt>
+              <dd>
+                <time datetime={sw.last_verified_at}>{longDate(sw.last_verified_at)}</time>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

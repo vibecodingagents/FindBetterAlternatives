@@ -1,0 +1,76 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { listRecords, restoreRecord } from "~/lib/content/store";
+import { ENTITIES, ENTITY_TYPES, isEntityType } from "~/lib/content/entities";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny, fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { can } from "~/lib/auth/permissions";
+import { int, str } from "~/lib/forms";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+let message: string | null = null;
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const type = str(form, "type");
+  try {
+    if (!isEntityType(type)) throw new Error("bad type");
+    await restoreRecord(env.DB, type, int(form, "id") ?? 0, await actorFrom(Astro.locals, Astro.request));
+    message = "Restored as a draft.";
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.fieldErrors["slug"]
+      ? "Cannot restore: its URL slug is now used by another record. Rename that record first."
+      : f.message;
+    Astro.response.status = f.status;
+  }
+}
+const groups = await Promise.all(
+  ENTITY_TYPES.map(async (t) => ({
+    type: t,
+    rows: (await listRecords(env.DB, t, { deleted: true, limit: 200 })).rows,
+  })),
+);
+const canRestore = can(Astro.locals.user?.role, "content.restore");
+---
+
+<AdminLayout title="Trash">
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <p class="mb-4 text-sm text-slate-600">
+    Deleted records are hidden from the site.{" "}
+    {canRestore ? "Restoring returns a record to draft for re-review." : "Only administrators can restore records."}
+  </p>
+  {groups.map((g) => (
+    <section class="mb-6 rounded-lg bg-white p-4 shadow">
+      <h2 class="mb-2 font-semibold">{ENTITIES[g.type].plural}</h2>
+      {g.rows.length === 0 ? (
+        <p class="text-sm text-slate-500">Empty.</p>
+      ) : (
+        <ul class="divide-y divide-slate-100 text-sm">
+          {g.rows.map((r) => (
+            <li class="flex items-center justify-between py-2">
+              <span>
+                {r[ENTITIES[g.type].titleColumn]}{" "}
+                <span class="text-xs text-slate-500">deleted {fmt(r["deleted_at"] as string)}</span>
+              </span>
+              {canRestore && (
+                <form method="post">
+                  <Csrf />
+                  <input type="hidden" name="type" value={g.type} />
+                  <input type="hidden" name="id" value={String(r["id"])} />
+                  <button class="text-xs underline">Restore</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</AdminLayout>

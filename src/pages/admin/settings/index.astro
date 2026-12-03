@@ -1,0 +1,123 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import { getSettings, parseFooterLines, parseLinkLines, saveSetting } from "~/lib/settings";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { int, str } from "~/lib/forms";
+
+const d = deny(Astro.locals.user?.role, "settings.manage");
+if (d) return d;
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  const section = str(form, "section");
+  const v = int(form, "version") ?? undefined;
+  try {
+    if (section === "navigation")
+      await saveSetting(env.DB, "navigation", parseLinkLines(str(form, "navigation"), "navigation"), v, actor);
+    else if (section === "footer") await saveSetting(env.DB, "footer", parseFooterLines(str(form, "footer")), v, actor);
+    else if (section === "disclosures") {
+      const dsc = {
+        affiliate: str(form, "affiliate"),
+        sponsored: str(form, "sponsored"),
+        editorial: str(form, "editorial"),
+      };
+      for (const [k, val] of Object.entries(dsc))
+        if (!val || val.length > 600) errors[k] = "Required, max 600 characters.";
+      if (Object.keys(errors).length) throw new Error("validation");
+      await saveSetting(env.DB, "disclosures", dsc, v, actor);
+    }
+    message = "Settings saved. Changes are live immediately.";
+  } catch (e) {
+    if (e instanceof Error && e.message === "validation") error = "Please fix the highlighted fields.";
+    else {
+      const f = toFailure(e);
+      errors = { ...errors, ...f.fieldErrors };
+      error = f.message;
+    }
+    Astro.response.status = 422;
+  }
+}
+const s = await getSettings(env.DB);
+const ver = (k: "navigation" | "footer" | "disclosures") => (s.versions[k] === undefined ? "" : String(s.versions[k]));
+---
+
+<AdminLayout title="Site settings">
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 lg:grid-cols-2">
+    <form method="post" class="rounded-lg bg-white p-6 shadow">
+      <h2 class="mb-3 text-lg font-semibold">Main navigation</h2>
+      <Csrf />
+      <input type="hidden" name="section" value="navigation" />
+      <input type="hidden" name="version" value={ver("navigation")} />
+      <Field
+        name="navigation"
+        label="Links"
+        type="textarea"
+        rows={6}
+        mono
+        value={s.navigation.map((l) => `${l.label} | ${l.href}`).join("\n")}
+        hint="One per line: Label | /path/"
+        error={errors["navigation"]}
+      />
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save navigation</button>
+    </form>
+    <form method="post" class="rounded-lg bg-white p-6 shadow">
+      <h2 class="mb-3 text-lg font-semibold">Footer links</h2>
+      <Csrf />
+      <input type="hidden" name="section" value="footer" />
+      <input type="hidden" name="version" value={ver("footer")} />
+      <Field
+        name="footer"
+        label="Links"
+        type="textarea"
+        rows={8}
+        mono
+        value={s.footer.flatMap((g) => g.links.map((l) => `${g.title} | ${l.label} | ${l.href}`)).join("\n")}
+        hint="One per line: Group | Label | /path/ (e.g. Legal | Privacy policy | /privacy/)"
+        error={errors["footer"]}
+      />
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save footer</button>
+    </form>
+    <form method="post" class="rounded-lg bg-white p-6 shadow lg:col-span-2">
+      <h2 class="mb-3 text-lg font-semibold">Disclosures</h2>
+      <Csrf />
+      <input type="hidden" name="section" value="disclosures" />
+      <input type="hidden" name="version" value={ver("disclosures")} />
+      <Field
+        name="affiliate"
+        label="Affiliate disclosure"
+        type="textarea"
+        rows={2}
+        value={s.disclosures.affiliate}
+        error={errors["affiliate"]}
+      />
+      <Field
+        name="sponsored"
+        label="Sponsored placement disclosure"
+        type="textarea"
+        rows={2}
+        value={s.disclosures.sponsored}
+        error={errors["sponsored"]}
+      />
+      <Field
+        name="editorial"
+        label="Editorial policy note (shown on profiles)"
+        type="textarea"
+        rows={2}
+        value={s.disclosures.editorial}
+        error={errors["editorial"]}
+      />
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save disclosures</button>
+    </form>
+  </div>
+</AdminLayout>

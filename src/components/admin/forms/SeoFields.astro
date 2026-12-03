@@ -1,0 +1,34 @@
+---
+import Field from "../Field.astro";
+import type { Row } from "~/lib/content/entities";
+interface Props {
+  rec: Row;
+  errors: Record<string, string>;
+}
+const { rec, errors } = Astro.props;
+const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+---
+
+<fieldset class="rounded-lg bg-white p-6 shadow">
+  <legend class="px-1 text-lg font-semibold">SEO</legend>
+  <Field
+    name="seo_title"
+    label="SEO title"
+    value={s("seo_title")}
+    maxlength={70}
+    hint="Defaults to the title."
+    error={errors["seo_title"]}
+  />
+  <Field
+    name="seo_description"
+    label="Meta description"
+    type="textarea"
+    rows={2}
+    value={s("seo_description")}
+    maxlength={170}
+    error={errors["seo_description"]}
+  />
+  <label class="flex items-center gap-2 text-sm">
+    <input type="checkbox" name="noindex" checked={rec["noindex"] === 1} /> Hide from search engines (noindex)
+  </label>
+</fieldset>

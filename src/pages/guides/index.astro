@@ -1,0 +1,34 @@
+---
+import { env } from "cloudflare:workers";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { listPages } from "~/lib/public/content";
+import { longDate } from "~/lib/public/labels";
+
+const guides = await listPages(env.DB, "guide", 100);
+---
+
+<BaseLayout
+  title="Guides"
+  description="Practical guides to choosing and switching software."
+  canonical="/guides/"
+  noindex={guides.length === 0}
+  breadcrumbs={[{ label: "Guides", href: "/guides/" }]}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Guides</h1>
+    {guides.length === 0 && <p class="mt-6 text-slate-700">Guides will appear here once published.</p>}
+    <ul class="mt-8 space-y-6">
+      {guides.map((g) => (
+        <li>
+          <h2 class="text-xl font-semibold">
+            <a href={`/guides/${g.slug}/`} class="hover:text-brand-700 hover:underline">
+              {g.title}
+            </a>
+          </h2>
+          {g.excerpt && <p class="mt-1 text-slate-700">{g.excerpt}</p>}
+          {g.published_at && <p class="mt-1 text-sm text-slate-500">{longDate(g.published_at)}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import { safeHttpUrl } from "~/lib/validation";
+import { longDate } from "~/lib/public/labels";
+interface Props {
+  urls: string[];
+  verifiedAt: string | null;
+}
+const { urls, verifiedAt } = Astro.props;
+const safe = urls.map((u) => safeHttpUrl(u)).filter((u): u is string => !!u);
+---
+
+{(safe.length > 0 || verifiedAt) && (
+  <section aria-labelledby="sources" class="rounded border border-slate-200 bg-white p-4 text-sm">
+    <h2 id="sources" class="mb-2 font-semibold">
+      Sources
+    </h2>
+    {safe.length > 0 && (
+      <ul class="list-disc space-y-1 pl-5 break-all">
+        {safe.map((u) => (
+          <li>
+            <a href={u} rel="noopener nofollow" class="text-brand-700 underline">
+              {u}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    {verifiedAt && (
+      <p class="mt-2 text-slate-600">
+        Facts on this page were last checked on <time datetime={verifiedAt}>{longDate(verifiedAt)}</time>.
+      </p>
+    )}
+  </section>
+)}

@@ -1,9 +1,11 @@
 {
   "extends": "astro/tsconfigs/strictest",
   "include": [".astro/types.d.ts", "worker-configuration.d.ts", "src/**/*", "tests/**/*", "scripts/**/*"],
-  "exclude": ["dist", "node_modules"],
+  "exclude": ["dist", "node_modules", "src/client"],
   "compilerOptions": {
     "types": ["@astrojs/cloudflare/types.d.ts", "node"],
-    "paths": { "~/*": ["./src/*"] }
+    "paths": {
+      "~/*": ["./src/*"]
+    }
   }
 }

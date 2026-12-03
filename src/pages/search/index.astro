@@ -1,0 +1,49 @@
+---
+import { env } from "cloudflare:workers";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import SoftwareCard from "~/components/public/SoftwareCard.astro";
+import { searchSoftware } from "~/lib/public/content";
+import { rateLimit } from "~/lib/auth/rate-limit";
+import { hashIp } from "~/lib/auth/crypto";
+
+const q = (Astro.url.searchParams.get("q") ?? "").slice(0, 100).trim();
+let results: Awaited<ReturnType<typeof searchSoftware>> = [];
+let limited = false;
+if (q) {
+  // Per-IP limit keeps search cheap to serve (60 queries/minute).
+  const ipHash = await hashIp(Astro.request.headers.get("CF-Connecting-IP"), env.SESSION_SECRET);
+  if (await rateLimit(env.DB, `search:${ipHash}`, 60, 60_000)) results = await searchSoftware(env.DB, q);
+  else {
+    limited = true;
+    Astro.response.status = 429;
+  }
+}
+---
+
+<BaseLayout title={q ? `Search: ${q}` : "Search"} canonical="/search/" noindex>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight">Search software</h1>
+    <form action="/search/" method="get" role="search" class="mt-4 flex max-w-xl">
+      <label for="q" class="sr-only">
+        Search
+      </label>
+      <input id="q" name="q" type="search" value={q} class="flex-1 rounded-l border border-slate-300 px-3 py-2" />
+      <button class="rounded-r bg-brand-700 px-4 py-2 text-white">Search</button>
+    </form>
+    {limited && (
+      <p role="alert" class="mt-6 text-red-700">
+        Too many searches. Please wait a minute and try again.
+      </p>
+    )}
+    {q && !limited && (
+      <p class="mt-6 text-slate-700" role="status">
+        {results.length} result{results.length === 1 ? "" : "s"} for “{q}”.
+      </p>
+    )}
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {results.map((c) => (
+        <SoftwareCard card={c} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

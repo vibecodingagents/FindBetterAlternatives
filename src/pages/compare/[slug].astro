@@ -1,0 +1,22 @@
+---
+import { env } from "cloudflare:workers";
+import ComparisonView from "~/components/public/views/ComparisonView.astro";
+import { getComparisonBySlug } from "~/lib/public/content";
+import { loadComparisonView } from "~/lib/public/views";
+
+const slug = Astro.params.slug ?? "";
+const cmp = await getComparisonBySlug(env.DB, slug);
+if (!cmp) {
+  // "/compare/b-vs-a/" → canonical "/compare/a-vs-b/" (pairs are stored in alphabetical order).
+  const m = /^([a-z0-9-]+?)-vs-([a-z0-9-]+)$/.exec(slug);
+  if (m) {
+    const reversed = await getComparisonBySlug(env.DB, `${m[2]}-vs-${m[1]}`);
+    if (reversed) return Astro.redirect(`/compare/${reversed.slug}/`, 301);
+  }
+  return Astro.rewrite("/404/");
+}
+const view = await loadComparisonView(env.DB, cmp, false);
+if (!view) return Astro.rewrite("/404/");
+---
+
+<ComparisonView view={view} />

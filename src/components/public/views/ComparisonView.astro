@@ -1,0 +1,128 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Blocks from "../Blocks.astro";
+import Sources from "../Sources.astro";
+import { parseJsonArray } from "~/lib/public/content";
+import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { renderMarkdown, markdownToText } from "~/lib/markdown";
+import { safeHttpUrl } from "~/lib/validation";
+import type { ComparisonView } from "~/lib/public/views";
+
+interface Props {
+  view: ComparisonView;
+  preview?: { status: string; editHref: string } | null;
+}
+const { view, preview = null } = Astro.props;
+const { cmp, a, b, body } = view;
+const path = `/compare/${cmp.slug}/`;
+const both = [a, b];
+const plat = (s: typeof a) =>
+  parseJsonArray(s.platforms)
+    .map((p) => PLATFORM_LABELS[p] ?? p)
+    .join(", ") || "Not stated";
+const rows: { label: string; cells: (s: typeof a) => string }[] = [
+  { label: "Pricing model", cells: (s) => PRICE_LABELS[s.price_model] ?? s.price_model },
+  {
+    label: "Price (verified)",
+    cells: (s) => (s.price_text ? `${s.price_text} (checked ${longDate(s.price_verified_at)})` : "Not verified"),
+  },
+  { label: "License", cells: (s) => s.license || "Not stated" },
+  { label: "Open source", cells: (s) => (s.is_open_source ? "Yes" : "No") },
+  { label: "Self-hosting", cells: (s) => (s.self_hosted ? "Available" : "Not offered") },
+  { label: "Platforms", cells: plat },
+  { label: "Last verified", cells: (s) => longDate(s.last_verified_at) || "—" },
+];
+const description =
+  cmp.seo_description || markdownToText(cmp.summary ?? "") || `${a.name} vs ${b.name}: side-by-side comparison.`;
+---
+
+<BaseLayout
+  title={cmp.seo_title || cmp.title}
+  description={description}
+  canonical={path}
+  noindex={cmp.noindex === 1}
+  breadcrumbs={[{ label: cmp.title, href: path }]}
+  preview={preview}
+>
+  <article class="mx-auto max-w-5xl px-4 py-8">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{cmp.title}</h1>
+    {cmp.summary && <div class="mt-4 space-y-3 text-lg text-slate-700" set:html={renderMarkdown(cmp.summary)} />}
+
+    <div class="mt-8 overflow-x-auto">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">
+          Key facts:{a.name}compared with{b.name}
+        </caption>
+        <thead>
+          <tr>
+            <td class="p-2"></td>
+            {both.map((s) => (
+              <th scope="col" class="border-b-2 border-slate-300 p-2 text-base">
+                <a href={`/software/${s.slug}/`} class="text-brand-700 underline">
+                  {s.name}
+                </a>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-b border-slate-200">
+              <th scope="row" class="p-2 font-medium text-slate-600">
+                {r.label}
+              </th>
+              {both.map((s) => (
+                <td class="p-2">{r.cells(s)}</td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row" class="p-2 font-medium text-slate-600">
+              Website
+            </th>
+            {both.map((s) => {
+              const u = safeHttpUrl(s.official_url ?? "");
+              return (
+                <td class="p-2">
+                  {u ? (
+                    <a href={u} rel="noopener" class="text-brand-700 underline">
+                      Official site
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {body.blocks.length > 0 && (
+      <div class="mt-8">
+        <Blocks blocks={body.blocks} cards={body.cards} />
+      </div>
+    )}
+
+    {cmp.verdict && (
+      <section aria-labelledby="verdict" class="mt-8 rounded-lg border-l-4 border-brand-600 bg-brand-50 p-5">
+        <h2 id="verdict" class="mb-2 text-xl font-bold">
+          Our verdict
+        </h2>
+        <div class="space-y-2" set:html={renderMarkdown(cmp.verdict)} />
+      </section>
+    )}
+    <p class="mt-8 flex flex-wrap gap-4">
+      <a href={`/alternatives/${a.slug}/`} class="text-brand-700 underline">
+        Alternatives to {a.name}
+      </a>
+      <a href={`/alternatives/${b.slug}/`} class="text-brand-700 underline">
+        Alternatives to {b.name}
+      </a>
+    </p>
+    <div class="mt-8">
+      <Sources urls={parseJsonArray(cmp.source_urls)} verifiedAt={cmp.last_verified_at} />
+    </div>
+  </article>
+</BaseLayout>

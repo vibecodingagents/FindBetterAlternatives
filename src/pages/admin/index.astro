@@ -1,7 +1,139 @@
 ---
+import { env } from "cloudflare:workers";
 import AdminLayout from "~/components/admin/AdminLayout.astro";
+import { statusCounts } from "~/lib/content/store";
+import { ENTITIES, ENTITY_TYPES } from "~/lib/content/entities";
+import { listAudit } from "~/lib/audit";
+import { fmt } from "~/lib/admin/guard";
+
+const counts = await Promise.all(ENTITY_TYPES.map(async (t) => ({ type: t, c: await statusCounts(env.DB, t) })));
+const sw = await statusCounts(env.DB, "software");
+const db = env.DB;
+const [needsVerification, stale, review, recent, lastReview, imports] = await Promise.all([
+  db
+    .prepare("SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL AND needs_verification = 1")
+    .first<{ n: number }>(),
+  db
+    .prepare(
+      "SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL AND status IN ('published','needs_update') AND (last_verified_at IS NULL OR last_verified_at < ?)",
+    )
+    .bind(new Date(Date.now() - 180 * 864e5).toISOString())
+    .first<{ n: number }>(),
+  db
+    .prepare(
+      "SELECT id, name, updated_at FROM software WHERE deleted_at IS NULL AND status = 'in_review' ORDER BY updated_at LIMIT 10",
+    )
+    .all<{ id: number; name: string; updated_at: string }>(),
+  listAudit(db, { limit: 12 }),
+  db
+    .prepare(
+      "SELECT s.reviewed_at, u.display_name FROM software s LEFT JOIN users u ON u.id = s.reviewed_by WHERE s.reviewed_at IS NOT NULL ORDER BY s.reviewed_at DESC LIMIT 1",
+    )
+    .first<{ reviewed_at: string; display_name: string | null }>(),
+  db
+    .prepare(
+      "SELECT id, filename, status, total_rows, committed_rows, created_at FROM import_jobs ORDER BY id DESC LIMIT 5",
+    )
+    .all<{
+      id: number;
+      filename: string;
+      status: string;
+      total_rows: number;
+      committed_rows: number;
+      created_at: string;
+    }>(),
+]);
+const tiles: [string, number, string][] = [
+  ["Total", sw.total, "/admin/software/"],
+  ["Draft", sw.draft, "/admin/software/?status=draft"],
+  ["In review", sw.in_review, "/admin/software/?status=in_review"],
+  ["Approved", sw.approved, "/admin/software/?status=approved"],
+  ["Published", sw.published, "/admin/software/?status=published"],
+  ["Needs update", sw.needs_update, "/admin/software/?status=needs_update"],
+];
 ---
 
 <AdminLayout title="Dashboard">
-  <p class="text-slate-700">Welcome, {Astro.locals.user?.display_name}.</p>
+  <section aria-labelledby="sw-status" class="mb-6">
+    <h2 id="sw-status" class="mb-2 text-lg font-semibold">
+      Software profiles
+    </h2>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {tiles.map(([label, n, href]) => (
+        <li>
+          <a href={href} class="block rounded-lg bg-white p-4 shadow hover:ring-2 hover:ring-brand-600">
+            <span class="block text-2xl font-bold">{n}</span>
+            <span class="text-sm text-slate-600">{label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-2 text-sm text-slate-600">
+      {needsVerification?.n ?? 0} flagged "needs verification" · {stale?.n ?? 0} live profile(s) not verified in 180
+      days · last review{" "}
+      {lastReview ? `${fmt(lastReview.reviewed_at)} by ${lastReview.display_name ?? "—"}` : "none yet"}
+    </p>
+  </section>
+  <div class="grid gap-6 lg:grid-cols-3">
+    <section class="rounded-lg bg-white p-4 shadow" aria-labelledby="other">
+      <h2 id="other" class="mb-2 font-semibold">
+        Other content
+      </h2>
+      <ul class="space-y-1 text-sm">
+        {counts.slice(1).map(({ type, c }) => (
+          <li>
+            <a class="underline" href={ENTITIES[type].adminBase}>
+              {ENTITIES[type].plural}
+            </a>
+            : {c.published} published · {c.total - c.published} not live
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="rounded-lg bg-white p-4 shadow" aria-labelledby="queue">
+      <h2 id="queue" class="mb-2 font-semibold">
+        Waiting for review
+      </h2>
+      <ul class="space-y-1 text-sm">
+        {review.results.map((r) => (
+          <li>
+            <a class="underline" href={`/admin/software/${r.id}/`}>
+              {r.name}
+            </a>{" "}
+            <span class="text-xs text-slate-500">since {fmt(r.updated_at)}</span>
+          </li>
+        ))}
+        {review.results.length === 0 && <li class="text-slate-500">Nothing in review.</li>}
+      </ul>
+    </section>
+    <section class="rounded-lg bg-white p-4 shadow" aria-labelledby="imp">
+      <h2 id="imp" class="mb-2 font-semibold">
+        Recent imports
+      </h2>
+      <ul class="space-y-1 text-sm">
+        {imports.results.map((j) => (
+          <li>
+            <a class="underline" href={`/admin/import/${j.id}/`}>
+              {j.filename}
+            </a>{" "}
+            · {j.status} · {j.committed_rows}/{j.total_rows}
+          </li>
+        ))}
+        {imports.results.length === 0 && <li class="text-slate-500">No imports yet.</li>}
+      </ul>
+    </section>
+  </div>
+  <section class="mt-6 rounded-lg bg-white p-4 shadow" aria-labelledby="act">
+    <h2 id="act" class="mb-2 font-semibold">
+      Recent activity
+    </h2>
+    <ul class="space-y-1 text-sm">
+      {recent.map((a) => (
+        <li>
+          <span class="text-slate-500">{fmt(a.created_at)}</span> · {a.actor_name ?? "—"} ·{" "}
+          <code class="text-xs">{a.action}</code> {a.entity_type && `${a.entity_type} #${a.entity_id ?? ""}`}
+        </li>
+      ))}
+    </ul>
+  </section>
 </AdminLayout>

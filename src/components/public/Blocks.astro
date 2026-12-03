@@ -1,0 +1,116 @@
+---
+import type { Block } from "~/lib/blocks";
+import type { SoftwareCard as Card } from "~/lib/public/content";
+import { renderMarkdown } from "~/lib/markdown";
+import { safeHref } from "~/lib/validation";
+import SoftwareCard from "./SoftwareCard.astro";
+interface Props {
+  blocks: Block[];
+  cards: Map<string, Card>;
+}
+const { blocks, cards } = Astro.props;
+---
+
+<div class="prose-fba space-y-6">
+  {blocks.map((b) => {
+    switch (b.type) {
+      case "heading":
+        return b.level === 2 ? (
+          <h2 class="text-2xl font-bold">{b.text}</h2>
+        ) : (
+          <h3 class="text-xl font-semibold">{b.text}</h3>
+        );
+      case "rich_text":
+        // renderMarkdown escapes all input before formatting (see lib/markdown.ts).
+        return <div class="space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(b.markdown)} />;
+      case "callout":
+        return (
+          <aside
+            class:list={[
+              "rounded border-l-4 p-4",
+              b.tone === "warning" ? "border-amber-500 bg-amber-50" : "border-sky-500 bg-sky-50",
+            ]}
+          >
+            <div class="space-y-2" set:html={renderMarkdown(b.markdown)} />
+          </aside>
+        );
+      case "software_cards": {
+        const items = b.slugs.map((s) => cards.get(s)).filter((c): c is Card => !!c);
+        return items.length ? (
+          <section>
+            {b.title && <h2 class="mb-3 text-xl font-semibold">{b.title}</h2>}
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((c) => (
+                <SoftwareCard card={c} />
+              ))}
+            </div>
+          </section>
+        ) : null;
+      }
+      case "comparison_table":
+        return (
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-sm">
+              {b.caption && <caption class="mb-2 text-left font-semibold">{b.caption}</caption>}
+              <thead>
+                <tr>
+                  {b.columns.map((c) => (
+                    <th scope="col" class="border-b-2 border-slate-300 p-2">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((r) => (
+                  <tr class="border-b border-slate-200">
+                    <th scope="row" class="p-2 font-medium">
+                      {r.label}
+                    </th>
+                    {r.cells.map((c) => (
+                      <td class="p-2">{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      case "faq":
+        return (
+          <section>
+            <h2 class="mb-3 text-xl font-semibold">Frequently asked questions</h2>
+            <div class="space-y-2">
+              {b.items.map((i) => (
+                <details class="rounded border border-slate-200 bg-white p-3">
+                  <summary class="cursor-pointer font-medium">{i.q}</summary>
+                  <div class="mt-2 space-y-2 text-slate-700" set:html={renderMarkdown(i.a)} />
+                </details>
+              ))}
+            </div>
+          </section>
+        );
+      case "cta": {
+        const href = safeHref(b.href);
+        return href ? (
+          <p>
+            <a
+              href={href}
+              rel={href.startsWith("http") ? "noopener" : undefined}
+              class:list={[
+                "inline-block rounded px-5 py-2 font-medium",
+                b.style === "primary"
+                  ? "bg-brand-700 text-white hover:bg-brand-900"
+                  : "border border-brand-700 text-brand-700",
+              ]}
+            >
+              {b.label}
+            </a>
+          </p>
+        ) : null;
+      }
+      default:
+        return null;
+    }
+  })}
+</div>

@@ -1,0 +1,237 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import StatusBadge from "~/components/admin/StatusBadge.astro";
+import SoftwareForm from "~/components/admin/forms/SoftwareForm.astro";
+import WorkflowPanel from "~/components/admin/WorkflowPanel.astro";
+import { getRecord, updateRecord } from "~/lib/content/store";
+import { parseSoftwareForm, softwareFormEcho } from "~/lib/content/forms";
+import { readinessProblems } from "~/lib/content/readiness";
+import { listAlternatives, removeAlternative, saveAlternative, setAlternativeStatus } from "~/lib/content/alternatives";
+import { categoryOptions, softwareCategoryIds, softwareOptions } from "~/lib/admin/lookups";
+import { actorFrom } from "~/lib/admin/actor";
+import { idParam, notFound } from "~/lib/admin/guard";
+import { handleCommonOps } from "~/lib/admin/entity-post";
+import { toFailure } from "~/lib/admin/result";
+import { can } from "~/lib/auth/permissions";
+import { editPermissionFor } from "~/lib/workflow";
+import { int, str } from "~/lib/forms";
+import type { Row } from "~/lib/content/entities";
+
+const id = idParam(Astro.params.id);
+if (!id) return notFound();
+const role = Astro.locals.user?.role;
+let message: string | null = Astro.url.searchParams.has("created") ? "Draft created." : null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: { rec: Row; categoryIds: number[] } | null = null;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  const op = str(form, "op");
+  const common = await handleCommonOps(env.DB, "software", id, form, actor);
+  if (common.kind === "redirect") return Astro.redirect(common.to, 303);
+  if (common.kind === "message") message = common.message;
+  if (common.kind === "error") {
+    error = common.failure.message;
+    Astro.response.status = common.failure.status;
+  }
+  try {
+    if (op === "save") {
+      const parsed = parseSoftwareForm(form);
+      await updateRecord(env.DB, "software", id, int(form, "version") ?? -1, parsed.values, actor, {
+        categoryIds: parsed.categoryIds,
+      });
+      message = "Saved.";
+    } else if (op === "alt_save") {
+      await saveAlternative(
+        env.DB,
+        {
+          sourceId: id,
+          candidateId: int(form, "candidate_id") ?? 0,
+          rank: int(form, "rank") ?? 0,
+          bestFor: str(form, "best_for"),
+          rationale: str(form, "rationale"),
+          tradeoffs: str(form, "tradeoffs"),
+        },
+        actor,
+      );
+      message = "Alternative saved as draft. A publisher must publish the relationship.";
+    } else if (op === "alt_publish" || op === "alt_unpublish") {
+      await setAlternativeStatus(env.DB, int(form, "alt_id") ?? 0, op === "alt_publish" ? "published" : "draft", actor);
+      message = op === "alt_publish" ? "Alternative published." : "Alternative unpublished.";
+    } else if (op === "alt_remove") {
+      await removeAlternative(env.DB, int(form, "alt_id") ?? 0, actor);
+      message = "Alternative removed.";
+    }
+  } catch (e) {
+    const f = toFailure(e);
+    errors = f.fieldErrors;
+    error = f.message;
+    Astro.response.status = f.status;
+    if (op === "save") echo = softwareFormEcho(form, (await getRecord(env.DB, "software", id)) ?? {});
+  }
+}
+
+const rec = await getRecord(env.DB, "software", id);
+if (!rec || rec["deleted_at"]) return notFound();
+const [categories, categoryIds, alternatives, allSoftware, problems] = await Promise.all([
+  categoryOptions(env.DB),
+  softwareCategoryIds(env.DB, id),
+  listAlternatives(env.DB, id),
+  softwareOptions(env.DB),
+  readinessProblems(env.DB, "software", rec, "publish"),
+]);
+const canEdit = can(role, editPermissionFor(String(rec["status"])));
+const formRec: Row = echo ? { ...echo.rec, version: rec["version"] ?? null } : rec;
+---
+
+<AdminLayout title={String(rec["name"])} crumbs={[["Software", "/admin/software/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 xl:grid-cols-[1fr_20rem]">
+    <div class="min-w-0">
+      {canEdit ? (
+        <SoftwareForm
+          rec={formRec}
+          categoryIds={echo ? echo.categoryIds : categoryIds}
+          categories={categories}
+          errors={errors}
+          submitLabel="Save changes"
+        />
+      ) : (
+        <Alert
+          tone="warning"
+          message="This profile is live. Only publishers and administrators can edit live content; flag it as needs update or ask a publisher."
+        />
+      )}
+
+      <section class="mt-6 rounded-lg bg-white p-6 shadow" aria-labelledby="alts">
+        <h2 id="alts" class="mb-1 text-lg font-semibold">
+          Alternatives (editorial ranking)
+        </h2>
+        <p class="mb-4 text-sm text-slate-600">
+          Order by editorial judgement only. Sponsored placements are managed separately and never change this ranking.
+        </p>
+        <table class="mb-4 w-full text-left text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-2">Rank</th>
+              <th class="p-2">Alternative</th>
+              <th class="p-2">Rationale</th>
+              <th class="p-2">Status</th>
+              <th class="p-2">
+                <span class="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {alternatives.map((a) => (
+              <tr class="border-t border-slate-100 align-top">
+                <td class="p-2">{a.editorial_rank}</td>
+                <td class="p-2">
+                  <a class="text-brand-700 underline" href={`/admin/software/${a.candidate_software_id}/`}>
+                    {a.candidate_name}
+                  </a>
+                  {a.candidate_status !== "published" && (
+                    <span class="block text-xs text-amber-800">profile {a.candidate_status}, hidden publicly</span>
+                  )}
+                  {a.best_for && <span class="block text-xs text-slate-500">Best for: {a.best_for}</span>}
+                </td>
+                <td class="p-2">{a.rationale}</td>
+                <td class="p-2">
+                  <StatusBadge status={a.status} />
+                </td>
+                <td class="space-y-1 p-2">
+                  {can(role, "content.publish") && (
+                    <form method="post">
+                      <Csrf />
+                      <input
+                        type="hidden"
+                        name="op"
+                        value={a.status === "published" ? "alt_unpublish" : "alt_publish"}
+                      />
+                      <input type="hidden" name="alt_id" value={String(a.id)} />
+                      <button class="text-xs underline">{a.status === "published" ? "Unpublish" : "Publish"}</button>
+                    </form>
+                  )}
+                  {can(role, a.status === "published" ? "content.publish" : "content.edit") && (
+                    <form method="post">
+                      <Csrf />
+                      <input type="hidden" name="op" value="alt_remove" />
+                      <input type="hidden" name="alt_id" value={String(a.id)} />
+                      <button class="text-xs text-red-700 underline">Remove</button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+            {alternatives.length === 0 && (
+              <tr>
+                <td colspan="5" class="p-3 text-slate-600">
+                  No alternatives yet. Aim for at least 3 genuinely relevant ones.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        {can(role, "content.edit") && (
+          <details>
+            <summary class="cursor-pointer text-sm font-medium text-brand-700">Add or update an alternative</summary>
+            <form method="post" class="mt-3">
+              <Csrf />
+              <input type="hidden" name="op" value="alt_save" />
+              <div class="grid gap-x-4 md:grid-cols-[1fr_6rem]">
+                <div class="mb-4">
+                  <label for="candidate_id" class="block text-sm font-medium">
+                    Alternative product
+                  </label>
+                  <select
+                    id="candidate_id"
+                    name="candidate_id"
+                    class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm"
+                  >
+                    {allSoftware
+                      .filter((s) => s.id !== id)
+                      .map((s) => (
+                        <option value={s.id}>
+                          {s.name}
+                          {s.status !== "published" ? ` (${s.status})` : ""}
+                        </option>
+                      ))}
+                  </select>
+                  {errors["candidate_id"] && <p class="mt-1 text-sm text-red-700">{errors["candidate_id"]}</p>}
+                </div>
+                <Field name="rank" label="Rank" type="number" value={alternatives.length + 1} error={errors["rank"]} />
+              </div>
+              <Field name="best_for" label="Best for (optional)" maxlength={160} error={errors["best_for"]} />
+              <Field
+                name="rationale"
+                label="Why it's a good alternative"
+                type="textarea"
+                rows={3}
+                required
+                error={errors["rationale"]}
+              />
+              <Field
+                name="tradeoffs"
+                label="Trade-offs (optional)"
+                type="textarea"
+                rows={2}
+                error={errors["tradeoffs"]}
+              />
+              <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save alternative</button>
+            </form>
+          </details>
+        )}
+      </section>
+    </div>
+    <aside class="space-y-4">
+      <WorkflowPanel type="software" rec={rec} problems={problems} />
+    </aside>
+  </div>
+</AdminLayout>

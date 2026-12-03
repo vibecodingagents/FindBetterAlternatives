@@ -1,0 +1,69 @@
+---
+import { env } from "cloudflare:workers";
+import SoftwareView from "~/components/public/views/SoftwareView.astro";
+import AlternativesView from "~/components/public/views/AlternativesView.astro";
+import CategoryView from "~/components/public/views/CategoryView.astro";
+import ComparisonView from "~/components/public/views/ComparisonView.astro";
+import PageView from "~/components/public/views/PageView.astro";
+import { getCategoryById, getComparisonById, getPageById, getSoftwareById } from "~/lib/public/content";
+import { loadCategoryView, loadComparisonView, loadPageView, loadSoftwareView } from "~/lib/public/views";
+import { ENTITIES, isEntityType } from "~/lib/content/entities";
+import { deny, idParam, notFound } from "~/lib/admin/guard";
+
+/**
+ * Admin-only preview (middleware requires a session for /preview/*; responses are noindex + no-store).
+ * Renders the same view component visitors get, with unpublished records and relationships included.
+ */
+const d = deny(Astro.locals.user?.role, "admin.read");
+if (d) return d;
+const type = Astro.params.type;
+const id = idParam(Astro.params.id);
+if (!isEntityType(type) || !id) return notFound();
+const banner = (status: string) => ({ status, editHref: `${ENTITIES[type].adminBase}${id}/` });
+const view = Astro.url.searchParams.get("view");
+
+let out:
+  | { kind: "software"; v: Awaited<ReturnType<typeof loadSoftwareView>> }
+  | { kind: "alternatives"; v: Awaited<ReturnType<typeof loadSoftwareView>> }
+  | { kind: "category"; v: Awaited<ReturnType<typeof loadCategoryView>> }
+  | { kind: "comparison"; v: NonNullable<Awaited<ReturnType<typeof loadComparisonView>>> }
+  | { kind: "page"; v: Awaited<ReturnType<typeof loadPageView>> }
+  | null = null;
+let status = "";
+
+if (type === "software") {
+  const sw = await getSoftwareById(env.DB, id, true);
+  if (sw) {
+    status = sw.status;
+    const v = await loadSoftwareView(env.DB, sw, true);
+    out = view === "alternatives" ? { kind: "alternatives", v } : { kind: "software", v };
+  }
+} else if (type === "category") {
+  const c = await getCategoryById(env.DB, id, true);
+  if (c) {
+    status = c.status;
+    out = { kind: "category", v: await loadCategoryView(env.DB, c, 1, true) };
+  }
+} else if (type === "comparison") {
+  const c = await getComparisonById(env.DB, id, true);
+  const v = c ? await loadComparisonView(env.DB, c, true) : null;
+  if (c && v) {
+    status = c.status;
+    out = { kind: "comparison", v };
+  }
+} else {
+  const p = await getPageById(env.DB, id, true);
+  if (p) {
+    status = p.status;
+    out = { kind: "page", v: await loadPageView(env.DB, p, true) };
+  }
+}
+if (!out) return notFound();
+const preview = banner(status);
+---
+
+{out.kind === "software" && <SoftwareView view={out.v} preview={preview} />}
+{out.kind === "alternatives" && <AlternativesView view={out.v} preview={preview} />}
+{out.kind === "category" && <CategoryView view={out.v} preview={preview} />}
+{out.kind === "comparison" && <ComparisonView view={out.v} preview={preview} />}
+{out.kind === "page" && <PageView view={out.v} preview={preview} />}

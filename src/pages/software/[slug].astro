@@ -1,0 +1,12 @@
+---
+import { env } from "cloudflare:workers";
+import SoftwareView from "~/components/public/views/SoftwareView.astro";
+import { getSoftwareBySlug } from "~/lib/public/content";
+import { loadSoftwareView } from "~/lib/public/views";
+
+const sw = await getSoftwareBySlug(env.DB, Astro.params.slug ?? "");
+if (!sw) return Astro.rewrite("/404/");
+const view = await loadSoftwareView(env.DB, sw, false);
+---
+
+<SoftwareView view={view} />

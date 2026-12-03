@@ -1,0 +1,190 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import StatusBadge from "~/components/admin/StatusBadge.astro";
+import StatusTabs from "~/components/admin/StatusTabs.astro";
+import Pagination from "~/components/admin/Pagination.astro";
+import { listRecords, statusCounts, transitionRecord } from "~/lib/content/store";
+import { categoryOptions } from "~/lib/admin/lookups";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { can } from "~/lib/auth/permissions";
+import { bool, ints, str } from "~/lib/forms";
+import { isAction, isStatus, TRANSITIONS, type WorkflowAction } from "~/lib/workflow";
+import { toFailure } from "~/lib/admin/result";
+
+const role = Astro.locals.user?.role;
+const sp = Astro.url.searchParams;
+const status = isStatus(sp.get("status")) ? (sp.get("status") as string) : "";
+const q = (sp.get("q") ?? "").slice(0, 100);
+const categoryId = Number(sp.get("category")) || undefined;
+const needsVerification = sp.get("nv") === "1";
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const pageSize = 50;
+
+// Bulk workflow: explicit confirmation and per-item eligibility checks (no blanket publish-all).
+let bulkResults: { name: string; ok: boolean; message: string }[] = [];
+let bulkError: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const action = str(form, "bulk_action");
+  const ids = ints(form, "ids").slice(0, 100);
+  if (!isAction(action)) bulkError = "Choose an action.";
+  else if (!ids.length) bulkError = "Select at least one record.";
+  else if (!bool(form, "confirm"))
+    bulkError = `Tick the confirmation box to ${TRANSITIONS[action].label.toLowerCase()} ${ids.length} record(s).`;
+  else {
+    const actor = await actorFrom(Astro.locals, Astro.request);
+    for (const id of ids) {
+      const rec = await env.DB.prepare("SELECT name, version FROM software WHERE id = ?")
+        .bind(id)
+        .first<{ name: string; version: number }>();
+      if (!rec) continue;
+      try {
+        const to = await transitionRecord(env.DB, "software", id, rec.version, action as WorkflowAction, actor);
+        bulkResults.push({ name: rec.name, ok: true, message: `now ${to.replace("_", " ")}` });
+      } catch (e) {
+        bulkResults.push({ name: rec.name, ok: false, message: toFailure(e).message });
+      }
+    }
+  }
+}
+
+const [counts, list, categories] = await Promise.all([
+  statusCounts(env.DB, "software"),
+  listRecords(env.DB, "software", {
+    ...(status ? { status } : {}),
+    ...(q ? { q } : {}),
+    ...(categoryId ? { categoryId } : {}),
+    needsVerification,
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+  }),
+  categoryOptions(env.DB),
+]);
+const catName = new Map(categories.map((c) => [c.id, c.name]));
+const bulkActions = (["submit", "approve", "publish", "unpublish"] as const).filter((a) =>
+  can(role, TRANSITIONS[a].permission),
+);
+---
+
+<AdminLayout title="Software">
+  <Alert tone="success" message={sp.has("deleted") ? "Moved to trash." : null} />
+  <Alert tone="error" message={bulkError} />
+  {bulkResults.length > 0 && (
+    <Alert tone="info">
+      <p class="font-semibold">Bulk action results</p>
+      <ul class="mt-1 list-disc pl-5">
+        {bulkResults.map((r) => (
+          <li class={r.ok ? "" : "text-red-800"}>
+            {r.name}: {r.ok ? r.message : `skipped. ${r.message}`}
+          </li>
+        ))}
+      </ul>
+    </Alert>
+  )}
+  <div class="mb-4 flex flex-wrap items-end gap-3">
+    {can(role, "content.edit") && (
+      <a href="/admin/software/new/" class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+        Add software
+      </a>
+    )}
+    <form method="get" class="flex flex-wrap items-end gap-2 text-sm">
+      {status && <input type="hidden" name="status" value={status} />}
+      <label>
+        Search <input name="q" value={q} class="ml-1 rounded border border-slate-300 px-2 py-1" />
+      </label>
+      <label>
+        Category
+        <select name="category" class="ml-1 rounded border border-slate-300 px-2 py-1">
+          <option value="">All</option>
+          {categories.map((c) => (
+            <option value={c.id} selected={categoryId === c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label class="flex items-center gap-1">
+        <input type="checkbox" name="nv" value="1" checked={needsVerification} /> Needs verification
+      </label>
+      <button class="rounded border border-slate-300 bg-white px-3 py-1">Filter</button>
+    </form>
+  </div>
+  <StatusTabs counts={counts} current={status} />
+  <form method="post">
+    <Csrf />
+    <div class="overflow-x-auto rounded-lg bg-white shadow">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="p-3">
+              <span class="sr-only">Select</span>
+            </th>
+            <th class="p-3">Name</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Category</th>
+            <th class="p-3">Verified</th>
+            <th class="p-3">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {list.rows.map((r) => (
+            <tr class="border-t border-slate-100">
+              <td class="p-3">
+                <input type="checkbox" name="ids" value={String(r["id"])} aria-label={`Select ${r["name"]}`} />
+              </td>
+              <td class="p-3">
+                <a class="font-medium text-brand-700 underline" href={`/admin/software/${r["id"]}/`}>
+                  {r["name"]}
+                </a>
+                <span class="block text-xs text-slate-500">/{r["slug"]}/</span>
+              </td>
+              <td class="p-3">
+                <StatusBadge status={String(r["status"])} />
+              </td>
+              <td class="p-3">{catName.get(Number(r["primary_category_id"])) ?? "—"}</td>
+              <td class="p-3">
+                {r["needs_verification"] ? (
+                  <span class="text-amber-800">Needs verification</span>
+                ) : (
+                  fmt(r["last_verified_at"] as string)
+                )}
+              </td>
+              <td class="p-3 whitespace-nowrap">
+                {fmt(r["updated_at"] as string)}
+                <span class="block text-xs text-slate-500">{r["updated_by_name"] ?? ""}</span>
+              </td>
+            </tr>
+          ))}
+          {list.rows.length === 0 && (
+            <tr>
+              <td colspan="6" class="p-6 text-center text-slate-600">
+                No software matches these filters.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+    {bulkActions.length > 0 && (
+      <div class="mt-3 flex flex-wrap items-center gap-3 rounded bg-white p-3 text-sm shadow">
+        <label>
+          With selected:
+          <select name="bulk_action" class="ml-1 rounded border border-slate-300 px-2 py-1">
+            {bulkActions.map((a) => (
+              <option value={a}>{TRANSITIONS[a].label}</option>
+            ))}
+          </select>
+        </label>
+        <label class="flex items-center gap-1">
+          <input type="checkbox" name="confirm" /> I confirm (each record is checked individually)
+        </label>
+        <button class="rounded border border-slate-300 bg-white px-3 py-1">Apply</button>
+      </div>
+    )}
+  </form>
+  <Pagination total={list.total} page={page} pageSize={pageSize} />
+</AdminLayout>

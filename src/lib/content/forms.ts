@@ -238,3 +238,45 @@ export function parsePageForm(form: FormData, fixedTemplate?: string): Row {
 }
 
 export const isRootCollection = (slug: string) => ROOT_COLLECTIONS.has(slug);
+
+/** Best-effort, unvalidated echo of a submitted software form so editors never lose input on a validation error. */
+export function softwareFormEcho(form: FormData, base: Row = {}): { rec: Row; categoryIds: number[] } {
+  const rec: Row = { ...base };
+  for (const k of [
+    "name",
+    "slug",
+    "official_url",
+    "tagline",
+    "summary",
+    "license",
+    "price_model",
+    "price_text",
+    "price_verified_at",
+    "last_verified_at",
+    "editorial_notes",
+    "seo_title",
+    "seo_description",
+    "body_blocks",
+  ])
+    rec[k] = str(form, k);
+  rec["primary_category_id"] = int(form, "primary_category_id");
+  for (const k of ["is_open_source", "self_hosted", "needs_verification", "noindex"]) rec[k] = bool(form, k) ? 1 : 0;
+  rec["platforms"] = JSON.stringify(strs(form, "platforms"));
+  rec["source_urls"] = JSON.stringify(lines(form, "source_urls"));
+  rec["review_checklist"] = JSON.stringify(
+    Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, bool(form, `check_${k}`)])),
+  );
+  return { rec, categoryIds: ints(form, "category_ids") };
+}
+
+/** Generic unvalidated echo for category/comparison/page forms. */
+export function genericFormEcho(form: FormData, base: Row = {}): Row {
+  const rec: Row = { ...base };
+  for (const [k, v] of form.entries()) {
+    if (typeof v !== "string" || k.startsWith("_") || k === "op" || k === "version") continue;
+    rec[k] = k.endsWith("_id") && /^\d+$/.test(v) ? Number(v) : v;
+  }
+  rec["noindex"] = bool(form, "noindex") ? 1 : 0;
+  if (form.has("source_urls")) rec["source_urls"] = JSON.stringify(lines(form, "source_urls"));
+  return rec;
+}
