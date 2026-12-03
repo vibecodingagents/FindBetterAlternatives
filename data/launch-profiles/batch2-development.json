@@ -1,0 +1,772 @@
+[
+ {
+  "slug": "strapi",
+  "official_url": "https://strapi.io",
+  "tagline": "An open-source headless CMS built with JavaScript.",
+  "summary": "Strapi is an open-source headless content management system. Developers define content types, and Strapi generates REST and GraphQL APIs that any front end, such as a website or mobile app, can use. Editors manage content in an admin panel with roles and permissions. It can be self-hosted or run on Strapi's own cloud service.",
+  "use_cases": [
+   "Content back end for websites and apps",
+   "Multi-channel content delivery",
+   "Custom admin panels for editors",
+   "Jamstack and front-end framework projects"
+  ],
+  "features": [
+   "Content-type builder",
+   "REST and GraphQL APIs",
+   "Roles and permissions"
+  ],
+  "platforms": [
+   "web",
+   "api",
+   "self_hosted"
+  ],
+  "seo_title": "Strapi: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Strapi: an open-source headless CMS with REST and GraphQL APIs, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "contentful",
+    "best_for": "A fully managed enterprise CMS",
+    "rationale": "Contentful is a hosted headless CMS with strong enterprise tooling.",
+    "tradeoffs": "Not open source; no self-hosting."
+   },
+   {
+    "slug": "sanity",
+    "best_for": "Customisable editing with real-time collaboration",
+    "rationale": "Sanity offers a configurable editing studio and hosted content store.",
+    "tradeoffs": "Different query language and pricing model."
+   },
+   {
+    "slug": "wordpress",
+    "best_for": "Familiar CMS with a headless option",
+    "rationale": "WordPress can serve content through its REST API.",
+    "tradeoffs": "Not designed as headless-first."
+   },
+   {
+    "slug": "supabase",
+    "best_for": "Building your own back end",
+    "rationale": "Supabase provides a Postgres database with auto-generated APIs.",
+    "tradeoffs": "No editorial CMS interface out of the box."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence (MIT community edition)",
+   "Strapi Cloud naming"
+  ],
+  "is_open_source": true,
+  "self_hosted": true
+ },
+ {
+  "slug": "contentful",
+  "official_url": "https://www.contentful.com",
+  "tagline": "A cloud headless CMS and content platform for digital teams.",
+  "summary": "Contentful is a hosted headless content platform. Teams model structured content once and deliver it through APIs to websites, apps and other channels. It includes editorial workflows, localisation, environments for testing changes and a marketplace of apps and integrations, and is widely used by larger organisations.",
+  "use_cases": [
+   "Content for multi-site and multi-language websites",
+   "Shared content across web and mobile apps",
+   "Enterprise digital experience platforms",
+   "Structured product and marketing content"
+  ],
+  "features": [
+   "Content modelling and APIs",
+   "Localisation and environments",
+   "App framework and marketplace"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Contentful: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Contentful: a hosted headless content platform, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "sanity",
+    "best_for": "Developer-customisable editing",
+    "rationale": "Sanity lets teams customise the editing studio in code.",
+    "tradeoffs": "Different hosting and query model."
+   },
+   {
+    "slug": "strapi",
+    "best_for": "Open source and self-hostable",
+    "rationale": "Strapi can run on your own infrastructure.",
+    "tradeoffs": "You operate and scale it yourself."
+   },
+   {
+    "slug": "webflow",
+    "best_for": "Visual sites with a built-in CMS",
+    "rationale": "Webflow combines visual design with CMS collections.",
+    "tradeoffs": "Not headless-first for many channels."
+   },
+   {
+    "slug": "wordpress",
+    "best_for": "A widely known CMS",
+    "rationale": "WordPress offers a large ecosystem and familiar editing.",
+    "tradeoffs": "Less structured content modelling."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "feature naming (environments, apps)"
+  ]
+ },
+ {
+  "slug": "sanity",
+  "official_url": "https://www.sanity.io",
+  "tagline": "A headless content platform with a customisable editing studio.",
+  "summary": "Sanity is a content platform that stores structured content in a hosted content lake and lets teams build a tailored editing interface, Sanity Studio, in JavaScript. Content is queried through its GROQ query language or GraphQL, and editors can collaborate in real time. It is used for websites, apps and e-commerce content.",
+  "use_cases": [
+   "Structured content for marketing websites",
+   "Custom editorial workflows",
+   "Product content for e-commerce",
+   "Content shared across many front ends"
+  ],
+  "features": [
+   "Customisable Sanity Studio",
+   "GROQ and GraphQL querying",
+   "Real-time collaborative editing"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Sanity: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Sanity: a headless content platform with a customisable studio, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "contentful",
+    "best_for": "Managed enterprise content platform",
+    "rationale": "Contentful offers a fully hosted headless CMS with enterprise tooling.",
+    "tradeoffs": "Less customisable editing interface."
+   },
+   {
+    "slug": "strapi",
+    "best_for": "Self-hosted open-source CMS",
+    "rationale": "Strapi gives full control over hosting and data.",
+    "tradeoffs": "You maintain the infrastructure."
+   },
+   {
+    "slug": "webflow",
+    "best_for": "Visual website building with CMS",
+    "rationale": "Webflow suits teams who want design and content in one tool.",
+    "tradeoffs": "Less flexible for multiple channels."
+   },
+   {
+    "slug": "supabase",
+    "best_for": "Custom back ends on Postgres",
+    "rationale": "Supabase offers a database and APIs for building your own content tools.",
+    "tradeoffs": "No editorial interface."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Studio open-source licence wording",
+   "GraphQL support"
+  ]
+ },
+ {
+  "slug": "netlify",
+  "official_url": "https://www.netlify.com",
+  "tagline": "A platform for building, deploying and hosting modern websites.",
+  "summary": "Netlify builds and deploys websites directly from a Git repository and serves them from a global network. Every pull request can get its own preview URL, and serverless functions, forms and edge features add back-end capabilities. It supports popular front-end frameworks and static site generators.",
+  "use_cases": [
+   "Hosting static and Jamstack sites",
+   "Preview deployments for pull requests",
+   "Marketing sites with forms",
+   "Front-end apps with serverless functions"
+  ],
+  "features": [
+   "Git-based builds and deploys",
+   "Deploy previews",
+   "Serverless and edge functions"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Netlify: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Netlify: Git-based builds, previews and hosting for websites, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "vercel",
+    "best_for": "Next.js and front-end frameworks",
+    "rationale": "Vercel offers Git deploys, previews and a global network, and maintains Next.js.",
+    "tradeoffs": "Pricing and limits differ."
+   },
+   {
+    "slug": "cloudflare",
+    "best_for": "Edge-first hosting and networking",
+    "rationale": "Cloudflare Pages and Workers run sites and code on Cloudflare's network.",
+    "tradeoffs": "Different developer workflow."
+   },
+   {
+    "slug": "render",
+    "best_for": "Full-stack apps and databases",
+    "rationale": "Render hosts web services, workers and databases alongside static sites.",
+    "tradeoffs": "Less focused on static front ends."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Apps using Google's back-end services",
+    "rationale": "Firebase Hosting pairs with Firebase databases and authentication.",
+    "tradeoffs": "Tied to the Firebase ecosystem."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "forms and edge feature naming"
+  ]
+ },
+ {
+  "slug": "render",
+  "official_url": "https://render.com",
+  "tagline": "A cloud platform for hosting web apps, APIs, workers and databases.",
+  "summary": "Render is a cloud application platform that deploys code from Git with little configuration. It hosts web services, static sites, background workers, cron jobs and managed Postgres databases, with automatic HTTPS and preview environments. It is often chosen as a simpler alternative to managing servers or complex cloud setups.",
+  "use_cases": [
+   "Hosting web apps and APIs",
+   "Background workers and scheduled jobs",
+   "Managed Postgres for small and medium apps",
+   "Preview environments for pull requests"
+  ],
+  "features": [
+   "Git-based deploys",
+   "Managed Postgres and key-value storage",
+   "Background workers and cron jobs"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Render: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Render: hosting for web apps, workers and databases, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "railway",
+    "best_for": "Quick deploys with usage-based billing",
+    "rationale": "Railway deploys services and databases from Git or templates.",
+    "tradeoffs": "Different pricing model."
+   },
+   {
+    "slug": "vercel",
+    "best_for": "Front-end and Next.js projects",
+    "rationale": "Vercel specialises in front-end hosting and serverless functions.",
+    "tradeoffs": "Not built for long-running services."
+   },
+   {
+    "slug": "netlify",
+    "best_for": "Static sites and Jamstack",
+    "rationale": "Netlify focuses on front-end builds, previews and functions.",
+    "tradeoffs": "Fewer long-running service options."
+   },
+   {
+    "slug": "docker",
+    "best_for": "Running your own containers anywhere",
+    "rationale": "Docker lets you package apps to run on any host.",
+    "tradeoffs": "You manage the infrastructure."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "key-value store naming",
+   "preview environment naming"
+  ]
+ },
+ {
+  "slug": "railway",
+  "official_url": "https://railway.com",
+  "tagline": "A deployment platform for apps, databases and services.",
+  "summary": "Railway is a cloud platform for deploying applications and databases with minimal setup. Projects are shown on a visual canvas where services, databases and environment variables are connected, and code deploys from Git or ready-made templates. Billing is based on the resources used.",
+  "use_cases": [
+   "Deploying side projects and startups",
+   "Spinning up databases quickly",
+   "Multi-service apps with shared variables",
+   "Preview environments"
+  ],
+  "features": [
+   "Visual project canvas",
+   "One-click databases and templates",
+   "Usage-based resource billing"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Railway: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Railway: quick deploys for apps and databases, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "render",
+    "best_for": "Predictable service-based hosting",
+    "rationale": "Render hosts web services, workers and databases with simple setup.",
+    "tradeoffs": "Different pricing structure."
+   },
+   {
+    "slug": "vercel",
+    "best_for": "Front-end frameworks",
+    "rationale": "Vercel focuses on front-end hosting and serverless functions.",
+    "tradeoffs": "Not suited to long-running back-end services."
+   },
+   {
+    "slug": "supabase",
+    "best_for": "Postgres with built-in auth and APIs",
+    "rationale": "Supabase provides a managed database plus authentication and storage.",
+    "tradeoffs": "Not a general app host."
+   },
+   {
+    "slug": "docker",
+    "best_for": "Containers you run yourself",
+    "rationale": "Docker packages apps to run on any infrastructure.",
+    "tradeoffs": "Requires your own hosting and operations."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "official URL (railway.com vs railway.app)",
+   "database options list"
+  ]
+ },
+ {
+  "slug": "docker",
+  "official_url": "https://www.docker.com",
+  "tagline": "Tools for building, sharing and running applications in containers.",
+  "summary": "Docker packages applications and their dependencies into containers that run the same way on a laptop, server or cloud. Docker Desktop provides a local environment for building and running containers, Docker Hub hosts container images, and Compose defines multi-container applications. The underlying container engine is open source.",
+  "use_cases": [
+   "Consistent local development environments",
+   "Packaging apps for deployment",
+   "Running multi-service apps with Compose",
+   "Sharing images through a registry"
+  ],
+  "features": [
+   "Docker Desktop and CLI",
+   "Docker Hub image registry",
+   "Docker Compose"
+  ],
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "seo_title": "Docker: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Docker: containers for building and running applications, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "github",
+    "best_for": "Image hosting next to your code",
+    "rationale": "GitHub Packages and Actions can build and store container images.",
+    "tradeoffs": "Not a container runtime."
+   },
+   {
+    "slug": "render",
+    "best_for": "Managed hosting for containers",
+    "rationale": "Render can deploy apps from Dockerfiles without managing servers.",
+    "tradeoffs": "Less control than running containers yourself."
+   },
+   {
+    "slug": "railway",
+    "best_for": "Quick container deploys",
+    "rationale": "Railway deploys services from Dockerfiles or source code.",
+    "tradeoffs": "Usage-based costs."
+   },
+   {
+    "slug": "gitlab",
+    "best_for": "Built-in container registry and CI",
+    "rationale": "GitLab includes a container registry and CI/CD pipelines.",
+    "tradeoffs": "Part of a larger DevOps platform."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "open-source engine licence (Apache 2.0)",
+   "Docker Desktop licensing terms for businesses (do not state prices)"
+  ]
+ },
+ {
+  "slug": "jetbrains-intellij-idea",
+  "official_url": "https://www.jetbrains.com/idea/",
+  "tagline": "An IDE from JetBrains for Java, Kotlin and other JVM languages.",
+  "summary": "IntelliJ IDEA is an integrated development environment from JetBrains, designed mainly for Java and Kotlin. It offers deep code understanding, refactoring, debugging, testing and build-tool integration, with support for frameworks and databases in its commercial edition. AI assistance is available through JetBrains' AI tools.",
+  "use_cases": [
+   "Java and Kotlin application development",
+   "Large enterprise codebases",
+   "Spring and back-end framework projects",
+   "Refactoring and code quality work"
+  ],
+  "features": [
+   "Smart code completion and refactoring",
+   "Integrated debugger and test runner",
+   "Build tool and version control integration"
+  ],
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "seo_title": "IntelliJ IDEA: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of IntelliJ IDEA: a JetBrains IDE for Java and Kotlin, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "visual-studio-code",
+    "best_for": "Lightweight editor for many languages",
+    "rationale": "VS Code is a free, extensible editor that supports Java through extensions.",
+    "tradeoffs": "Less deep Java tooling out of the box."
+   },
+   {
+    "slug": "cursor",
+    "best_for": "AI-first coding",
+    "rationale": "Cursor is an AI-focused editor built on VS Code.",
+    "tradeoffs": "Less specialised for JVM languages."
+   },
+   {
+    "slug": "replit",
+    "best_for": "Coding in the browser",
+    "rationale": "Replit runs development environments online with collaboration.",
+    "tradeoffs": "Not designed for large Java projects."
+   },
+   {
+    "slug": "github",
+    "best_for": "Cloud development environments",
+    "rationale": "GitHub Codespaces provides hosted development environments.",
+    "tradeoffs": "Relies on an editor such as VS Code."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "edition and licensing structure (free vs paid)",
+   "AI tool naming",
+   "GitHub Codespaces wording"
+  ]
+ },
+ {
+  "slug": "sentry",
+  "official_url": "https://sentry.io",
+  "tagline": "Error tracking and performance monitoring for application developers.",
+  "summary": "Sentry helps developers find and fix errors and slowdowns in their applications. SDKs capture exceptions, stack traces and performance traces from web, mobile and back-end code, and group them into issues with the context needed to debug. Features include session replay, alerts and links to the commits that likely caused a problem.",
+  "use_cases": [
+   "Tracking errors in web and mobile apps",
+   "Finding slow transactions and endpoints",
+   "Replaying user sessions to reproduce bugs",
+   "Alerting teams when releases break"
+  ],
+  "features": [
+   "Error tracking with stack traces",
+   "Performance tracing",
+   "Session replay"
+  ],
+  "platforms": [
+   "web",
+   "api",
+   "self_hosted"
+  ],
+  "seo_title": "Sentry: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Sentry: error tracking and performance monitoring for developers, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "datadog",
+    "best_for": "Full infrastructure and application observability",
+    "rationale": "Datadog covers metrics, logs, traces and security in one platform.",
+    "tradeoffs": "Broader and often more complex to configure."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Mobile crash reporting",
+    "rationale": "Firebase Crashlytics reports crashes in iOS and Android apps.",
+    "tradeoffs": "Mobile-focused with fewer web features."
+   },
+   {
+    "slug": "vercel",
+    "best_for": "Front-end hosting with built-in observability",
+    "rationale": "Vercel includes logs and analytics for apps hosted there.",
+    "tradeoffs": "Only for apps on Vercel."
+   },
+   {
+    "slug": "cloudflare",
+    "best_for": "Edge apps on Cloudflare",
+    "rationale": "Cloudflare Workers include logs and analytics for code on its network.",
+    "tradeoffs": "Not a dedicated error tracker."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "self-hosted licence (source-available)",
+   "session replay naming"
+  ],
+  "self_hosted": true
+ },
+ {
+  "slug": "datadog",
+  "official_url": "https://www.datadoghq.com",
+  "tagline": "A monitoring and observability platform for cloud applications and infrastructure.",
+  "summary": "Datadog collects metrics, logs and traces from servers, containers, cloud services and applications into one platform. Teams build dashboards, set alerts and investigate incidents across their stack. It also offers security monitoring, real-user monitoring and many integrations with cloud providers and tools.",
+  "use_cases": [
+   "Infrastructure and cloud monitoring",
+   "Application performance monitoring",
+   "Log management and search",
+   "Incident alerting and dashboards"
+  ],
+  "features": [
+   "Metrics, logs and traces in one platform",
+   "Dashboards and alerting",
+   "Hundreds of integrations"
+  ],
+  "platforms": [
+   "web",
+   "api",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Datadog: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Datadog: metrics, logs and traces for cloud monitoring, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "sentry",
+    "best_for": "Developer-focused error tracking",
+    "rationale": "Sentry centres on application errors and performance for developers.",
+    "tradeoffs": "Less infrastructure monitoring."
+   },
+   {
+    "slug": "cloudflare",
+    "best_for": "Monitoring at the edge",
+    "rationale": "Cloudflare provides analytics and logs for traffic and Workers on its network.",
+    "tradeoffs": "Not a full observability platform."
+   },
+   {
+    "slug": "gitlab",
+    "best_for": "Monitoring alongside DevOps",
+    "rationale": "GitLab includes some observability features within its DevOps platform.",
+    "tradeoffs": "Less depth than dedicated monitoring tools."
+   },
+   {
+    "slug": "vercel",
+    "best_for": "Observability for front-end apps",
+    "rationale": "Vercel offers logs and performance insights for apps it hosts.",
+    "tradeoffs": "Limited to Vercel deployments."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile app availability",
+   "integration count wording (avoid numbers)",
+   "GitLab observability wording"
+  ]
+ },
+ {
+  "slug": "mongodb-atlas",
+  "official_url": "https://www.mongodb.com/atlas",
+  "tagline": "A managed cloud service for MongoDB document databases.",
+  "summary": "MongoDB Atlas is MongoDB's fully managed database service, running on major cloud providers. It stores data as flexible JSON-like documents and handles setup, scaling, backups and security. Atlas also includes full-text search, vector search for AI applications and tools for analysing data.",
+  "use_cases": [
+   "Document databases for web and mobile apps",
+   "Applications with changing data structures",
+   "Search and vector search features",
+   "Multi-region deployments"
+  ],
+  "features": [
+   "Managed MongoDB clusters",
+   "Full-text and vector search",
+   "Automated backups and scaling"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "MongoDB Atlas: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of MongoDB Atlas: managed document databases with search, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "supabase",
+    "best_for": "Relational Postgres with built-in APIs",
+    "rationale": "Supabase pairs Postgres with authentication, storage and real-time features.",
+    "tradeoffs": "Relational rather than document model."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Real-time data for mobile apps",
+    "rationale": "Firebase offers Firestore, a document database with client SDKs.",
+    "tradeoffs": "Tied to Google Cloud; different query capabilities."
+   },
+   {
+    "slug": "neon",
+    "best_for": "Serverless Postgres",
+    "rationale": "Neon provides Postgres that scales to zero with database branching.",
+    "tradeoffs": "Relational model."
+   },
+   {
+    "slug": "planetscale",
+    "best_for": "Scalable MySQL or Postgres",
+    "rationale": "PlanetScale offers managed relational databases built for scale.",
+    "tradeoffs": "Not a document database."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "cloud providers list",
+   "vector search naming"
+  ]
+ },
+ {
+  "slug": "neon",
+  "official_url": "https://neon.com",
+  "tagline": "Serverless Postgres with branching and scale-to-zero.",
+  "summary": "Neon is a serverless Postgres service that separates storage from compute. Databases can scale automatically and pause when idle, and branching lets developers create instant copies of a database for testing or preview environments. Its core is open source.",
+  "use_cases": [
+   "Postgres for serverless and edge apps",
+   "Database branches for previews and tests",
+   "Side projects that are idle most of the time",
+   "AI apps using Postgres extensions"
+  ],
+  "features": [
+   "Serverless Postgres with autoscaling",
+   "Database branching",
+   "Scale to zero when idle"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Neon: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Neon: serverless Postgres with branching, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "supabase",
+    "best_for": "Postgres plus auth and storage",
+    "rationale": "Supabase bundles Postgres with authentication, storage and APIs.",
+    "tradeoffs": "Less focus on branching and scale-to-zero."
+   },
+   {
+    "slug": "planetscale",
+    "best_for": "Managed databases for scale",
+    "rationale": "PlanetScale offers managed MySQL and Postgres with a focus on reliability at scale.",
+    "tradeoffs": "Different pricing and architecture."
+   },
+   {
+    "slug": "mongodb-atlas",
+    "best_for": "Document databases",
+    "rationale": "MongoDB Atlas suits apps that prefer flexible documents.",
+    "tradeoffs": "Not Postgres."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Back-end services for mobile apps",
+    "rationale": "Firebase provides databases, auth and hosting for app developers.",
+    "tradeoffs": "Not relational."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "official URL (neon.com vs neon.tech)",
+   "ownership (acquired by Databricks) and open-source licence"
+  ]
+ },
+ {
+  "slug": "planetscale",
+  "official_url": "https://planetscale.com",
+  "tagline": "Managed MySQL and Postgres databases built for scale and reliability.",
+  "summary": "PlanetScale is a managed database platform that originally offered MySQL built on Vitess, the sharding system created at YouTube, and has added Postgres. It focuses on performance, high availability and safe schema changes through branching and deploy requests, and is used by teams running large production workloads.",
+  "use_cases": [
+   "High-traffic production databases",
+   "Horizontal scaling with sharding",
+   "Safe schema changes in teams",
+   "Migrating from self-managed MySQL"
+  ],
+  "features": [
+   "Managed MySQL on Vitess",
+   "Database branching and deploy requests",
+   "High availability and performance insights"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "PlanetScale: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of PlanetScale: managed MySQL and Postgres for scale, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "neon",
+    "best_for": "Serverless Postgres with scale-to-zero",
+    "rationale": "Neon suits projects that need branching and low idle costs.",
+    "tradeoffs": "Different scaling model for very large workloads."
+   },
+   {
+    "slug": "supabase",
+    "best_for": "Postgres with app back-end features",
+    "rationale": "Supabase adds auth, storage and real-time APIs to Postgres.",
+    "tradeoffs": "Less focus on sharding at scale."
+   },
+   {
+    "slug": "mongodb-atlas",
+    "best_for": "Document databases",
+    "rationale": "MongoDB Atlas offers a flexible document model and search.",
+    "tradeoffs": "Not relational."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Mobile app back ends",
+    "rationale": "Firebase provides managed NoSQL databases and services.",
+    "tradeoffs": "Different data model."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Postgres availability and naming",
+   "free tier status (do not state)",
+   "Vitess origin wording"
+  ]
+ },
+ {
+  "slug": "prisma",
+  "official_url": "https://www.prisma.io",
+  "tagline": "An open-source ORM for TypeScript and Node.js, plus managed database tools.",
+  "summary": "Prisma is an open-source object-relational mapper (ORM) for TypeScript and Node.js. Developers describe their data model in a schema file, and Prisma generates a type-safe client and database migrations. It supports PostgreSQL, MySQL, SQLite, SQL Server, MongoDB and more. The company also offers managed services, including Prisma Postgres.",
+  "use_cases": [
+   "Type-safe database access in TypeScript",
+   "Managing schema migrations",
+   "Building APIs on relational databases",
+   "Prototyping data models quickly"
+  ],
+  "features": [
+   "Prisma schema and generated client",
+   "Migrations",
+   "Prisma Studio data browser"
+  ],
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "seo_title": "Prisma: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Prisma: an open-source TypeScript ORM with migrations, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "supabase",
+    "best_for": "Database plus generated APIs",
+    "rationale": "Supabase gives you Postgres with auto-generated APIs and client libraries.",
+    "tradeoffs": "Not an ORM in your own code."
+   },
+   {
+    "slug": "neon",
+    "best_for": "A Postgres database to pair with an ORM",
+    "rationale": "Neon provides the serverless Postgres that Prisma can connect to.",
+    "tradeoffs": "A database, not an ORM."
+   },
+   {
+    "slug": "planetscale",
+    "best_for": "Managed MySQL or Postgres",
+    "rationale": "PlanetScale hosts databases Prisma can work with.",
+    "tradeoffs": "A database, not an ORM."
+   },
+   {
+    "slug": "firebase",
+    "best_for": "Back-end services without an ORM",
+    "rationale": "Firebase offers databases with client SDKs for apps.",
+    "tradeoffs": "Different data model and approach."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence (Apache 2.0)",
+   "supported databases list",
+   "Prisma Postgres naming"
+  ],
+  "is_open_source": true,
+  "license": "Apache-2.0"
+ }
+]

@@ -1,0 +1,697 @@
+[
+ {
+  "slug": "dropbox",
+  "official_url": "https://www.dropbox.com",
+  "tagline": "Cloud storage for syncing and sharing files across devices.",
+  "summary": "Dropbox stores files in the cloud and keeps them in sync across computers and phones. Files and folders can be shared with links or with collaborators, and earlier versions of files can be restored. Beyond storage, Dropbox offers tools for sending large files, collecting e-signatures and searching across connected apps.",
+  "use_cases": [
+   "Syncing files across computers and phones",
+   "Sharing large files with clients",
+   "Backing up important folders",
+   "Team shared folders"
+  ],
+  "features": [
+   "Desktop sync with selective sync",
+   "Shared links and folder sharing",
+   "File version history and recovery"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Dropbox: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Dropbox: file sync, sharing and backup, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "google-workspace",
+    "best_for": "Teams using Google Docs",
+    "rationale": "Google Drive stores files alongside Docs, Sheets and Gmail.",
+    "tradeoffs": "Sync client and sharing model differ."
+   },
+   {
+    "slug": "box",
+    "best_for": "Business content with stronger governance",
+    "rationale": "Box focuses on enterprise permissions, retention and compliance.",
+    "tradeoffs": "Less aimed at personal use."
+   },
+   {
+    "slug": "pcloud",
+    "best_for": "Personal storage with lifetime plans",
+    "rationale": "pCloud offers personal cloud storage with optional client-side encryption.",
+    "tradeoffs": "Smaller ecosystem of integrations."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Microsoft 365 includes OneDrive and SharePoint storage used through Teams.",
+    "tradeoffs": "Best value inside the Microsoft ecosystem."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "e-signature and transfer product naming",
+   "Linux client"
+  ]
+ },
+ {
+  "slug": "box",
+  "official_url": "https://www.box.com",
+  "tagline": "Cloud content management for businesses with security and compliance needs.",
+  "summary": "Box is a cloud content management platform for businesses. It stores and shares files with granular permissions, and adds workflow automation, retention policies, e-signatures and compliance controls on top. Large organisations use it as a secure place for documents that many teams and outside partners need to access.",
+  "use_cases": [
+   "Secure file sharing with partners and clients",
+   "Enterprise document management",
+   "Retention and compliance for regulated content",
+   "Approval workflows for documents"
+  ],
+  "features": [
+   "Granular permissions and sharing controls",
+   "Workflow automation",
+   "Retention and governance features"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Box: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Box: secure cloud content management for businesses, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "dropbox",
+    "best_for": "Easy sync for individuals and small teams",
+    "rationale": "Dropbox is known for simple file sync and sharing.",
+    "tradeoffs": "Fewer enterprise governance features."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Teams working in Google Docs",
+    "rationale": "Google Drive keeps files next to collaborative documents and email.",
+    "tradeoffs": "Different administration and compliance options."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "SharePoint and OneDrive provide document management within Microsoft 365.",
+    "tradeoffs": "Can be complex to administer."
+   },
+   {
+    "slug": "pcloud",
+    "best_for": "Personal and small-business storage",
+    "rationale": "pCloud offers straightforward storage with optional encryption.",
+    "tradeoffs": "Not built for enterprise governance."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "governance/retention feature naming",
+   "e-signature feature"
+  ]
+ },
+ {
+  "slug": "pcloud",
+  "official_url": "https://www.pcloud.com",
+  "tagline": "Personal cloud storage with optional client-side encryption.",
+  "summary": "pCloud is a cloud storage service for individuals, families and small businesses. Its desktop app shows cloud files as a virtual drive without filling up local disk space, and it offers optional client-side encryption for selected folders. It is also known for one-time-payment lifetime plans as well as subscriptions.",
+  "use_cases": [
+   "Personal file storage and backup",
+   "Storing photos and videos",
+   "Encrypted storage for sensitive files",
+   "Sharing files with family"
+  ],
+  "features": [
+   "Virtual drive on desktop",
+   "Optional client-side encrypted folder",
+   "File versioning and sharing links"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android"
+  ],
+  "seo_title": "pCloud: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of pCloud: personal cloud storage with optional encryption, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "dropbox",
+    "best_for": "Widely used sync with many integrations",
+    "rationale": "Dropbox has a large ecosystem of apps and team features.",
+    "tradeoffs": "No lifetime plan."
+   },
+   {
+    "slug": "proton-mail",
+    "best_for": "Privacy-focused users of the Proton suite",
+    "rationale": "Proton Drive provides end-to-end encrypted storage alongside Proton Mail.",
+    "tradeoffs": "Different feature set and app maturity."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Google account users",
+    "rationale": "Google Drive integrates with Gmail, Photos and Docs.",
+    "tradeoffs": "Not end-to-end encrypted by default."
+   },
+   {
+    "slug": "box",
+    "best_for": "Business content management",
+    "rationale": "Box suits companies that need permissions and governance.",
+    "tradeoffs": "More business-focused and complex."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "lifetime plans still offered (no prices)",
+   "client-side encryption add-on naming",
+   "Proton Drive wording"
+  ]
+ },
+ {
+  "slug": "1password",
+  "official_url": "https://1password.com",
+  "tagline": "A password manager for individuals, families and businesses.",
+  "summary": "1Password stores passwords, passkeys, payment cards and secure notes in encrypted vaults and fills them in across devices and browsers. Families and teams can share vaults with controlled access, and businesses get admin controls, reporting and integrations. It also alerts users to weak, reused or exposed passwords.",
+  "use_cases": [
+   "Storing and filling passwords and passkeys",
+   "Sharing logins with family members",
+   "Managing team credentials at work",
+   "Finding weak or reused passwords"
+  ],
+  "features": [
+   "Encrypted vaults with autofill",
+   "Passkey support",
+   "Shared vaults with admin controls"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "1Password: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of 1Password: password and passkey management for people and teams, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "bitwarden",
+    "best_for": "Open-source password management",
+    "rationale": "Bitwarden is open source and can be self-hosted.",
+    "tradeoffs": "Interface is plainer."
+   },
+   {
+    "slug": "dashlane",
+    "best_for": "Browser-first password management",
+    "rationale": "Dashlane focuses on web and mobile apps with built-in monitoring features.",
+    "tradeoffs": "No full desktop apps."
+   },
+   {
+    "slug": "nordpass",
+    "best_for": "Simple password manager from the Nord family",
+    "rationale": "NordPass offers password, passkey and secure note storage with a straightforward interface.",
+    "tradeoffs": "Fewer developer and business integrations."
+   },
+   {
+    "slug": "proton-mail",
+    "best_for": "Users of Proton's privacy suite",
+    "rationale": "Proton Pass is included with Proton's bundles alongside encrypted email.",
+    "tradeoffs": "Newer product with a smaller feature set."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "breach/weak password monitoring naming",
+   "Proton Pass bundle wording"
+  ]
+ },
+ {
+  "slug": "bitwarden",
+  "official_url": "https://bitwarden.com",
+  "tagline": "An open-source password manager that can be self-hosted.",
+  "summary": "Bitwarden is an open-source password manager for individuals, families and organisations. It stores passwords, passkeys, cards and notes in encrypted vaults and syncs them across apps and browser extensions. Organisations can share collections with permissions, and the server can be self-hosted for teams that want full control.",
+  "use_cases": [
+   "Personal password and passkey storage",
+   "Sharing credentials across a team",
+   "Self-hosting a password manager",
+   "Generating strong passwords"
+  ],
+  "features": [
+   "End-to-end encrypted vaults",
+   "Self-hosting option",
+   "Organisations with shared collections"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android",
+   "browser_extension",
+   "self_hosted"
+  ],
+  "seo_title": "Bitwarden: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Bitwarden: an open-source, self-hostable password manager, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "1password",
+    "best_for": "Polished apps and business features",
+    "rationale": "1Password offers refined apps and strong family and team sharing.",
+    "tradeoffs": "Not open source; no self-hosting."
+   },
+   {
+    "slug": "proton-mail",
+    "best_for": "Users of Proton's privacy suite",
+    "rationale": "Proton Pass is built by Proton and fits with its encrypted email and storage.",
+    "tradeoffs": "Newer, with fewer organisation features."
+   },
+   {
+    "slug": "nordpass",
+    "best_for": "A simple hosted password manager",
+    "rationale": "NordPass focuses on ease of use across devices.",
+    "tradeoffs": "Not open source."
+   },
+   {
+    "slug": "dashlane",
+    "best_for": "Browser-first experience",
+    "rationale": "Dashlane works through browser extensions and mobile apps.",
+    "tradeoffs": "No self-hosting."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence details (GPL/AGPL and source-available parts)",
+   "self-hosting options"
+  ],
+  "is_open_source": true,
+  "self_hosted": true
+ },
+ {
+  "slug": "proton-mail",
+  "official_url": "https://proton.me/mail",
+  "tagline": "End-to-end encrypted email from Switzerland-based Proton.",
+  "summary": "Proton Mail is an email service built around end-to-end encryption and privacy. Messages between Proton users are encrypted automatically, and encrypted messages can also be sent to people on other providers. It is part of a wider Proton suite that includes calendar, cloud storage, a password manager and VPN, and supports custom domains on paid plans.",
+  "use_cases": [
+   "Private personal email",
+   "Encrypted communication with clients",
+   "Custom-domain email for small businesses",
+   "Replacing ad-supported email services"
+  ],
+  "features": [
+   "End-to-end encrypted email",
+   "Encrypted messages to non-Proton recipients",
+   "Integrated calendar and storage in the Proton suite"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Proton Mail: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Proton Mail: end-to-end encrypted email and the Proton suite, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "google-workspace",
+    "best_for": "Collaboration-heavy teams",
+    "rationale": "Gmail and Google Workspace offer strong collaboration tools.",
+    "tradeoffs": "Not end-to-end encrypted by default."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Outlook and Microsoft 365 integrate email with Teams and Office.",
+    "tradeoffs": "Different privacy model."
+   },
+   {
+    "slug": "bitwarden",
+    "best_for": "Pairing with an open-source password manager",
+    "rationale": "Bitwarden complements private email for securing accounts.",
+    "tradeoffs": "A password manager, not email."
+   },
+   {
+    "slug": "1password",
+    "best_for": "Securing accounts across services",
+    "rationale": "1Password stores credentials for all your services, including email.",
+    "tradeoffs": "Not an email provider."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "desktop app platforms",
+   "custom domain plan wording",
+   "open-source client statement"
+  ]
+ },
+ {
+  "slug": "nordpass",
+  "official_url": "https://nordpass.com",
+  "tagline": "A password manager from the makers of NordVPN.",
+  "summary": "NordPass stores passwords, passkeys, credit cards and secure notes in an encrypted vault and fills them in across browsers and devices. It includes tools that flag weak or reused passwords and check whether saved details appear in known data breaches. Business plans add shared folders and admin controls.",
+  "use_cases": [
+   "Storing and autofilling passwords",
+   "Checking passwords for weaknesses",
+   "Sharing items with family or colleagues",
+   "Saving passkeys and payment details"
+  ],
+  "features": [
+   "Encrypted vault with autofill",
+   "Password health and breach monitoring",
+   "Business admin controls"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "NordPass: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of NordPass: password and passkey management with breach monitoring, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "1password",
+    "best_for": "Mature family and team features",
+    "rationale": "1Password is widely used by families and businesses.",
+    "tradeoffs": "Different pricing and plan structure."
+   },
+   {
+    "slug": "bitwarden",
+    "best_for": "Open-source and self-hostable",
+    "rationale": "Bitwarden publishes its code and supports self-hosting.",
+    "tradeoffs": "Less polished interface."
+   },
+   {
+    "slug": "dashlane",
+    "best_for": "Browser-centred password manager",
+    "rationale": "Dashlane focuses on extensions and mobile apps.",
+    "tradeoffs": "No desktop apps."
+   },
+   {
+    "slug": "proton-mail",
+    "best_for": "Proton suite users",
+    "rationale": "Proton Pass fits with Proton's encrypted email and storage.",
+    "tradeoffs": "Separate ecosystem."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "company relationship to NordVPN wording",
+   "breach monitoring naming"
+  ]
+ },
+ {
+  "slug": "dashlane",
+  "official_url": "https://www.dashlane.com",
+  "tagline": "A password manager centred on browser extensions and mobile apps.",
+  "summary": "Dashlane is a password manager that saves and fills passwords and passkeys through browser extensions and mobile apps. It monitors saved accounts for weak or compromised passwords and offers secure sharing. Business plans add admin policies, single sign-on integration and reports on password health across a company.",
+  "use_cases": [
+   "Autofilling passwords in the browser",
+   "Monitoring accounts for compromised passwords",
+   "Secure sharing with colleagues",
+   "Company-wide password policies"
+  ],
+  "features": [
+   "Browser extension autofill",
+   "Password health and dark web monitoring",
+   "Business admin and SSO integration"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "Dashlane: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Dashlane: browser-first password management with monitoring, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "1password",
+    "best_for": "Full desktop apps and family plans",
+    "rationale": "1Password has native desktop apps as well as browser extensions.",
+    "tradeoffs": "Different interface and plans."
+   },
+   {
+    "slug": "bitwarden",
+    "best_for": "Open source with self-hosting",
+    "rationale": "Bitwarden is open source and can run on your own server.",
+    "tradeoffs": "Plainer design."
+   },
+   {
+    "slug": "nordpass",
+    "best_for": "Simple password manager",
+    "rationale": "NordPass offers a straightforward vault with breach checks.",
+    "tradeoffs": "Fewer business integrations."
+   },
+   {
+    "slug": "proton-mail",
+    "best_for": "Proton suite users",
+    "rationale": "Proton Pass comes with Proton's privacy bundles.",
+    "tradeoffs": "Fewer business features."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "no desktop apps statement",
+   "dark web monitoring naming",
+   "SSO feature"
+  ]
+ },
+ {
+  "slug": "wordpress",
+  "official_url": "https://wordpress.org",
+  "tagline": "Open-source software for building websites and blogs.",
+  "summary": "WordPress is free, open-source software for building websites, from blogs to business sites and online stores. It is installed on your own hosting, where themes control the design and plugins add features such as forms, SEO tools and e-commerce. The block editor lets you build pages visually. A separate hosted service, WordPress.com, runs the same software for you.",
+  "use_cases": [
+   "Blogs and content sites",
+   "Business and portfolio websites",
+   "Online stores with e-commerce plugins",
+   "Membership and community sites"
+  ],
+  "features": [
+   "Block editor for pages and posts",
+   "Large theme and plugin ecosystem",
+   "Self-hosted with full control"
+  ],
+  "platforms": [
+   "web",
+   "self_hosted"
+  ],
+  "seo_title": "WordPress: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of WordPress: open-source website and blog software, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "wix",
+    "best_for": "Hosted drag-and-drop sites",
+    "rationale": "Wix handles hosting and updates with a visual editor.",
+    "tradeoffs": "Less control over code and hosting."
+   },
+   {
+    "slug": "squarespace",
+    "best_for": "Polished templates with less maintenance",
+    "rationale": "Squarespace offers designed templates and built-in hosting.",
+    "tradeoffs": "Fewer extensions than WordPress plugins."
+   },
+   {
+    "slug": "webflow",
+    "best_for": "Designers who want visual control",
+    "rationale": "Webflow gives fine-grained visual design with hosting included.",
+    "tradeoffs": "Steeper learning curve; no plugin marketplace of the same size."
+   },
+   {
+    "slug": "ghost",
+    "best_for": "Publishing and newsletters",
+    "rationale": "Ghost focuses on blogging, newsletters and paid memberships.",
+    "tradeoffs": "Not a general website builder."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence (GPLv2 or later)",
+   "WordPress.org vs WordPress.com wording"
+  ],
+  "is_open_source": true,
+  "self_hosted": true,
+  "license": "GPLv2 or later"
+ },
+ {
+  "slug": "wix",
+  "official_url": "https://www.wix.com",
+  "tagline": "A hosted website builder with a drag-and-drop editor.",
+  "summary": "Wix is a hosted website builder for creating sites without code. Users start from templates and edit pages with a drag-and-drop editor, then add business features such as online stores, bookings, blogs and forms. Hosting, security and updates are handled by Wix, which makes it popular with small businesses and individuals.",
+  "use_cases": [
+   "Small-business websites",
+   "Online stores and booking sites",
+   "Portfolios and personal sites",
+   "Event and restaurant websites"
+  ],
+  "features": [
+   "Drag-and-drop editor and templates",
+   "Built-in e-commerce and bookings",
+   "Hosting and security included"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Wix: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Wix: a hosted drag-and-drop website builder, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "squarespace",
+    "best_for": "Design-focused templates",
+    "rationale": "Squarespace is known for polished, consistent templates.",
+    "tradeoffs": "Less freedom to place elements anywhere."
+   },
+   {
+    "slug": "wordpress",
+    "best_for": "Full control and plugins",
+    "rationale": "WordPress is open source and extensible with thousands of plugins.",
+    "tradeoffs": "You manage hosting, updates and security."
+   },
+   {
+    "slug": "shopify",
+    "best_for": "Online stores first",
+    "rationale": "Shopify is built specifically for e-commerce at any scale.",
+    "tradeoffs": "Less suited to non-store websites."
+   },
+   {
+    "slug": "framer",
+    "best_for": "Modern design-led sites",
+    "rationale": "Framer lets designers build animated, responsive sites visually.",
+    "tradeoffs": "Fewer built-in business apps."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile app (Wix app) availability",
+   "bookings feature naming"
+  ]
+ },
+ {
+  "slug": "squarespace",
+  "official_url": "https://www.squarespace.com",
+  "tagline": "A website builder known for designed templates and built-in hosting.",
+  "summary": "Squarespace is a hosted website builder that starts from professionally designed templates. It includes tools for online stores, appointment scheduling, blogs, email campaigns and domain registration, so small businesses can manage much of their online presence in one place. Hosting, SSL and updates are included.",
+  "use_cases": [
+   "Portfolio and creative websites",
+   "Small-business sites with online stores",
+   "Appointment-based businesses",
+   "Blogs and personal sites"
+  ],
+  "features": [
+   "Designed templates and visual editor",
+   "Commerce and scheduling tools",
+   "Domains, hosting and SSL included"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Squarespace: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Squarespace: designed templates and an all-in-one website builder, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "wix",
+    "best_for": "More layout freedom",
+    "rationale": "Wix's editor lets you place elements more freely and offers many apps.",
+    "tradeoffs": "Templates can need more design work."
+   },
+   {
+    "slug": "wordpress",
+    "best_for": "Open source with plugins",
+    "rationale": "WordPress offers more extensibility and hosting choice.",
+    "tradeoffs": "Requires more maintenance."
+   },
+   {
+    "slug": "shopify",
+    "best_for": "Larger online stores",
+    "rationale": "Shopify specialises in e-commerce with a big app ecosystem.",
+    "tradeoffs": "Not focused on general websites."
+   },
+   {
+    "slug": "webflow",
+    "best_for": "Detailed visual design control",
+    "rationale": "Webflow gives designers control over layout and interactions.",
+    "tradeoffs": "Steeper learning curve."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "scheduling and email campaign product naming",
+   "mobile apps"
+  ]
+ },
+ {
+  "slug": "ghost",
+  "official_url": "https://ghost.org",
+  "tagline": "Open-source publishing for blogs, newsletters and paid memberships.",
+  "summary": "Ghost is an open-source publishing platform for independent writers and media businesses. It combines a clean editor, a website and built-in newsletters, and lets publishers offer free and paid memberships. It can be self-hosted or run on Ghost(Pro), the hosted service from the non-profit Ghost Foundation.",
+  "use_cases": [
+   "Independent newsletters and blogs",
+   "Paid membership publications",
+   "Media and editorial websites",
+   "Company blogs with email updates"
+  ],
+  "features": [
+   "Editor with newsletter sending",
+   "Free and paid memberships",
+   "Themes and integrations"
+  ],
+  "platforms": [
+   "web",
+   "self_hosted"
+  ],
+  "seo_title": "Ghost: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Ghost: open-source publishing with newsletters and paid memberships, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "wordpress",
+    "best_for": "General-purpose sites with plugins",
+    "rationale": "WordPress can do almost anything with plugins, including memberships.",
+    "tradeoffs": "More setup for newsletters and payments."
+   },
+   {
+    "slug": "convertkit",
+    "best_for": "Creators focused on email",
+    "rationale": "Kit (formerly ConvertKit) centres on email marketing and creator commerce.",
+    "tradeoffs": "Website features are lighter."
+   },
+   {
+    "slug": "squarespace",
+    "best_for": "A hosted website with a blog",
+    "rationale": "Squarespace offers blogging inside an all-in-one site builder.",
+    "tradeoffs": "Fewer publishing and membership features."
+   },
+   {
+    "slug": "mailchimp",
+    "best_for": "Email newsletters for businesses",
+    "rationale": "Mailchimp is a widely used email marketing platform.",
+    "tradeoffs": "Not a publishing platform."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence (MIT)",
+   "Ghost(Pro) and non-profit wording",
+   "payments provider wording"
+  ],
+  "is_open_source": true,
+  "self_hosted": true,
+  "license": "MIT"
+ }
+]

@@ -1,0 +1,665 @@
+[
+ {
+  "slug": "make",
+  "official_url": "https://www.make.com",
+  "tagline": "A visual automation platform for connecting apps and building workflows.",
+  "summary": "Make, formerly Integromat, lets users build automations, called scenarios, by connecting apps on a visual canvas. Scenarios can branch, loop over data, transform it and handle errors, which makes Make suitable for fairly complex workflows without code. It connects to a large library of apps and to any service with an API through HTTP modules.",
+  "use_cases": [
+   "Syncing data between business apps",
+   "Automating marketing and sales operations",
+   "Processing form submissions and orders",
+   "Building multi-step workflows with branching"
+  ],
+  "features": [
+   "Visual scenario builder",
+   "Routers, iterators and data transformation",
+   "HTTP and webhook modules"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Make: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Make: visual, no-code automation for complex workflows, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "zapier",
+    "best_for": "The largest app library and simple setup",
+    "rationale": "Zapier is known for easy automations across a very large number of apps.",
+    "tradeoffs": "Complex branching can be harder to build."
+   },
+   {
+    "slug": "n8n",
+    "best_for": "Self-hosting and developer control",
+    "rationale": "n8n can be self-hosted and lets you add code to workflows.",
+    "tradeoffs": "More technical setup."
+   },
+   {
+    "slug": "ifttt",
+    "best_for": "Simple personal automations",
+    "rationale": "IFTTT connects consumer apps and smart devices with simple applets.",
+    "tradeoffs": "Not built for complex business workflows."
+   },
+   {
+    "slug": "airtable",
+    "best_for": "Automations around a database",
+    "rationale": "Airtable includes automations triggered by changes in your data.",
+    "tradeoffs": "Limited to Airtable-centred workflows."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "former name Integromat",
+   "app library wording (no counts)"
+  ]
+ },
+ {
+  "slug": "n8n",
+  "official_url": "https://n8n.io",
+  "tagline": "A workflow automation tool you can self-host, with code when you need it.",
+  "summary": "n8n is a workflow automation platform that combines a visual editor with the option to write JavaScript or Python inside workflows. It can be self-hosted or used as a cloud service, giving teams control over where their data goes. It is often used to build integrations, internal automations and AI agent workflows.",
+  "use_cases": [
+   "Self-hosted business automations",
+   "Integrations that need custom code",
+   "AI agent and LLM workflows",
+   "Internal tooling for technical teams"
+  ],
+  "features": [
+   "Visual workflow editor with code nodes",
+   "Self-hosting or cloud",
+   "AI and LLM workflow nodes"
+  ],
+  "platforms": [
+   "web",
+   "self_hosted"
+  ],
+  "seo_title": "n8n: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of n8n: self-hostable workflow automation with code, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "zapier",
+    "best_for": "Fast setup for non-technical teams",
+    "rationale": "Zapier offers simple automations across a very large app library.",
+    "tradeoffs": "No self-hosting."
+   },
+   {
+    "slug": "make",
+    "best_for": "Visual complex scenarios in the cloud",
+    "rationale": "Make handles branching and data transformation visually.",
+    "tradeoffs": "Cloud-only."
+   },
+   {
+    "slug": "ifttt",
+    "best_for": "Consumer and smart-home automations",
+    "rationale": "IFTTT focuses on simple personal applets.",
+    "tradeoffs": "Not for complex business logic."
+   },
+   {
+    "slug": "github",
+    "best_for": "Automation inside software repositories",
+    "rationale": "GitHub Actions automates builds, tests and repository tasks.",
+    "tradeoffs": "Focused on development workflows."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "licence (Sustainable Use License, fair-code; not OSI open source)",
+   "Python code node availability"
+  ],
+  "self_hosted": true,
+  "license": "Sustainable Use License (fair-code)"
+ },
+ {
+  "slug": "ifttt",
+  "official_url": "https://ifttt.com",
+  "tagline": "Simple automations that connect apps and smart-home devices.",
+  "summary": "IFTTT, short for If This Then That, connects apps, web services and smart-home devices through simple automations called applets. When something happens in one service, such as a new photo or a weather change, IFTTT triggers an action in another. It is aimed mainly at individuals and smart-home users.",
+  "use_cases": [
+   "Smart-home device automations",
+   "Saving and sharing social media content",
+   "Personal notifications and reminders",
+   "Connecting consumer apps without code"
+  ],
+  "features": [
+   "Applets with triggers and actions",
+   "Smart-home integrations",
+   "Mobile app with location and device triggers"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "IFTTT: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of IFTTT: simple app and smart-home automations, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "zapier",
+    "best_for": "Business automations across many apps",
+    "rationale": "Zapier targets work apps and multi-step business workflows.",
+    "tradeoffs": "Fewer smart-home integrations."
+   },
+   {
+    "slug": "make",
+    "best_for": "Complex visual workflows",
+    "rationale": "Make supports branching and data transformation.",
+    "tradeoffs": "More to learn for simple tasks."
+   },
+   {
+    "slug": "n8n",
+    "best_for": "Self-hosted automation",
+    "rationale": "n8n can run on your own server with full control.",
+    "tradeoffs": "More technical."
+   },
+   {
+    "slug": "microsoft-copilot",
+    "best_for": "Assistant-driven help",
+    "rationale": "AI assistants can help draft automations and tasks.",
+    "tradeoffs": "Not a trigger-and-action automation tool."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile trigger wording"
+  ]
+ },
+ {
+  "slug": "pipedrive",
+  "official_url": "https://www.pipedrive.com",
+  "tagline": "A sales CRM built around a visual deal pipeline.",
+  "summary": "Pipedrive is a customer relationship management tool designed for sales teams. Deals move through customisable pipeline stages, and the app prompts salespeople with the next activity to keep each deal moving. It includes email syncing, automations, reporting and a marketplace of integrations, and is popular with small and mid-sized businesses.",
+  "use_cases": [
+   "Tracking deals through sales stages",
+   "Managing leads and contacts",
+   "Scheduling sales activities and follow-ups",
+   "Forecasting and sales reporting"
+  ],
+  "features": [
+   "Visual pipeline management",
+   "Email sync and activity reminders",
+   "Workflow automation and reports"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Pipedrive: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Pipedrive: a pipeline-focused sales CRM, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "hubspot",
+    "best_for": "CRM with marketing and service tools",
+    "rationale": "HubSpot connects sales with marketing, service and content in one platform.",
+    "tradeoffs": "Costs can rise as you add hubs."
+   },
+   {
+    "slug": "salesforce",
+    "best_for": "Enterprise-scale customisation",
+    "rationale": "Salesforce offers deep customisation and a vast ecosystem.",
+    "tradeoffs": "More complex and often needs admins."
+   },
+   {
+    "slug": "zoho-crm",
+    "best_for": "Value within a large business suite",
+    "rationale": "Zoho CRM fits with the wider Zoho suite of business apps.",
+    "tradeoffs": "Interface and setup can be busy."
+   },
+   {
+    "slug": "freshsales",
+    "best_for": "Sales CRM with built-in phone and email",
+    "rationale": "Freshsales includes calling, email and AI assistance.",
+    "tradeoffs": "Smaller integration marketplace."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "AI assistant feature naming"
+  ]
+ },
+ {
+  "slug": "freshsales",
+  "official_url": "https://www.freshworks.com/crm/sales/",
+  "tagline": "A sales CRM from Freshworks with built-in phone, email and AI assistance.",
+  "summary": "Freshsales is the sales CRM from Freshworks. It manages contacts, accounts and deals, and includes built-in email, phone and chat so salespeople can work from one place. Freddy, Freshworks' AI, helps score leads and suggest next actions. It works alongside other Freshworks products such as Freshdesk.",
+  "use_cases": [
+   "Managing leads, contacts and deals",
+   "Calling and emailing from the CRM",
+   "Lead scoring and prioritisation",
+   "Sales teams already using Freshworks tools"
+  ],
+  "features": [
+   "Deal pipelines and contact management",
+   "Built-in phone, email and chat",
+   "AI lead scoring and insights"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Freshsales: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Freshsales: a sales CRM with built-in phone, email and AI, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "pipedrive",
+    "best_for": "Simple, pipeline-first selling",
+    "rationale": "Pipedrive is known for an easy, visual deal pipeline.",
+    "tradeoffs": "Fewer built-in communication channels."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Sales plus marketing in one platform",
+    "rationale": "HubSpot links CRM data with marketing and service tools.",
+    "tradeoffs": "Higher tiers can be costly."
+   },
+   {
+    "slug": "zoho-crm",
+    "best_for": "Broad business suite",
+    "rationale": "Zoho CRM integrates with many other Zoho apps.",
+    "tradeoffs": "Can take longer to configure."
+   },
+   {
+    "slug": "salesforce",
+    "best_for": "Highly customisable enterprise CRM",
+    "rationale": "Salesforce handles complex processes at scale.",
+    "tradeoffs": "More complex to run."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "official URL",
+   "Freddy AI naming"
+  ]
+ },
+ {
+  "slug": "zoho-crm",
+  "official_url": "https://www.zoho.com/crm/",
+  "tagline": "A customisable CRM within the wider Zoho business suite.",
+  "summary": "Zoho CRM manages leads, contacts, deals and sales activities, with automation, analytics and an AI assistant called Zia. It is highly customisable and connects with dozens of other Zoho apps for email, finance, support and marketing, making it attractive to businesses that want many tools from one vendor.",
+  "use_cases": [
+   "Sales pipeline and lead management",
+   "Automating sales workflows",
+   "Businesses using other Zoho apps",
+   "Sales forecasting and analytics"
+  ],
+  "features": [
+   "Custom modules, fields and workflows",
+   "Zia AI assistant",
+   "Integration with the Zoho suite"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Zoho CRM: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Zoho CRM: a customisable CRM within the Zoho suite, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "salesforce",
+    "best_for": "Enterprise-scale CRM ecosystem",
+    "rationale": "Salesforce offers a larger app ecosystem and enterprise features.",
+    "tradeoffs": "Typically higher cost and complexity."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Easy-to-use CRM with marketing",
+    "rationale": "HubSpot is known for usability and inbound marketing tools.",
+    "tradeoffs": "Costs rise across hubs."
+   },
+   {
+    "slug": "pipedrive",
+    "best_for": "Focused sales pipeline",
+    "rationale": "Pipedrive keeps things simple for sales teams.",
+    "tradeoffs": "Fewer features outside sales."
+   },
+   {
+    "slug": "freshsales",
+    "best_for": "CRM with built-in calling",
+    "rationale": "Freshsales includes phone and email in the CRM.",
+    "tradeoffs": "Smaller suite."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Zia naming",
+   "integration wording (no counts)"
+  ]
+ },
+ {
+  "slug": "intercom",
+  "official_url": "https://www.intercom.com",
+  "tagline": "A customer service platform with an AI agent, help desk and messaging.",
+  "summary": "Intercom is a customer service platform that combines an AI agent, Fin, with a help desk for human support teams. Customers can get help through chat on websites and apps, email and other channels, while agents work from a shared inbox with tickets and a knowledge base. It also supports proactive messages to users.",
+  "use_cases": [
+   "AI-first customer support",
+   "In-app and website chat",
+   "Help desk and ticketing",
+   "Self-service help centres"
+  ],
+  "features": [
+   "Fin AI agent",
+   "Shared inbox and tickets",
+   "Help centre and proactive messages"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "api"
+  ],
+  "seo_title": "Intercom: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Intercom: AI-first customer service with chat and help desk, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "zendesk",
+    "best_for": "Mature help desk for large teams",
+    "rationale": "Zendesk offers ticketing, a help centre and AI across many channels.",
+    "tradeoffs": "Can be complex to configure."
+   },
+   {
+    "slug": "freshdesk",
+    "best_for": "Value help desk for growing teams",
+    "rationale": "Freshdesk provides ticketing, automation and AI from Freshworks.",
+    "tradeoffs": "Fewer in-app messaging features."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Support tied to CRM data",
+    "rationale": "HubSpot Service Hub links tickets to the shared CRM.",
+    "tradeoffs": "Less specialised in conversational support."
+   },
+   {
+    "slug": "slack",
+    "best_for": "Support for internal or community users",
+    "rationale": "Slack can be used for shared support channels with customers.",
+    "tradeoffs": "Not a help desk."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Fin naming and positioning",
+   "channels list"
+  ]
+ },
+ {
+  "slug": "zendesk",
+  "official_url": "https://www.zendesk.com",
+  "tagline": "A customer service platform for ticketing, messaging and self-service.",
+  "summary": "Zendesk is a customer service platform that brings email, chat, messaging, phone and social conversations into one agent workspace. Teams manage tickets with routing, macros and automations, publish a help centre for self-service, and use AI agents and assistance to resolve common questions. It is used by businesses of many sizes.",
+  "use_cases": [
+   "Multichannel customer support",
+   "Ticket routing and automation",
+   "Help centre and self-service",
+   "AI-assisted support"
+  ],
+  "features": [
+   "Ticketing and agent workspace",
+   "Help centre",
+   "AI agents and routing"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "api"
+  ],
+  "seo_title": "Zendesk: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Zendesk: ticketing, messaging and self-service support, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "intercom",
+    "best_for": "Conversational, AI-first support",
+    "rationale": "Intercom centres on chat and its Fin AI agent.",
+    "tradeoffs": "Different pricing structure."
+   },
+   {
+    "slug": "freshdesk",
+    "best_for": "Help desk for growing teams",
+    "rationale": "Freshdesk offers similar ticketing with a lower entry point.",
+    "tradeoffs": "Smaller ecosystem."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Support connected to a CRM",
+    "rationale": "HubSpot Service Hub ties support to marketing and sales data.",
+    "tradeoffs": "Fewer advanced support features."
+   },
+   {
+    "slug": "salesforce",
+    "best_for": "Enterprise customer service",
+    "rationale": "Salesforce Service Cloud suits large organisations already on Salesforce.",
+    "tradeoffs": "Complex and costly to implement."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "AI feature naming",
+   "Salesforce Service Cloud naming"
+  ]
+ },
+ {
+  "slug": "freshdesk",
+  "official_url": "https://www.freshworks.com/freshdesk/",
+  "tagline": "A help desk from Freshworks for ticketing and customer support.",
+  "summary": "Freshdesk is a customer support help desk from Freshworks. It turns emails, chats, calls and social messages into tickets, with automations, SLAs and collaboration features for support teams. A knowledge base supports self-service, and Freddy AI helps agents and customers resolve issues faster.",
+  "use_cases": [
+   "Email and multichannel ticketing",
+   "Small and mid-sized support teams",
+   "Knowledge base and self-service",
+   "Automating ticket routing and SLAs"
+  ],
+  "features": [
+   "Ticketing with automations and SLAs",
+   "Knowledge base",
+   "Freddy AI assistance"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "api"
+  ],
+  "seo_title": "Freshdesk: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Freshdesk: ticketing and customer support from Freshworks, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "zendesk",
+    "best_for": "Large ecosystem and enterprise scale",
+    "rationale": "Zendesk offers a mature platform with many integrations.",
+    "tradeoffs": "Often more expensive at scale."
+   },
+   {
+    "slug": "intercom",
+    "best_for": "Chat-first support with an AI agent",
+    "rationale": "Intercom focuses on conversational support and AI.",
+    "tradeoffs": "Different pricing model."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Support linked to CRM",
+    "rationale": "HubSpot connects tickets with sales and marketing data.",
+    "tradeoffs": "Fewer dedicated help desk features."
+   },
+   {
+    "slug": "freshsales",
+    "best_for": "Pairing with a Freshworks CRM",
+    "rationale": "Freshsales shares the Freshworks platform for sales teams.",
+    "tradeoffs": "A CRM, not a help desk."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "official URL",
+   "Freddy naming",
+   "channel list"
+  ]
+ },
+ {
+  "slug": "brevo",
+  "official_url": "https://www.brevo.com",
+  "tagline": "A marketing platform for email, SMS, WhatsApp and CRM, formerly Sendinblue.",
+  "summary": "Brevo, formerly Sendinblue, is a customer relationship and marketing platform. It covers email campaigns, transactional email, SMS and WhatsApp messages, marketing automation and a sales CRM. Small and mid-sized businesses use it to manage contacts and messaging from one place.",
+  "use_cases": [
+   "Email newsletters and campaigns",
+   "Transactional emails from apps and stores",
+   "SMS and WhatsApp marketing",
+   "Automated customer journeys"
+  ],
+  "features": [
+   "Email campaigns and automation",
+   "Transactional email and SMS",
+   "Built-in CRM"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Brevo: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Brevo: email, SMS and CRM for small businesses, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "mailchimp",
+    "best_for": "Well-known email marketing",
+    "rationale": "Mailchimp offers email marketing with templates and audience tools.",
+    "tradeoffs": "Pricing is based on contacts."
+   },
+   {
+    "slug": "klaviyo",
+    "best_for": "E-commerce marketing",
+    "rationale": "Klaviyo specialises in email and SMS for online stores.",
+    "tradeoffs": "More focused on e-commerce."
+   },
+   {
+    "slug": "activecampaign",
+    "best_for": "Advanced automation",
+    "rationale": "ActiveCampaign is known for detailed automation and CRM features.",
+    "tradeoffs": "Can be more complex."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Marketing tied to a full CRM",
+    "rationale": "HubSpot links marketing with sales and service.",
+    "tradeoffs": "Higher cost at upper tiers."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "former name Sendinblue",
+   "WhatsApp channel availability",
+   "pricing basis wording (do not state numbers)"
+  ]
+ },
+ {
+  "slug": "convertkit",
+  "official_url": "https://kit.com",
+  "tagline": "Email marketing for creators, now branded Kit.",
+  "summary": "Kit, previously ConvertKit, is an email marketing platform built for creators such as writers, podcasters and course makers. It offers landing pages, sign-up forms, newsletters, automated sequences and tools to sell digital products and paid newsletters. A recommendations network helps creators grow their audiences.",
+  "use_cases": [
+   "Creator newsletters",
+   "Selling digital products and subscriptions",
+   "Automated welcome and nurture sequences",
+   "Growing an audience with landing pages"
+  ],
+  "features": [
+   "Forms and landing pages",
+   "Visual automations",
+   "Commerce for digital products"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Kit (ConvertKit): Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Kit (formerly ConvertKit): email marketing for creators, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "mailchimp",
+    "best_for": "General small-business email",
+    "rationale": "Mailchimp suits businesses as well as creators.",
+    "tradeoffs": "Less creator-specific."
+   },
+   {
+    "slug": "ghost",
+    "best_for": "Publishing with built-in newsletters",
+    "rationale": "Ghost combines a website, newsletter and memberships.",
+    "tradeoffs": "More of a publishing platform."
+   },
+   {
+    "slug": "brevo",
+    "best_for": "Email plus SMS and CRM",
+    "rationale": "Brevo adds SMS and a CRM to email marketing.",
+    "tradeoffs": "Less creator-focused."
+   },
+   {
+    "slug": "activecampaign",
+    "best_for": "Advanced automation and CRM",
+    "rationale": "ActiveCampaign offers deeper automation for businesses.",
+    "tradeoffs": "More complex for solo creators."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "rebrand to Kit and official URL",
+   "mobile app availability",
+   "recommendations network naming"
+  ]
+ },
+ {
+  "slug": "activecampaign",
+  "official_url": "https://www.activecampaign.com",
+  "tagline": "Email marketing and automation with an integrated CRM.",
+  "summary": "ActiveCampaign is a marketing automation platform known for detailed, branching automations. It combines email marketing, segmentation, site tracking and a sales CRM, so businesses can trigger messages based on customer behaviour and pass hot leads to sales. It integrates with many e-commerce and business tools.",
+  "use_cases": [
+   "Behaviour-based email automation",
+   "Lead nurturing and scoring",
+   "E-commerce marketing",
+   "Small-business CRM and sales follow-up"
+  ],
+  "features": [
+   "Visual automation builder",
+   "Segmentation and site tracking",
+   "CRM with deals"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "api"
+  ],
+  "seo_title": "ActiveCampaign: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of ActiveCampaign: email automation with an integrated CRM, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "mailchimp",
+    "best_for": "Simpler email marketing",
+    "rationale": "Mailchimp is easier for straightforward newsletters.",
+    "tradeoffs": "Less sophisticated automation."
+   },
+   {
+    "slug": "hubspot",
+    "best_for": "Full marketing, sales and service suite",
+    "rationale": "HubSpot offers a broad platform around a shared CRM.",
+    "tradeoffs": "Can be more expensive."
+   },
+   {
+    "slug": "klaviyo",
+    "best_for": "Online stores",
+    "rationale": "Klaviyo is built for e-commerce email and SMS.",
+    "tradeoffs": "Less suited to non-e-commerce businesses."
+   },
+   {
+    "slug": "brevo",
+    "best_for": "Email, SMS and CRM on a budget",
+    "rationale": "Brevo covers email, SMS and a basic CRM.",
+    "tradeoffs": "Fewer advanced automation options."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile apps",
+   "site tracking naming"
+  ]
+ }
+]

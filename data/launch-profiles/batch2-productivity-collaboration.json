@@ -1,0 +1,691 @@
+[
+ {
+  "slug": "linear",
+  "official_url": "https://linear.app",
+  "tagline": "Issue tracking and project planning built for software teams.",
+  "summary": "Linear is an issue tracker and project planning tool designed around how software teams work. Teams track bugs and features as issues, plan work in cycles, and group larger efforts into projects with roadmaps. It is known for a fast, keyboard-driven interface and integrates with code hosting tools so issues update as pull requests move.",
+  "use_cases": [
+   "Bug and feature tracking for engineering teams",
+   "Sprint-style cycles and backlog grooming",
+   "Product roadmaps and project updates",
+   "Linking issues to pull requests"
+  ],
+  "features": [
+   "Issues, cycles and projects",
+   "Keyboard shortcuts and command menu",
+   "Integrations with GitHub and GitLab"
+  ],
+  "platforms": [
+   "web",
+   "macos",
+   "windows",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Linear: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Linear: issue tracking, cycles and roadmaps for software teams, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "github",
+    "best_for": "Teams that want planning next to their code",
+    "rationale": "GitHub Issues and Projects keep planning in the same place as repositories and pull requests.",
+    "tradeoffs": "Fewer dedicated planning and roadmap features."
+   },
+   {
+    "slug": "gitlab",
+    "best_for": "All-in-one DevOps with built-in planning",
+    "rationale": "GitLab includes issues, boards and epics alongside source control and CI/CD.",
+    "tradeoffs": "Planning features are part of a much larger platform."
+   },
+   {
+    "slug": "clickup",
+    "best_for": "Cross-team work beyond engineering",
+    "rationale": "ClickUp covers tasks, docs and goals for many departments in one tool.",
+    "tradeoffs": "Less focused on software workflows; can feel busy."
+   },
+   {
+    "slug": "asana",
+    "best_for": "Company-wide project and work management",
+    "rationale": "Asana suits teams that coordinate projects across marketing, operations and product.",
+    "tradeoffs": "Not built specifically around engineering cycles."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile app availability",
+   "GitHub/GitLab integration wording"
+  ]
+ },
+ {
+  "slug": "todoist",
+  "official_url": "https://www.todoist.com",
+  "tagline": "A to-do list and task manager for individuals and small teams.",
+  "summary": "Todoist is a task manager for capturing, organising and completing to-dos. Tasks can have due dates, recurring schedules, priorities and labels, and are grouped into projects with list or board views. It is popular for personal productivity and also supports shared projects for small teams, with apps on most devices.",
+  "use_cases": [
+   "Personal to-do lists and daily planning",
+   "Recurring tasks and reminders",
+   "Shared household or small-team projects",
+   "Capturing tasks quickly from anywhere"
+  ],
+  "features": [
+   "Natural-language due dates",
+   "Projects with list and board views",
+   "Labels, filters and priorities"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "Todoist: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Todoist: a task manager for personal and small-team to-dos, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "trello",
+    "best_for": "Visual boards for simple projects",
+    "rationale": "Trello organises work as cards on boards, which many people find easier to picture.",
+    "tradeoffs": "Weaker for recurring personal to-dos."
+   },
+   {
+    "slug": "asana",
+    "best_for": "Teams that outgrow a personal task list",
+    "rationale": "Asana adds timelines, workloads and reporting for team projects.",
+    "tradeoffs": "More setup than a personal to-do app."
+   },
+   {
+    "slug": "clickup",
+    "best_for": "One tool for tasks, docs and goals",
+    "rationale": "ClickUp combines task management with docs, whiteboards and dashboards.",
+    "tradeoffs": "More complex than Todoist."
+   },
+   {
+    "slug": "notion",
+    "best_for": "Tasks inside a flexible notes workspace",
+    "rationale": "Notion lets you build task lists inside pages and databases next to your notes.",
+    "tradeoffs": "Task features are less specialised; reminders are simpler."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Linux and browser extension availability",
+   "natural-language date feature wording"
+  ]
+ },
+ {
+  "slug": "evernote",
+  "official_url": "https://evernote.com",
+  "tagline": "A note-taking app for capturing ideas, web pages and documents.",
+  "summary": "Evernote is a long-standing note-taking app for capturing and finding information. Notes can hold text, images, PDFs, scanned documents and web pages saved with its web clipper, and are organised into notebooks and tags. Search covers note contents and, in many cases, text inside images and PDFs. It also includes tasks and calendar features alongside notes.",
+  "use_cases": [
+   "Capturing notes and ideas across devices",
+   "Clipping and saving web pages",
+   "Scanning and storing documents and receipts",
+   "Searching a personal archive of information"
+  ],
+  "features": [
+   "Notebooks and tags",
+   "Web clipper",
+   "Search inside notes, images and PDFs"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "Evernote: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Evernote: note-taking, web clipping and document capture, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "notion",
+    "best_for": "Notes that grow into wikis and databases",
+    "rationale": "Notion adds databases and team wikis to note-taking.",
+    "tradeoffs": "Less focused on quick capture and web clipping."
+   },
+   {
+    "slug": "obsidian",
+    "best_for": "Private, local-first notes in Markdown",
+    "rationale": "Obsidian stores notes as plain files on your device with links between them.",
+    "tradeoffs": "No built-in web clipper workflow like Evernote's; sync is a paid add-on."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Teams already using Google Docs and Drive",
+    "rationale": "Google Workspace keeps notes and documents together with email and file storage.",
+    "tradeoffs": "Not a dedicated note-taking app."
+   },
+   {
+    "slug": "coda",
+    "best_for": "Notes that turn into interactive docs",
+    "rationale": "Coda docs combine text with tables, formulas and buttons.",
+    "tradeoffs": "Better for structured team docs than quick personal notes."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "search inside images/PDFs claim",
+   "tasks and calendar features",
+   "free-plan limits (do not state numbers)"
+  ]
+ },
+ {
+  "slug": "coda",
+  "official_url": "https://coda.io",
+  "tagline": "Documents that work like apps, combining text, tables and automation.",
+  "summary": "Coda is a document tool that blends writing with tables, formulas and buttons, so a single doc can work like a lightweight app. Teams use it for planning documents, trackers, meeting notes and internal tools. Packs connect docs to other services such as calendars and issue trackers, and automations can update data on a schedule or trigger.",
+  "use_cases": [
+   "Team planning docs and trackers",
+   "Meeting notes with linked action items",
+   "Lightweight internal tools without code",
+   "Product and project roadmaps"
+  ],
+  "features": [
+   "Tables with formulas and views",
+   "Buttons and automations",
+   "Packs that connect to other apps"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Coda: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Coda: docs that combine text, tables and automation, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "notion",
+    "best_for": "A broader docs and wiki workspace",
+    "rationale": "Notion covers wikis, notes and databases with a large template ecosystem.",
+    "tradeoffs": "Fewer formula-driven app-building features."
+   },
+   {
+    "slug": "airtable",
+    "best_for": "Database-first apps for operations",
+    "rationale": "Airtable puts structured data first, with interfaces and automations on top.",
+    "tradeoffs": "Less suited to long-form documents."
+   },
+   {
+    "slug": "clickup",
+    "best_for": "Docs tied closely to task management",
+    "rationale": "ClickUp links docs to tasks, goals and dashboards.",
+    "tradeoffs": "Docs are one feature among many."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Familiar docs and spreadsheets",
+    "rationale": "Google Docs and Sheets cover writing and calculations that many teams already know.",
+    "tradeoffs": "Docs and data live in separate files."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "mobile apps",
+   "Packs naming",
+   "automation feature wording"
+  ]
+ },
+ {
+  "slug": "basecamp",
+  "official_url": "https://basecamp.com",
+  "tagline": "Project management and team communication in one simple tool.",
+  "summary": "Basecamp organises each project into a single place with to-do lists, a message board, schedule, documents and group chat. It is designed to replace scattered email threads and status meetings with a calm, structured workspace. Clients can be invited to projects, which makes it popular with agencies and small businesses.",
+  "use_cases": [
+   "Running client projects at agencies",
+   "Small-business project coordination",
+   "Replacing internal email with project message boards",
+   "Sharing files and schedules with a team"
+  ],
+  "features": [
+   "To-do lists, message boards and schedules per project",
+   "Built-in group chat",
+   "Client access to projects"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Basecamp: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Basecamp: simple project management and team communication, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "asana",
+    "best_for": "More structured project planning",
+    "rationale": "Asana offers timelines, dependencies and reporting across many projects.",
+    "tradeoffs": "More features to learn; less built-in discussion."
+   },
+   {
+    "slug": "monday-com",
+    "best_for": "Customisable boards and workflows",
+    "rationale": "monday.com lets teams build their own boards, views and automations.",
+    "tradeoffs": "Requires more setup to fit your process."
+   },
+   {
+    "slug": "trello",
+    "best_for": "Simple visual task boards",
+    "rationale": "Trello keeps projects as cards on boards that are easy to start with.",
+    "tradeoffs": "No built-in message boards or schedules."
+   },
+   {
+    "slug": "slack",
+    "best_for": "Real-time team conversation",
+    "rationale": "Slack is built for chat and integrations across a company.",
+    "tradeoffs": "Not a project management tool on its own."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "desktop app availability",
+   "client access wording"
+  ]
+ },
+ {
+  "slug": "wrike",
+  "official_url": "https://www.wrike.com",
+  "tagline": "Work management for teams that need structured projects and reporting.",
+  "summary": "Wrike is a work management platform for planning projects, tracking tasks and managing resources across teams. It offers Gantt charts, boards, dashboards and custom request forms, along with workload views to balance assignments. It is often used by marketing, operations and professional services teams in mid-sized and large organisations.",
+  "use_cases": [
+   "Cross-department project planning",
+   "Marketing campaign and creative workflows",
+   "Resource and workload management",
+   "Intake of work requests through forms"
+  ],
+  "features": [
+   "Gantt charts, boards and dashboards",
+   "Request forms and approvals",
+   "Workload and resource views"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Wrike: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Wrike: work management with Gantt charts, workloads and request forms, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "asana",
+    "best_for": "Easier adoption for most teams",
+    "rationale": "Asana covers projects, timelines and goals with a gentler learning curve.",
+    "tradeoffs": "Fewer advanced resource-management options."
+   },
+   {
+    "slug": "smartsheet",
+    "best_for": "Spreadsheet-style project management",
+    "rationale": "Smartsheet suits teams who think in rows and columns but need project features.",
+    "tradeoffs": "Interface feels closer to a spreadsheet."
+   },
+   {
+    "slug": "monday-com",
+    "best_for": "Flexible boards with automations",
+    "rationale": "monday.com lets teams design their own workflows visually.",
+    "tradeoffs": "Can need configuration to match complex processes."
+   },
+   {
+    "slug": "clickup",
+    "best_for": "Many features at a lower entry point",
+    "rationale": "ClickUp packs tasks, docs, goals and dashboards into one product.",
+    "tradeoffs": "Breadth can make it feel cluttered."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "desktop apps",
+   "approval and proofing features"
+  ]
+ },
+ {
+  "slug": "smartsheet",
+  "official_url": "https://www.smartsheet.com",
+  "tagline": "Spreadsheet-style work management for projects and processes.",
+  "summary": "Smartsheet looks and feels like a spreadsheet but adds project management features such as Gantt charts, dependencies, forms, automations and dashboards. Teams use it to track projects, run repeatable processes and report on portfolios of work. It is widely used in larger organisations that want structure without moving away from a grid layout.",
+  "use_cases": [
+   "Project schedules with dependencies",
+   "Portfolio and status reporting",
+   "Process tracking with forms and approvals",
+   "Replacing shared spreadsheets with managed workflows"
+  ],
+  "features": [
+   "Grid, Gantt, card and calendar views",
+   "Automated workflows and approvals",
+   "Dashboards and reports"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Smartsheet: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Smartsheet: spreadsheet-style project and process management, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "airtable",
+    "best_for": "Flexible databases with custom interfaces",
+    "rationale": "Airtable offers linked records and app-like interfaces on top of a database.",
+    "tradeoffs": "Less traditional project scheduling."
+   },
+   {
+    "slug": "wrike",
+    "best_for": "Dedicated work management for many teams",
+    "rationale": "Wrike provides project planning, workloads and request intake.",
+    "tradeoffs": "Less spreadsheet-like."
+   },
+   {
+    "slug": "monday-com",
+    "best_for": "Visual, colourful boards",
+    "rationale": "monday.com presents work as boards with many views and automations.",
+    "tradeoffs": "Different mental model from spreadsheets."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Simple shared spreadsheets",
+    "rationale": "Google Sheets covers basic tracking for teams that need less structure.",
+    "tradeoffs": "No built-in project scheduling or approvals."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "desktop app availability",
+   "view types list"
+  ]
+ },
+ {
+  "slug": "calendly",
+  "official_url": "https://calendly.com",
+  "tagline": "Scheduling links that let people book meetings without back-and-forth emails.",
+  "summary": "Calendly is a scheduling tool that lets others book time with you through a shareable link. It checks your connected calendars for availability, applies rules such as buffers and meeting limits, and adds video conferencing details automatically. Teams use it for sales calls, interviews, customer onboarding and routing visitors to the right person.",
+  "use_cases": [
+   "Booking sales and customer calls",
+   "Scheduling job interviews",
+   "Round-robin meetings across a team",
+   "Embedding booking on a website"
+  ],
+  "features": [
+   "Booking links with availability rules",
+   "Calendar and video conferencing integrations",
+   "Team scheduling and routing"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "Calendly: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Calendly: booking links and team scheduling, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "hubspot",
+    "best_for": "Scheduling inside a CRM",
+    "rationale": "HubSpot includes meeting links that log bookings directly to contact records.",
+    "tradeoffs": "Best value if you already use HubSpot."
+   },
+   {
+    "slug": "zoom",
+    "best_for": "Teams centred on video meetings",
+    "rationale": "Zoom offers scheduling tools alongside its video meetings.",
+    "tradeoffs": "Scheduling is secondary to video."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Microsoft 365 includes booking and meeting scheduling tied to Outlook and Teams.",
+    "tradeoffs": "Less flexible for external booking pages."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Simple booking pages for Google users",
+    "rationale": "Google Calendar offers appointment schedules for basic booking needs.",
+    "tradeoffs": "Fewer routing and team features."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "routing feature naming",
+   "browser extension",
+   "HubSpot/Zoom/Google scheduling feature names"
+  ]
+ },
+ {
+  "slug": "miro",
+  "official_url": "https://miro.com",
+  "tagline": "An online whiteboard for brainstorming, planning and workshops.",
+  "summary": "Miro is a visual collaboration platform built around an infinite online whiteboard. Teams use sticky notes, diagrams, mind maps and templates to brainstorm, plan, map user journeys and run workshops together in real time or asynchronously. It integrates with common work tools and includes AI features for summarising and organising board content.",
+  "use_cases": [
+   "Remote brainstorming and workshops",
+   "Retrospectives and agile ceremonies",
+   "User journey maps and diagrams",
+   "Planning sessions and roadmaps"
+  ],
+  "features": [
+   "Infinite canvas with sticky notes and shapes",
+   "Large template library",
+   "Real-time collaboration with comments"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Miro: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Miro: an online whiteboard for brainstorming and workshops, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "figma",
+    "best_for": "Design teams that also need a whiteboard",
+    "rationale": "Figma's FigJam whiteboard sits next to Figma design files.",
+    "tradeoffs": "Fewer workshop and facilitation features than Miro."
+   },
+   {
+    "slug": "canva",
+    "best_for": "Simple visual boards for non-designers",
+    "rationale": "Canva includes whiteboards along with its design and presentation tools.",
+    "tradeoffs": "Less focused on structured workshops and diagrams."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Microsoft Whiteboard works inside Teams meetings.",
+    "tradeoffs": "Fewer templates and integrations."
+   },
+   {
+    "slug": "notion",
+    "best_for": "Planning in documents rather than canvases",
+    "rationale": "Notion suits teams who prefer written plans and databases.",
+    "tradeoffs": "Not a visual whiteboard."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "FigJam/Canva whiteboard/Microsoft Whiteboard naming",
+   "AI feature wording"
+  ]
+ },
+ {
+  "slug": "loom",
+  "official_url": "https://www.loom.com",
+  "tagline": "Quick screen and camera recordings for asynchronous video messages.",
+  "summary": "Loom lets people record their screen, camera or both and share the result instantly as a link. Teams use short videos to explain work, give feedback, walk through bugs and replace some meetings. Viewers can react and comment at specific moments, and recordings can be transcribed. Loom is part of Atlassian.",
+  "use_cases": [
+   "Asynchronous updates instead of meetings",
+   "Product demos and walkthroughs",
+   "Bug reports and design feedback",
+   "Onboarding and training videos"
+  ],
+  "features": [
+   "Screen and camera recording",
+   "Instant share links with comments",
+   "Transcripts and captions"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "ios",
+   "android",
+   "browser_extension"
+  ],
+  "seo_title": "Loom: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Loom: async screen and camera recordings, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "descript",
+    "best_for": "Editing recordings like a document",
+    "rationale": "Descript records screens and lets you edit video by editing its transcript.",
+    "tradeoffs": "More of an editor than a quick-share tool."
+   },
+   {
+    "slug": "zoom",
+    "best_for": "Live video meetings",
+    "rationale": "Zoom suits conversations that need to happen in real time.",
+    "tradeoffs": "Not designed for quick async clips."
+   },
+   {
+    "slug": "slack",
+    "best_for": "Short clips inside team chat",
+    "rationale": "Slack supports recording short video and audio clips in channels.",
+    "tradeoffs": "Fewer sharing and viewer-analytics features."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Teams and Microsoft 365 include recording and video messaging tools.",
+    "tradeoffs": "Less specialised for async video."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "Atlassian ownership statement",
+   "Slack clips and Microsoft video messaging wording"
+  ]
+ },
+ {
+  "slug": "discord",
+  "official_url": "https://discord.com",
+  "tagline": "Voice, video and text chat for communities and friends.",
+  "summary": "Discord is a communication platform organised into servers with text channels, voice channels and video calls. It began with gaming communities and is now widely used by creators, open-source projects, study groups and fan communities. Moderation tools, roles and bots help large communities stay organised.",
+  "use_cases": [
+   "Online community servers",
+   "Gaming groups and voice chat",
+   "Creator and fan communities",
+   "Open-source project discussion"
+  ],
+  "features": [
+   "Text, voice and video channels",
+   "Roles, permissions and moderation tools",
+   "Bots and integrations"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Discord: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Discord: voice, video and text chat for communities, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "slack",
+    "best_for": "Workplace chat with business controls",
+    "rationale": "Slack is built for companies, with admin controls and work integrations.",
+    "tradeoffs": "Less suited to large public communities."
+   },
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Teams combines chat with meetings and Office documents.",
+    "tradeoffs": "Designed for internal company use."
+   },
+   {
+    "slug": "zoom",
+    "best_for": "Video-first meetings and webinars",
+    "rationale": "Zoom focuses on meeting quality for scheduled calls.",
+    "tradeoffs": "Weaker persistent community chat."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Chat for Google Workspace users",
+    "rationale": "Google Chat sits alongside Gmail, Meet and Drive.",
+    "tradeoffs": "Not designed for public communities."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "platform list",
+   "Google Chat naming"
+  ]
+ },
+ {
+  "slug": "zoom",
+  "official_url": "https://www.zoom.com",
+  "tagline": "Video meetings, webinars and team communication.",
+  "summary": "Zoom is best known for reliable video meetings that guests can join from a browser or app. Its platform also covers webinars, team chat, phone, whiteboards and an AI assistant that can summarise meetings. It is used by businesses, schools and individuals for internal meetings, customer calls and online events.",
+  "use_cases": [
+   "Internal and client video meetings",
+   "Webinars and online events",
+   "Remote classes and training",
+   "Recording and summarising meetings"
+  ],
+  "features": [
+   "HD video meetings with screen sharing",
+   "Webinars and breakout rooms",
+   "Meeting recordings and AI summaries"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Zoom: Features, Uses and the Best Alternatives",
+  "seo_description": "An independent overview of Zoom: video meetings, webinars and team communication, who it suits, and the alternatives worth comparing.",
+  "alternatives": [
+   {
+    "slug": "microsoft-teams",
+    "best_for": "Organisations on Microsoft 365",
+    "rationale": "Teams combines meetings with chat and Office documents.",
+    "tradeoffs": "Can feel heavy for occasional external calls."
+   },
+   {
+    "slug": "google-workspace",
+    "best_for": "Simple meetings for Google users",
+    "rationale": "Google Meet runs in the browser and links to Google Calendar.",
+    "tradeoffs": "Fewer webinar features."
+   },
+   {
+    "slug": "slack",
+    "best_for": "Quick calls within team chat",
+    "rationale": "Slack huddles offer lightweight audio and video calls in channels.",
+    "tradeoffs": "Not built for large meetings or webinars."
+   },
+   {
+    "slug": "discord",
+    "best_for": "Communities and casual groups",
+    "rationale": "Discord offers free voice and video channels inside community servers.",
+    "tradeoffs": "Not designed for business meetings."
+   }
+  ],
+  "verify": [
+   "official URL",
+   "AI assistant naming",
+   "official URL (zoom.com vs zoom.us)",
+   "Slack huddles wording"
+  ]
+ }
+]

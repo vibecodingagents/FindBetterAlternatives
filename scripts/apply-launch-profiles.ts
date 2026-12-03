@@ -25,6 +25,8 @@ interface Alt {
 }
 interface Profile {
   slug: string;
+  /** Used only when the imported record has no official URL yet (never overwrites one). */
+  official_url?: string;
   tagline: string;
   summary: string;
   use_cases: string[];
@@ -203,7 +205,7 @@ for (const p of profiles) {
     f.set("tagline", p.tagline);
     f.set("summary", p.summary);
     f.set("body_blocks", bodyBlocks(name, p));
-    f.set("official_url", inputValue(page.text, "official_url"));
+    f.set("official_url", inputValue(page.text, "official_url") || p.official_url || "");
     f.set("primary_category_id", selected(page.text, "primary_category_id"));
     for (const c of checkedValues(page.text, "category_ids")) f.append("category_ids", c);
     f.set("logo_media_id", selected(page.text, "logo_media_id"));
