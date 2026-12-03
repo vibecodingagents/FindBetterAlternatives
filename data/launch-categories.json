@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "ai-assistants",
+    "description": "AI assistants answer questions, draft and edit text, summarise documents, help with code and, in some cases, create images, audio or voice. This category covers general chat assistants, answer engines that cite sources, writing assistants and specialist AI tools for voice and marketing content. Compare them on the tasks you actually need, how they handle your data, and where they work: browser, desktop, phone or inside the apps you already use.",
+    "look_for": [
+      "Strength on your real tasks: writing, research, analysis, coding or media",
+      "Whether answers show sources you can check",
+      "Data handling: training opt-outs, retention and business controls",
+      "Integrations with your email, documents and other tools",
+      "Platforms and limits on the free tier versus paid plans"
+    ],
+    "seo_title": "AI Assistants: Compare Chatbots and AI Tools",
+    "seo_description": "Compare AI assistants for writing, research, coding and voice. What each is best for, how they differ, and the alternatives worth considering."
+  },
+  {
+    "slug": "productivity-and-collaboration",
+    "description": "All-in-one workspaces, project management tools, team chat and office suites that help teams plan work, share knowledge and communicate. Tools here often overlap: some start from documents, others from tasks or conversations. The right choice depends on whether your team mainly needs a shared knowledge base, structured project tracking, real-time messaging or a full suite with email and files.",
+    "look_for": [
+      "The core job: docs and wikis, project tracking, chat or a full office suite",
+      "Views your team needs, such as lists, boards, timelines or calendars",
+      "Permissions, guest access and admin controls",
+      "Integrations with the tools you already use",
+      "How easily people outside the core team can adopt it"
+    ],
+    "seo_title": "Productivity and Collaboration Software Compared",
+    "seo_description": "Compare workspaces, project management, team chat and office suites. Find the right productivity and collaboration tool and its best alternatives."
+  },
+  {
+    "slug": "design-and-creative",
+    "description": "Tools for creating graphics, interfaces, photos, illustrations, video and websites. They range from template-based editors for non-designers to professional applications for photo editing, vector art, colour grading and interface design. Pick by the output you make most often and the skill level of the people using it, then check file compatibility with your clients and collaborators.",
+    "look_for": [
+      "The main output: social graphics, UI design, photos, video or websites",
+      "Learning curve for your team's skill level",
+      "Real-time collaboration and review features",
+      "File formats and compatibility with other tools",
+      "Asset libraries, templates and licensing terms for commercial use"
+    ],
+    "seo_title": "Design and Creative Software: Tools and Alternatives",
+    "seo_description": "Compare design, photo, video and website creation tools, from template editors to professional apps, with the alternatives to consider."
+  },
+  {
+    "slug": "developer-and-website-building",
+    "description": "Platforms and tools developers use to write, host, test and ship software: code hosting and CI/CD, code editors and AI coding tools, cloud and edge hosting, backend services and API tooling. Most teams combine several of these. Compare them on how they fit your stack and workflow, how they scale, and whether you can self-host or move away later.",
+    "look_for": [
+      "Fit with your languages, frameworks and existing workflow",
+      "Hosted versus self-hosted options and data location",
+      "Scaling behaviour, limits and how usage is billed",
+      "Security features, access control and audit logs",
+      "Open-source licensing and how easy it is to migrate away"
+    ],
+    "seo_title": "Developer Tools and Platforms: Compare Alternatives",
+    "seo_description": "Compare code hosting, editors, AI coding tools, cloud hosting, backends and API tools. See what each is best for and the alternatives."
+  },
+  {
+    "slug": "marketing-and-business",
+    "description": "Software for attracting, converting and serving customers: CRM platforms, SEO and search research, email and SMS marketing, social media management, workflow automation and e-commerce. Many products bundle several of these jobs. Start from the job that matters most to your business, then check how well each option connects to your store, website and customer data.",
+    "look_for": [
+      "Which job it does best: CRM, SEO, email, social, automation or selling",
+      "Integrations with your website, store and customer data",
+      "Reporting that answers the questions you actually ask",
+      "How pricing grows with contacts, seats or usage",
+      "Ease of setup without a dedicated specialist"
+    ],
+    "seo_title": "Marketing and Business Software: Compare Alternatives",
+    "seo_description": "Compare CRM, SEO, email marketing, social media, automation and e-commerce platforms, with what each is best for and the alternatives."
+  },
+  {
+    "slug": "productivity",
+    "description": "Focused tools for getting individual and team work done: task managers, issue trackers, note apps, project and portfolio planners, and scheduling tools. Unlike all-in-one workspaces, many of these do one job very well. Choose by how you plan work, how much structure you need, and whether the tool is for one person or a whole team.",
+    "look_for": [
+      "Personal task management versus team project tracking",
+      "Speed of capturing tasks and notes",
+      "Recurring tasks, reminders and calendar connections",
+      "Reporting and workload views for managers",
+      "Mobile and offline use"
+    ],
+    "seo_title": "Productivity Tools: Task, Project and Note Apps Compared",
+    "seo_description": "Compare task managers, issue trackers, note apps, project planners and scheduling tools, and find the alternative that fits how you work."
+  },
+  {
+    "slug": "collaboration",
+    "description": "Tools that help people work together in real time or asynchronously: online whiteboards, video messaging, community chat and video meetings. They complement project and document tools by covering conversation, workshops and presentations. Compare them on meeting quality, how well they support remote and hybrid work, and the controls you need for guests and recordings.",
+    "look_for": [
+      "Live versus asynchronous collaboration",
+      "Meeting and recording quality and limits",
+      "Guest access and controls for external participants",
+      "Whiteboard and workshop templates",
+      "Security, retention and admin settings"
+    ],
+    "seo_title": "Collaboration Tools: Whiteboards, Video and Chat Compared",
+    "seo_description": "Compare whiteboards, video messaging, meetings and community chat tools for remote and hybrid teams, with the best alternatives."
+  },
+  {
+    "slug": "cloud-storage",
+    "description": "Services for storing, syncing and sharing files across devices and with other people. Some focus on individuals and families, others on business content management with permissions, retention and compliance controls. Compare them on how files sync, how sharing is controlled, where data is stored and whether files are encrypted end to end.",
+    "look_for": [
+      "Sync reliability across your devices",
+      "Sharing controls, link expiry and permissions",
+      "Encryption, including end-to-end options",
+      "File version history and recovery",
+      "Business features such as retention and admin controls"
+    ],
+    "seo_title": "Cloud Storage Services Compared: Alternatives and Uses",
+    "seo_description": "Compare cloud storage and file-sharing services on sync, sharing controls, encryption and business features, with the alternatives to consider."
+  },
+  {
+    "slug": "security",
+    "description": "Tools that protect accounts and communications, including password managers and encrypted email. A password manager stores strong, unique passwords and fills them in for you; encrypted email protects message contents from being read by others. Compare them on their security model, independent audits, recovery options and how easily the whole household or team can use them.",
+    "look_for": [
+      "Security model and published independent audits",
+      "Account recovery options if you lose access",
+      "Sharing for families or teams",
+      "Support for passkeys and two-factor authentication",
+      "Apps and browser extensions for the devices you use"
+    ],
+    "seo_title": "Security Software: Password Managers and Encrypted Email",
+    "seo_description": "Compare password managers and encrypted email services on security model, audits, recovery and sharing, with alternatives to consider."
+  },
+  {
+    "slug": "website-builders",
+    "description": "Platforms for creating and running a website without building it from scratch. Hosted builders handle hosting and updates for you, while open-source systems give more control but need more maintenance. Choose based on how much design freedom you want, whether you need a blog, store or bookings, and who will keep the site up to date.",
+    "look_for": [
+      "Hosted builder versus self-managed open-source software",
+      "Templates and design flexibility",
+      "Built-in blogging, e-commerce and booking features",
+      "SEO controls and site speed",
+      "How easily you can move your content elsewhere"
+    ],
+    "seo_title": "Website Builders Compared: Hosted and Open Source",
+    "seo_description": "Compare website builders and content management systems on design freedom, features, SEO and maintenance, with the best alternatives."
+  },
+  {
+    "slug": "publishing",
+    "description": "Platforms for writers and publishers to run a blog, newsletter or membership publication. They combine writing tools with email delivery and, often, paid subscriptions. Compare them on the writing experience, newsletter features, how payments and memberships work, and whether you own your audience and content.",
+    "look_for": [
+      "Writing and editing experience",
+      "Newsletter delivery and audience management",
+      "Paid memberships and how revenue is handled",
+      "Hosted versus self-hosted options",
+      "Exporting your content and subscriber list"
+    ],
+    "seo_title": "Publishing Platforms for Blogs and Newsletters",
+    "seo_description": "Compare publishing platforms for blogs, newsletters and paid memberships on writing tools, email delivery and audience ownership."
+  },
+  {
+    "slug": "development",
+    "description": "Infrastructure and tools for building and running applications: headless content management systems, application hosting, containers, IDEs, error tracking, monitoring, managed databases and ORMs. These usually slot into a larger stack, so the best choice depends on your language, framework and hosting setup. Compare them on developer experience, reliability, scaling and how locked in you become.",
+    "look_for": [
+      "Compatibility with your language, framework and hosting",
+      "Developer experience: docs, CLI and local development",
+      "Reliability, scaling and observability",
+      "Open-source or self-hosting options",
+      "How data and configuration can be exported"
+    ],
+    "seo_title": "Development Tools: CMS, Hosting, Databases and Monitoring",
+    "seo_description": "Compare headless CMSs, app hosting, containers, IDEs, monitoring and managed databases, with what each is best for and the alternatives."
+  },
+  {
+    "slug": "automation",
+    "description": "No-code and low-code tools that connect apps and automate repetitive work, such as moving data between systems, sending notifications or triggering actions when something changes. They differ in how complex the workflows can be, how they are built and whether you can host them yourself. Compare them on the apps they connect, error handling and how usage is counted.",
+    "look_for": [
+      "Connections to the apps you use",
+      "Complexity supported: branching, loops and data transformation",
+      "Error handling, retries and logs",
+      "Self-hosting and data-control options",
+      "How runs, tasks or operations are counted"
+    ],
+    "seo_title": "Automation Tools: No-Code Workflow Platforms Compared",
+    "seo_description": "Compare no-code and low-code automation tools on app connections, workflow complexity, reliability and self-hosting, with alternatives."
+  },
+  {
+    "slug": "sales-and-crm",
+    "description": "Customer relationship management software for tracking leads, contacts, deals and sales activity. A CRM gives a team one shared record of every customer conversation and where each deal stands. Compare options on how well the pipeline matches your sales process, built-in email and calling, reporting, and how much setup they need.",
+    "look_for": [
+      "Pipeline stages that match your sales process",
+      "Email, calling and meeting tools built in",
+      "Automation for follow-ups and data entry",
+      "Forecasting and reporting",
+      "Mobile access and integrations"
+    ],
+    "seo_title": "Sales CRM Software Compared: Alternatives and Uses",
+    "seo_description": "Compare sales CRMs for tracking leads, contacts and deals on pipeline management, automation and reporting, with the best alternatives."
+  },
+  {
+    "slug": "customer-support",
+    "description": "Help desk and customer service software for answering customer questions across email, chat, messaging and phone. These tools organise conversations into tickets or inboxes, help teams respond quickly and let customers find answers in a knowledge base. Compare them on channels supported, automation and AI features, reporting and how they scale with your team.",
+    "look_for": [
+      "Channels supported: email, live chat, messaging and phone",
+      "Ticket routing, macros and automation",
+      "Knowledge base and self-service options",
+      "AI features and how they are controlled",
+      "Reporting on response times and satisfaction"
+    ],
+    "seo_title": "Customer Support Software: Help Desks Compared",
+    "seo_description": "Compare help desk and customer service tools on channels, automation, knowledge bases and reporting, with alternatives to consider."
+  },
+  {
+    "slug": "email-marketing",
+    "description": "Tools for building an email list and sending newsletters, campaigns and automated sequences. Some are designed for creators, others for online stores or businesses needing advanced automation and a CRM. Compare them on deliverability practices, automation, list management, templates and how pricing changes as your list grows.",
+    "look_for": [
+      "Automation for welcome, nurture and follow-up sequences",
+      "Segmentation and list management",
+      "Templates and the email editor",
+      "Deliverability tools and sender authentication",
+      "How costs grow with subscribers or sends"
+    ],
+    "seo_title": "Email Marketing Software Compared: Alternatives",
+    "seo_description": "Compare email marketing tools for newsletters, campaigns and automation on segmentation, templates and deliverability, with alternatives."
+  }
+]
