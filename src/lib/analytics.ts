@@ -18,25 +18,40 @@ export interface AnalyticsSettings {
   gtmId: string;
 }
 
-/** Effective settings: switched on only with at least one valid ID; invalid stored IDs are ignored. */
-export async function getAnalytics(db: D1Database): Promise<AnalyticsSettings & { version: number | null }> {
+/** Deployment defaults from wrangler.jsonc vars (production only); used until admin saves its own settings. */
+export interface AnalyticsDefaults {
+  GA4_ID?: string;
+  GTM_ID?: string;
+}
+
+/**
+ * Effective settings: switched on only with at least one valid ID; invalid IDs are ignored. Saved admin settings win;
+ * without them the deployment defaults apply (on, if they contain a valid ID).
+ */
+export async function getAnalytics(
+  db: D1Database,
+  defaults: AnalyticsDefaults = {},
+): Promise<AnalyticsSettings & { version: number | null; source: "admin" | "deployment" | "none" }> {
   const row = await db
     .prepare("SELECT value, version FROM site_settings WHERE key = 'analytics'")
     .first<{ value: string; version: number }>();
   let v: Partial<AnalyticsSettings> = {};
-  try {
-    v = JSON.parse(row?.value ?? "{}") as Partial<AnalyticsSettings>;
-  } catch {
-    /* treat as unset */
-  }
+  if (row) {
+    try {
+      v = JSON.parse(row.value) as Partial<AnalyticsSettings>;
+    } catch {
+      /* treat as unset */
+    }
+  } else v = { enabled: true, ga4Id: defaults.GA4_ID ?? "", gtmId: defaults.GTM_ID ?? "" };
   const ga4Id = typeof v.ga4Id === "string" && GA4_RE.test(v.ga4Id) ? v.ga4Id : "";
   const gtmId = typeof v.gtmId === "string" && GTM_RE.test(v.gtmId) ? v.gtmId : "";
-  return { enabled: v.enabled === true && !!(ga4Id || gtmId), ga4Id, gtmId, version: row?.version ?? null };
+  const source = row ? "admin" : ga4Id || gtmId ? "deployment" : "none";
+  return { enabled: v.enabled === true && !!(ga4Id || gtmId), ga4Id, gtmId, version: row?.version ?? null, source };
 }
 
 /** Per-request memo so the middleware, layout and banner share one lookup. */
-export function analyticsSettings(locals: App.Locals, db: D1Database) {
-  locals.analytics ??= getAnalytics(db);
+export function analyticsSettings(locals: App.Locals, db: D1Database, defaults: AnalyticsDefaults = {}) {
+  locals.analytics ??= getAnalytics(db, defaults);
   return locals.analytics;
 }
 

@@ -87,8 +87,11 @@ role cannot edit editorial content). See [`docs/MONETIZATION_ADMIN.md`](docs/MON
 
 ## Analytics (Google Analytics 4 and Tag Manager)
 
-Configured in **Site settings → Analytics** (`/admin/settings/analytics/`, administrators only); nothing is
-hard-coded. Enter a GA4 Measurement ID (`G-…`), a Tag Manager Container ID (`GTM-…`) or both, then switch analytics on.
+Production ships with the site's IDs as defaults in `wrangler.jsonc` (`GA4_ID` = `G-ZKK56GJH8X`, `GTM_ID` =
+`GTM-PNXJJX3L`, `env.production.vars`). Local and staging have none, so test traffic never reaches the real property.
+
+Administrators can override them in **Site settings → Analytics** (`/admin/settings/analytics/`). Once that form is
+saved, the saved values (including "off") win over the deployment defaults. The page shows which source is in use.
 
 - Loads on every public page, only for visitors who accepted **Analytics** in the consent banner; never on admin,
   sign-in or preview pages. Advertising and analytics are separate choices.

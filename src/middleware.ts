@@ -68,7 +68,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const consent = readConsent(context.cookies);
   const allowAdsense = !isPrivate && consent.ads === "granted" && (await getAdsense(env.DB)).enabled;
   const allowAnalytics =
-    !isPrivate && consent.analytics === "granted" && (await analyticsSettings(locals, env.DB)).enabled;
+    !isPrivate && consent.analytics === "granted" && (await analyticsSettings(locals, env.DB, env)).enabled;
   applySecurityHeaders(res.headers, { allowAdsense, allowAnalytics });
   if (isPrivate || !isIndexable(env.APP_ENV)) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isPrivate) res.headers.set("Cache-Control", "private, no-store");

@@ -12,7 +12,7 @@ import { adsContext } from "~/lib/monetization/ads";
  */
 const consent = readConsent(Astro.cookies);
 const [analytics, ads] = await Promise.all([
-  analyticsSettings(Astro.locals, env.DB),
+  analyticsSettings(Astro.locals, env.DB, env),
   adsContext(Astro.locals, env.DB, consent.ads),
 ]);
 const loadAnalytics = analytics.enabled && consent.analytics === "granted";

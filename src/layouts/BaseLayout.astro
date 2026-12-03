@@ -40,7 +40,7 @@ const settings = await getSettings(env.DB);
 const consent = readConsent(Astro.cookies);
 const [ads, analytics] = await Promise.all([
   adsContext(Astro.locals, env.DB, consent.ads),
-  analyticsSettings(Astro.locals, env.DB),
+  analyticsSettings(Astro.locals, env.DB, env),
 ]);
 // Ask only about purposes that are actually in use and not yet decided.
 const askAds = ads.configured && !consent.ads;

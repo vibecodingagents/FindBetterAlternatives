@@ -12,7 +12,7 @@ import { adsContext } from "~/lib/monetization/ads";
  */
 const [ads, analytics] = await Promise.all([
   adsContext(Astro.locals, env.DB, readConsent(Astro.cookies).ads),
-  analyticsSettings(Astro.locals, env.DB),
+  analyticsSettings(Astro.locals, env.DB, env),
 ]);
 const purposes: Purpose[] = [
   ...(analytics.enabled ? (["analytics"] as const) : []),

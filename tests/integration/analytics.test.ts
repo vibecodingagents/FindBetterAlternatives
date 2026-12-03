@@ -16,8 +16,20 @@ afterAll(async () => {
 });
 
 describe("analytics settings", () => {
+  it("uses valid deployment defaults until admin saves settings", async () => {
+    expect(await getAnalytics(t.db, { GA4_ID: "G-ZKK56GJH8X", GTM_ID: "GTM-PNXJJX3L" })).toEqual({
+      enabled: true,
+      ga4Id: "G-ZKK56GJH8X",
+      gtmId: "GTM-PNXJJX3L",
+      version: null,
+      source: "deployment",
+    });
+    expect(await getAnalytics(t.db, { GA4_ID: "", GTM_ID: "" })).toMatchObject({ enabled: false, source: "none" });
+    expect(await getAnalytics(t.db, { GA4_ID: "bogus" })).toMatchObject({ enabled: false, ga4Id: "" });
+  });
+
   it("is off until a valid ID is saved and switched on", async () => {
-    expect(await getAnalytics(t.db)).toEqual({ enabled: false, ga4Id: "", gtmId: "", version: null });
+    expect(await getAnalytics(t.db)).toEqual({ enabled: false, ga4Id: "", gtmId: "", version: null, source: "none" });
     await expect(saveAnalytics(t.db, { enabled: true, ga4Id: "", gtmId: "" }, null, a.admin)).rejects.toBeInstanceOf(
       ValidationError,
     );
@@ -47,6 +59,8 @@ describe("analytics settings", () => {
     );
     await saveAnalytics(t.db, { enabled: false, ga4Id: "G-TEST123456", gtmId: "" }, 1, a.admin);
     expect(await getAnalytics(t.db)).toMatchObject({ enabled: false, ga4Id: "G-TEST123456", gtmId: "" });
+    // Once saved in admin, the admin choice wins over deployment defaults (here: switched off).
+    expect(await getAnalytics(t.db, { GA4_ID: "G-ZKK56GJH8X" })).toMatchObject({ enabled: false, source: "admin" });
     const audit = await t.db
       .prepare("SELECT COUNT(*) AS n FROM audit_logs WHERE action = 'analytics.update'")
       .first<{ n: number }>();

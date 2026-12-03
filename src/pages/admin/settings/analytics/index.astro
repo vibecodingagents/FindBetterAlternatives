@@ -36,7 +36,7 @@ if (Astro.request.method === "POST") {
     Astro.response.status = f.status;
   }
 }
-const a = await getAnalytics(env.DB);
+const a = await getAnalytics(env.DB, env);
 const both = !!(a.ga4Id && a.gtmId);
 ---
 
@@ -63,6 +63,14 @@ const both = !!(a.ga4Id && a.gtmId);
       Both IDs are active. Make sure your Tag Manager container does not also fire a GA4 tag for {a.ga4Id}.
     </p>
   )}
+  <p class="mb-4 max-w-3xl text-sm" role="status">
+    Status: <strong>{a.enabled ? "on" : "off"}</strong>
+    {a.source === "deployment"
+      ? " · using the IDs from the deployment configuration (wrangler.jsonc). Saving this form overrides them."
+      : a.source === "admin"
+        ? " · using the settings saved here."
+        : " · no IDs configured for this environment."}
+  </p>
   <form method="post" class="max-w-2xl rounded-lg bg-white p-6 shadow">
     <Csrf />
     <input type="hidden" name="version" value={a.version === null ? "" : String(a.version)} />
