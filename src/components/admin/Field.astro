@@ -1,0 +1,89 @@
+---
+/** Labeled form control with accessible error and hint wiring. */
+interface Props {
+  name: string;
+  label: string;
+  value?: string | number | null | undefined;
+  type?: "text" | "email" | "password" | "url" | "date" | "number" | "textarea";
+  rows?: number;
+  required?: boolean;
+  hint?: string;
+  error?: string | undefined;
+  maxlength?: number;
+  autocomplete?: string;
+  placeholder?: string;
+  mono?: boolean;
+}
+const {
+  name,
+  label,
+  value,
+  type = "text",
+  rows = 4,
+  required = false,
+  hint,
+  error,
+  maxlength,
+  autocomplete,
+  placeholder,
+  mono = false,
+} = Astro.props;
+const id = `f-${name.replace(/[^a-z0-9_-]/gi, "-")}`;
+const describedBy = [hint ? `${id}-hint` : "", error ? `${id}-err` : ""].filter(Boolean).join(" ") || undefined;
+const cls = [
+  "mt-1 block w-full rounded border bg-white px-3 py-2 text-sm",
+  error ? "border-red-500" : "border-slate-300",
+  mono ? "font-mono" : "",
+].join(" ");
+---
+
+<div class="mb-4">
+  <label for={id} class="block text-sm font-medium">
+    {label}
+    {required && (
+      <span class="text-red-700" aria-hidden="true">
+        {" "}
+        *
+      </span>
+    )}
+  </label>
+  {type === "textarea" ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      required={required}
+      maxlength={maxlength}
+      placeholder={placeholder}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={describedBy}
+      class={cls}
+    >
+        {value ?? ""}
+      </textarea>
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type={type}
+      value={value ?? ""}
+      required={required}
+      maxlength={maxlength}
+      autocomplete={autocomplete}
+      placeholder={placeholder}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={describedBy}
+      class={cls}
+    />
+  )}
+  {hint && (
+    <p id={`${id}-hint`} class="mt-1 text-xs text-slate-600">
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p id={`${id}-err`} class="mt-1 text-sm text-red-700">
+      {error}
+    </p>
+  )}
+</div>

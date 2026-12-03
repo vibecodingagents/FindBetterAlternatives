@@ -2,18 +2,58 @@ import { defineMiddleware } from "astro:middleware";
 import { env } from "cloudflare:workers";
 import { applySecurityHeaders } from "~/lib/security-headers";
 import { isIndexable } from "~/lib/site";
+import { sessionCookieName, validateSession } from "~/lib/auth/session";
+import { hasValidCsrfToken, isSafeMethod, isSameOriginRequest } from "~/lib/auth/csrf";
+import { findRedirect } from "~/lib/redirects";
+
+const isPrivatePath = (p: string) => p === "/admin" || p.startsWith("/admin/") || p.startsWith("/preview/");
+
+function plain(status: number, body: string): Response {
+  return new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  const response = await next();
-  applySecurityHeaders(response.headers);
+  const { request, url, locals } = context;
+  const path = url.pathname;
+  const isPrivate = isPrivatePath(path);
+  locals.user = null;
+  locals.session = null;
 
-  const path = context.url.pathname;
-  const isPrivate = path.startsWith("/admin") || path.startsWith("/api/admin") || path.startsWith("/preview");
-  if (isPrivate || !isIndexable(env.APP_ENV)) {
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  }
+  let response: Response;
   if (isPrivate) {
-    response.headers.set("Cache-Control", "private, no-store");
+    const secure = url.protocol === "https:";
+    const auth = await validateSession(env.DB, context.cookies.get(sessionCookieName(secure))?.value);
+    if (auth) {
+      locals.user = auth.user;
+      locals.session = auth.session;
+    }
+    const isLoginPage = path === "/admin/login/";
+
+    if (!isSafeMethod(request.method)) {
+      // ADR-003: every state-changing request must be same-origin, and (once signed in) carry the CSRF token.
+      if (!isSameOriginRequest(request, url)) return plain(403, "Cross-origin request blocked.");
+      if (!isLoginPage) {
+        if (!auth) return plain(401, "Your session has expired. Sign in again.");
+        if (!(await hasValidCsrfToken(request, auth.session.csrf_token)))
+          return plain(403, "Invalid or missing CSRF token. Reload the page and try again.");
+      }
+    }
+    if (!auth && !isLoginPage) {
+      return context.redirect(`/admin/login/?next=${encodeURIComponent(path + url.search)}`, 303);
+    }
+    response = await next();
+  } else {
+    response = await next();
+    if (response.status === 404 && request.method === "GET") {
+      const r = await findRedirect(env.DB, path);
+      if (r) return context.redirect(r.to_path, r.status_code as 301 | 302 | 308);
+    }
   }
-  return response;
+
+  // Responses (e.g. redirects) may have immutable headers; copy before decorating.
+  const res = new Response(response.body, response);
+  applySecurityHeaders(res.headers);
+  if (isPrivate || !isIndexable(env.APP_ENV)) res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (isPrivate) res.headers.set("Cache-Control", "private, no-store");
+  return res;
 });

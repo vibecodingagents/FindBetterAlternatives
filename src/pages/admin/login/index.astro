@@ -1,0 +1,70 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Field from "~/components/admin/Field.astro";
+import { authenticate, createSession, sessionCookieName, sessionCookieOptions } from "~/lib/auth/session";
+import { rateLimit } from "~/lib/auth/rate-limit";
+import { hashIp } from "~/lib/auth/crypto";
+import { audit } from "~/lib/audit";
+import { safeAdminNext, str } from "~/lib/forms";
+
+const next = safeAdminNext(Astro.url.searchParams.get("next"));
+if (Astro.locals.user) return Astro.redirect(next, 303);
+
+let error: string | null = null;
+let email = "";
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  email = str(form, "email").toLowerCase();
+  const password = typeof form.get("password") === "string" ? (form.get("password") as string) : "";
+  const ipHash = await hashIp(Astro.request.headers.get("cf-connecting-ip") ?? Astro.clientAddress, env.SESSION_SECRET);
+  const windowMs = 15 * 60 * 1000;
+  const allowed =
+    (await rateLimit(env.DB, `login:ip:${ipHash}`, 30, windowMs)) &&
+    (await rateLimit(env.DB, `login:email:${email}`, 15, windowMs));
+  if (!allowed) {
+    Astro.response.status = 429;
+    error = "Too many sign-in attempts. Wait 15 minutes and try again.";
+  } else if (!email || !password) {
+    Astro.response.status = 422;
+    error = "Enter your email and password.";
+  } else {
+    const result = await authenticate(env.DB, email, password);
+    if (result.ok) {
+      const secure = Astro.url.protocol === "https:";
+      const s = await createSession(env.DB, result.userId, {
+        userAgent: Astro.request.headers.get("user-agent"),
+        ipHash,
+      });
+      Astro.cookies.set(sessionCookieName(secure), s.token, sessionCookieOptions(secure, s.expiresAt));
+      await audit(env.DB, {
+        actorId: result.userId,
+        action: "auth.login",
+        entityType: "user",
+        entityId: result.userId,
+        ipHash,
+      });
+      return Astro.redirect(next, 303);
+    }
+    Astro.response.status = 401;
+    await audit(env.DB, { actorId: null, action: "auth.login_failed", summary: `reason=${result.reason}`, ipHash });
+    error =
+      result.reason === "locked"
+        ? "This account is temporarily locked after too many failed attempts. Try again in 15 minutes or ask an administrator to reset it."
+        : "Email or password is incorrect.";
+  }
+}
+---
+
+<AdminLayout title="Sign in">
+  <div class="max-w-sm rounded-lg bg-white p-6 shadow">
+    <Alert tone="error" message={error} />
+    <form method="post" novalidate>
+      <Field name="email" label="Email" type="email" value={email} required autocomplete="username" />
+      <Field name="password" label="Password" type="password" required autocomplete="current-password" />
+      <button class="w-full rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900">Sign in</button>
+    </form>
+    <p class="mt-4 text-xs text-slate-600">Forgotten your password? Ask an administrator to reset it.</p>
+  </div>
+</AdminLayout>

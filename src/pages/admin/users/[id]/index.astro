@@ -1,0 +1,107 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Field from "~/components/admin/Field.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { deny, fmt, idParam, notFound, requireAuth } from "~/lib/admin/guard";
+import { getUser, setUserPassword, updateUser } from "~/lib/users";
+import { revokeUserSessions } from "~/lib/auth/session";
+import { audit } from "~/lib/audit";
+import { ROLES, ROLE_LABELS } from "~/lib/auth/permissions";
+import { bool, str } from "~/lib/forms";
+import { toFailure } from "~/lib/admin/result";
+
+const d = deny(Astro.locals.user?.role, "users.manage");
+if (d) return d;
+const id = idParam(Astro.params.id);
+if (!id) return notFound();
+const actor = requireAuth(Astro.locals).user;
+let message: string | null = Astro.url.searchParams.has("created") ? "User created." : null;
+let error: string | null = null;
+let fieldErrors: Record<string, string> = {};
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const action = str(form, "action");
+  try {
+    if (action === "update") {
+      await updateUser(
+        env.DB,
+        id,
+        { displayName: str(form, "display_name"), role: str(form, "role"), isActive: bool(form, "is_active") },
+        actor.id,
+      );
+      message = "User updated. Their existing sessions were signed out.";
+    } else if (action === "password") {
+      await setUserPassword(env.DB, id, (form.get("password") as string | null) ?? "", actor.id);
+      message = "Password reset and account unlocked. Existing sessions were signed out.";
+    } else if (action === "revoke") {
+      await revokeUserSessions(env.DB, id);
+      await audit(env.DB, { actorId: actor.id, action: "auth.revoke_sessions", entityType: "user", entityId: id });
+      message = "All sessions for this user were signed out.";
+    }
+  } catch (e) {
+    const f = toFailure(e);
+    fieldErrors = f.fieldErrors;
+    error = f.message;
+    Astro.response.status = f.status;
+  }
+}
+const u = await getUser(env.DB, id);
+if (!u) return notFound();
+---
+
+<AdminLayout title={u.display_name} crumbs={[["Users", "/admin/users/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <p class="mb-4 text-sm text-slate-600">
+    {u.email} · created {fmt(u.created_at)} · last sign-in {fmt(u.last_login_at)}
+  </p>
+  <div class="grid gap-6 lg:grid-cols-2">
+    <form method="post" class="rounded-lg bg-white p-6 shadow">
+      <h2 class="mb-4 text-lg font-semibold">Profile and role</h2>
+      <Csrf />
+      <input type="hidden" name="action" value="update" />
+      <Field name="display_name" label="Name" value={u.display_name} required error={fieldErrors["display_name"]} />
+      <div class="mb-4">
+        <label for="role" class="block text-sm font-medium">
+          Role
+        </label>
+        <select id="role" name="role" class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm">
+          {ROLES.map((r) => (
+            <option value={r} selected={u.role === r}>
+              {ROLE_LABELS[r]}
+            </option>
+          ))}
+        </select>
+        {fieldErrors["role"] && <p class="mt-1 text-sm text-red-700">{fieldErrors["role"]}</p>}
+      </div>
+      <label class="mb-4 flex items-center gap-2 text-sm">
+        <input type="checkbox" name="is_active" checked={u.is_active === 1} /> Account active
+      </label>
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">Save</button>
+    </form>
+    <div class="space-y-6">
+      <form method="post" class="rounded-lg bg-white p-6 shadow">
+        <h2 class="mb-4 text-lg font-semibold">Reset password</h2>
+        <Csrf />
+        <input type="hidden" name="action" value="password" />
+        <Field
+          name="password"
+          label="New temporary password"
+          type="password"
+          required
+          autocomplete="new-password"
+          error={fieldErrors["password"]}
+        />
+        <button class="rounded border border-slate-300 px-4 py-2 text-sm">Reset password</button>
+      </form>
+      <form method="post" class="rounded-lg bg-white p-6 shadow">
+        <Csrf />
+        <input type="hidden" name="action" value="revoke" />
+        <button class="rounded border border-slate-300 px-4 py-2 text-sm">Sign out all of this user's sessions</button>
+      </form>
+    </div>
+  </div>
+</AdminLayout>

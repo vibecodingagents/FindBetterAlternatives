@@ -1,0 +1,5 @@
+---
+const token = Astro.locals.session?.csrf_token ?? "";
+---
+
+<input type="hidden" name="_csrf" value={token} />

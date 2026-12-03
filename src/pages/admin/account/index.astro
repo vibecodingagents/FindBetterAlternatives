@@ -1,0 +1,119 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Field from "~/components/admin/Field.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { authenticate, revokeUserSessions } from "~/lib/auth/session";
+import { setUserPassword } from "~/lib/users";
+import { audit } from "~/lib/audit";
+import { str } from "~/lib/forms";
+import { toFailure } from "~/lib/admin/result";
+import { requireAuth } from "~/lib/admin/guard";
+
+const { user, session } = requireAuth(Astro.locals);
+let message: string | null = null;
+let error: string | null = null;
+let fieldErrors: Record<string, string> = {};
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const action = str(form, "action");
+  if (action === "password") {
+    const current = (form.get("current") as string | null) ?? "";
+    const next = (form.get("password") as string | null) ?? "";
+    const auth = await authenticate(env.DB, user.email, current);
+    if (!auth.ok) {
+      fieldErrors = { current: "Current password is incorrect." };
+      Astro.response.status = 422;
+    } else if (next !== form.get("confirm")) {
+      fieldErrors = { confirm: "Passwords do not match." };
+      Astro.response.status = 422;
+    } else {
+      try {
+        await setUserPassword(env.DB, user.id, next, user.id, session.id);
+        message = "Password changed. Your other sessions were signed out.";
+      } catch (e) {
+        const f = toFailure(e);
+        fieldErrors = f.fieldErrors;
+        Astro.response.status = f.status;
+      }
+    }
+  } else if (action === "revoke_others") {
+    await revokeUserSessions(env.DB, user.id, session.id);
+    await audit(env.DB, { actorId: user.id, action: "auth.revoke_sessions", entityType: "user", entityId: user.id });
+    message = "All other sessions were signed out.";
+  } else {
+    error = "Unknown action.";
+  }
+}
+
+const sessions = (
+  await env.DB.prepare(
+    "SELECT id, created_at, last_seen_at, user_agent FROM sessions WHERE user_id = ? ORDER BY last_seen_at DESC",
+  )
+    .bind(user.id)
+    .all<{ id: string; created_at: string; last_seen_at: string; user_agent: string | null }>()
+).results;
+---
+
+<AdminLayout title="My account">
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="rounded-lg bg-white p-6 shadow" aria-labelledby="pw">
+      <h2 id="pw" class="mb-4 text-lg font-semibold">
+        Change password
+      </h2>
+      <form method="post">
+        <Csrf />
+        <input type="hidden" name="action" value="password" />
+        <Field
+          name="current"
+          label="Current password"
+          type="password"
+          required
+          autocomplete="current-password"
+          error={fieldErrors["current"]}
+        />
+        <Field
+          name="password"
+          label="New password"
+          type="password"
+          required
+          autocomplete="new-password"
+          hint="At least 12 characters. A passphrase works well."
+          error={fieldErrors["password"]}
+        />
+        <Field
+          name="confirm"
+          label="Confirm new password"
+          type="password"
+          required
+          autocomplete="new-password"
+          error={fieldErrors["confirm"]}
+        />
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">Change password</button>
+      </form>
+    </section>
+    <section class="rounded-lg bg-white p-6 shadow" aria-labelledby="sess">
+      <h2 id="sess" class="mb-4 text-lg font-semibold">
+        Active sessions
+      </h2>
+      <ul class="mb-4 space-y-2 text-sm">
+        {sessions.map((s) => (
+          <li class="rounded border border-slate-200 p-2">
+            {s.id === session.id && <strong>This session · </strong>}
+            Last active {s.last_seen_at.replace("T", " ").slice(0, 16)} UTC
+            <span class="block truncate text-xs text-slate-500">{s.user_agent ?? "Unknown device"}</span>
+          </li>
+        ))}
+      </ul>
+      <form method="post">
+        <Csrf />
+        <input type="hidden" name="action" value="revoke_others" />
+        <button class="rounded border border-slate-300 px-4 py-2 text-sm">Sign out all other sessions</button>
+      </form>
+    </section>
+  </div>
+</AdminLayout>

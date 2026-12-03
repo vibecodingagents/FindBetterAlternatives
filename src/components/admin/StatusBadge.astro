@@ -1,0 +1,25 @@
+---
+interface Props {
+  status: string;
+  deleted?: boolean;
+}
+const { status, deleted = false } = Astro.props;
+const styles: Record<string, string> = {
+  draft: "bg-slate-200 text-slate-800",
+  in_review: "bg-amber-100 text-amber-900",
+  approved: "bg-sky-100 text-sky-900",
+  published: "bg-green-100 text-green-900",
+  needs_update: "bg-orange-100 text-orange-900",
+  archived: "bg-slate-300 text-slate-700",
+};
+const label = deleted ? "deleted" : status.replace("_", " ");
+---
+
+<span
+  class:list={[
+    "inline-block rounded px-2 py-0.5 text-xs font-semibold capitalize",
+    deleted ? "bg-red-100 text-red-900" : (styles[status] ?? "bg-slate-200"),
+  ]}
+>
+  {label}
+</span>

@@ -1,0 +1,47 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import { deny, fmt } from "~/lib/admin/guard";
+import { listUsers } from "~/lib/users";
+import { ROLE_LABELS } from "~/lib/auth/permissions";
+
+const d = deny(Astro.locals.user?.role, "users.manage");
+if (d) return d;
+const users = await listUsers(env.DB);
+---
+
+<AdminLayout title="Users">
+  <p class="mb-4">
+    <a href="/admin/users/new/" class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+      Add user
+    </a>
+  </p>
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">Name</th>
+          <th class="p-3">Email</th>
+          <th class="p-3">Role</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Last sign-in</th>
+        </tr>
+      </thead>
+      <tbody>
+        {users.map((u) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3">
+              <a class="text-brand-700 underline" href={`/admin/users/${u.id}/`}>
+                {u.display_name}
+              </a>
+            </td>
+            <td class="p-3">{u.email}</td>
+            <td class="p-3">{ROLE_LABELS[u.role]}</td>
+            <td class="p-3">{u.is_active ? "Active" : "Deactivated"}</td>
+            <td class="p-3">{fmt(u.last_login_at)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>

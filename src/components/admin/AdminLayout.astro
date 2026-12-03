@@ -1,0 +1,111 @@
+---
+import "~/styles/global.css";
+import { can, ROLE_LABELS, type Permission } from "~/lib/auth/permissions";
+
+interface Props {
+  title: string;
+  /** Optional breadcrumb trail of [label, href] pairs. */
+  crumbs?: [string, string][];
+}
+const { title, crumbs = [] } = Astro.props;
+const user = Astro.locals.user;
+const csrf = Astro.locals.session?.csrf_token ?? "";
+const path = Astro.url.pathname;
+
+const nav: { label: string; href: string; perm: Permission }[] = [
+  { label: "Dashboard", href: "/admin/", perm: "admin.read" },
+  { label: "Software", href: "/admin/software/", perm: "admin.read" },
+  { label: "Categories", href: "/admin/categories/", perm: "admin.read" },
+  { label: "Comparisons", href: "/admin/comparisons/", perm: "admin.read" },
+  { label: "Pages & guides", href: "/admin/pages/", perm: "admin.read" },
+  { label: "Bulk import", href: "/admin/import/", perm: "content.edit" },
+  { label: "Redirects", href: "/admin/redirects/", perm: "admin.read" },
+  { label: "Trash", href: "/admin/trash/", perm: "content.edit" },
+  { label: "Site settings", href: "/admin/settings/", perm: "settings.manage" },
+  { label: "Users", href: "/admin/users/", perm: "users.manage" },
+  { label: "Audit log", href: "/admin/audit/", perm: "admin.read" },
+];
+const isActive = (href: string) => (href === "/admin/" ? path === "/admin/" : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="csrf-token" content={csrf} />
+    <title>{title} · Admin · FindBetterAlternatives</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded bg-brand-700 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >
+      Skip to content
+    </a>
+    <div class="flex min-h-screen flex-col md:flex-row">
+      {user && (
+        <aside class="bg-slate-900 text-slate-100 md:w-60 md:shrink-0">
+          <div class="px-4 py-4">
+            <a href="/admin/" class="font-semibold">
+              FBA Admin
+            </a>
+            <p class="mt-1 text-xs text-slate-400">
+              {user.display_name} · {ROLE_LABELS[user.role]}
+            </p>
+          </div>
+          <nav aria-label="Admin" class="px-2 pb-4">
+            <ul class="flex flex-wrap gap-1 md:flex-col">
+              {nav
+                .filter((n) => can(user.role, n.perm))
+                .map((n) => (
+                  <li>
+                    <a
+                      href={n.href}
+                      aria-current={isActive(n.href) ? "page" : undefined}
+                      class:list={[
+                        "block rounded px-3 py-1.5 text-sm hover:bg-slate-800",
+                        isActive(n.href) && "bg-slate-800 font-semibold",
+                      ]}
+                    >
+                      {n.label}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+          <div class="border-t border-slate-800 px-4 py-3 text-sm">
+            <a href="/admin/account/" class="hover:underline">
+              My account
+            </a>
+            <form method="post" action="/admin/logout/" class="mt-2">
+              <input type="hidden" name="_csrf" value={csrf} />
+              <button class="text-slate-300 hover:text-white hover:underline">Sign out</button>
+            </form>
+            <a href="/" class="mt-2 block text-slate-400 hover:underline">
+              View site ↗
+            </a>
+          </div>
+        </aside>
+      )}
+      <main id="main" class="min-w-0 flex-1 p-4 md:p-8">
+        {crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="mb-2 text-sm text-slate-600">
+            {crumbs.map(([label, href], i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> / </span>}
+                <a href={href} class="hover:underline">
+                  {label}
+                </a>
+              </>
+            ))}
+          </nav>
+        )}
+        <h1 class="mb-6 text-2xl font-bold">{title}</h1>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
