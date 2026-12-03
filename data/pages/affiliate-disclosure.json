@@ -1,0 +1,68 @@
+{
+ "template": "page",
+ "slug": "affiliate-disclosure",
+ "title": "Affiliate disclosure",
+ "excerpt": "How affiliate links work on FindBetterAlternatives.com, how to recognize them and why they never affect which software we list or how we rank it.",
+ "seo_description": "How affiliate links work on FindBetterAlternatives.com, how to recognize them, and why they never affect which software we list or how we rank it.",
+ "body_blocks": [
+  {
+   "type": "callout",
+   "tone": "info",
+   "markdown": "**In short:** some links on this site are affiliate links. If you buy through one, we may earn a commission at no extra cost to you. This never affects which products we list, the order we list them in or what we write about them."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "What an affiliate link is"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "An affiliate link is a link to a vendor's website that lets the vendor know you came from us. If you then buy or subscribe, the vendor may pay us a commission under an affiliate programme or partnership. The price you pay is the same as if you went to the vendor's website directly."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How to recognize affiliate links"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "- On a software profile, when the main button leads to an affiliate link, a disclosure is shown next to the button.\n- In lists of alternatives, links to vendor websites that are affiliate links are marked \"(affiliate link)\", and a disclosure is shown with the list.\n- All links to vendor websites go through a short redirect on our site (an address starting with `/go/`), whether or not they are affiliate links. This lets us keep links up to date and count clicks.\n- Affiliate links are marked as sponsored links for search engines.\n\nWe only switch on an affiliate link after we have confirmed the partnership with the vendor or its affiliate programme. Many products on the site have no affiliate link at all."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How affiliate links affect our content"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "They don't. Our editors decide which alternatives to list, how to order them and what to write about them independently of any affiliate relationship. Whether a product has an affiliate link plays no part in where it appears, and we do not remove or demote products because they have none. We regularly list and recommend products we earn nothing from.\n\nRead our [editorial policy](/editorial-policy/) to learn how we research and check software profiles."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Sponsored placements and ads are different"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Affiliate links are separate from **sponsored placements**, where a vendor pays to be shown in a labeled space, and from **ads** shown by Google. Both are always labeled \"Sponsored\" or \"Advertisement\" and kept apart from our editorial lists."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Cookies and your privacy"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "When you follow an affiliate link, the vendor or its affiliate network may set its own cookies on its website to record that you came from us. Their own privacy policies apply. Our site records the click on the `/go/` link without identifying you personally. See our [privacy policy](/privacy/) for details."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Questions"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "If you have a question about an affiliate link, please [contact us](/contact/)."
+  }
+ ]
+}
