@@ -1,0 +1,68 @@
+{
+  "template": "page",
+  "slug": "advertising-disclosure",
+  "title": "Advertising disclosure",
+  "excerpt": "How advertising and sponsored placements work on FindBetterAlternatives.com, how they are labeled, and why paying never changes our editorial rankings.",
+  "seo_description": "How ads and sponsored placements work on FindBetterAlternatives.com, how they are labeled, and why paying never changes our editorial rankings.",
+  "body_blocks": [
+    {
+      "type": "callout",
+      "tone": "info",
+      "markdown": "**In short:** the site is partly funded by advertising and by vendors who pay for sponsored placements. Both are always labeled and shown separately from our editorial content. Paying never changes which products we list, the order we list them in or what we write about them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Sponsored placements"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Software vendors can pay to have their product shown in a sponsored placement, such as:\n\n- a featured spot on the homepage;\n- a featured spot on a category page;\n- a sponsored spot on a product's alternatives page;\n- a banner.\n\nEvery sponsored placement is labeled \"Sponsored\" (or \"Advertisement\") and names the advertiser. It is shown in its own space, apart from our editorial lists, and it never moves a product up or down in those lists. A sponsored placement is not a recommendation: we have not necessarily reviewed the product for that placement, so please compare it as you would any other option.\n\nLinks in sponsored placements are marked as sponsored links for search engines. A sponsored placement appears only while its campaign is active and has been agreed; when it ends, it disappears from the site."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Sponsored pages"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Occasionally we may publish a page that a vendor has paid for. Sponsored pages are labeled as sponsored and carry a disclosure on the page. They are not part of our editorial rankings or comparisons."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Google ads"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Some pages may show ads provided by Google AdSense. Ads are labeled \"Advertisement\" and are chosen by Google, not by us, so an ad does not mean we recommend the advertiser or its products.\n\n- Ads load only if you accept advertising cookies in our cookie banner. You can change your choice at any time in [cookie settings](/consent/).\n- We request non-personalized ads only: they are not targeted at you based on your browsing history.\n- Ads are never shown in our admin area, on search results or on sponsored pages."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What paying does not buy"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Advertisers and sponsors cannot pay to:\n\n- be listed as an editorial alternative, or be ranked higher;\n- change or approve what we write about their product or their competitors;\n- have a competitor removed, demoted or criticized;\n- have their sponsored placement presented as an editorial recommendation.\n\nWe may decline or end any promotion, for example if it is misleading or does not fit the site. Read our [editorial policy](/editorial-policy/) to learn how editorial decisions are made."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Affiliate links"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Some links to vendor websites are affiliate links, which may earn us a commission. These are explained separately in our [affiliate disclosure](/affiliate-disclosure/)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Advertise with us"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Sponsored placements are arranged individually and agreed in writing. If you would like to promote your software, please [contact us](/contact/) and choose \"Advertising\" on the [contact form](/inquiry/)."
+    }
+  ]
+}
