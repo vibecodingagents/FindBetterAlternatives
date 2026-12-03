@@ -1,0 +1,67 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import { audit } from "~/lib/audit";
+import { hashIp } from "~/lib/auth/crypto";
+import { verifySecondFactor } from "~/lib/auth/mfa";
+import { rateLimit } from "~/lib/auth/rate-limit";
+import { safeAdminNext, str } from "~/lib/forms";
+
+const next = safeAdminNext(Astro.url.searchParams.get("next"));
+if (Astro.locals.user) return Astro.redirect(next, 303);
+const userId = Astro.locals.mfaPendingUserId;
+const session = Astro.locals.session;
+if (!userId || !session) return Astro.redirect("/admin/login/", 303);
+
+let error: string | null = null;
+let notice: string | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const ipHash = await hashIp(Astro.request.headers.get("cf-connecting-ip") ?? Astro.clientAddress, env.SESSION_SECRET);
+  if (!(await rateLimit(env.DB, `mfa:user:${userId}`, 10, 15 * 60 * 1000))) {
+    Astro.response.status = 429;
+    error = "Too many attempts. Wait 15 minutes and try again.";
+  } else {
+    const r = await verifySecondFactor(env.DB, env.TOTP_ENC_KEY, userId, str(form, "code"), session.id);
+    if (r.ok) {
+      await audit(env.DB, {
+        actorId: userId,
+        action: "auth.login",
+        entityType: "user",
+        entityId: userId,
+        summary: r.usedRecovery ? "mfa=recovery_code" : "mfa=totp",
+        ipHash,
+      });
+      return Astro.redirect(r.usedRecovery ? "/admin/account/?recovery_used=1" : next, 303);
+    }
+    Astro.response.status = 401;
+    await audit(env.DB, { actorId: userId, action: "auth.mfa_failed", entityType: "user", entityId: userId, ipHash });
+    error = "That code is not valid or was already used.";
+  }
+}
+if (!env.TOTP_ENC_KEY) notice = "Two-factor sign-in is misconfigured on the server. Ask an administrator.";
+---
+
+<AdminLayout title="Two-factor sign-in">
+  <div class="max-w-sm rounded-lg bg-white p-6 shadow">
+    <Alert tone="error" message={error ?? notice} />
+    <form method="post" novalidate>
+      <Csrf />
+      <Field
+        name="code"
+        label="Code from your authenticator app"
+        autocomplete="one-time-code"
+        required
+        hint="Six digits. Lost your device? Enter one of your recovery codes instead."
+      />
+      <button class="w-full rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900">Verify</button>
+    </form>
+    <form method="post" action="/admin/logout/" class="mt-4">
+      <Csrf />
+      <button class="text-sm text-brand-700 underline">Cancel and sign out</button>
+    </form>
+  </div>
+</AdminLayout>

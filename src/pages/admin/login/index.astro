@@ -11,6 +11,7 @@ import { safeAdminNext, str } from "~/lib/forms";
 
 const next = safeAdminNext(Astro.url.searchParams.get("next"));
 if (Astro.locals.user) return Astro.redirect(next, 303);
+if (Astro.locals.mfaPendingUserId) return Astro.redirect(`/admin/login/mfa/?next=${encodeURIComponent(next)}`, 303);
 
 let error: string | null = null;
 let email = "";
@@ -38,13 +39,17 @@ if (Astro.request.method === "POST") {
         ipHash,
       });
       Astro.cookies.set(sessionCookieName(secure), s.token, sessionCookieOptions(secure, s.expiresAt));
+      const mfa = await env.DB.prepare("SELECT mfa_enabled FROM users WHERE id = ?")
+        .bind(result.userId)
+        .first<{ mfa_enabled: number }>();
       await audit(env.DB, {
         actorId: result.userId,
-        action: "auth.login",
+        action: mfa?.mfa_enabled === 1 ? "auth.password_ok" : "auth.login",
         entityType: "user",
         entityId: result.userId,
         ipHash,
       });
+      if (mfa?.mfa_enabled === 1) return Astro.redirect(`/admin/login/mfa/?next=${encodeURIComponent(next)}`, 303);
       return Astro.redirect(next, 303);
     }
     Astro.response.status = 401;

@@ -25,6 +25,7 @@ jobs:
       - run: npm run build
       - name: Smoke and end-to-end tests against the built Worker and a local D1
         run: |
+          printf 'SESSION_SECRET=%s\nTOTP_ENC_KEY=%s\n' "$(openssl rand -base64 32)" "$(openssl rand -base64 32)" > .dev.vars
           npx wrangler d1 migrations apply DB --local
           npx wrangler dev --port 8787 > wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8787/healthz/ && break; sleep 1; done

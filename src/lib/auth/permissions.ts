@@ -10,7 +10,8 @@ export type Permission =
   | "monetization.manage"
   | "settings.manage"
   | "users.manage"
-  | "content.restore";
+  | "content.restore"
+  | "inquiries.manage";
 
 const MATRIX: Record<Role, readonly Permission[]> = {
   admin: [
@@ -22,11 +23,13 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     "settings.manage",
     "users.manage",
     "content.restore",
+    "inquiries.manage",
   ],
-  publisher: ["admin.read", "content.edit", "content.review", "content.publish"],
-  reviewer: ["admin.read", "content.edit", "content.review"],
-  editor: ["admin.read", "content.edit"],
-  monetization: ["admin.read", "monetization.manage"],
+  // Inquiries contain contact details, so read-only viewers do not get them.
+  publisher: ["admin.read", "content.edit", "content.review", "content.publish", "inquiries.manage"],
+  reviewer: ["admin.read", "content.edit", "content.review", "inquiries.manage"],
+  editor: ["admin.read", "content.edit", "inquiries.manage"],
+  monetization: ["admin.read", "monetization.manage", "inquiries.manage"],
   viewer: ["admin.read"],
 };
 

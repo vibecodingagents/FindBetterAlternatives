@@ -39,6 +39,15 @@ const FIELDS: Record<string, FieldDef[]> = {
     { key: "alt", label: "Alt text override (optional)", kind: "text" },
     { key: "caption", label: "Caption (optional)", kind: "text" },
   ],
+  inquiry_form: [
+    {
+      key: "kind",
+      label: "Form type",
+      kind: "select",
+      options: ["contact", "submission", "correction", "advertising"],
+    },
+    { key: "title", label: "Heading (optional)", kind: "text" },
+  ],
 };
 
 const split = (s: string): string[] => s.split("|").map((x) => x.trim());
@@ -110,6 +119,7 @@ const NEW: Record<string, Block> = {
   cta: { type: "cta", label: "", href: "", style: "primary" },
   callout: { type: "callout", tone: "info", markdown: "" },
   image: { type: "image", media_id: 0 },
+  inquiry_form: { type: "inquiry_form", kind: "contact" },
 };
 
 function init(root: HTMLElement) {

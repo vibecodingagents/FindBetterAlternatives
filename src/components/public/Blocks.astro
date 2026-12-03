@@ -5,6 +5,7 @@ import { renderMarkdown } from "~/lib/markdown";
 import { safeHref } from "~/lib/validation";
 import SoftwareCard from "./SoftwareCard.astro";
 import { mediaUrl, type MediaRow } from "~/lib/media";
+import InquiryForm from "./InquiryForm.astro";
 interface Props {
   blocks: Block[];
   cards: Map<string, Card>;
@@ -128,6 +129,8 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
           </figure>
         ) : null;
       }
+      case "inquiry_form":
+        return <InquiryForm kind={b.kind} title={b.title} />;
       default:
         return null;
     }

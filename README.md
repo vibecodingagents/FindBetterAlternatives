@@ -60,7 +60,19 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
   approval → batched commit of drafts. See [`docs/IMPORT_CSV.md`](docs/IMPORT_CSV.md).
 - **Media library** (`/admin/media/`): image uploads to R2 (type sniffed from bytes, SVG refused) with alt text and a
   rights note; used for logos, image blocks and promotion creatives.
+- **Inquiries** (`/admin/inquiries/`): messages from the contact, tool submission, correction and advertising forms.
+  Add the form to any CMS page with the "Contact / submission form" block; it posts to `/inquiry/` and works without
+  JavaScript. Spam defences: honeypot field, signed render time (too-fast or stale posts are refused), 5 posts per
+  hour per IP, and link-heavy messages filed under Spam (auto-deleted after 30 days). Read-only viewers cannot see
+  inquiries because they contain contact details.
 - **Site settings**: navigation, footer and disclosure texts.
+
+### Pages to create before launch
+
+These are ordinary CMS pages (Pages → Add New Page), so no code change is needed: About, Contact (form block,
+type "contact"), Submit a tool ("submission"), Advertise ("advertising"), Corrections ("correction"), Privacy
+policy at `/privacy/` (linked from the consent banner and the forms), Terms, Affiliate disclosure, Advertising
+disclosure and Editorial policy. Their text must be written or approved by the owner.
 
 ## Monetization
 
@@ -72,6 +84,23 @@ role cannot edit editorial content). See [`docs/MONETIZATION_ADMIN.md`](docs/MON
 - **Paid promotions** are shown only while active, paid (or waived) and inside their UTC schedule; every unit is
   labeled "Sponsored" or "Advertisement" and never changes editorial order.
 - **AdSense** stays off until a real publisher ID, an enabled slot and the visitor's consent are all present.
+
+## Secrets and sign-in security
+
+| Secret           | Purpose                                                                  | How to create             |
+| ---------------- | ------------------------------------------------------------------------ | ------------------------- |
+| `SESSION_SECRET` | Salts IP hashes for rate limits and audit; signs inquiry form timestamps | `openssl rand -base64 32` |
+| `TOTP_ENC_KEY`   | AES-GCM key that encrypts two-factor secrets at rest (32 bytes, base64)  | `openssl rand -base64 32` |
+
+Set them per environment with `npx wrangler secret put <NAME> --env staging` (and `--env production`), and locally
+in `.dev.vars`. Changing `TOTP_ENC_KEY` makes existing two-factor enrollments unreadable: affected users must be
+reset by an administrator and enroll again.
+
+**Two-factor sign-in** (TOTP, any authenticator app) is enabled per user on **My account**. Ten one-time recovery
+codes are shown once at enrollment. Each code from the app is accepted only once. While a session has not passed the
+second factor it has no permissions at all. Administrators can reset a user's two-factor sign-in from **Users** after
+confirming the person's identity outside the system. Enabling it for every administrator account is strongly
+recommended before launch.
 
 ## Environments
 

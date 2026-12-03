@@ -1,0 +1,147 @@
+---
+import { env } from "cloudflare:workers";
+import { formToken, KINDS, KIND_LABELS, type InquiryKind } from "~/lib/inquiries";
+
+/** No-JavaScript inquiry form; posts to /inquiry/, which re-renders it with errors or a confirmation. */
+interface Props {
+  kind?: InquiryKind | null;
+  title?: string | undefined;
+  values?: Record<string, string>;
+  errors?: Record<string, string>;
+  from?: string;
+  headingLevel?: 1 | 2;
+}
+const { kind = null, title, values = {}, errors = {}, from = Astro.url.pathname, headingLevel = 2 } = Astro.props;
+const token = await formToken(env.SESSION_SECRET);
+const uid = `inq-${kind ?? "any"}`;
+const H = headingLevel === 1 ? "h1" : "h2";
+const urlLabel =
+  kind === "submission"
+    ? "Website of the software"
+    : kind === "correction"
+      ? "Page with the mistake"
+      : "Related web address (optional)";
+const field = "mt-1 block w-full rounded border bg-white px-3 py-2";
+const err = (k: string) => (errors[k] ? "border-red-600" : "border-slate-400");
+const describe = (k: string) => (errors[k] ? `${uid}-${k}-err` : undefined);
+---
+
+<section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby={`${uid}-title`} id="inquiry">
+  <H id={`${uid}-title`} class:list={[headingLevel === 1 ? "text-3xl" : "text-xl", "mb-4 font-bold"]}>
+    {title || (kind ? KIND_LABELS[kind] : "Contact us")}
+  </H>
+  <form method="post" action="/inquiry/" class="space-y-4" novalidate>
+    <input type="hidden" name="ts" value={token} />
+    <input type="hidden" name="from" value={from} />
+    {kind ? (
+      <input type="hidden" name="kind" value={kind} />
+    ) : (
+      <div>
+        <label for={`${uid}-kind`} class="block text-sm font-medium">
+          Topic
+        </label>
+        <select id={`${uid}-kind`} name="kind" class:list={[field, err("kind")]}>
+          {KINDS.map((k) => (
+            <option value={k} selected={values["kind"] === k}>
+              {KIND_LABELS[k]}
+            </option>
+          ))}
+        </select>
+      </div>
+    )}
+    <div>
+      <label for={`${uid}-name`} class="block text-sm font-medium">
+        Your name (optional)
+      </label>
+      <input
+        id={`${uid}-name`}
+        name="name"
+        autocomplete="name"
+        maxlength="120"
+        value={values["name"] ?? ""}
+        class:list={[field, err("name")]}
+        aria-describedby={describe("name")}
+      />
+      {errors["name"] && (
+        <p id={`${uid}-name-err`} class="mt-1 text-sm text-red-700">
+          {errors["name"]}
+        </p>
+      )}
+    </div>
+    <div>
+      <label for={`${uid}-email`} class="block text-sm font-medium">
+        Email <span class="text-slate-600">(only used to reply)</span>
+      </label>
+      <input
+        id={`${uid}-email`}
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="200"
+        value={values["email"] ?? ""}
+        class:list={[field, err("email")]}
+        aria-invalid={errors["email"] ? "true" : undefined}
+        aria-describedby={describe("email")}
+      />
+      {errors["email"] && (
+        <p id={`${uid}-email-err`} class="mt-1 text-sm text-red-700">
+          {errors["email"]}
+        </p>
+      )}
+    </div>
+    <div>
+      <label for={`${uid}-url`} class="block text-sm font-medium">
+        {urlLabel}
+      </label>
+      <input
+        id={`${uid}-url`}
+        name="subject_url"
+        type="url"
+        maxlength="500"
+        value={values["subject_url"] ?? ""}
+        class:list={[field, err("subject_url")]}
+        aria-invalid={errors["subject_url"] ? "true" : undefined}
+        aria-describedby={describe("subject_url")}
+      />
+      {errors["subject_url"] && (
+        <p id={`${uid}-subject_url-err`} class="mt-1 text-sm text-red-700">
+          {errors["subject_url"]}
+        </p>
+      )}
+    </div>
+    <div>
+      <label for={`${uid}-message`} class="block text-sm font-medium">
+        Message
+      </label>
+      <textarea
+        id={`${uid}-message`}
+        name="message"
+        rows="6"
+        required
+        maxlength="5000"
+        class:list={[field, err("message")]}
+        aria-invalid={errors["message"] ? "true" : undefined}
+        aria-describedby={describe("message")}
+        set:text={values["message"] ?? ""}
+      ></textarea>
+      {errors["message"] && (
+        <p id={`${uid}-message-err`} class="mt-1 text-sm text-red-700">
+          {errors["message"]}
+        </p>
+      )}
+    </div>
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label for={`${uid}-website`}>Leave this field empty</label>
+      <input id={`${uid}-website`} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="text-sm text-slate-600">
+      We store your message and email to answer you and delete them when no longer needed. See our
+      <a href="/privacy/" class="text-brand-700 underline">
+        privacy policy
+      </a>
+      .
+    </p>
+    <button class="rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900">Send</button>
+  </form>
+</section>

@@ -111,5 +111,7 @@ export const RESERVED_ROOT_SLUGS = new Set([
   "free-alternatives",
   "open-source",
   "home",
+  "consent",
+  "inquiry",
   "_astro",
 ]);

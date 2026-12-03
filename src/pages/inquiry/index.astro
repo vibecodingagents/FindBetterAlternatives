@@ -1,0 +1,91 @@
+---
+import { env } from "cloudflare:workers";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import InquiryForm from "~/components/public/InquiryForm.astro";
+import { hashIp } from "~/lib/auth/crypto";
+import { rateLimit } from "~/lib/auth/rate-limit";
+import { toFailure } from "~/lib/admin/result";
+import { str } from "~/lib/forms";
+import { checkFormToken, KINDS, saveInquiry, type InquiryKind } from "~/lib/inquiries";
+
+/** Handles inquiry form posts (and shows a standalone form on GET). Never indexed. */
+const safeFrom = (v: string) => (/^\/(?!\/)[^\\\s]*$/.test(v) && !v.startsWith("/admin") ? v : "/");
+const kindParam = Astro.url.searchParams.get("kind") ?? "";
+let kind: InquiryKind | null = (KINDS as readonly string[]).includes(kindParam) ? (kindParam as InquiryKind) : null;
+let from = safeFrom(Astro.url.searchParams.get("from") ?? "/");
+let sent = false;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let values: Record<string, string> = {};
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  values = {
+    kind: str(form, "kind"),
+    name: str(form, "name"),
+    email: str(form, "email"),
+    subject_url: str(form, "subject_url"),
+    message: str(form, "message"),
+  };
+  from = safeFrom(str(form, "from"));
+  if ((KINDS as readonly string[]).includes(values["kind"] ?? "")) kind = values["kind"] as InquiryKind;
+  const ipHash = await hashIp(Astro.request.headers.get("cf-connecting-ip") ?? Astro.clientAddress, env.SESSION_SECRET);
+  if (str(form, "website")) {
+    // Honeypot filled: answer like a success so bots learn nothing, but store nothing.
+    sent = true;
+  } else if (!(await rateLimit(env.DB, `inquiry:ip:${ipHash}`, 5, 60 * 60 * 1000))) {
+    Astro.response.status = 429;
+    error = "You have sent several messages in a short time. Please try again in an hour.";
+  } else {
+    const t = await checkFormToken(env.SESSION_SECRET, str(form, "ts"));
+    if (t !== "ok") {
+      Astro.response.status = 422;
+      error =
+        t === "too_fast"
+          ? "That was very quick. Please check your message and send it again."
+          : "This form has expired. Please send it again.";
+    } else {
+      try {
+        await saveInquiry(env.DB, {
+          kind: values["kind"] ?? "",
+          name: values["name"] ?? "",
+          email: values["email"] ?? "",
+          subjectUrl: values["subject_url"] ?? "",
+          message: values["message"] ?? "",
+        });
+        sent = true;
+      } catch (e) {
+        const f = toFailure(e);
+        error = f.message;
+        errors = f.fieldErrors;
+        Astro.response.status = f.status;
+      }
+    }
+  }
+}
+---
+
+<BaseLayout title={sent ? "Message sent" : "Contact us"} noindex canonical="/inquiry/">
+  <div class="mx-auto max-w-2xl px-4 py-8">
+    {sent ? (
+      <div role="status" class="rounded-lg border border-green-300 bg-green-50 p-6">
+        <h1 class="mb-2 text-2xl font-bold">Thank you, your message was sent</h1>
+        <p>We read every message and reply by email when a reply is needed.</p>
+        <p class="mt-4">
+          <a href={from} class="text-brand-700 underline">
+            Back to where you were
+          </a>
+        </p>
+      </div>
+    ) : (
+      <>
+        {error && (
+          <div role="alert" class="mb-4 rounded border border-red-300 bg-red-50 p-4 text-red-900">
+            {error}
+          </div>
+        )}
+        <InquiryForm kind={kind} values={values} errors={errors} from={from} headingLevel={1} />
+      </>
+    )}
+  </div>
+</BaseLayout>

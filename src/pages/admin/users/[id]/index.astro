@@ -11,6 +11,7 @@ import { audit } from "~/lib/audit";
 import { ROLES, ROLE_LABELS } from "~/lib/auth/permissions";
 import { bool, str } from "~/lib/forms";
 import { toFailure } from "~/lib/admin/result";
+import { disableMfa } from "~/lib/auth/mfa";
 
 const d = deny(Astro.locals.user?.role, "users.manage");
 if (d) return d;
@@ -40,6 +41,11 @@ if (Astro.request.method === "POST") {
       await revokeUserSessions(env.DB, id);
       await audit(env.DB, { actorId: actor.id, action: "auth.revoke_sessions", entityType: "user", entityId: id });
       message = "All sessions for this user were signed out.";
+    } else if (action === "mfa_reset") {
+      // For a user who lost their device and recovery codes; they can enroll again after signing in.
+      await disableMfa(env.DB, id, actor.id);
+      await revokeUserSessions(env.DB, id);
+      message = "Two-factor sign-in was reset and the user's sessions were signed out.";
     }
   } catch (e) {
     const f = toFailure(e);
@@ -102,6 +108,24 @@ if (!u) return notFound();
         <input type="hidden" name="action" value="revoke" />
         <button class="rounded border border-slate-300 px-4 py-2 text-sm">Sign out all of this user's sessions</button>
       </form>
+      <section class="rounded-lg bg-white p-6 shadow">
+        <h2 class="mb-2 text-lg font-semibold">Two-factor sign-in</h2>
+        <p class="mb-3 text-sm">
+          Status: <strong>{u.mfa_enabled === 1 ? "on" : "off"}</strong>
+        </p>
+        {u.mfa_enabled === 1 && (
+          <form method="post">
+            <Csrf />
+            <input type="hidden" name="action" value="mfa_reset" />
+            <p class="mb-3 text-sm text-slate-600">
+              Only reset after confirming the person's identity outside this system.
+            </p>
+            <button class="rounded border border-red-300 px-4 py-2 text-sm text-red-800">
+              Reset two-factor sign-in
+            </button>
+          </form>
+        )}
+      </section>
     </div>
   </div>
 </AdminLayout>

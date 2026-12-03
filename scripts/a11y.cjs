@@ -17,6 +17,7 @@ const paths = [
   "/free-alternatives/",
   "/this-does-not-exist/",
   "/admin/login/",
+  "/inquiry/?kind=submission",
   ...process.argv.slice(3),
 ];
 const adminPaths = [
@@ -30,6 +31,8 @@ const adminPaths = [
   "/admin/monetization/promotions/",
   "/admin/monetization/promotions/new/",
   "/admin/monetization/ads/",
+  "/admin/inquiries/",
+  "/admin/account/",
 ];
 
 (async () => {

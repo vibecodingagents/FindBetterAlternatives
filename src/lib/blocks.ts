@@ -47,6 +47,11 @@ export const blockSchema = z.discriminatedUnion("type", [
     alt: optText(300),
     caption: optText(300),
   }),
+  z.object({
+    type: z.literal("inquiry_form"),
+    kind: z.enum(["contact", "submission", "correction", "advertising"]).default("contact"),
+    title: optText(120),
+  }),
 ]);
 
 export type Block = z.infer<typeof blockSchema>;
@@ -59,6 +64,7 @@ export const BLOCK_TYPES = [
   "cta",
   "callout",
   "image",
+  "inquiry_form",
 ] as const;
 
 export const blocksSchema = z

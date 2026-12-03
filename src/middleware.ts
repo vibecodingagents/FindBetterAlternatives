@@ -26,10 +26,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const secure = url.protocol === "https:";
     const auth = await validateSession(env.DB, context.cookies.get(sessionCookieName(secure))?.value);
     if (auth) {
-      locals.user = auth.user;
       locals.session = auth.session;
+      // Until the second factor is passed the session grants no permissions: only the MFA step and sign-out work.
+      if (auth.mfaPending) locals.mfaPendingUserId = auth.user.id;
+      else locals.user = auth.user;
     }
     const isLoginPage = path === "/admin/login/";
+    const isMfaStep = path === "/admin/login/mfa/" || path === "/admin/logout/";
 
     if (!isSafeMethod(request.method)) {
       // ADR-003: every state-changing request must be same-origin, and (once signed in) carry the CSRF token.
@@ -42,6 +45,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
     if (!auth && !isLoginPage) {
       return context.redirect(`/admin/login/?next=${encodeURIComponent(path + url.search)}`, 303);
+    }
+    if (auth?.mfaPending && !isMfaStep) {
+      return context.redirect(`/admin/login/mfa/?next=${encodeURIComponent(path + url.search)}`, 303);
     }
     response = await next();
   } else if (path.startsWith("/media/") && (request.method === "GET" || request.method === "HEAD")) {

@@ -1,0 +1,120 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import Select from "~/components/admin/Select.astro";
+import { deny, fmt, idParam, notFound, requireAuth } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { str } from "~/lib/forms";
+import { deleteInquiry, getInquiry, KIND_LABELS, STATUSES, updateInquiry } from "~/lib/inquiries";
+import { safeHttpUrl } from "~/lib/validation";
+
+const d = deny(Astro.locals.user?.role, "inquiries.manage");
+if (d) return d;
+const id = idParam(Astro.params.id);
+if (!id) return notFound();
+const { user } = requireAuth(Astro.locals);
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    if (str(form, "op") === "delete") {
+      await deleteInquiry(env.DB, user, id);
+      return Astro.redirect("/admin/inquiries/", 303);
+    }
+    await updateInquiry(env.DB, user, id, { status: str(form, "status"), note: str(form, "internal_note") });
+    message = "Saved.";
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    Astro.response.status = f.status;
+  }
+}
+const q = await getInquiry(env.DB, user, id);
+if (!q) return notFound();
+const link = safeHttpUrl(q.subject_url ?? "");
+const LABEL: Record<string, string> = { new: "New", in_progress: "In progress", resolved: "Resolved", spam: "Spam" };
+---
+
+<AdminLayout
+  title={`${KIND_LABELS[q.kind]} from ${q.name ?? q.email ?? "unknown"}`}
+  crumbs={[["Inquiries", "/admin/inquiries/"]]}
+>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
+    <article class="rounded-lg bg-white p-5 shadow">
+      <dl class="mb-4 grid grid-cols-[8rem_1fr] gap-y-1 text-sm">
+        <dt class="text-slate-500">Received</dt>
+        <dd>{fmt(q.created_at)}</dd>
+        <dt class="text-slate-500">Name</dt>
+        <dd>{q.name ?? "—"}</dd>
+        <dt class="text-slate-500">Email</dt>
+        <dd>
+          {q.email ? (
+            <a class="text-brand-700 underline" href={`mailto:${q.email}`}>
+              {q.email}
+            </a>
+          ) : (
+            "—"
+          )}
+        </dd>
+        <dt class="text-slate-500">Web address</dt>
+        <dd class="break-all">
+          {link ? (
+            <a class="text-brand-700 underline" href={link} rel="noopener noreferrer nofollow">
+              {link}
+            </a>
+          ) : (
+            "—"
+          )}
+        </dd>
+        <dt class="text-slate-500">Spam score</dt>
+        <dd>{q.spam_score ?? 0}</dd>
+        {q.handled_at && (
+          <>
+            <dt class="text-slate-500">Last handled</dt>
+            <dd>
+              {fmt(q.handled_at)} by {q.handler_name ?? "unknown"}
+            </dd>
+          </>
+        )}
+      </dl>
+      <h2 class="mb-2 font-semibold">Message</h2>
+      <p class="whitespace-pre-wrap break-words rounded bg-slate-50 p-3 text-sm">{q.message}</p>
+    </article>
+    <aside class="space-y-4">
+      <form method="post" class="rounded-lg bg-white p-4 shadow">
+        <Csrf />
+        <Select
+          name="status"
+          label="Status"
+          value={q.status}
+          error={errors["status"]}
+          options={STATUSES.map((s) => ({ value: s, label: LABEL[s] ?? s }))}
+        />
+        <Field
+          name="internal_note"
+          label="Internal note"
+          type="textarea"
+          rows={4}
+          value={q.internal_note}
+          error={errors["internal_note"]}
+          maxlength={2000}
+        />
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save</button>
+      </form>
+      <form method="post" class="rounded-lg bg-white p-4 shadow">
+        <Csrf />
+        <input type="hidden" name="op" value="delete" />
+        <p class="mb-2 text-sm text-slate-600">Permanently deletes the message and contact details.</p>
+        <button class="rounded border border-red-300 px-4 py-2 text-sm text-red-800">Delete permanently</button>
+      </form>
+    </aside>
+  </div>
+</AdminLayout>

@@ -5,6 +5,8 @@ import { statusCounts } from "~/lib/content/store";
 import { ENTITIES, ENTITY_TYPES } from "~/lib/content/entities";
 import { listAudit } from "~/lib/audit";
 import { fmt } from "~/lib/admin/guard";
+import { can } from "~/lib/auth/permissions";
+import { newInquiryCount } from "~/lib/inquiries";
 
 const counts = await Promise.all(ENTITY_TYPES.map(async (t) => ({ type: t, c: await statusCounts(env.DB, t) })));
 const sw = await statusCounts(env.DB, "software");
@@ -43,6 +45,7 @@ const [needsVerification, stale, review, recent, lastReview, imports] = await Pr
       created_at: string;
     }>(),
 ]);
+const inquiries = can(Astro.locals.user?.role, "inquiries.manage") ? await newInquiryCount(db) : null;
 const tiles: [string, number, string][] = [
   ["Total", sw.total, "/admin/software/"],
   ["Draft", sw.draft, "/admin/software/?status=draft"],
@@ -54,6 +57,14 @@ const tiles: [string, number, string][] = [
 ---
 
 <AdminLayout title="Dashboard">
+  {inquiries ? (
+    <p class="mb-4 rounded border border-sky-300 bg-sky-50 p-3 text-sm">
+      <a href="/admin/inquiries/" class="font-medium text-brand-700 underline">
+        {inquiries} new inquir{inquiries === 1 ? "y" : "ies"}
+      </a>{" "}
+      waiting in the inbox.
+    </p>
+  ) : null}
   <section aria-labelledby="sw-status" class="mb-6">
     <h2 id="sw-status" class="mb-2 text-lg font-semibold">
       Software profiles

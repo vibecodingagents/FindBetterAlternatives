@@ -61,6 +61,8 @@ export async function createSession(
 }
 
 interface SessionJoinRow extends SessionRecord {
+  mfa_passed: number;
+  mfa_enabled: number;
   email: string;
   display_name: string;
   role: string;
@@ -72,13 +74,13 @@ export async function validateSession(
   db: D1Database,
   token: string | undefined,
   now = nowIso(),
-): Promise<{ user: SessionUser; session: SessionRecord } | null> {
+): Promise<{ user: SessionUser; session: SessionRecord; mfaPending: boolean } | null> {
   if (!token || token.length > 100) return null;
   const id = await sha256Hex(token);
   const row = await db
     .prepare(
-      `SELECT s.id, s.user_id, s.csrf_token, s.created_at, s.last_seen_at, s.expires_at,
-              u.email, u.display_name, u.role, u.is_active
+      `SELECT s.id, s.user_id, s.csrf_token, s.created_at, s.last_seen_at, s.expires_at, s.mfa_passed,
+              u.mfa_enabled, u.email, u.display_name, u.role, u.is_active
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?`,
     )
     .bind(id)
@@ -103,6 +105,8 @@ export async function validateSession(
       last_seen_at: row.last_seen_at,
       expires_at: row.expires_at,
     },
+    // Signed in with a password but the account has two-factor sign-in on and this session has not passed it yet.
+    mfaPending: row.mfa_enabled === 1 && row.mfa_passed !== 1,
   };
 }
 

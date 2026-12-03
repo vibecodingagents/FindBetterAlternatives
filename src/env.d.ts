@@ -13,6 +13,8 @@ declare namespace App {
     user: import("~/lib/auth/session").SessionUser | null;
     session: import("~/lib/auth/session").SessionRecord | null;
     /** Per-request memo of the ads configuration and consent state (see lib/monetization/ads.ts). */
+    /** Set while a password-authenticated session still has to pass the TOTP step; `user` stays null meanwhile. */
+    mfaPendingUserId?: number;
     ads?: Promise<import("~/lib/monetization/ads").AdsContext>;
   }
 }

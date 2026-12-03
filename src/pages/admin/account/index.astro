@@ -10,11 +10,23 @@ import { audit } from "~/lib/audit";
 import { str } from "~/lib/forms";
 import { toFailure } from "~/lib/admin/result";
 import { requireAuth } from "~/lib/admin/guard";
+import {
+  beginEnrollment,
+  confirmEnrollment,
+  disableMfa,
+  mfaStatus,
+  pendingEnrollment,
+  regenerateRecoveryCodes,
+  verifySecondFactor,
+} from "~/lib/auth/mfa";
+import { isValidEncKey } from "~/lib/auth/totp";
 
 const { user, session } = requireAuth(Astro.locals);
 let message: string | null = null;
 let error: string | null = null;
 let fieldErrors: Record<string, string> = {};
+let recoveryCodes: string[] | null = null;
+let enrollment: { secret: string; uri: string } | null = null;
 
 if (Astro.request.method === "POST") {
   const form = await Astro.request.formData();
@@ -43,10 +55,43 @@ if (Astro.request.method === "POST") {
     await revokeUserSessions(env.DB, user.id, session.id);
     await audit(env.DB, { actorId: user.id, action: "auth.revoke_sessions", entityType: "user", entityId: user.id });
     message = "All other sessions were signed out.";
+  } else if (action.startsWith("mfa_")) {
+    try {
+      if (action === "mfa_begin") {
+        enrollment = await beginEnrollment(env.DB, env.TOTP_ENC_KEY, user.id);
+      } else if (action === "mfa_confirm") {
+        recoveryCodes = await confirmEnrollment(env.DB, env.TOTP_ENC_KEY, user.id, str(form, "code"), session.id);
+        message = "Two-factor sign-in is on. Save your recovery codes now; they are shown only once.";
+      } else if (action === "mfa_regenerate") {
+        recoveryCodes = await regenerateRecoveryCodes(env.DB, user.id);
+        message = "New recovery codes created. The old ones no longer work.";
+      } else if (action === "mfa_disable") {
+        const auth = await authenticate(env.DB, user.email, (form.get("mfa_current") as string | null) ?? "");
+        const second = auth.ok
+          ? await verifySecondFactor(env.DB, env.TOTP_ENC_KEY, user.id, str(form, "mfa_code"), session.id)
+          : { ok: false };
+        if (!auth.ok) fieldErrors = { mfa_current: "Current password is incorrect." };
+        else if (!second.ok) fieldErrors = { mfa_code: "That code is not valid or was already used." };
+        if (auth.ok && second.ok) {
+          await disableMfa(env.DB, user.id, user.id);
+          message = "Two-factor sign-in is off.";
+        } else Astro.response.status = 422;
+      }
+    } catch (e) {
+      const f = toFailure(e);
+      error = f.message;
+      fieldErrors = f.fieldErrors;
+      Astro.response.status = f.status;
+    }
   } else {
     error = "Unknown action.";
   }
 }
+if (Astro.url.searchParams.has("recovery_used"))
+  message ??= "You signed in with a recovery code. That code is now used up; create new codes if you are running low.";
+const mfa = await mfaStatus(env.DB, user.id);
+enrollment ??= mfa.pending && !recoveryCodes ? await pendingEnrollment(env.DB, env.TOTP_ENC_KEY, user.id) : null;
+const mfaAvailable = isValidEncKey(env.TOTP_ENC_KEY);
 
 const sessions = (
   await env.DB.prepare(
@@ -95,6 +140,90 @@ const sessions = (
         />
         <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">Change password</button>
       </form>
+    </section>
+    <section class="rounded-lg bg-white p-6 shadow" aria-labelledby="mfa">
+      <h2 id="mfa" class="mb-2 text-lg font-semibold">
+        Two-factor sign-in
+      </h2>
+      <p class="mb-4 text-sm text-slate-600">
+        Status: <strong>{mfa.enabled ? "on" : "off"}</strong>
+        {mfa.enabled && ` · ${mfa.recoveryLeft} unused recovery code${mfa.recoveryLeft === 1 ? "" : "s"}`}
+      </p>
+      {recoveryCodes && (
+        <div class="mb-4 rounded border border-amber-300 bg-amber-50 p-3">
+          <p class="mb-2 text-sm font-medium">Recovery codes (each works once; store them somewhere safe):</p>
+          <ul class="grid grid-cols-2 gap-1 font-mono text-sm" data-recovery-codes>
+            {recoveryCodes.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {!mfaAvailable && !mfa.enabled ? (
+        <p class="text-sm text-slate-600">
+          Not available yet: an administrator must set the <code>TOTP_ENC_KEY</code> secret on the server.
+        </p>
+      ) : mfa.enabled ? (
+        <div class="space-y-4">
+          <form method="post">
+            <Csrf />
+            <input type="hidden" name="action" value="mfa_regenerate" />
+            <button class="rounded border border-slate-300 px-4 py-2 text-sm">Create new recovery codes</button>
+          </form>
+          <form method="post" class="border-t border-slate-200 pt-4">
+            <Csrf />
+            <input type="hidden" name="action" value="mfa_disable" />
+            <Field
+              name="mfa_current"
+              label="Current password"
+              type="password"
+              required
+              autocomplete="current-password"
+              error={fieldErrors["mfa_current"]}
+            />
+            <Field
+              name="mfa_code"
+              label="Code from your app"
+              autocomplete="one-time-code"
+              required
+              error={fieldErrors["mfa_code"]}
+            />
+            <button class="rounded border border-red-300 px-4 py-2 text-sm text-red-800">
+              Turn off two-factor sign-in
+            </button>
+          </form>
+        </div>
+      ) : enrollment ? (
+        <form method="post">
+          <Csrf />
+          <input type="hidden" name="action" value="mfa_confirm" />
+          <ol class="mb-4 list-decimal space-y-2 pl-5 text-sm">
+            <li>
+              In your authenticator app, add an account with this key (time-based, 6 digits):
+              <code class="mt-1 block break-all rounded bg-slate-100 p-2 font-mono" data-totp-secret>
+                {enrollment.secret.match(/.{1,4}/g)?.join(" ")}
+              </code>
+              <a href={enrollment.uri} class="text-brand-700 underline">
+                Open in an authenticator app on this device
+              </a>
+            </li>
+            <li>Enter the 6-digit code it shows.</li>
+          </ol>
+          <Field name="code" label="Code" autocomplete="one-time-code" required error={fieldErrors["code"]} />
+          <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">Turn on</button>
+        </form>
+      ) : (
+        <form method="post">
+          <Csrf />
+          <input type="hidden" name="action" value="mfa_begin" />
+          <p class="mb-3 text-sm text-slate-600">
+            Adds a 6-digit code from an authenticator app to every sign-in. Recommended for administrators.
+          </p>
+          <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">
+            Set up two-factor sign-in
+          </button>
+        </form>
+      )}
     </section>
     <section class="rounded-lg bg-white p-6 shadow" aria-labelledby="sess">
       <h2 id="sess" class="mb-4 text-lg font-semibold">
