@@ -65,10 +65,10 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
   imported records that are still untouched drafts, saves the alternatives as drafts and submits each profile to
   In review. A human editor verifies facts, ticks the checklist, approves and publishes.
   `FBA_EMAIL=… FBA_PASSWORD_FILE=… npx tsx scripts/apply-launch-profiles.ts --base <url> [--dry-run]`
-- **Site pages** (`data/pages/*.json`): CMS page content such as the privacy policy (`/privacy/`).
+- **Site pages** (`data/pages/*.json`): CMS page content: the privacy policy (`/privacy/`) and terms of use (`/terms/`).
   `scripts/apply-pages.ts` creates each page through the admin's "Create page" form and, with `--publish`, submits,
   approves and publishes it; a page whose URL already exists is never changed. Add the footer link under
-  Settings → Footer (e.g. `Legal | Privacy policy | /privacy/`).
+  Settings → Footer (e.g. `Legal | Privacy policy | /privacy/` and `Legal | Terms of use | /terms/`).
   `FBA_EMAIL=… FBA_PASSWORD_FILE=… npx tsx scripts/apply-pages.ts --base <url> [--dry-run] [--publish]`
 - **Media library** (`/admin/media/`): image uploads to R2 (type sniffed from bytes, SVG refused) with alt text and a
   rights note; used for logos, image blocks and promotion creatives.

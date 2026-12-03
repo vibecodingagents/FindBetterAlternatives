@@ -1,0 +1,103 @@
+{
+ "template": "page",
+ "slug": "terms",
+ "title": "Terms of use",
+ "excerpt": "The terms for using FindBetterAlternatives.com: fair use, how to read our software information, affiliate links and sponsored placements, submissions and liability.",
+ "seo_description": "Terms for using FindBetterAlternatives.com: fair use, accuracy of software information, affiliate links, sponsored placements, submissions and liability.",
+ "body_blocks": [
+  {
+   "type": "rich_text",
+   "markdown": "**Last updated: 3 December 2026**\n\nThese terms apply to your use of FindBetterAlternatives.com (\"the site\", \"we\", \"us\"). By using the site you agree to them. If you do not agree, please do not use the site. Our [privacy policy](/privacy/) explains how we handle personal information."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Using the site"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "You can read the site free of charge, without an account, for your own personal or business research. Please use it fairly. You must not:\n\n- try to access the admin area or any account, system or data you are not authorized to use;\n- interfere with the site's operation or security, or overload it, including with automated requests that place an unreasonable load on it;\n- copy or republish the site's content in bulk, or present it as your own;\n- send unlawful, misleading, abusive or spam content through our forms;\n- impersonate any person or organization."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Information on the site"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Our software profiles, comparisons and guides are general information to help you research tools. Software features, platforms, prices and terms change often. We check profiles against official sources on the date shown on each page, but we cannot guarantee that every detail is complete, accurate or current. Please confirm the details on the vendor's own website before you buy, subscribe or rely on a product.\n\nNothing on the site is professional, legal, financial or security advice. If you spot a mistake, please tell us with the [correction form](/inquiry/) and we will review it."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Links, affiliate links and sponsored placements"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "The site links to websites run by software vendors and other third parties. We do not control those websites and are not responsible for their content, products, prices or privacy practices. Their own terms apply when you use them. We do not sell software or handle purchases: any purchase or subscription is between you and the vendor.\n\nSome links are affiliate links: we may earn a commission from qualifying purchases, at no extra cost to you. Sponsored placements are paid for by the vendor and are always labeled. Neither affects our editorial rankings, which are shown separately."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Advertising"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Some pages may show ads from Google. Ads are provided by third parties, and showing an ad does not mean we recommend the advertiser or its products. We request non-personalized ads only, and ads load only if you accept advertising cookies."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Content you send us"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "When you send us a message, correction or software suggestion, you confirm that the information is accurate to the best of your knowledge and that you are allowed to share it. You allow us to use it to run and improve the site, including editing and publishing facts it contains. We decide what to publish and are not obliged to publish or reply to every submission. We handle personal information in your message as described in our [privacy policy](/privacy/)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Vendors and advertisers"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Paid promotions are arranged separately and in writing. Paying for a promotion does not buy a better editorial ranking, a different description or the removal of a competitor. Vendors who believe a profile is inaccurate can ask for a correction through the [correction form](/inquiry/)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Intellectual property"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "The original text, layout and design of the site belong to us or our licensors. You may quote short extracts with a link back to the page they came from. Any other copying or republishing needs our permission.\n\nProduct names, logos and trademarks belong to their owners. We use them only to identify the products we write about, and their use does not imply any endorsement of, affiliation with or sponsorship by those owners."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Disclaimer and liability"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "The site is provided \"as is\" and \"as available\". To the extent the law allows, we make no promises that it will always be available, error-free or suitable for a particular purpose.\n\nTo the extent the law allows, we are not liable for any indirect or consequential loss, or for loss caused by relying on information on the site or by your use of third-party websites, products or services. Nothing in these terms limits or excludes any liability that cannot be limited or excluded by law, or affects your statutory rights as a consumer."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Changes"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We may change, suspend or remove parts of the site at any time. We may also update these terms; the date at the top shows when they last changed. Continuing to use the site after an update means you accept the updated terms."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Contact"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Questions about these terms can be sent through our [contact form](/inquiry/): choose \"General contact\"."
+  }
+ ]
+}
