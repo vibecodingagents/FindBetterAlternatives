@@ -1,4 +1,5 @@
-import { readBlocks, softwareSlugsIn, type Block } from "../blocks";
+import { mediaIdsIn, readBlocks, softwareSlugsIn, type Block } from "../blocks";
+import { mediaByIds } from "../media";
 import { PUBLIC_STATUS_SQL } from "../workflow";
 import { ROOT_COLLECTIONS } from "../content/entities";
 
@@ -12,7 +13,9 @@ const live = (alias: string, preview: boolean) =>
 const SOFTWARE_COLS = `s.id, s.slug, s.name, s.tagline, s.summary, s.body_blocks, s.official_url, s.primary_category_id,
   s.price_model, CASE WHEN s.price_verified_at IS NOT NULL THEN s.price_text END AS price_text, s.price_verified_at,
   s.license, s.is_open_source, s.self_hosted, s.platforms, s.source_urls, s.last_verified_at, s.seo_title,
-  s.seo_description, s.noindex, s.status, s.published_at, s.updated_at`;
+  s.seo_description, s.noindex, s.status, s.published_at, s.updated_at,
+  lm.r2_key AS logo_key, lm.alt_text AS logo_alt`;
+const LOGO_JOIN = "LEFT JOIN media lm ON lm.id = s.logo_media_id AND lm.deleted_at IS NULL";
 
 export interface PublicSoftware {
   id: number;
@@ -38,6 +41,8 @@ export interface PublicSoftware {
   status: string;
   published_at: string | null;
   updated_at: string;
+  logo_key: string | null;
+  logo_alt: string | null;
 }
 
 export interface PublicCategory {
@@ -62,9 +67,12 @@ export interface SoftwareCard {
   is_open_source: number;
   self_hosted: number;
   platforms: string;
+  logo_key: string | null;
 }
 
-const CARD_COLS = "s.slug, s.name, s.tagline, s.price_model, s.is_open_source, s.self_hosted, s.platforms";
+const CARD_COLS =
+  "s.slug, s.name, s.tagline, s.price_model, s.is_open_source, s.self_hosted, s.platforms, " +
+  "(SELECT r2_key FROM media WHERE id = s.logo_media_id AND deleted_at IS NULL) AS logo_key";
 
 export const parseJsonArray = (v: string | null | undefined): string[] => {
   try {
@@ -77,14 +85,14 @@ export const parseJsonArray = (v: string | null | undefined): string[] => {
 
 export async function getSoftwareBySlug(db: D1Database, slug: string, preview = false) {
   return db
-    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s WHERE s.slug = ? AND ${live("s", preview)}`)
+    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s ${LOGO_JOIN} WHERE s.slug = ? AND ${live("s", preview)}`)
     .bind(slug)
     .first<PublicSoftware>();
 }
 
 export async function getSoftwareById(db: D1Database, id: number, preview = false) {
   return db
-    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s WHERE s.id = ? AND ${live("s", preview)}`)
+    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s ${LOGO_JOIN} WHERE s.id = ? AND ${live("s", preview)}`)
     .bind(id)
     .first<PublicSoftware>();
 }
@@ -239,8 +247,11 @@ export async function cardsBySlugs(
 
 export async function resolveBlocks(db: D1Database, json: string | null | undefined, preview = false) {
   const blocks: Block[] = readBlocks(json);
-  const cards = await cardsBySlugs(db, softwareSlugsIn(blocks), preview);
-  return { blocks, cards };
+  const [cards, media] = await Promise.all([
+    cardsBySlugs(db, softwareSlugsIn(blocks), preview),
+    mediaByIds(db, mediaIdsIn(blocks)),
+  ]);
+  return { blocks, cards, media };
 }
 
 export interface PublicComparison {

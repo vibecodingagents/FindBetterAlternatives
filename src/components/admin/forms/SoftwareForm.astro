@@ -12,10 +12,11 @@ interface Props {
   rec: Row;
   categoryIds: number[];
   categories: { id: number; name: string; status: string }[];
+  media?: { id: number; filename: string; alt_text: string }[];
   errors: Record<string, string>;
   submitLabel: string;
 }
-const { rec, categoryIds, categories, errors, submitLabel } = Astro.props;
+const { rec, categoryIds, categories, media = [], errors, submitLabel } = Astro.props;
 const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
 const platforms = jsonList(rec["platforms"]);
 const checklist = parseChecklist(rec["review_checklist"]);
@@ -94,6 +95,24 @@ const priceLabels: Record<string, string> = {
           </option>
         ))}
       </select>
+    </div>
+    <div class="mb-4">
+      <label for="logo_media_id" class="block text-sm font-medium">
+        Logo
+      </label>
+      <select
+        id="logo_media_id"
+        name="logo_media_id"
+        class="mt-1 block w-full rounded border border-slate-300 px-3 py-2 text-sm"
+      >
+        <option value="">— none —</option>
+        {media.map((m) => (
+          <option value={m.id} selected={rec["logo_media_id"] === m.id}>
+            #{m.id} {m.filename} — {m.alt_text}
+          </option>
+        ))}
+      </select>
+      <p class="mt-1 text-xs text-slate-500">Upload logos in the Media library with a rights note first.</p>
     </div>
     <fieldset class="mb-4">
       <legend class="text-sm font-medium">Also listed in</legend>

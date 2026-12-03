@@ -34,6 +34,11 @@ const FIELDS: Record<string, FieldDef[]> = {
     { key: "tone", label: "Tone", kind: "select", options: ["info", "warning"] },
     { key: "markdown", label: "Text", kind: "textarea" },
   ],
+  image: [
+    { key: "media_id", label: "Image number", kind: "text", help: "The # number shown in Admin → Media library." },
+    { key: "alt", label: "Alt text override (optional)", kind: "text" },
+    { key: "caption", label: "Caption (optional)", kind: "text" },
+  ],
 };
 
 const split = (s: string): string[] => s.split("|").map((x) => x.trim());
@@ -60,6 +65,7 @@ function fromForm(type: string, f: Record<string, string>): Block {
   for (const d of FIELDS[type] ?? []) {
     const v = (f[d.key] ?? "").trim();
     if (d.key === "level") b[d.key] = Number(v) || 2;
+    else if (d.key === "media_id") b[d.key] = Number(v.replace(/^#/, "")) || 0;
     else if (d.key === "slugs")
       b[d.key] = v
         .split(",")
@@ -103,6 +109,7 @@ const NEW: Record<string, Block> = {
   faq: { type: "faq", items: [] },
   cta: { type: "cta", label: "", href: "", style: "primary" },
   callout: { type: "callout", tone: "info", markdown: "" },
+  image: { type: "image", media_id: 0 },
 };
 
 function init(root: HTMLElement) {

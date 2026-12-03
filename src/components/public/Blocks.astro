@@ -4,11 +4,13 @@ import type { SoftwareCard as Card } from "~/lib/public/content";
 import { renderMarkdown } from "~/lib/markdown";
 import { safeHref } from "~/lib/validation";
 import SoftwareCard from "./SoftwareCard.astro";
+import { mediaUrl, type MediaRow } from "~/lib/media";
 interface Props {
   blocks: Block[];
   cards: Map<string, Card>;
+  media?: Map<number, MediaRow>;
 }
-const { blocks, cards } = Astro.props;
+const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
 ---
 
 <div class="prose-fba space-y-6">
@@ -107,6 +109,23 @@ const { blocks, cards } = Astro.props;
               {b.label}
             </a>
           </p>
+        ) : null;
+      }
+      case "image": {
+        const m = media.get(b.media_id);
+        return m ? (
+          <figure>
+            <img
+              src={mediaUrl(m.r2_key)}
+              alt={b.alt || m.alt_text}
+              width={m.width ?? undefined}
+              height={m.height ?? undefined}
+              loading="lazy"
+              decoding="async"
+              class="h-auto max-w-full rounded border border-slate-200"
+            />
+            {b.caption && <figcaption class="mt-2 text-sm text-slate-600">{b.caption}</figcaption>}
+          </figure>
         ) : null;
       }
       default:

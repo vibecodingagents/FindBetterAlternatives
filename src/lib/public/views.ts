@@ -11,6 +11,7 @@ import {
   type PublicSoftware,
 } from "./content";
 import { ROOT_COLLECTIONS } from "../content/entities";
+import { PLATFORMS } from "../content/forms";
 
 /**
  * View models shared by the public routes and the admin preview route, so a preview renders exactly the
@@ -30,9 +31,36 @@ export type SoftwareView = Awaited<ReturnType<typeof loadSoftwareView>>;
 
 export const CATEGORY_PAGE_SIZE = 48;
 
-export async function loadCategoryView(db: D1Database, category: PublicCategory, page: number, preview: boolean) {
+export interface ListingFilter {
+  free?: boolean;
+  openSource?: boolean;
+  selfHosted?: boolean;
+  platform?: string;
+}
+
+/** Reads listing filters from the query string; unknown values are ignored. */
+export function filterParams(url: URL): ListingFilter {
+  const f: ListingFilter = {};
+  if (url.searchParams.get("free") === "1") f.free = true;
+  if (url.searchParams.get("open_source") === "1") f.openSource = true;
+  if (url.searchParams.get("self_hosted") === "1") f.selfHosted = true;
+  const p = url.searchParams.get("platform");
+  if (p && (PLATFORMS as readonly string[]).includes(p)) f.platform = p;
+  return f;
+}
+
+export const isFiltered = (f: ListingFilter) => Object.keys(f).length > 0;
+
+export async function loadCategoryView(
+  db: D1Database,
+  category: PublicCategory,
+  page: number,
+  preview: boolean,
+  filter: ListingFilter = {},
+) {
   const [listing, intro] = await Promise.all([
     listSoftwareCards(db, {
+      ...filter,
       categoryId: category.id,
       limit: CATEGORY_PAGE_SIZE,
       offset: (page - 1) * CATEGORY_PAGE_SIZE,
@@ -40,7 +68,14 @@ export async function loadCategoryView(db: D1Database, category: PublicCategory,
     }),
     resolveBlocks(db, category.intro_blocks, preview),
   ]);
-  return { category, page, listing, intro, pages: Math.max(1, Math.ceil(listing.total / CATEGORY_PAGE_SIZE)) };
+  return {
+    category,
+    page,
+    listing,
+    intro,
+    filter,
+    pages: Math.max(1, Math.ceil(listing.total / CATEGORY_PAGE_SIZE)),
+  };
 }
 export type CategoryView = Awaited<ReturnType<typeof loadCategoryView>>;
 

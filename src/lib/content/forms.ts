@@ -125,6 +125,7 @@ export function parseSoftwareForm(form: FormData): { values: Row; categoryIds: n
     body_blocks: blocksField(err, form, "body_blocks"),
     official_url: official,
     primary_category_id: int(form, "primary_category_id"),
+    logo_media_id: int(form, "logo_media_id"),
     price_model: priceModel,
     price_text: priceText || null,
     price_verified_at: priceVerified,

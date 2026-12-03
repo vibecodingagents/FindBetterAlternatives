@@ -41,6 +41,12 @@ export const blockSchema = z.discriminatedUnion("type", [
     style: z.enum(["primary", "secondary"]).default("primary"),
   }),
   z.object({ type: z.literal("callout"), tone: z.enum(["info", "warning"]).default("info"), markdown: text(2000) }),
+  z.object({
+    type: z.literal("image"),
+    media_id: z.coerce.number().int().positive({ message: "Choose an image from the media library (its # number)." }),
+    alt: optText(300),
+    caption: optText(300),
+  }),
 ]);
 
 export type Block = z.infer<typeof blockSchema>;
@@ -52,6 +58,7 @@ export const BLOCK_TYPES = [
   "faq",
   "cta",
   "callout",
+  "image",
 ] as const;
 
 export const blocksSchema = z
@@ -94,6 +101,10 @@ export function parseBlocks(json: string | null | undefined): BlocksResult {
 export function readBlocks(json: string | null | undefined): Block[] {
   const r = parseBlocks(json);
   return r.ok ? r.blocks : [];
+}
+
+export function mediaIdsIn(blocks: Block[]): number[] {
+  return [...new Set(blocks.flatMap((b) => (b.type === "image" ? [b.media_id] : [])))];
 }
 
 export function softwareSlugsIn(blocks: Block[]): string[] {

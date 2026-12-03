@@ -2,13 +2,13 @@
 import { env } from "cloudflare:workers";
 import CategoryView from "~/components/public/views/CategoryView.astro";
 import { getCategoryBySlug } from "~/lib/public/content";
-import { loadCategoryView, pageParam } from "~/lib/public/views";
+import { filterParams, loadCategoryView, pageParam } from "~/lib/public/views";
 
 const category = await getCategoryBySlug(env.DB, Astro.params.slug ?? "");
 const page = pageParam(Astro.url);
 if (!category || !page) return Astro.rewrite("/404/");
-const view = await loadCategoryView(env.DB, category, page, false);
-if (page > view.pages) return Astro.rewrite("/404/");
+const view = await loadCategoryView(env.DB, category, page, false, filterParams(Astro.url));
+if (page > view.pages && page > 1) return Astro.rewrite("/404/");
 ---
 
 <CategoryView view={view} />

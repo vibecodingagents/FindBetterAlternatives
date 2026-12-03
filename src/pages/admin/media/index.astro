@@ -1,0 +1,172 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { can } from "~/lib/auth/permissions";
+import { int, str } from "~/lib/forms";
+import { deleteMedia, listMedia, mediaUrl, updateMedia, uploadMedia } from "~/lib/media";
+
+const canEdit = can(Astro.locals.user?.role, "content.edit");
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+
+if (Astro.request.method === "POST") {
+  try {
+    if (Number(Astro.request.headers.get("content-length") ?? 0) > 6 * 1024 * 1024) {
+      throw new Error("too-large");
+    }
+    const form = await Astro.request.formData();
+    const actor = await actorFrom(Astro.locals, Astro.request);
+    const op = str(form, "op");
+    if (op === "upload") {
+      const file = form.get("file");
+      const bytes = file instanceof File ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array();
+      await uploadMedia(
+        env.DB,
+        env.MEDIA,
+        {
+          filename: file instanceof File ? file.name : "",
+          bytes,
+          alt: str(form, "alt_text"),
+          rights: str(form, "rights_note"),
+        },
+        actor,
+      );
+      message = "Image uploaded.";
+    } else if (op === "update") {
+      await updateMedia(env.DB, int(form, "id") ?? 0, str(form, "alt_text"), str(form, "rights_note"), actor);
+      message = "Saved.";
+    } else if (op === "delete") {
+      await deleteMedia(env.DB, int(form, "id") ?? 0, actor);
+      message = "Image deleted.";
+    }
+  } catch (e) {
+    if (e instanceof Error && e.message === "too-large") {
+      error = "Images must be 5 MB or smaller.";
+      Astro.response.status = 413;
+    } else {
+      const f = toFailure(e);
+      error = f.message;
+      errors = f.fieldErrors;
+      Astro.response.status = f.status;
+    }
+  }
+}
+const q = Astro.url.searchParams.get("q") ?? "";
+const { rows, total } = await listMedia(env.DB, { q, limit: 120 });
+---
+
+<AdminLayout title="Media library">
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error}>
+    {Object.keys(errors).length > 0 && (
+      <ul class="mt-1 list-disc pl-5">
+        {Object.values(errors).map((m) => (
+          <li>{m}</li>
+        ))}
+      </ul>
+    )}
+  </Alert>
+  {canEdit && (
+    <form
+      method="post"
+      enctype="multipart/form-data"
+      class="mb-6 grid gap-3 rounded-lg bg-white p-5 shadow md:grid-cols-2"
+    >
+      <Csrf />
+      <input type="hidden" name="op" value="upload" />
+      <label class="text-sm">
+        <span class="mb-1 block font-medium">Image (PNG, JPEG, GIF, WebP or AVIF; max 5 MB)</span>
+        <input name="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" required />
+      </label>
+      <label class="text-sm">
+        <span class="mb-1 block font-medium">Alt text</span>
+        <input name="alt_text" required maxlength="300" class="w-full rounded border border-slate-300 px-3 py-2" />
+      </label>
+      <label class="text-sm md:col-span-2">
+        <span class="mb-1 block font-medium">Rights / source</span>
+        <input
+          name="rights_note"
+          required
+          maxlength="500"
+          placeholder="e.g. Official press kit, https://vendor.example/press — permitted for editorial use"
+          class="w-full rounded border border-slate-300 px-3 py-2"
+        />
+      </label>
+      <div>
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Upload</button>
+      </div>
+    </form>
+  )}
+  <form method="get" class="mb-4 flex gap-2" role="search">
+    <label for="mq" class="sr-only">
+      Search images
+    </label>
+    <input
+      id="mq"
+      name="q"
+      value={q}
+      placeholder="Search filename or alt text"
+      class="rounded border border-slate-300 px-3 py-1.5 text-sm"
+    />
+    <button class="rounded border border-slate-300 bg-white px-3 py-1.5 text-sm">Search</button>
+    <span class="self-center text-sm text-slate-600">{total} images</span>
+  </form>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {rows.map((m) => (
+      <li class="rounded-lg bg-white p-3 shadow">
+        <img
+          src={mediaUrl(m.r2_key)}
+          alt={m.alt_text}
+          loading="lazy"
+          class="h-40 w-full rounded bg-slate-100 object-contain"
+        />
+        <p class="mt-2 text-xs text-slate-600">
+          #{m.id} · {m.filename} · {m.mime.replace("image/", "")}
+          {m.width && m.height ? ` · ${m.width}×${m.height}` : ""} · {Math.ceil(m.bytes / 1024)} KB ·{" "}
+          {fmt(m.created_at)}
+        </p>
+        <p class="mt-1 font-mono text-xs break-all">{mediaUrl(m.r2_key)}</p>
+        {canEdit ? (
+          <form method="post" class="mt-2 space-y-2 text-sm">
+            <Csrf />
+            <input type="hidden" name="id" value={String(m.id)} />
+            <label class="block">
+              <span class="text-xs text-slate-600">Alt text</span>
+              <input
+                name="alt_text"
+                value={m.alt_text}
+                maxlength="300"
+                class="w-full rounded border border-slate-300 px-2 py-1"
+              />
+            </label>
+            <label class="block">
+              <span class="text-xs text-slate-600">Rights / source</span>
+              <input
+                name="rights_note"
+                value={m.rights_note ?? ""}
+                maxlength="500"
+                class="w-full rounded border border-slate-300 px-2 py-1"
+              />
+            </label>
+            <div class="flex gap-2">
+              <button name="op" value="update" class="rounded border border-slate-300 px-3 py-1 text-xs">
+                Save
+              </button>
+              <button name="op" value="delete" class="rounded border border-red-300 px-3 py-1 text-xs text-red-800">
+                Delete
+              </button>
+            </div>
+          </form>
+        ) : (
+          <p class="mt-1 text-sm">{m.alt_text}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+</AdminLayout>

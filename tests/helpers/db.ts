@@ -14,6 +14,7 @@ export function splitSql(sql: string): string[] {
 
 export interface TestDb {
   db: D1Database;
+  bucket: R2Bucket;
   dispose: () => Promise<void>;
 }
 
@@ -25,13 +26,15 @@ export async function createTestDb(): Promise<TestDb> {
       script: "export default { fetch() { return new Response('') } }",
       compatibilityDate: "2026-11-01",
       d1Databases: { DB: `test-${crypto.randomUUID()}` },
+      r2Buckets: { MEDIA: `media-${crypto.randomUUID()}` },
     }),
   );
   const db = (await mf.getD1Database("DB")) as unknown as D1Database;
+  const bucket = (await mf.getR2Bucket("MEDIA")) as unknown as R2Bucket;
   for (const file of readdirSync("migrations").sort()) {
     for (const stmt of splitSql(readFileSync(`migrations/${file}`, "utf8"))) await db.prepare(stmt).run();
   }
-  return { db, dispose: () => mf.dispose() };
+  return { db, bucket, dispose: () => mf.dispose() };
 }
 
 /** Inserts a user directly with a cheap hash (tests that exercise login use createUser instead). */

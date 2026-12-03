@@ -52,7 +52,7 @@ const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 
 
   {body.blocks.length > 0 && (
     <section class="mx-auto max-w-6xl px-4 py-10">
-      <Blocks blocks={body.blocks} cards={body.cards} />
+      <Blocks {...body} />
     </section>
   )}
 

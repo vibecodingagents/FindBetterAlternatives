@@ -11,6 +11,7 @@ import { getRecord, updateRecord } from "~/lib/content/store";
 import { parseSoftwareForm, softwareFormEcho } from "~/lib/content/forms";
 import { readinessProblems } from "~/lib/content/readiness";
 import { listAlternatives, removeAlternative, saveAlternative, setAlternativeStatus } from "~/lib/content/alternatives";
+import { mediaOptions } from "~/lib/media";
 import { categoryOptions, softwareCategoryIds, softwareOptions } from "~/lib/admin/lookups";
 import { actorFrom } from "~/lib/admin/actor";
 import { idParam, notFound } from "~/lib/admin/guard";
@@ -79,12 +80,13 @@ if (Astro.request.method === "POST") {
 
 const rec = await getRecord(env.DB, "software", id);
 if (!rec || rec["deleted_at"]) return notFound();
-const [categories, categoryIds, alternatives, allSoftware, problems] = await Promise.all([
+const [categories, categoryIds, alternatives, allSoftware, problems, media] = await Promise.all([
   categoryOptions(env.DB),
   softwareCategoryIds(env.DB, id),
   listAlternatives(env.DB, id),
   softwareOptions(env.DB),
   readinessProblems(env.DB, "software", rec, "publish"),
+  mediaOptions(env.DB),
 ]);
 const canEdit = can(role, editPermissionFor(String(rec["status"])));
 const formRec: Row = echo ? { ...echo.rec, version: rec["version"] ?? null } : rec;
@@ -100,6 +102,7 @@ const formRec: Row = echo ? { ...echo.rec, version: rec["version"] ?? null } : r
           rec={formRec}
           categoryIds={echo ? echo.categoryIds : categoryIds}
           categories={categories}
+          media={media}
           errors={errors}
           submitLabel="Save changes"
         />

@@ -5,6 +5,7 @@ import { isIndexable } from "~/lib/site";
 import { sessionCookieName, validateSession } from "~/lib/auth/session";
 import { hasValidCsrfToken, isSafeMethod, isSameOriginRequest } from "~/lib/auth/csrf";
 import { findRedirect } from "~/lib/redirects";
+import { serveMedia } from "~/lib/media";
 
 const isPrivatePath = (p: string) => p === "/admin" || p.startsWith("/admin/") || p.startsWith("/preview/");
 
@@ -42,6 +43,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
       return context.redirect(`/admin/login/?next=${encodeURIComponent(path + url.search)}`, 303);
     }
     response = await next();
+  } else if (path.startsWith("/media/") && (request.method === "GET" || request.method === "HEAD")) {
+    response = (await serveMedia(env.DB, env.MEDIA, path, request)) ?? (await next());
   } else {
     response = await next();
     if (response.status === 404 && request.method === "GET") {

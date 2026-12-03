@@ -2,24 +2,38 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import Blocks from "../Blocks.astro";
 import SoftwareCard from "../SoftwareCard.astro";
-import type { CategoryView } from "~/lib/public/views";
+import { isFiltered, type CategoryView } from "~/lib/public/views";
+import { PLATFORMS } from "~/lib/content/forms";
+import { PLATFORM_LABELS } from "~/lib/public/labels";
 
 interface Props {
   view: CategoryView;
   preview?: { status: string; editHref: string } | null;
 }
 const { view, preview = null } = Astro.props;
-const { category, listing, intro, page, pages } = view;
+const { category, listing, intro, page, pages, filter } = view;
 const base = `/categories/${category.slug}/`;
-const path = page > 1 ? `${base}?page=${page}` : base;
+const filtered = isFiltered(filter);
+// Filtered variants are noindex and canonicalize to the unfiltered listing (no near-duplicate pages).
+const path = filtered ? base : page > 1 ? `${base}?page=${page}` : base;
 const thin = listing.total === 0;
+const qs = (p: number) => {
+  const u = new URLSearchParams();
+  if (filter.free) u.set("free", "1");
+  if (filter.openSource) u.set("open_source", "1");
+  if (filter.selfHosted) u.set("self_hosted", "1");
+  if (filter.platform) u.set("platform", filter.platform);
+  if (p > 1) u.set("page", String(p));
+  const s = u.toString();
+  return s ? `${base}?${s}` : base;
+};
 ---
 
 <BaseLayout
   title={(category.seo_title || `${category.name} software`) + (page > 1 ? ` (page ${page})` : "")}
   description={category.seo_description || category.description}
   canonical={path}
-  noindex={category.noindex === 1 || thin}
+  noindex={category.noindex === 1 || thin || filtered}
   breadcrumbs={[
     { label: "Categories", href: "/categories/" },
     { label: category.name, href: base },
@@ -31,15 +45,52 @@ const thin = listing.total === 0;
     {category.description && <p class="mt-3 max-w-3xl text-lg text-slate-700">{category.description}</p>}
     {page === 1 && intro.blocks.length > 0 && (
       <div class="mt-6 max-w-3xl">
-        <Blocks blocks={intro.blocks} cards={intro.cards} />
+        <Blocks {...intro} />
       </div>
     )}
-    <h2 class="mt-10 mb-4 text-xl font-semibold">
+    <form
+      method="get"
+      action={base}
+      class="mt-8 flex flex-wrap items-end gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm"
+    >
+      <fieldset class="flex flex-wrap gap-4">
+        <legend class="sr-only">Filter products</legend>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" name="free" value="1" checked={!!filter.free} /> Free plan
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" name="open_source" value="1" checked={!!filter.openSource} /> Open source
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" name="self_hosted" value="1" checked={!!filter.selfHosted} /> Self-hosted
+        </label>
+      </fieldset>
+      <label class="flex items-center gap-2">
+        Platform
+        <select name="platform" class="rounded border border-slate-300 bg-white px-2 py-1">
+          <option value="">Any</option>
+          {PLATFORMS.map((p) => (
+            <option value={p} selected={filter.platform === p}>
+              {PLATFORM_LABELS[p] ?? p}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button class="rounded bg-brand-700 px-3 py-1.5 text-white">Apply filters</button>
+      {filtered && (
+        <a href={base} class="text-brand-700 underline">
+          Clear filters
+        </a>
+      )}
+    </form>
+    <h2 class="mt-6 mb-4 text-xl font-semibold">
       {listing.total} product{listing.total === 1 ? "" : "s"} in {category.name}
     </h2>
     {thin && (
       <p class="rounded bg-slate-50 p-4 text-slate-700">
-        Reviewed products for this category will appear here once published.
+        {filtered
+          ? "No products match these filters."
+          : "Reviewed products for this category will appear here once published."}
       </p>
     )}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -50,7 +101,7 @@ const thin = listing.total === 0;
     {pages > 1 && (
       <nav aria-label="Pagination" class="mt-8 flex gap-4">
         {page > 1 && (
-          <a rel="prev" href={page === 2 ? base : `${base}?page=${page - 1}`} class="text-brand-700 underline">
+          <a rel="prev" href={qs(page - 1)} class="text-brand-700 underline">
             Previous
           </a>
         )}
@@ -58,7 +109,7 @@ const thin = listing.total === 0;
           Page {page} of {pages}
         </span>
         {page < pages && (
-          <a rel="next" href={`${base}?page=${page + 1}`} class="text-brand-700 underline">
+          <a rel="next" href={qs(page + 1)} class="text-brand-700 underline">
             Next
           </a>
         )}
