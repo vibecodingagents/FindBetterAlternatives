@@ -1,5 +1,5 @@
 // Cloudflare Workers configuration — see docs/PHASE_0_ARCHITECTURE.md (ADR-010).
-// Resource IDs are placeholders until an authorized Cloudflare account is connected.
+// Staging resources exist (D1 fba-staging, R2 fba-media-staging); production IDs are placeholders until approved.
 // Secrets (SESSION_SECRET, TOTP_ENC_KEY) are set with `wrangler secret put` and never committed.
 // GA4_ID / GTM_ID are public IDs (they appear in page source): defaults used until an administrator saves analytics
 // settings in admin. Only production has them, so local and staging traffic never reaches the real GA property.
@@ -34,7 +34,7 @@
         {
           "binding": "DB",
           "database_name": "fba-staging",
-          "database_id": "REPLACE_WITH_STAGING_D1_ID",
+          "database_id": "03a172ea-7e2e-46df-be08-47ec20ebfdd9",
           "migrations_dir": "migrations",
         },
       ],

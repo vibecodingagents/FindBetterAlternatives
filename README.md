@@ -122,6 +122,14 @@ recommended before launch.
 
 ## Environments
 
-`wrangler.jsonc` defines local, `staging` and `production`. Each has its own D1 database and R2 bucket. Resource IDs
-are placeholders until a Cloudflare account is connected. To build for an environment, set `CLOUDFLARE_ENV=staging`
-(or `production`) at build time. Production deploys and production migrations require explicit owner approval.
+`wrangler.jsonc` defines local, `staging` and `production`. Each has its own D1 database and R2 bucket. To build for
+an environment, set `CLOUDFLARE_ENV=staging` (or `production`) at build time. Production deploys and production
+migrations require explicit owner approval; production resource IDs are still placeholders.
+
+**Staging** (`findbetteralternatives-staging`, https://findbetteralternatives-staging.raghavendramarena.workers.dev,
+`noindex`): D1 `fba-staging` (migrated) and R2 `fba-media-staging` exist, and the Worker secrets are set. It is
+deployed by `.github/workflows/deploy-staging.yml` on every push to `main` or the development branch, after lint,
+types, tests and build pass; the workflow then applies pending migrations, deploys and runs the smoke test. It needs
+the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts, D1 and R2 edit) and `CLOUDFLARE_ACCOUNT_ID`; without
+them the deploy is skipped. Create the first staging administrator with
+`npx tsx scripts/create-admin.ts --env staging --email … --name …` and run the printed `wrangler d1 execute` command.
