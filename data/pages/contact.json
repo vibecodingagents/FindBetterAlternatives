@@ -1,0 +1,40 @@
+{
+ "template": "page",
+ "slug": "contact",
+ "title": "Contact us",
+ "excerpt": "Get in touch with FindBetterAlternatives.com: send a question, report a correction, suggest a tool or ask about advertising.",
+ "seo_description": "Contact FindBetterAlternatives.com to ask a question, report a mistake in a software profile, suggest a tool or ask about advertising.",
+ "body_blocks": [
+  {
+   "type": "rich_text",
+   "markdown": "Have a question, spotted a mistake or want to suggest a tool? Send us a message with the form below. We read every message, although we cannot promise to reply to all of them."
+  },
+  {
+   "type": "inquiry_form",
+   "kind": "contact",
+   "title": "Send us a message"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We use the details you send only to deal with your message, as explained in our [privacy policy](/privacy/). Please do not include passwords, payment details or other sensitive information."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Other ways we can help"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "- **Corrections**: if a profile is wrong or out of date, use the [correction form](/inquiry/) and choose \"Correction\". A link to the page helps us find it quickly.\n- **Suggest a tool**: to suggest software we should add, use the [same form](/inquiry/) and choose \"Software submission\".\n- **Vendors and advertising**: for sponsored placements or advertising, use the [same form](/inquiry/) and choose \"Advertising\". Paid placements are always labeled and never change our editorial rankings."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Before you write"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We are an independent directory, not the maker of the software we list, so we cannot help with accounts, billing or technical problems for a product. For those, please contact the vendor through its official website: you will find a link on each profile.\n\nTo learn more about how we work, read [about us](/about/)."
+  }
+ ]
+}
