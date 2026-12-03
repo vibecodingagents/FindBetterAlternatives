@@ -1,0 +1,103 @@
+{
+ "template": "page",
+ "slug": "editorial-policy",
+ "title": "Editorial policy",
+ "excerpt": "How FindBetterAlternatives.com researches, writes, checks and updates software profiles, chooses alternatives and keeps recommendations independent of affiliate links and sponsorship.",
+ "seo_description": "How we research and check software profiles, choose alternatives, use AI tools, handle corrections and keep rankings independent of affiliate links and sponsors.",
+ "body_blocks": [
+  {
+   "type": "rich_text",
+   "markdown": "This policy explains how we research, write, check and update the software information on FindBetterAlternatives.com, and how we keep our recommendations separate from the ways the site earns money."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Our aim"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We want to help you find software that fits your needs, and to give you an honest picture of each option, including when another tool may suit you better. We write for the reader, not for vendors."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Independence"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "- Which alternatives we list, the order we list them in and what we write about them are editorial decisions.\n- Vendors cannot pay to be included, to be ranked higher, to change what we write or to have a competitor removed.\n- **Affiliate links** may earn us a commission when you buy through them, at no extra cost to you. Whether a product has an affiliate link plays no part in where it appears.\n- **Sponsored placements and ads** are always labeled \"Sponsored\" or \"Advertisement\" and are shown separately from our editorial lists. They never change the editorial order."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How we research"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We base software profiles on official sources: the product's website, documentation, pricing pages, app store listings and release notes. If we cannot confirm a fact from an official source, we leave it out.\n\nWe do not publish:\n\n- star ratings, scores or reviews we have not verified;\n- user or customer numbers;\n- exact prices we have not checked. We describe the pricing model, such as free, freemium or paid, and recommend checking the vendor's pricing page, because prices change often.\n\nEach profile shows the date it was last checked against official sources."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How we choose alternatives"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We list a product as an alternative only when it does the same job or covers an important part of it. For every alternative we write our own reasoning: why it is worth considering, who it is best for and the trade-offs compared with the original. We do not add links just to fill a list.\n\nEditors set the order of alternatives by how closely each one matches the main uses of the original product."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Review before publishing"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Every profile goes through the same steps: draft, review, approval and publishing. Before a profile can be approved, an editor confirms that:\n\n1. the official website and company identity have been checked;\n2. the summary is original, not copied from the vendor or competitors;\n3. the pricing model has been checked, or pricing is left unstated;\n4. platforms and key use cases have been checked against official sources;\n5. the alternatives are relevant and each has written reasoning;\n6. any logo or screenshot is suitable to use, or none is used.\n\nWe keep a history of every change, so we can see who changed what and when."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Use of software tools and AI"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "We may use software tools, including AI writing tools, to help prepare first drafts. A draft is only a starting point: an editor checks every fact against official sources, rewrites where needed and completes the review checklist before anything is published. Facts that cannot be verified are removed."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Keeping information up to date"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Software changes quickly. We update a profile when we learn that something has changed, and we update the \"last checked\" date when we check it again. If a product is discontinued or we can no longer verify it, we may remove the profile."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Corrections"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "If you find a mistake, please tell us through our [contact form](/contact/) or the [correction form](/inquiry/), with a link to the page and, if possible, an official source. Vendors can do the same for their own products. We check every correction against official sources before making a change, and we decide what to publish."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Logos and trademarks"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Product names, logos and trademarks belong to their owners. We use them only to identify the products we write about, and their use does not imply endorsement. If you own a logo and want it changed or removed, please [contact us](/contact/)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Questions"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Read more [about us](/about/), or see our [terms of use](/terms/) and [privacy policy](/privacy/)."
+  }
+ ]
+}
