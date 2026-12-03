@@ -1,0 +1,65 @@
+{
+ "template": "page",
+ "slug": "about",
+ "title": "About FindBetterAlternatives",
+ "excerpt": "FindBetterAlternatives.com helps you find and compare software alternatives. How we write and check profiles, how the site is funded and how to send corrections.",
+ "seo_title": "About us",
+ "seo_description": "How FindBetterAlternatives.com helps you compare software alternatives: how profiles are written and checked, how the site is funded, and how to send corrections.",
+ "body_blocks": [
+  {
+   "type": "rich_text",
+   "markdown": "FindBetterAlternatives.com helps you find and compare software. Whether a tool has become too expensive, no longer fits how you work or simply isn't available to you, we show you the alternatives worth a look, what each one is best for and how they differ, so you can make a shortlist quickly and then decide for yourself."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "What you'll find here"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "- **Software profiles** that explain what a product does, who it suits, its main features and the platforms it runs on, with a link to the official website.\n- **Alternatives** for each product, with a short note on why each one is worth considering.\n- **Categories** that group similar tools, with general advice on what to look for when choosing.\n- **Comparisons and guides** that go deeper on specific choices."
+  },
+  {
+   "type": "cta",
+   "label": "Browse categories",
+   "href": "/categories/",
+   "style": "primary"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How we write profiles"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Every profile is checked by an editor against the product's official sources, such as its website, documentation and pricing pages, before it is published. Each profile shows the date it was last checked. Drafts may be prepared with the help of software tools, but nothing is published until a person has reviewed it.\n\nWe write our own descriptions rather than copying vendor marketing. We do not publish star ratings, user counts or reviews that we have not verified, and we do not list prices that we have not checked, because they change often. Always confirm the current details on the vendor's website before you buy."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How the site is funded"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "The site is free to use. To pay for it we may use:\n\n- **Affiliate links**: we may earn a commission from qualifying purchases, at no extra cost to you.\n- **Sponsored placements**: paid for by the vendor, always labeled \"Sponsored\" and shown separately from our editorial recommendations.\n- **Advertising**: ads from Google, shown only if you accept advertising cookies.\n\nNone of these affect which alternatives we list, the order we list them in or what we write about them. A vendor cannot pay to be ranked higher or to have a competitor removed."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Corrections and suggestions"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Software changes quickly, and we want our information to stay accurate. If you spot something that is wrong or out of date, or you would like us to add a tool, please tell us through our [contact form](/inquiry/): choose \"Correction\" or \"General contact\". Vendors are welcome to send corrections about their own products too; we check every change against official sources before publishing it."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "More information"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "Read our [terms of use](/terms/) and [privacy policy](/privacy/), or use [search](/search/) to find a specific tool."
+  }
+ ]
+}
