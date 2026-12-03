@@ -72,10 +72,17 @@ const bulkActions = (["submit", "approve", "publish", "unpublish"] as const).fil
 
 <AdminLayout title="Software">
   <Alert tone="success" message={sp.has("deleted") ? "Moved to trash." : null} />
-  <Alert tone="error" message={bulkError} />
+  <div id="bulk-feedback" tabindex="-1">
+    <Alert tone="error" message={bulkError} />
+  </div>
   {bulkResults.length > 0 && (
     <Alert tone="info">
       <p class="font-semibold">Bulk action results</p>
+      <p data-testid="bulk-summary">
+        {bulkResults.filter((r) => r.ok).length} of {bulkResults.length} record(s) updated
+        {bulkResults.some((r) => !r.ok) &&
+          `, ${bulkResults.filter((r) => !r.ok).length} skipped. Open a skipped record to see what it still needs.`}
+      </p>
       <ul class="mt-1 list-disc pl-5">
         {bulkResults.map((r) => (
           <li class={r.ok ? "" : "text-red-800"}>
@@ -114,7 +121,7 @@ const bulkActions = (["submit", "approve", "publish", "unpublish"] as const).fil
     </form>
   </div>
   <StatusTabs counts={counts} current={status} />
-  <form method="post">
+  <form method="post" action={`${Astro.url.pathname}${Astro.url.search}#bulk-feedback`}>
     <Csrf />
     <div class="overflow-x-auto rounded-lg bg-white shadow">
       <table class="w-full text-left text-sm">
@@ -180,7 +187,7 @@ const bulkActions = (["submit", "approve", "publish", "unpublish"] as const).fil
           </select>
         </label>
         <label class="flex items-center gap-1">
-          <input type="checkbox" name="confirm" /> I confirm (each record is checked individually)
+          <input type="checkbox" name="confirm" required /> I confirm (each record is checked individually)
         </label>
         <button class="rounded border border-slate-300 bg-white px-3 py-1">Apply</button>
       </div>
