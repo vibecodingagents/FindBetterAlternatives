@@ -12,11 +12,15 @@
     "features": [
       "Block-based pages and templates",
       "Databases with table, board, calendar and timeline views",
-      "Real-time collaboration and comments",
-      "AI writing, summaries and workspace search",
-      "Integrations and API"
+      "AI writing, summaries and workspace search"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android"
+    ],
     "seo_title": "Notion: Features, Uses and the Best Alternatives",
     "seo_description": "An independent overview of Notion: docs, wikis and databases in one workspace, who it suits, and the alternatives worth comparing.",
     "alternatives": [
@@ -45,7 +49,11 @@
         "tradeoffs": "Fewer database and wiki features."
       }
     ],
-    "verify": ["AI feature naming", "platform list", "related products (Calendar, Mail) wording"]
+    "verify": [
+      "AI feature naming",
+      "platform list",
+      "related products (Calendar, Mail) wording"
+    ]
   },
   {
     "slug": "clickup",
@@ -64,7 +72,15 @@
       "Automations and dashboards",
       "Time tracking and goals"
     ],
-    "platforms": ["web", "windows", "macos", "linux", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "ClickUp: Features, Who It Suits and Alternatives",
     "seo_description": "An independent overview of ClickUp's tasks, docs, views and automations, who it suits, and alternatives to compare.",
     "alternatives": [
@@ -93,7 +109,11 @@
         "tradeoffs": "Steeper setup for small teams."
       }
     ],
-    "verify": ["Linux desktop app", "chat and AI feature names", "platform list"]
+    "verify": [
+      "Linux desktop app",
+      "chat and AI feature names",
+      "platform list"
+    ]
   },
   {
     "slug": "asana",
@@ -107,12 +127,18 @@
     ],
     "features": [
       "List, board, timeline and calendar views",
-      "Task dependencies and custom fields",
       "Portfolios and goals",
       "Forms and rule-based automation",
       "Reporting dashboards"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Asana: Project Management Features and Alternatives",
     "seo_description": "What Asana does for project and work management, its main features and platforms, and the alternatives teams compare it with.",
     "alternatives": [
@@ -141,7 +167,11 @@
         "tradeoffs": "Interface feels more like a spreadsheet than a task app."
       }
     ],
-    "verify": ["desktop apps", "AI feature naming", "platform list"]
+    "verify": [
+      "desktop apps",
+      "AI feature naming",
+      "platform list"
+    ]
   },
   {
     "slug": "monday-com",
@@ -160,7 +190,12 @@
       "Dashboards across boards",
       "Integrations and apps marketplace"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "monday.com: Features, Products and Alternatives",
     "seo_description": "An independent overview of monday.com's boards, automations and dashboards, its product family, and alternatives to compare.",
     "alternatives": [
@@ -189,7 +224,11 @@
         "tradeoffs": "Less visual than monday.com boards."
       }
     ],
-    "verify": ["current product names (CRM, dev, service)", "desktop apps", "platform list"]
+    "verify": [
+      "current product names (CRM, dev, service)",
+      "desktop apps",
+      "platform list"
+    ]
   },
   {
     "slug": "trello",
@@ -208,7 +247,13 @@
       "Built-in automation",
       "Additional views such as calendar and timeline on some plans"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android"
+    ],
     "seo_title": "Trello: Kanban Boards Explained and Top Alternatives",
     "seo_description": "An independent overview of Trello's boards, cards, Power-Ups and automation, who it suits, and alternatives to compare.",
     "alternatives": [
@@ -237,7 +282,11 @@
         "tradeoffs": "Focused on software development workflows."
       }
     ],
-    "verify": ["which views require paid plans", "automation feature name", "platform list"]
+    "verify": [
+      "which views require paid plans",
+      "automation feature name",
+      "platform list"
+    ]
   },
   {
     "slug": "airtable",
@@ -256,7 +305,14 @@
       "Automations",
       "AI fields and API"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Airtable: Features, Uses and Alternatives to Compare",
     "seo_description": "What Airtable does as a spreadsheet-database hybrid, its views, interfaces and automations, and the alternatives to consider.",
     "alternatives": [
@@ -285,7 +341,11 @@
         "tradeoffs": "Weaker relational links between data."
       }
     ],
-    "verify": ["AI feature naming", "desktop apps", "platform list"]
+    "verify": [
+      "AI feature naming",
+      "desktop apps",
+      "platform list"
+    ]
   },
   {
     "slug": "slack",
@@ -304,7 +364,15 @@
       "Workflow builder",
       "Large app and integration directory"
     ],
-    "platforms": ["web", "windows", "macos", "linux", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Slack: Features, Who Uses It and the Best Alternatives",
     "seo_description": "An independent overview of Slack's channels, huddles, workflows and integrations, and the team chat alternatives worth comparing.",
     "alternatives": [
@@ -333,7 +401,11 @@
         "tradeoffs": "Chat is secondary to meetings."
       }
     ],
-    "verify": ["AI feature naming", "Linux app status", "message history limits on free plan (do not state unless verified)"]
+    "verify": [
+      "AI feature naming",
+      "Linux app status",
+      "message history limits on free plan (do not state unless verified)"
+    ]
   },
   {
     "slug": "microsoft-teams",
@@ -347,12 +419,14 @@
     ],
     "features": [
       "Chat, channels and threaded posts",
-      "Video meetings with recording and transcription",
       "Built-in Office file co-editing",
       "Phone system options",
       "Apps, bots and Copilot integration"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows"
+    ],
     "seo_title": "Microsoft Teams: Features, Uses and Alternatives",
     "seo_description": "What Microsoft Teams offers for chat, meetings and file collaboration, how it fits Microsoft 365, and alternatives to compare.",
     "alternatives": [
@@ -381,7 +455,11 @@
         "tradeoffs": "Lacks enterprise management features."
       }
     ],
-    "verify": ["Linux support status", "free version availability", "platform list"]
+    "verify": [
+      "Linux support status",
+      "free version availability",
+      "platform list"
+    ]
   },
   {
     "slug": "google-workspace",
@@ -400,7 +478,13 @@
       "Meet and Chat",
       "Admin console, security controls and Gemini AI"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Google Workspace: What's Included and Alternatives",
     "seo_description": "An independent overview of Google Workspace apps, collaboration and admin features, and the productivity suites to compare it with.",
     "alternatives": [
@@ -429,7 +513,11 @@
         "tradeoffs": "Does not include email or office apps."
       }
     ],
-    "verify": ["Gemini availability by plan", "app list", "desktop apps (Drive for desktop)"]
+    "verify": [
+      "Gemini availability by plan",
+      "app list",
+      "desktop apps (Drive for desktop)"
+    ]
   },
   {
     "slug": "obsidian",
@@ -448,7 +536,13 @@
       "Community plugins and themes",
       "Optional Sync and Publish services"
     ],
-    "platforms": ["windows", "macos", "linux", "ios", "android"],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "android"
+    ],
     "seo_title": "Obsidian: Features, Who It Suits and Alternatives",
     "seo_description": "An independent overview of Obsidian's local Markdown notes, linking, plugins and sync, with alternatives for note-taking.",
     "alternatives": [
@@ -471,6 +565,10 @@
         "tradeoffs": "Cloud-based and team-oriented."
       }
     ],
-    "verify": ["licensing terms for commercial use", "Sync and Publish service names", "platform list"]
+    "verify": [
+      "licensing terms for commercial use",
+      "Sync and Publish service names",
+      "platform list"
+    ]
   }
 ]

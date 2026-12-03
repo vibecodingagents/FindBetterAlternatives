@@ -16,7 +16,14 @@
       "Issues and Projects",
       "Codespaces, security scanning and Copilot"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "GitHub: Features for Developers and Alternatives",
     "seo_description": "An independent overview of GitHub's repositories, pull requests, Actions and Copilot, with alternatives for code hosting.",
     "alternatives": [
@@ -39,7 +46,11 @@
         "tradeoffs": "Does not host source code."
       }
     ],
-    "verify": ["desktop app (GitHub Desktop) platforms", "Copilot positioning", "mobile apps"],
+    "verify": [
+      "desktop app (GitHub Desktop) platforms",
+      "Copilot positioning",
+      "mobile apps"
+    ],
     "conflict_note": "This site's own code is hosted on GitHub; keep the comparison neutral."
   },
   {
@@ -59,7 +70,11 @@
       "Package and container registries",
       "Issues, epics and planning boards"
     ],
-    "platforms": ["web", "api", "self_hosted"],
+    "platforms": [
+      "web",
+      "api",
+      "self_hosted"
+    ],
     "license": "Open core (MIT for Community Edition)",
     "is_open_source": true,
     "self_hosted": true,
@@ -85,7 +100,11 @@
         "tradeoffs": "A complementary tool rather than a full replacement."
       }
     ],
-    "verify": ["licence wording for CE/EE", "feature tiers", "self-managed options"]
+    "verify": [
+      "licence wording for CE/EE",
+      "feature tiers",
+      "self-managed options"
+    ]
   },
   {
     "slug": "visual-studio-code",
@@ -104,7 +123,12 @@
       "Remote development (SSH, containers, WSL)",
       "AI assistance through extensions"
     ],
-    "platforms": ["web", "windows", "macos", "linux"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "linux"
+    ],
     "license": "Free; source available as MIT-licensed Code - OSS",
     "is_open_source": true,
     "seo_title": "Visual Studio Code: Features and Editor Alternatives",
@@ -129,7 +153,11 @@
         "tradeoffs": "Less suited to large local projects."
       }
     ],
-    "verify": ["licence wording", "web version (vscode.dev)", "platform list"]
+    "verify": [
+      "licence wording",
+      "web version (vscode.dev)",
+      "platform list"
+    ]
   },
   {
     "slug": "cursor",
@@ -145,10 +173,13 @@
       "AI chat with codebase context",
       "Agent mode for multi-step changes",
       "Predictive tab completion",
-      "Choice of AI models",
-      "Compatibility with VS Code extensions"
+      "Choice of AI models"
     ],
-    "platforms": ["windows", "macos", "linux"],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
     "seo_title": "Cursor AI Code Editor: Features and Alternatives",
     "seo_description": "What the Cursor code editor does, its AI chat, agent and completion features, and the coding tools to compare it with.",
     "alternatives": [
@@ -177,7 +208,11 @@
         "tradeoffs": "Not an editor."
       }
     ],
-    "verify": ["current feature names (agent, tab)", "model choices", "platform list"]
+    "verify": [
+      "current feature names (agent, tab)",
+      "model choices",
+      "platform list"
+    ]
   },
   {
     "slug": "replit",
@@ -196,7 +231,13 @@
       "Built-in database and secrets management",
       "Real-time collaboration"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android"
+    ],
     "seo_title": "Replit: Features, AI Agent and Alternatives",
     "seo_description": "An independent overview of Replit's browser IDE, AI agent and hosting, who it suits, and the alternatives to compare.",
     "alternatives": [
@@ -225,7 +266,11 @@
         "tradeoffs": "Backend only."
       }
     ],
-    "verify": ["desktop and mobile apps", "agent feature naming", "deployment types"]
+    "verify": [
+      "desktop and mobile apps",
+      "agent feature naming",
+      "deployment types"
+    ]
   },
   {
     "slug": "vercel",
@@ -244,7 +289,10 @@
       "Web analytics and observability",
       "AI SDK and storage integrations"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Vercel: Deployment Platform Features and Alternatives",
     "seo_description": "What Vercel offers for deploying web apps, previews, functions and AI tooling, and the hosting alternatives to compare.",
     "alternatives": [
@@ -273,7 +321,10 @@
         "tradeoffs": "Fewer frontend-specific optimisations."
       }
     ],
-    "verify": ["product names (AI SDK, v0)", "framework support"]
+    "verify": [
+      "product names (AI SDK, v0)",
+      "framework support"
+    ]
   },
   {
     "slug": "cloudflare",
@@ -292,7 +343,10 @@
       "Workers, R2, D1 and KV developer platform",
       "Zero Trust access and gateway"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Cloudflare: CDN, Security and Developer Platform Overview",
     "seo_description": "An independent overview of Cloudflare's CDN, security, DNS and Workers platform, with alternatives for hosting and edge apps.",
     "alternatives": [
@@ -315,7 +369,10 @@
         "tradeoffs": "Not an edge network."
       }
     ],
-    "verify": ["product list naming", "domain registration wording"],
+    "verify": [
+      "product list naming",
+      "domain registration wording"
+    ],
     "conflict_note": "This site runs on Cloudflare Workers, D1 and R2; keep the comparison neutral."
   },
   {
@@ -335,7 +392,11 @@
       "Realtime subscriptions",
       "Edge functions and vector embeddings"
     ],
-    "platforms": ["web", "api", "self_hosted"],
+    "platforms": [
+      "web",
+      "api",
+      "self_hosted"
+    ],
     "license": "Apache-2.0 (core projects)",
     "is_open_source": true,
     "self_hosted": true,
@@ -367,7 +428,11 @@
         "tradeoffs": "Database only; check current engine options."
       }
     ],
-    "verify": ["licence wording", "self-hosting scope", "PlanetScale engine options (MySQL/Postgres)"]
+    "verify": [
+      "licence wording",
+      "self-hosting scope",
+      "PlanetScale engine options (MySQL/Postgres)"
+    ]
   },
   {
     "slug": "firebase",
@@ -386,7 +451,12 @@
       "Crashlytics and performance monitoring",
       "Cloud Messaging and Remote Config"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Firebase: Features for App Developers and Alternatives",
     "seo_description": "An independent overview of Firebase's auth, databases, hosting and app tools, with backend alternatives to compare.",
     "alternatives": [
@@ -409,12 +479,15 @@
         "tradeoffs": "Not a backend database or auth provider."
       }
     ],
-    "verify": ["product list", "AI features (Genkit / Firebase Studio) naming"]
+    "verify": [
+      "product list",
+      "AI features (Genkit / Firebase Studio) naming"
+    ]
   },
   {
     "slug": "postman",
     "tagline": "An API platform for designing, testing, documenting and collaborating on APIs.",
-    "summary": "Postman is a platform for working with APIs. Developers send requests, inspect responses and organise them into collections; teams share workspaces, write automated tests, run collections in CI, create mock servers and publish documentation. It supports REST, GraphQL, gRPC and WebSocket APIs, and includes AI features to help build and debug requests.",
+    "summary": "Postman is a platform for working with APIs. Developers send requests, inspect responses and organise them into collections; teams share workspaces, write automated tests, run collections in CI, create mock servers and publish documentation.",
     "use_cases": [
       "Exploring and debugging APIs",
       "Automated API testing",
@@ -428,7 +501,13 @@
       "API documentation",
       "Team workspaces and CLI"
     ],
-    "platforms": ["web", "windows", "macos", "linux", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "linux",
+      "api"
+    ],
     "seo_title": "Postman: API Platform Features and Alternatives",
     "seo_description": "What Postman offers for building, testing and documenting APIs, its collaboration features, and the alternatives to compare.",
     "alternatives": [
@@ -451,6 +530,9 @@
         "tradeoffs": "A monitoring tool, not an API design workspace."
       }
     ],
-    "verify": ["supported protocols", "AI feature naming"]
+    "verify": [
+      "supported protocols",
+      "AI feature naming"
+    ]
   }
 ]

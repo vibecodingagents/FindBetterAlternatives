@@ -16,7 +16,13 @@
       "AI image and text tools",
       "Print, presentation and website publishing"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android"
+    ],
     "seo_title": "Canva: Features, Uses and the Best Alternatives",
     "seo_description": "An independent overview of Canva's templates, editor, brand kits and AI tools, and the design alternatives worth comparing.",
     "alternatives": [
@@ -45,7 +51,11 @@
         "tradeoffs": "Weaker for static graphics and print."
       }
     ],
-    "verify": ["AI tool naming", "desktop apps", "platform list"]
+    "verify": [
+      "AI tool naming",
+      "desktop apps",
+      "platform list"
+    ]
   },
   {
     "slug": "figma",
@@ -64,7 +74,14 @@
       "Dev Mode for developer handoff",
       "FigJam whiteboards and plugins"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Figma: Features for Design Teams and Alternatives",
     "seo_description": "What Figma offers for interface design, prototyping and handoff, its product family, and the alternatives teams compare it with.",
     "alternatives": [
@@ -93,7 +110,11 @@
         "tradeoffs": "Not a design tool for interfaces."
       }
     ],
-    "verify": ["product family names (Slides, Sites, Make)", "mobile app capabilities", "platform list"]
+    "verify": [
+      "product family names (Slides, Sites, Make)",
+      "mobile app capabilities",
+      "platform list"
+    ]
   },
   {
     "slug": "adobe-photoshop",
@@ -112,7 +133,12 @@
       "Brushes for digital painting",
       "Integration with Lightroom and Creative Cloud"
     ],
-    "platforms": ["web", "windows", "macos", "ios"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios"
+    ],
     "seo_title": "Adobe Photoshop: Features, Uses and Alternatives",
     "seo_description": "An independent overview of Adobe Photoshop's editing and AI features, where it runs, and the image editing alternatives to compare.",
     "alternatives": [
@@ -135,7 +161,11 @@
         "tradeoffs": "Not designed for photo retouching."
       }
     ],
-    "verify": ["mobile (iPhone/Android) availability", "AI feature names", "platform list"]
+    "verify": [
+      "mobile (iPhone/Android) availability",
+      "AI feature names",
+      "platform list"
+    ]
   },
   {
     "slug": "adobe-illustrator",
@@ -154,7 +184,11 @@
       "AI-assisted vector features",
       "Creative Cloud libraries and integration"
     ],
-    "platforms": ["windows", "macos", "ios"],
+    "platforms": [
+      "windows",
+      "macos",
+      "ios"
+    ],
     "seo_title": "Adobe Illustrator: Features, Uses and Alternatives",
     "seo_description": "What Adobe Illustrator is used for, its vector design features, where it runs, and the alternatives designers consider.",
     "alternatives": [
@@ -177,7 +211,10 @@
         "tradeoffs": "Raster graphics do not scale cleanly."
       }
     ],
-    "verify": ["iPad version availability", "AI feature names"]
+    "verify": [
+      "iPad version availability",
+      "AI feature names"
+    ]
   },
   {
     "slug": "adobe-express",
@@ -196,7 +233,11 @@
       "Firefly generative AI",
       "Brand kits and social scheduling"
     ],
-    "platforms": ["web", "ios", "android"],
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
     "seo_title": "Adobe Express: Features, Uses and Alternatives",
     "seo_description": "An independent overview of Adobe Express templates, quick actions and AI features, with alternatives for quick design work.",
     "alternatives": [
@@ -219,7 +260,11 @@
         "tradeoffs": "Much steeper learning curve."
       }
     ],
-    "verify": ["desktop availability", "social scheduling feature", "platform list"]
+    "verify": [
+      "desktop availability",
+      "social scheduling feature",
+      "platform list"
+    ]
   },
   {
     "slug": "capcut",
@@ -238,7 +283,12 @@
       "Background removal and AI tools",
       "Text-to-speech voices"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios"
+    ],
     "seo_title": "CapCut: Video Editing Features and Alternatives",
     "seo_description": "What CapCut offers social video creators, its key editing and AI features, platforms, and the alternatives to compare.",
     "alternatives": [
@@ -267,7 +317,11 @@
         "tradeoffs": "Fewer video-specific tools."
       }
     ],
-    "verify": ["availability by country", "which features require paid plans", "platform list"]
+    "verify": [
+      "availability by country",
+      "which features require paid plans",
+      "platform list"
+    ]
   },
   {
     "slug": "descript",
@@ -286,7 +340,11 @@
       "Automatic captions",
       "AI voice and editing assistant"
     ],
-    "platforms": ["web", "windows", "macos"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos"
+    ],
     "seo_title": "Descript: Transcript-Based Editing and Alternatives",
     "seo_description": "An independent overview of Descript's text-based audio and video editing, AI features and platforms, with alternatives to compare.",
     "alternatives": [
@@ -315,7 +373,11 @@
         "tradeoffs": "Not a video editor."
       }
     ],
-    "verify": ["web app availability", "AI feature names", "platform list"]
+    "verify": [
+      "web app availability",
+      "AI feature names",
+      "platform list"
+    ]
   },
   {
     "slug": "framer",
@@ -334,7 +396,11 @@
       "Localisation and SEO settings",
       "AI layout generation"
     ],
-    "platforms": ["web", "windows", "macos"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos"
+    ],
     "seo_title": "Framer: Website Builder Features and Alternatives",
     "seo_description": "What Framer offers designers building websites, its CMS, hosting and animation features, and the alternatives to compare.",
     "alternatives": [
@@ -363,7 +429,11 @@
         "tradeoffs": "Does not host or publish sites itself (check current Figma Sites offering)."
       }
     ],
-    "verify": ["desktop apps", "AI feature names", "Figma Sites comparison wording"]
+    "verify": [
+      "desktop apps",
+      "AI feature names",
+      "Figma Sites comparison wording"
+    ]
   },
   {
     "slug": "webflow",
@@ -382,7 +452,10 @@
       "Interactions and animations",
       "E-commerce, localisation and SEO tools"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Webflow: Features, Who It Suits and Alternatives",
     "seo_description": "An independent overview of Webflow's visual development, CMS and hosting, who it suits, and the website builders to compare.",
     "alternatives": [
@@ -411,12 +484,16 @@
         "tradeoffs": "Limited CMS flexibility."
       }
     ],
-    "verify": ["e-commerce feature status", "API availability", "localisation feature"]
+    "verify": [
+      "e-commerce feature status",
+      "API availability",
+      "localisation feature"
+    ]
   },
   {
     "slug": "davinci-resolve",
     "tagline": "Blackmagic Design's professional editing, colour grading, VFX and audio software.",
-    "summary": "DaVinci Resolve from Blackmagic Design combines video editing, colour correction, visual effects (Fusion) and audio post-production (Fairlight) in a single application. It is used in film and television post-production and by independent creators. A free version includes most core tools, while the paid Studio version adds features such as higher resolutions, more AI tools and advanced effects. It runs on Windows, macOS and Linux, with a version for iPad.",
+    "summary": "DaVinci Resolve from Blackmagic Design combines video editing, colour correction, visual effects (Fusion) and audio post-production (Fairlight) in a single application. It is used in film and television post-production and by independent creators. A free version includes most core tools, while the paid Studio version adds features such as higher resolutions, more AI tools and advanced effects. It runs on Windows, macOS and Linux.",
     "use_cases": [
       "Editing films, documentaries and YouTube videos",
       "Professional colour grading",
@@ -430,7 +507,11 @@
       "Fairlight audio post-production",
       "Collaboration and AI-assisted tools (Studio)"
     ],
-    "platforms": ["windows", "macos", "linux", "ios"],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
     "seo_title": "DaVinci Resolve: Features, Free vs Studio, Alternatives",
     "seo_description": "An independent overview of DaVinci Resolve's editing, colour, VFX and audio tools, free and Studio versions, and alternatives.",
     "alternatives": [
@@ -453,6 +534,10 @@
         "tradeoffs": "Very limited compared with a professional editor."
       }
     ],
-    "verify": ["free vs Studio feature differences", "iPad version", "Linux support"]
+    "verify": [
+      "free vs Studio feature differences",
+      "iPad version",
+      "Linux support"
+    ]
   }
 ]

@@ -16,7 +16,12 @@
       "Service help desk and knowledge base",
       "Reporting, AI tools and app marketplace"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "HubSpot: CRM and Marketing Features and Alternatives",
     "seo_description": "An independent overview of HubSpot's CRM, marketing, sales and service hubs, who it suits, and the alternatives to compare.",
     "alternatives": [
@@ -45,7 +50,11 @@
         "tradeoffs": "Limited sales and service features."
       }
     ],
-    "verify": ["current Hub names", "free tools scope", "AI feature naming"]
+    "verify": [
+      "current Hub names",
+      "free tools scope",
+      "AI feature naming"
+    ]
   },
   {
     "slug": "salesforce",
@@ -64,7 +73,11 @@
       "Reports, dashboards and analytics",
       "Agentforce AI agents"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "android",
+      "api"
+    ],
     "seo_title": "Salesforce: CRM Platform Overview and Alternatives",
     "seo_description": "What Salesforce offers across sales, service and marketing, its platform and AI features, and the CRM alternatives to compare.",
     "alternatives": [
@@ -93,7 +106,10 @@
         "tradeoffs": "Smaller app ecosystem."
       }
     ],
-    "verify": ["product (cloud) names", "Agentforce naming"]
+    "verify": [
+      "product (cloud) names",
+      "Agentforce naming"
+    ]
   },
   {
     "slug": "semrush",
@@ -112,7 +128,10 @@
       "Backlink analytics",
       "Competitor, content and advertising research"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Semrush: SEO Toolkit Features and Alternatives",
     "seo_description": "An independent overview of Semrush's keyword research, site audit, rank tracking and competitor tools, with alternatives.",
     "alternatives": [
@@ -135,7 +154,10 @@
         "tradeoffs": "No SEO research tools."
       }
     ],
-    "verify": ["toolkit names", "ownership status (reported acquisition)"]
+    "verify": [
+      "toolkit names",
+      "ownership status (reported acquisition)"
+    ]
   },
   {
     "slug": "ahrefs",
@@ -154,7 +176,10 @@
       "Rank Tracker",
       "Content Explorer and free Webmaster Tools"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Ahrefs: SEO Tools Overview and Alternatives",
     "seo_description": "What Ahrefs offers for backlinks, keyword research, site audits and rank tracking, and the SEO alternatives to compare.",
     "alternatives": [
@@ -177,7 +202,11 @@
         "tradeoffs": "Not a replacement for competitive research."
       }
     ],
-    "verify": ["tool names", "AI content tools", "Webmaster Tools availability"]
+    "verify": [
+      "tool names",
+      "AI content tools",
+      "Webmaster Tools availability"
+    ]
   },
   {
     "slug": "mailchimp",
@@ -196,7 +225,12 @@
       "Landing pages, forms and SMS",
       "Reporting and e-commerce integrations"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Mailchimp: Email Marketing Features and Alternatives",
     "seo_description": "An independent overview of Mailchimp's email builder, automation and segmentation, with email marketing alternatives.",
     "alternatives": [
@@ -225,7 +259,11 @@
         "tradeoffs": "Steeper learning curve."
       }
     ],
-    "verify": ["SMS availability by country", "AI feature naming", "ConvertKit/Kit naming"]
+    "verify": [
+      "SMS availability by country",
+      "AI feature naming",
+      "ConvertKit/Kit naming"
+    ]
   },
   {
     "slug": "klaviyo",
@@ -244,7 +282,10 @@
       "Segmentation and predictive analytics",
       "Customer data platform and reviews"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Klaviyo: E-commerce Marketing Features and Alternatives",
     "seo_description": "What Klaviyo offers online stores for email, SMS and automation, its integrations, and the alternatives to compare.",
     "alternatives": [
@@ -273,7 +314,10 @@
         "tradeoffs": "Much simpler than a dedicated platform."
       }
     ],
-    "verify": ["mobile app availability", "reviews and CDP product names"]
+    "verify": [
+      "mobile app availability",
+      "reviews and CDP product names"
+    ]
   },
   {
     "slug": "hootsuite",
@@ -292,7 +336,11 @@
       "Social listening",
       "Team approvals and AI caption help"
     ],
-    "platforms": ["web", "ios", "android", "browser_extension"],
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
     "seo_title": "Hootsuite: Social Media Management and Alternatives",
     "seo_description": "An independent overview of Hootsuite's scheduling, inbox, analytics and listening tools, with social media alternatives.",
     "alternatives": [
@@ -321,7 +369,11 @@
         "tradeoffs": "Less depth than a dedicated social platform."
       }
     ],
-    "verify": ["supported networks", "browser extension", "listening tier"]
+    "verify": [
+      "supported networks",
+      "browser extension",
+      "listening tier"
+    ]
   },
   {
     "slug": "buffer",
@@ -337,10 +389,14 @@
       "Publishing queue and calendar",
       "Analytics",
       "Engagement for comments",
-      "Start page (link in bio)",
       "AI assistant for post ideas"
     ],
-    "platforms": ["web", "ios", "android", "browser_extension"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "browser_extension"
+    ],
     "seo_title": "Buffer: Social Media Scheduling Features and Alternatives",
     "seo_description": "What Buffer offers for social media scheduling, analytics and engagement, who it suits, and the alternatives to compare.",
     "alternatives": [
@@ -363,7 +419,10 @@
         "tradeoffs": "Heavier platform."
       }
     ],
-    "verify": ["supported networks", "feature names"]
+    "verify": [
+      "supported networks",
+      "feature names"
+    ]
   },
   {
     "slug": "zapier",
@@ -382,7 +441,10 @@
       "AI steps, chatbots and agents",
       "Team sharing and admin controls"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Zapier: Automation Features and the Best Alternatives",
     "seo_description": "An independent overview of Zapier's no-code automations, integrations and AI features, with automation alternatives.",
     "alternatives": [
@@ -405,7 +467,10 @@
         "tradeoffs": "Not designed for business workflows."
       }
     ],
-    "verify": ["integration count wording (do not state a number)", "product names (Tables, Interfaces, Agents)"]
+    "verify": [
+      "integration count wording (do not state a number)",
+      "product names (Tables, Interfaces, Agents)"
+    ]
   },
   {
     "slug": "shopify",
@@ -424,7 +489,12 @@
       "App store",
       "Marketing, analytics and AI tools"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Shopify: E-commerce Features and Alternatives",
     "seo_description": "What Shopify offers for online stores, payments and point of sale, who it suits, and the e-commerce alternatives to compare.",
     "alternatives": [
@@ -453,6 +523,9 @@
         "tradeoffs": "Smaller commerce feature set."
       }
     ],
-    "verify": ["POS availability by country", "AI feature naming"]
+    "verify": [
+      "POS availability by country",
+      "AI feature naming"
+    ]
   }
 ]

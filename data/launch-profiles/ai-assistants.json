@@ -16,7 +16,13 @@
       "Web search with links to sources",
       "Custom GPTs and project workspaces"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android"
+    ],
     "seo_title": "ChatGPT: What It Does, Platforms and Best Alternatives",
     "seo_description": "An independent overview of ChatGPT: main uses, key features, supported platforms and the AI assistants worth comparing it with.",
     "alternatives": [
@@ -45,7 +51,11 @@
         "tradeoffs": "Less suited to long creative writing or extended coding sessions."
       }
     ],
-    "verify": ["current platform list and desktop apps", "feature names (GPTs, projects, search) are current", "plan names; do not add prices"]
+    "verify": [
+      "current platform list and desktop apps",
+      "feature names (GPTs, projects, search) are current",
+      "plan names; do not add prices"
+    ]
   },
   {
     "slug": "claude",
@@ -64,7 +74,14 @@
       "File and image understanding",
       "Developer API and command-line coding tool"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Claude AI: Features, Platforms and Alternatives to Compare",
     "seo_description": "What Anthropic's Claude is used for, its main features and platforms, and how it compares with other AI assistants.",
     "alternatives": [
@@ -93,7 +110,11 @@
         "tradeoffs": "A coding tool only; not a general writing or research assistant."
       }
     ],
-    "verify": ["desktop and mobile app availability", "current feature names (Projects, Artifacts)", "plan names; do not add prices"],
+    "verify": [
+      "desktop and mobile app availability",
+      "current feature names (Projects, Artifacts)",
+      "plan names; do not add prices"
+    ],
     "conflict_note": "This profile was drafted by Claude, Anthropic's assistant. A human editor should check it for neutrality."
   },
   {
@@ -113,7 +134,11 @@
       "Deep research reports",
       "Developer access through Google AI Studio and Vertex AI"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
     "seo_title": "Google Gemini: Uses, Features and Alternatives",
     "seo_description": "An independent look at Google Gemini: what it does, where it works, how it connects to Google apps, and alternatives to consider.",
     "alternatives": [
@@ -142,12 +167,16 @@
         "tradeoffs": "Not integrated with Gmail or Docs."
       }
     ],
-    "verify": ["which Google services can be connected", "Workspace availability wording", "Android assistant replacement status"]
+    "verify": [
+      "which Google services can be connected",
+      "Workspace availability wording",
+      "Android assistant replacement status"
+    ]
   },
   {
     "slug": "microsoft-copilot",
     "tagline": "Microsoft's AI companion for Windows, Edge, mobile and the web.",
-    "summary": "Microsoft Copilot is Microsoft's consumer AI assistant. It answers questions, helps write and rewrite text, creates images, and can talk through voice conversations. It is built into Windows and the Edge browser and is available as a mobile and web app. A separate business product, Microsoft 365 Copilot, brings AI help into Word, Excel, PowerPoint, Outlook and Teams using an organisation's own data.",
+    "summary": "Microsoft Copilot is Microsoft's consumer AI assistant. It answers questions, helps write and rewrite text, creates images, and can talk through voice conversations. It is built into Windows and the Edge browser and is also available on the web. A separate business product, Microsoft 365 Copilot, brings AI help into Word, Excel, PowerPoint, Outlook and Teams using an organisation's own data.",
     "use_cases": [
       "Quick answers and writing help from the Windows taskbar or Edge",
       "Summarising web pages and PDFs open in Edge",
@@ -161,7 +190,10 @@
       "Web answers with links to sources",
       "Microsoft 365 Copilot for work accounts"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "platforms": [
+      "web",
+      "windows"
+    ],
     "seo_title": "Microsoft Copilot: Features, Platforms and Alternatives",
     "seo_description": "What Microsoft Copilot does, how it differs from Microsoft 365 Copilot, which platforms it supports, and alternatives worth comparing.",
     "alternatives": [
@@ -184,7 +216,11 @@
         "tradeoffs": "No operating-system integration."
       }
     ],
-    "verify": ["macOS app availability", "naming of consumer vs Microsoft 365 Copilot", "current feature list"]
+    "verify": [
+      "macOS app availability",
+      "naming of consumer vs Microsoft 365 Copilot",
+      "current feature list"
+    ]
   },
   {
     "slug": "perplexity",
@@ -203,7 +239,14 @@
       "File and image uploads",
       "Collections (Spaces) for organising research"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Perplexity AI: How It Works, Features and Alternatives",
     "seo_description": "An independent overview of Perplexity, the AI answer engine with cited sources: main uses, features, platforms and alternatives.",
     "alternatives": [
@@ -226,7 +269,11 @@
         "tradeoffs": "Check its current web-search capability for your plan."
       }
     ],
-    "verify": ["desktop app availability", "browser product name", "API product name"]
+    "verify": [
+      "desktop app availability",
+      "browser product name",
+      "API product name"
+    ]
   },
   {
     "slug": "poe",
@@ -245,7 +292,14 @@
       "Group chats with multiple bots",
       "Developer API"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "Poe by Quora: Features, Platforms and Alternatives",
     "seo_description": "What Poe is, how it gives access to many AI models in one app, its key features and the alternatives to compare.",
     "alternatives": [
@@ -268,7 +322,11 @@
         "tradeoffs": "Centred on search rather than custom bots."
       }
     ],
-    "verify": ["which model providers are currently available", "desktop apps", "points-based usage wording"]
+    "verify": [
+      "which model providers are currently available",
+      "desktop apps",
+      "points-based usage wording"
+    ]
   },
   {
     "slug": "grammarly",
@@ -287,7 +345,14 @@
       "Plagiarism and AI-text detection (on some plans)",
       "Team style guides and brand tones"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "browser_extension"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "browser_extension"
+    ],
     "seo_title": "Grammarly: Features, Where It Works and Alternatives",
     "seo_description": "An independent overview of Grammarly: what it checks, where it works, its AI writing features, and alternatives to consider.",
     "alternatives": [
@@ -310,7 +375,11 @@
         "tradeoffs": "Not a proofreading tool for everyday writing."
       }
     ],
-    "verify": ["company/product naming after the 2025 rebrand", "plagiarism and AI-detection plan availability", "platform list"]
+    "verify": [
+      "company/product naming after the 2025 rebrand",
+      "plagiarism and AI-detection plan availability",
+      "platform list"
+    ]
   },
   {
     "slug": "jasper",
@@ -329,7 +398,11 @@
       "Team collaboration features",
       "Browser extension"
     ],
-    "platforms": ["web", "browser_extension", "api"],
+    "platforms": [
+      "web",
+      "browser_extension",
+      "api"
+    ],
     "seo_title": "Jasper AI: Features for Marketing Teams and Alternatives",
     "seo_description": "What Jasper does for marketing content, its brand-voice and workflow features, and the alternatives marketers compare it with.",
     "alternatives": [
@@ -358,7 +431,11 @@
         "tradeoffs": "Content features are part of a larger, broader platform."
       }
     ],
-    "verify": ["API availability", "current product positioning", "browser extension"]
+    "verify": [
+      "API availability",
+      "current product positioning",
+      "browser extension"
+    ]
   },
   {
     "slug": "elevenlabs",
@@ -377,7 +454,12 @@
       "Speech-to-text transcription",
       "Conversational AI agent platform and API"
     ],
-    "platforms": ["web", "ios", "android", "api"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api"
+    ],
     "seo_title": "ElevenLabs: AI Voice Features, Uses and Alternatives",
     "seo_description": "An independent overview of ElevenLabs: text-to-speech, voice cloning, dubbing and voice agents, with alternatives to compare.",
     "alternatives": [
@@ -400,7 +482,11 @@
         "tradeoffs": "Not a production audio or dubbing tool."
       }
     ],
-    "verify": ["mobile app (reader app) availability", "product names (agents platform)", "language count wording; do not add a number"]
+    "verify": [
+      "mobile app (reader app) availability",
+      "product names (agents platform)",
+      "language count wording; do not add a number"
+    ]
   },
   {
     "slug": "mistral-ai",
@@ -419,7 +505,13 @@
       "Code-focused models",
       "Enterprise and on-premises deployment options"
     ],
-    "platforms": ["web", "ios", "android", "api", "self_hosted"],
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "api",
+      "self_hosted"
+    ],
     "seo_title": "Mistral AI: Le Chat, Models and Alternatives",
     "seo_description": "What Mistral AI offers: the Le Chat assistant, open-weight and commercial models, deployment options, and alternatives to compare.",
     "alternatives": [
@@ -442,6 +534,10 @@
         "tradeoffs": "Tied to Google's platform."
       }
     ],
-    "verify": ["which models are open-weight and their licences", "Le Chat feature list", "self-hosting terms"]
+    "verify": [
+      "which models are open-weight and their licences",
+      "Le Chat feature list",
+      "self-hosting terms"
+    ]
   }
 ]
