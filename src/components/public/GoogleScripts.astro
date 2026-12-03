@@ -1,0 +1,44 @@
+---
+import { env } from "cloudflare:workers";
+import { analyticsSettings } from "~/lib/analytics";
+import { readConsent } from "~/lib/consent";
+import { adsContext } from "~/lib/monetization/ads";
+
+/**
+ * Third-party scripts for public pages, each only when configured in admin AND accepted by the visitor:
+ *   - GA4 / Tag Manager (analytics consent)
+ *   - AdSense loader (advertising consent; the slots themselves are rendered by AdSlot.astro)
+ * Never rendered on admin or preview pages (the caller omits this component there).
+ */
+const consent = readConsent(Astro.cookies);
+const [analytics, ads] = await Promise.all([
+  analyticsSettings(Astro.locals, env.DB),
+  adsContext(Astro.locals, env.DB, consent.ads),
+]);
+const loadAnalytics = analytics.enabled && consent.analytics === "granted";
+---
+
+{loadAnalytics && (
+  <>
+    <script
+      is:inline
+      src="/analytics-init.js"
+      data-ga4={analytics.ga4Id || undefined}
+      data-gtm={analytics.gtmId || undefined}
+    />
+    {analytics.ga4Id && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4Id}`} />
+    )}
+  </>
+)}
+{ads.active && (
+  <>
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.publisherId}`}
+      crossorigin="anonymous"
+    />
+    <script is:inline defer src="/ads-init.js" />
+  </>
+)}

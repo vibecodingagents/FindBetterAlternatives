@@ -1,6 +1,20 @@
 ---
-/** First-party consent banner, shown only when ads are configured and the visitor has not chosen yet. No JS needed. */
+/**
+ * First-party consent banner. Shown only for purposes that are configured and not yet decided. Works without
+ * JavaScript: each button posts to /consent/ and returns to the same page. "Choose" opens the full settings page.
+ */
+interface Props {
+  ads: boolean;
+  analytics: boolean;
+}
+const { ads, analytics } = Astro.props;
 const next = Astro.url.pathname + Astro.url.search;
+const what =
+  ads && analytics
+    ? "Google Analytics to understand how the site is used, and Google ads (non-personalized)"
+    : analytics
+      ? "Google Analytics to understand how the site is used"
+      : "Google ads (non-personalized)";
 ---
 
 <section
@@ -9,20 +23,23 @@ const next = Astro.url.pathname + Astro.url.search;
 >
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm">
     <p class="max-w-3xl text-slate-800">
-      We would like to show ads from Google, which uses cookies. Ads are non-personalized. You can decline and the site
-      works the same. See our{" "}
+      With your permission we use {what}, which {ads && analytics ? "set" : "sets"} cookies. You can decline and the
+      site works the same, and change your mind any time under "Cookie settings" in the footer. See our{" "}
       <a href="/privacy/" class="text-brand-700 underline">
         privacy policy
       </a>
       .
     </p>
-    <form method="post" action="/consent/" class="flex gap-2">
+    <form method="post" action="/consent/" class="flex flex-wrap items-center gap-2">
       <input type="hidden" name="next" value={next} />
-      <button name="choice" value="denied" class="rounded border border-slate-400 px-4 py-2">
+      <a href={`/consent/?next=${encodeURIComponent(next)}`} class="px-2 py-2 text-brand-700 underline">
+        Choose
+      </a>
+      <button name="choice" value="none" class="rounded border border-slate-400 px-4 py-2">
         Decline
       </button>
-      <button name="choice" value="granted" class="rounded bg-brand-700 px-4 py-2 text-white">
-        Accept ads
+      <button name="choice" value="all" class="rounded bg-brand-700 px-4 py-2 text-white">
+        Accept
       </button>
     </form>
   </div>

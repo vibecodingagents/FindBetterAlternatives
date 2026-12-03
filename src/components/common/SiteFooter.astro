@@ -3,8 +3,10 @@ import { SITE } from "~/lib/site";
 import type { FooterGroup } from "~/lib/settings";
 interface Props {
   groups: FooterGroup[];
+  /** Shows the "Cookie settings" link (whenever ads or analytics are configured) so consent can be changed. */
+  cookieSettings?: boolean;
 }
-const { groups } = Astro.props;
+const { groups, cookieSettings = false } = Astro.props;
 const year = new Date().getUTCFullYear();
 ---
 
@@ -30,6 +32,11 @@ const year = new Date().getUTCFullYear();
     )}
     <p>
       © {year} {SITE.name}. Independent editorial reviews; sponsored placements are always labeled.
+      {cookieSettings && (
+        <a href="/consent/" class="ml-2 underline">
+          Cookie settings
+        </a>
+      )}
     </p>
   </div>
 </footer>

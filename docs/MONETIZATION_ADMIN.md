@@ -57,8 +57,8 @@ and clicks.
   generated from it and is empty until it is set.
 - Enable AdSense, then configure each slot (software sidebar, list inline, article inline) with its ad unit slot ID,
   format and reserved height (reserving space avoids layout shift).
-- The AdSense script loads only when AdSense is enabled, at least one slot is configured **and** the visitor chose
-  "Accept ads" in the consent banner (cookie `fba_consent`, 180 days). Ads are requested as non-personalized. Admin,
+- The AdSense script loads only when AdSense is enabled, at least one slot is configured **and** the visitor accepted
+  advertising in the consent banner or on the Cookie settings page (cookie `fba_consent`, 180 days). Ads are requested as non-personalized. Admin,
   preview, search and sponsored pages never show ads.
 - The Content-Security-Policy only allows Google's ad domains on public pages for visitors who accepted ads.
 

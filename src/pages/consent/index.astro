@@ -1,0 +1,97 @@
+---
+import { env } from "cloudflare:workers";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { isSameOriginRequest } from "~/lib/auth/csrf";
+import { analyticsSettings } from "~/lib/analytics";
+import { clearAnalyticsCookies, readConsent, safeNext, writeConsent, type Purpose } from "~/lib/consent";
+import { adsContext } from "~/lib/monetization/ads";
+
+/**
+ * Cookie settings. GET shows the choices for each purpose in use; POST records them (one first-party cookie per
+ * purpose) and returns to the page the visitor came from. Withdrawing analytics also expires Google Analytics cookies.
+ */
+const [ads, analytics] = await Promise.all([
+  adsContext(Astro.locals, env.DB, readConsent(Astro.cookies).ads),
+  analyticsSettings(Astro.locals, env.DB),
+]);
+const purposes: Purpose[] = [
+  ...(analytics.enabled ? (["analytics"] as const) : []),
+  ...(ads.configured ? (["ads"] as const) : []),
+];
+
+if (Astro.request.method === "POST") {
+  if (!isSameOriginRequest(Astro.request, Astro.url))
+    return new Response("Cross-origin request blocked.", { status: 403 });
+  const form = await Astro.request.formData();
+  // "granted"/"denied" are the values older banners posted.
+  const choice = String(form.get("choice") ?? "");
+  const all = choice === "all" || choice === "granted";
+  const none = choice === "none" || choice === "denied";
+  const secure = Astro.url.protocol === "https:";
+  const headers = new Headers({ Location: safeNext(String(form.get("next") ?? "/")) });
+  for (const p of purposes) {
+    const granted = all ? true : none ? false : form.get(p) === "1";
+    writeConsent(Astro.cookies, p, granted, secure);
+    if (p === "analytics" && !granted)
+      for (const c of clearAnalyticsCookies(Astro.request, Astro.url)) headers.append("Set-Cookie", c);
+  }
+  return new Response(null, { status: 303, headers });
+}
+
+const current = readConsent(Astro.cookies);
+const next = safeNext(Astro.url.searchParams.get("next") ?? "/");
+const LABELS: Record<Purpose, { title: string; text: string }> = {
+  analytics: {
+    title: "Analytics",
+    text: "Google Analytics (and Google Tag Manager, if used) counts visits and pages viewed so we can improve the site. Google receives your IP address and sets cookies such as _ga.",
+  },
+  ads: {
+    title: "Advertising",
+    text: "Google AdSense shows non-personalized ads that help fund the site. Google sets advertising cookies.",
+  },
+};
+---
+
+<BaseLayout title="Cookie settings" noindex canonical="/consent/">
+  <div class="mx-auto max-w-2xl px-4 py-8">
+    <h1 class="mb-4 text-3xl font-bold">Cookie settings</h1>
+    <p class="mb-6 text-slate-700">
+      The site always uses one strictly necessary cookie to remember these choices. Everything below is optional, off
+      unless you switch it on, and can be changed here at any time. See our
+      <a href="/privacy/" class="text-brand-700 underline">
+        privacy policy
+      </a>
+      .
+    </p>
+    {purposes.length === 0 ? (
+      <p class="rounded bg-slate-50 p-4">This site currently uses no optional cookies.</p>
+    ) : (
+      <form method="post" class="space-y-4">
+        <input type="hidden" name="next" value={next} />
+        <input type="hidden" name="choice" value="custom" />
+        {purposes.map((p) => (
+          <div class="flex gap-3 rounded border border-slate-200 bg-white p-4">
+            <input
+              type="checkbox"
+              id={`consent-${p}`}
+              name={p}
+              value="1"
+              checked={current[p] === "granted"}
+              class="mt-1 h-5 w-5"
+              aria-describedby={`consent-${p}-text`}
+            />
+            <div>
+              <label for={`consent-${p}`} class="font-semibold">
+                {LABELS[p].title}
+              </label>
+              <p id={`consent-${p}-text`} class="text-sm text-slate-700">
+                {LABELS[p].text}
+              </p>
+            </div>
+          </div>
+        ))}
+        <button class="rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900">Save choices</button>
+      </form>
+    )}
+  </div>
+</BaseLayout>

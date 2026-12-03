@@ -87,11 +87,11 @@ describe("monetization over HTTP", () => {
     const body = await ads.text();
     expect(body === "" || /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0\n$/.test(body)).toBe(true);
 
+    // Consent cookies themselves are covered in analytics.test.ts (they are only set for purposes in use).
     const anon = new Client();
-    const ok = await anon.req("/consent/", { method: "POST", form: { choice: "granted", next: "/categories/" } });
+    const ok = await anon.req("/consent/", { method: "POST", form: { choice: "all", next: "/categories/" } });
     expect(ok.res.status).toBe(303);
     expect(ok.res.headers.get("location")).toBe("/categories/");
-    expect(anon.cookies.get("fba_consent")).toBe("granted");
     const evil = await anon.req("/consent/", {
       method: "POST",
       form: { choice: "granted", next: "//evil.example/" },

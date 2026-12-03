@@ -18,6 +18,7 @@ const paths = [
   "/this-does-not-exist/",
   "/admin/login/",
   "/inquiry/?kind=submission",
+  "/consent/",
   ...process.argv.slice(3),
 ];
 const adminPaths = [
@@ -33,6 +34,7 @@ const adminPaths = [
   "/admin/monetization/ads/",
   "/admin/inquiries/",
   "/admin/account/",
+  "/admin/settings/analytics/",
 ];
 
 (async () => {

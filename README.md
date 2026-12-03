@@ -85,6 +85,21 @@ role cannot edit editorial content). See [`docs/MONETIZATION_ADMIN.md`](docs/MON
   labeled "Sponsored" or "Advertisement" and never changes editorial order.
 - **AdSense** stays off until a real publisher ID, an enabled slot and the visitor's consent are all present.
 
+## Analytics (Google Analytics 4 and Tag Manager)
+
+Configured in **Site settings → Analytics** (`/admin/settings/analytics/`, administrators only); nothing is
+hard-coded. Enter a GA4 Measurement ID (`G-…`), a Tag Manager Container ID (`GTM-…`) or both, then switch analytics on.
+
+- Loads on every public page, only for visitors who accepted **Analytics** in the consent banner; never on admin,
+  sign-in or preview pages. Advertising and analytics are separate choices.
+- Visitors can change or withdraw consent at any time via **Cookie settings** (`/consent/`, linked in the footer);
+  withdrawing expires the `_ga` cookies.
+- Consent Mode v2: analytics storage granted after consent; ad storage, ad user data and ad personalization denied.
+- The Content-Security-Policy allows Google's analytics and Tag Manager domains only for consenting visitors. Tags
+  added in Tag Manager that load other vendors' scripts, or Custom HTML tags, are blocked until the policy in
+  `src/lib/security-headers.ts` is extended. This keeps GTM from becoming an unreviewed way to add scripts.
+- If the Tag Manager container also fires a GA4 tag, leave the GA4 field empty to avoid counting page views twice.
+
 ## Secrets and sign-in security
 
 | Secret           | Purpose                                                                  | How to create             |

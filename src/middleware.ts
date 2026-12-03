@@ -6,7 +6,9 @@ import { sessionCookieName, validateSession } from "~/lib/auth/session";
 import { hasValidCsrfToken, isSafeMethod, isSameOriginRequest } from "~/lib/auth/csrf";
 import { findRedirect } from "~/lib/redirects";
 import { serveMedia } from "~/lib/media";
-import { CONSENT_COOKIE, getAdsense } from "~/lib/monetization/ads";
+import { getAdsense } from "~/lib/monetization/ads";
+import { analyticsSettings } from "~/lib/analytics";
+import { readConsent } from "~/lib/consent";
 
 const isPrivatePath = (p: string) => p === "/admin" || p.startsWith("/admin/") || p.startsWith("/preview/");
 
@@ -62,10 +64,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // Responses (e.g. redirects) may have immutable headers; copy before decorating.
   const res = new Response(response.body, response);
-  // The AdSense origins are allowed only on public pages where ads can actually load (enabled + consent given).
-  const allowAdsense =
-    !isPrivate && context.cookies.get(CONSENT_COOKIE)?.value === "granted" && (await getAdsense(env.DB)).enabled;
-  applySecurityHeaders(res.headers, { allowAdsense });
+  // Google origins are allowed only on public pages where they can actually load (configured + consent given).
+  const consent = readConsent(context.cookies);
+  const allowAdsense = !isPrivate && consent.ads === "granted" && (await getAdsense(env.DB)).enabled;
+  const allowAnalytics =
+    !isPrivate && consent.analytics === "granted" && (await analyticsSettings(locals, env.DB)).enabled;
+  applySecurityHeaders(res.headers, { allowAdsense, allowAnalytics });
   if (isPrivate || !isIndexable(env.APP_ENV)) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isPrivate) res.headers.set("Cache-Control", "private, no-store");
   return res;

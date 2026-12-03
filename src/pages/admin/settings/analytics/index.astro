@@ -1,0 +1,93 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { getAnalytics, saveAnalytics } from "~/lib/analytics";
+import { bool, str } from "~/lib/forms";
+
+const d = deny(Astro.locals.user?.role, "settings.manage");
+if (d) return d;
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: { ga4_id: string; gtm_id: string; enabled: boolean } | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const v = str(form, "version");
+  echo = { ga4_id: str(form, "ga4_id"), gtm_id: str(form, "gtm_id"), enabled: bool(form, "enabled") };
+  try {
+    await saveAnalytics(
+      env.DB,
+      { enabled: echo.enabled, ga4Id: echo.ga4_id, gtmId: echo.gtm_id },
+      v === "" ? null : Number(v),
+      await actorFrom(Astro.locals, Astro.request),
+    );
+    message = "Analytics settings saved. Changes are live immediately.";
+    echo = null;
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    Astro.response.status = f.status;
+  }
+}
+const a = await getAnalytics(env.DB);
+const both = !!(a.ga4Id && a.gtmId);
+---
+
+<AdminLayout title="Analytics (GA4 & Tag Manager)" crumbs={[["Site settings", "/admin/settings/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="mb-6 max-w-3xl space-y-2 text-sm text-slate-600">
+    <p>
+      Paste the IDs from your own Google accounts. The scripts load on every public page, but
+      <strong>only for visitors who accept analytics cookies</strong> in the consent banner; never on admin or preview
+      pages. Visitors can change their choice under "Cookie settings" in the footer.
+    </p>
+    <p>
+      Use <strong>one</strong> of the two unless you know you need both: if your Tag Manager container also contains a
+      GA4 tag for the same property, entering the GA4 ID here as well will count every page view twice.
+    </p>
+    <p>
+      The site's security policy allows Google's analytics and Tag Manager domains only. Tags added in Tag Manager that
+      load other companies' scripts, or "Custom HTML" tags, are blocked until the policy is changed in code.
+    </p>
+  </div>
+  {both && a.enabled && (
+    <p class="mb-4 max-w-3xl rounded border border-amber-300 bg-amber-50 p-3 text-sm" role="note">
+      Both IDs are active. Make sure your Tag Manager container does not also fire a GA4 tag for {a.ga4Id}.
+    </p>
+  )}
+  <form method="post" class="max-w-2xl rounded-lg bg-white p-6 shadow">
+    <Csrf />
+    <input type="hidden" name="version" value={a.version === null ? "" : String(a.version)} />
+    <Field
+      name="ga4_id"
+      label="GA4 Measurement ID"
+      mono
+      value={echo ? echo.ga4_id : a.ga4Id}
+      error={errors["ga4_id"]}
+      placeholder="G-XXXXXXXXXX"
+      hint="Google Analytics → Admin → Data streams → your web stream."
+    />
+    <Field
+      name="gtm_id"
+      label="Tag Manager Container ID"
+      mono
+      value={echo ? echo.gtm_id : a.gtmId}
+      error={errors["gtm_id"]}
+      placeholder="GTM-XXXXXXX"
+      hint="Tag Manager → the ID shown next to your container's name."
+    />
+    <label class="mb-4 flex items-center gap-2 text-sm">
+      <input type="checkbox" name="enabled" value="1" checked={echo ? echo.enabled : a.enabled} /> Enable analytics on
+      public pages (after visitor consent)
+    </label>
+    <button class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white">Save</button>
+  </form>
+</AdminLayout>

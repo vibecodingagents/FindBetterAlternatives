@@ -1,25 +1,32 @@
 /**
  * Baseline security headers applied to every response by middleware.
- * The CSP is strict by default; the AdSense origins are added only when ads are enabled (Phase 6).
+ * The CSP is strict by default. Google origins are added per response, only on public pages where the visitor accepted
+ * that purpose and it is configured: AdSense (advertising) and GA4 / Tag Manager (analytics).
  */
 export interface CspOptions {
   allowAdsense?: boolean;
+  allowAnalytics?: boolean;
 }
 
-export function buildCsp({ allowAdsense = false }: CspOptions = {}): string {
+export function buildCsp({ allowAdsense = false, allowAnalytics = false }: CspOptions = {}): string {
   const adsenseScript = allowAdsense
     ? " https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com"
     : "";
   const adsenseFrame = allowAdsense
     ? " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com"
     : "";
+  // Google's documented CSP for GA4 / Tag Manager (wildcards cover regional collection endpoints).
+  const analyticsScript = allowAnalytics ? " https://*.googletagmanager.com" : "";
+  const analyticsConnect = allowAnalytics
+    ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+    : "";
   return [
     "default-src 'self'",
-    `script-src 'self'${adsenseScript}`,
+    `script-src 'self'${adsenseScript}${analyticsScript}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     "font-src 'self'",
-    `connect-src 'self'${allowAdsense ? " https://pagead2.googlesyndication.com" : ""}`,
+    `connect-src 'self'${allowAdsense ? " https://pagead2.googlesyndication.com" : ""}${analyticsConnect}`,
     `frame-src${adsenseFrame || " 'none'"}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",

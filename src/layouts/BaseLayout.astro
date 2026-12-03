@@ -8,7 +8,10 @@ import { SITE, isIndexable } from "~/lib/site";
 import { getSettings } from "~/lib/settings";
 import { isPublicStatus } from "~/lib/workflow";
 import ConsentBanner from "~/components/public/ConsentBanner.astro";
-import { adsContext, CONSENT_COOKIE } from "~/lib/monetization/ads";
+import { adsContext } from "~/lib/monetization/ads";
+import { analyticsSettings } from "~/lib/analytics";
+import { readConsent } from "~/lib/consent";
+import GoogleScripts from "~/components/public/GoogleScripts.astro";
 
 export interface Crumb {
   label: string;
@@ -34,9 +37,16 @@ const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const desc = description || SITE.defaultDescription;
 const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
 const settings = await getSettings(env.DB);
-const consent = Astro.cookies.get(CONSENT_COOKIE)?.value;
-const ads = await adsContext(Astro.locals, env.DB, consent);
-const showConsent = !preview && ads.configured && consent !== "granted" && consent !== "denied";
+const consent = readConsent(Astro.cookies);
+const [ads, analytics] = await Promise.all([
+  adsContext(Astro.locals, env.DB, consent.ads),
+  analyticsSettings(Astro.locals, env.DB),
+]);
+// Ask only about purposes that are actually in use and not yet decided.
+const askAds = ads.configured && !consent.ads;
+const askAnalytics = analytics.enabled && !consent.analytics;
+const showConsent = !preview && (askAds || askAnalytics) && Astro.url.pathname !== "/consent/";
+const cookieSettings = ads.configured || analytics.enabled;
 // JSON-LD is a data block (not executed); "<" is escaped so content can never close the script element.
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
@@ -57,6 +67,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!preview && <GoogleScripts />}
     {jsonLd.map((o) => (
       <script is:inline type="application/ld+json" set:html={ld(o)} />
     ))}
@@ -84,7 +95,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <slot />
     </main>
-    <SiteFooter groups={settings.footer} />
-    {showConsent && <ConsentBanner />}
+    <SiteFooter groups={settings.footer} cookieSettings={cookieSettings} />
+    {showConsent && <ConsentBanner ads={askAds} analytics={askAnalytics} />}
   </body>
 </html>

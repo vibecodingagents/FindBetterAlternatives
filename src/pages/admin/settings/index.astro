@@ -51,6 +51,15 @@ const ver = (k: "navigation" | "footer" | "disclosures") => (s.versions[k] === u
 ---
 
 <AdminLayout title="Site settings">
+  <p class="mb-4 text-sm">
+    <a href="/admin/settings/analytics/" class="text-brand-700 underline">
+      Analytics (Google Analytics 4 and Tag Manager)
+    </a>
+    ·{" "}
+    <a href="/admin/monetization/ads/" class="text-brand-700 underline">
+      AdSense &amp; ad slots
+    </a>
+  </p>
   <Alert tone="success" message={message} />
   <Alert tone="error" message={error} />
   <div class="grid gap-6 lg:grid-cols-2">

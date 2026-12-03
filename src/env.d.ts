@@ -15,6 +15,7 @@ declare namespace App {
     /** Per-request memo of the ads configuration and consent state (see lib/monetization/ads.ts). */
     /** Set while a password-authenticated session still has to pass the TOTP step; `user` stays null meanwhile. */
     mfaPendingUserId?: number;
+    analytics?: Promise<import("~/lib/analytics").AnalyticsSettings & { version: number | null }>;
     ads?: Promise<import("~/lib/monetization/ads").AdsContext>;
   }
 }

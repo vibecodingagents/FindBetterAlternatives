@@ -14,6 +14,17 @@ describe("security headers", () => {
     expect(buildCsp({ allowAdsense: true })).toContain("https://pagead2.googlesyndication.com");
   });
 
+  it("GA4 / Tag Manager origins appear only when analytics is allowed", () => {
+    expect(buildCsp()).not.toContain("googletagmanager");
+    const csp = buildCsp({ allowAnalytics: true });
+    expect(csp).toContain("script-src 'self' https://*.googletagmanager.com;");
+    expect(csp).toContain("https://*.google-analytics.com");
+    expect(csp).not.toContain("googlesyndication");
+    const scriptSrc = csp.split("; ").find((d) => d.startsWith("script-src")) ?? "";
+    expect(scriptSrc).not.toContain("unsafe-inline"); // inline scripts stay blocked; the bootstrap is a file
+    expect(scriptSrc).not.toContain("unsafe-eval");
+  });
+
   it("sets baseline hardening headers", () => {
     const h = new Headers();
     applySecurityHeaders(h);
