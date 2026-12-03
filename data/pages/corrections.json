@@ -1,0 +1,67 @@
+{
+  "template": "page",
+  "slug": "corrections",
+  "title": "Corrections",
+  "excerpt": "How to report a mistake or out-of-date information on FindBetterAlternatives.com, what to include and how we check and handle corrections.",
+  "seo_description": "Report a mistake on FindBetterAlternatives.com: what to include, how corrections are checked against official sources, and how we update profiles.",
+  "body_blocks": [
+    {
+      "type": "rich_text",
+      "markdown": "We work hard to keep our software information accurate, but products change quickly and we sometimes get things wrong. If you spot a mistake or something out of date, please tell us. Corrections from readers and vendors help everyone who uses the site."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to report"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "- facts that are wrong, such as features, platforms, pricing model or the official website;\n- information that is out of date, such as a renamed, merged or discontinued product;\n- an alternative that is not relevant, or an important alternative that is missing;\n- broken links or a logo that is wrong or outdated;\n- anything else that could mislead a reader."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What to include"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "To help us check your correction quickly, please include:\n\n1. a link to the page with the mistake;\n2. what is wrong and what it should say;\n3. a link to an official source that confirms it, such as the vendor's website, documentation or pricing page."
+    },
+    {
+      "type": "inquiry_form",
+      "kind": "correction",
+      "title": "Report a correction"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Please don't include passwords or other sensitive information. We handle your details as described in our [privacy policy](/privacy/)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How we handle corrections"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "- We read every correction and check it against official sources before changing anything.\n- If the information on the page is wrong, we update it and update the date the profile was last checked.\n- We keep a history of every change to our content.\n- We cannot reply to every message or promise how quickly a change will be made, but we treat errors that could mislead readers as a priority."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What we don't change on request"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Corrections are for facts. Our editorial choices, such as which alternatives we list, the order we list them in and our written assessments, are made independently and are not changed because a vendor asks or offers to pay. We also do not remove a product or an alternative because a competitor asks us to. If you think an editorial judgment is unfair, tell us why, with evidence, and we will consider it. Read our [editorial policy](/editorial-policy/) to learn how we make these decisions."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "For software vendors"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "You are welcome to correct information about your own product. Please send it through the form above with a link to an official source; a public page is best, because we can only publish facts that readers can check. To suggest a product we don't list yet, use [submit a tool](/submit-a-tool/)."
+    }
+  ]
+}
