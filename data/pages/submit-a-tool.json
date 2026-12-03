@@ -1,0 +1,49 @@
+{
+  "template": "page",
+  "slug": "submit-a-tool",
+  "title": "Submit a tool",
+  "excerpt": "Suggest software for FindBetterAlternatives.com. What we look for, how to submit a tool for free and what happens after you send it.",
+  "seo_description": "Suggest software for FindBetterAlternatives.com: what we look for, how to submit a tool for free, and how suggestions are reviewed before they are listed.",
+  "body_blocks": [
+    {
+      "type": "rich_text",
+      "markdown": "Know a piece of software that should be on FindBetterAlternatives.com? Whether you use it or make it, you can suggest it here. Submitting a tool is free."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What we look for"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "We add software that helps our readers make a real choice. Before suggesting a tool, please check that it:\n\n- is available to use now, not only announced or on a waiting list;\n- has an official website that explains what it does, its platforms and how it is priced;\n- is actively maintained;\n- is a genuine alternative to at least one product we already list, or fits one of our [categories](/categories/).\n\nPlease use [search](/search/) first to check that we don't already list it. If we do and something is wrong or missing, send a [correction](/inquiry/) instead."
+    },
+    {
+      "type": "inquiry_form",
+      "kind": "submission",
+      "title": "Suggest a tool"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "In your message, tell us in a few sentences what the software does, who it is for and which products it is an alternative to. Please don't send passwords, licence keys or other sensitive information. We handle your details as described in our [privacy policy](/privacy/)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What happens next"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "1. We read every suggestion, although we cannot reply to all of them.\n2. If the tool fits the site, an editor researches it using official sources and writes an original profile. We do not copy vendor descriptions.\n3. The profile goes through our usual review before it is published, as described in our [editorial policy](/editorial-policy/).\n\nWe decide which tools to add and cannot promise that a suggested tool will be listed, or when."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "For software vendors"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "You are welcome to suggest your own product. Being listed is free, and it is an editorial decision: paying cannot get a product listed, ranked higher or described differently. If you would like a labeled sponsored placement, that is separate; see our [advertising disclosure](/advertising-disclosure/) and choose \"Advertising\" on the [contact form](/inquiry/).\n\nIf your product is already listed and you spot a mistake, please send a [correction](/inquiry/) with a link to an official source."
+    }
+  ]
+}
