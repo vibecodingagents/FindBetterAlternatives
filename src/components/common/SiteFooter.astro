@@ -1,0 +1,12 @@
+---
+import { SITE } from "~/lib/site";
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-600">
+    <p>
+      © {year} {SITE.name}. Independent editorial reviews; sponsored placements are always labeled.
+    </p>
+  </div>
+</footer>

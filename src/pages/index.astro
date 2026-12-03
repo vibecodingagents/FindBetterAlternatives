@@ -1,0 +1,24 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { SITE } from "~/lib/site";
+---
+
+<BaseLayout title={SITE.name}>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+      <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+        Find better software alternatives
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-700">{SITE.tagline}</p>
+    </div>
+  </section>
+  <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="catalog-status">
+    <h2 id="catalog-status" class="text-xl font-semibold">
+      Our catalog
+    </h2>
+    <p class="mt-2 max-w-2xl text-slate-700">
+      Every profile is checked against official sources before it is published, with a last-verified date and source
+      links. Reviewed profiles and comparisons will appear here as soon as editors publish them.
+    </p>
+  </section>
+</BaseLayout>

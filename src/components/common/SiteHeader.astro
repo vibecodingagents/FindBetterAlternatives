@@ -1,0 +1,13 @@
+---
+import { SITE } from "~/lib/site";
+---
+
+<header class="border-b border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="text-lg font-semibold tracking-tight text-brand-900">
+      Find<span class="text-brand-600">Better</span>Alternatives
+      <span class="sr-only"> — {SITE.name} home</span>
+    </a>
+    <nav aria-label="Primary"><!-- Navigation items come from site_settings once the CMS lands (Phase 3). --></nav>
+  </div>
+</header>

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Design tokens (ADR-008). Brand colours become editable via site_settings in a later phase. */
+@theme {
+  --color-brand-50: oklch(0.97 0.02 185);
+  --color-brand-100: oklch(0.93 0.04 185);
+  --color-brand-600: oklch(0.52 0.1 185);
+  --color-brand-700: oklch(0.45 0.09 185);
+  --color-brand-900: oklch(0.3 0.06 185);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}

@@ -1,0 +1,53 @@
+---
+import "~/styles/global.css";
+import { env } from "cloudflare:workers";
+import SiteHeader from "~/components/common/SiteHeader.astro";
+import SiteFooter from "~/components/common/SiteFooter.astro";
+import { SITE, isIndexable } from "~/lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Canonical path (e.g. "/software/notion/"); defaults to the current path. */
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.defaultDescription, canonicalPath, noindex = false } = Astro.props;
+const siteUrl = Astro.site ?? new URL("https://findbetteralternatives.com");
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const robots = noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded bg-brand-700 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >
+      Skip to content
+    </a>
+    <SiteHeader />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

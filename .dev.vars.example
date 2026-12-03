@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development. Never commit real values.
+# Generate with: openssl rand -base64 32
+SESSION_SECRET=
+TOTP_ENC_KEY=
