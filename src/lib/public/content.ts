@@ -1,0 +1,411 @@
+import { readBlocks, softwareSlugsIn, type Block } from "../blocks";
+import { PUBLIC_STATUS_SQL } from "../workflow";
+import { ROOT_COLLECTIONS } from "../content/entities";
+
+/**
+ * Public read model. Every query filters to live, non-deleted records unless `preview` is set (admin preview only),
+ * and selects an explicit column list so private fields (editorial notes, checklists) never reach templates.
+ */
+const live = (alias: string, preview: boolean) =>
+  preview ? `${alias}.deleted_at IS NULL` : `${alias}.status IN ${PUBLIC_STATUS_SQL} AND ${alias}.deleted_at IS NULL`;
+
+const SOFTWARE_COLS = `s.id, s.slug, s.name, s.tagline, s.summary, s.body_blocks, s.official_url, s.primary_category_id,
+  s.price_model, CASE WHEN s.price_verified_at IS NOT NULL THEN s.price_text END AS price_text, s.price_verified_at,
+  s.license, s.is_open_source, s.self_hosted, s.platforms, s.source_urls, s.last_verified_at, s.seo_title,
+  s.seo_description, s.noindex, s.status, s.published_at, s.updated_at`;
+
+export interface PublicSoftware {
+  id: number;
+  slug: string;
+  name: string;
+  tagline: string | null;
+  summary: string | null;
+  body_blocks: string | null;
+  official_url: string | null;
+  primary_category_id: number | null;
+  price_model: string;
+  price_text: string | null;
+  price_verified_at: string | null;
+  license: string | null;
+  is_open_source: number;
+  self_hosted: number;
+  platforms: string;
+  source_urls: string;
+  last_verified_at: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  noindex: number;
+  status: string;
+  published_at: string | null;
+  updated_at: string;
+}
+
+export interface PublicCategory {
+  id: number;
+  slug: string;
+  name: string;
+  description: string | null;
+  intro_blocks: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  noindex: number;
+  status: string;
+  updated_at: string;
+  software_count?: number;
+}
+
+export interface SoftwareCard {
+  slug: string;
+  name: string;
+  tagline: string | null;
+  price_model: string;
+  is_open_source: number;
+  self_hosted: number;
+  platforms: string;
+}
+
+const CARD_COLS = "s.slug, s.name, s.tagline, s.price_model, s.is_open_source, s.self_hosted, s.platforms";
+
+export const parseJsonArray = (v: string | null | undefined): string[] => {
+  try {
+    const a: unknown = JSON.parse(v ?? "[]");
+    return Array.isArray(a) ? a.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+export async function getSoftwareBySlug(db: D1Database, slug: string, preview = false) {
+  return db
+    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s WHERE s.slug = ? AND ${live("s", preview)}`)
+    .bind(slug)
+    .first<PublicSoftware>();
+}
+
+export async function getSoftwareById(db: D1Database, id: number, preview = false) {
+  return db
+    .prepare(`SELECT ${SOFTWARE_COLS} FROM software s WHERE s.id = ? AND ${live("s", preview)}`)
+    .bind(id)
+    .first<PublicSoftware>();
+}
+
+export async function categoriesForSoftware(db: D1Database, softwareId: number, preview = false) {
+  return (
+    await db
+      .prepare(
+        `SELECT c.id, c.slug, c.name FROM categories c JOIN software_categories sc ON sc.category_id = c.id
+         WHERE sc.software_id = ? AND ${live("c", preview)} ORDER BY c.sort_order, c.name`,
+      )
+      .bind(softwareId)
+      .all<{ id: number; slug: string; name: string }>()
+  ).results;
+}
+
+export interface PublicAlternative extends SoftwareCard {
+  editorial_rank: number;
+  best_for: string | null;
+  rationale: string;
+  tradeoffs: string | null;
+  last_verified_at: string | null;
+  official_url: string | null;
+  relationship_status: string;
+}
+
+export async function alternativesFor(db: D1Database, sourceId: number, preview = false) {
+  return (
+    await db
+      .prepare(
+        `SELECT ${CARD_COLS}, s.last_verified_at, s.official_url, a.editorial_rank, a.best_for, a.rationale, a.tradeoffs,
+                a.status AS relationship_status
+         FROM alternatives a JOIN software s ON s.id = a.candidate_software_id
+         WHERE a.source_software_id = ? AND ${live("s", preview)} ${preview ? "" : "AND a.status = 'published'"}
+         ORDER BY a.editorial_rank, s.name LIMIT 30`,
+      )
+      .bind(sourceId)
+      .all<PublicAlternative>()
+  ).results;
+}
+
+export async function comparisonsFor(db: D1Database, softwareId: number) {
+  return (
+    await db
+      .prepare(
+        `SELECT c.slug, c.title FROM comparisons c
+         JOIN software a ON a.id = c.software_a_id JOIN software b ON b.id = c.software_b_id
+         WHERE (c.software_a_id = ?1 OR c.software_b_id = ?1) AND ${live("c", false)} AND ${live("a", false)} AND ${live("b", false)}
+         ORDER BY c.title LIMIT 20`,
+      )
+      .bind(softwareId)
+      .all<{ slug: string; title: string }>()
+  ).results;
+}
+
+export async function getCategoryBySlug(db: D1Database, slug: string, preview = false) {
+  return db
+    .prepare(
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at
+       FROM categories c WHERE c.slug = ? AND ${live("c", preview)}`,
+    )
+    .bind(slug)
+    .first<PublicCategory>();
+}
+
+export async function listCategories(db: D1Database) {
+  return (
+    await db
+      .prepare(
+        `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
+           (SELECT COUNT(*) FROM software_categories sc JOIN software s ON s.id = sc.software_id
+            WHERE sc.category_id = c.id AND ${live("s", false)}) AS software_count
+         FROM categories c WHERE ${live("c", false)} ORDER BY c.sort_order, c.name`,
+      )
+      .all<PublicCategory>()
+  ).results;
+}
+
+export interface SoftwareFilter {
+  categoryId?: number;
+  openSource?: boolean;
+  selfHosted?: boolean;
+  free?: boolean;
+  platform?: string;
+  limit?: number;
+  offset?: number;
+  preview?: boolean;
+}
+
+export async function listSoftwareCards(db: D1Database, f: SoftwareFilter = {}) {
+  const where = [live("s", !!f.preview)];
+  const binds: (string | number)[] = [];
+  if (f.categoryId) {
+    where.push("EXISTS (SELECT 1 FROM software_categories sc WHERE sc.software_id = s.id AND sc.category_id = ?)");
+    binds.push(f.categoryId);
+  }
+  if (f.openSource) where.push("s.is_open_source = 1");
+  if (f.selfHosted) where.push("s.self_hosted = 1");
+  if (f.free) where.push("s.price_model IN ('free','freemium','open_source')");
+  if (f.platform) {
+    where.push("EXISTS (SELECT 1 FROM json_each(s.platforms) WHERE value = ?)");
+    binds.push(f.platform);
+  }
+  const w = where.join(" AND ");
+  const total =
+    (
+      await db
+        .prepare(`SELECT COUNT(*) AS n FROM software s WHERE ${w}`)
+        .bind(...binds)
+        .first<{ n: number }>()
+    )?.n ?? 0;
+  const rows = (
+    await db
+      .prepare(`SELECT ${CARD_COLS} FROM software s WHERE ${w} ORDER BY s.name COLLATE NOCASE LIMIT ? OFFSET ?`)
+      .bind(...binds, Math.min(f.limit ?? 48, 100), f.offset ?? 0)
+      .all<SoftwareCard>()
+  ).results;
+  return { rows, total };
+}
+
+/** Cards for `software_cards` blocks: only live software, in the editor's order. */
+export async function cardsBySlugs(
+  db: D1Database,
+  slugs: string[],
+  preview = false,
+): Promise<Map<string, SoftwareCard>> {
+  const map = new Map<string, SoftwareCard>();
+  for (let i = 0; i < slugs.length; i += 50) {
+    const chunk = slugs.slice(i, i + 50);
+    const rows = (
+      await db
+        .prepare(
+          `SELECT ${CARD_COLS} FROM software s WHERE s.slug IN (${chunk.map(() => "?").join(",")}) AND ${live("s", preview)}`,
+        )
+        .bind(...chunk)
+        .all<SoftwareCard>()
+    ).results;
+    for (const r of rows) map.set(r.slug, r);
+  }
+  return map;
+}
+
+export async function resolveBlocks(db: D1Database, json: string | null | undefined, preview = false) {
+  const blocks: Block[] = readBlocks(json);
+  const cards = await cardsBySlugs(db, softwareSlugsIn(blocks), preview);
+  return { blocks, cards };
+}
+
+export interface PublicComparison {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string | null;
+  verdict: string | null;
+  body_blocks: string | null;
+  source_urls: string;
+  last_verified_at: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  noindex: number;
+  software_a_id: number;
+  software_b_id: number;
+  status: string;
+  updated_at: string;
+}
+
+export async function getComparisonBySlug(db: D1Database, slug: string, preview = false) {
+  return db
+    .prepare(
+      `SELECT c.id, c.slug, c.title, c.summary, c.verdict, c.body_blocks, c.source_urls, c.last_verified_at, c.seo_title,
+              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at
+       FROM comparisons c WHERE c.slug = ? AND ${live("c", preview)}`,
+    )
+    .bind(slug)
+    .first<PublicComparison>();
+}
+
+export interface PublicPage {
+  id: number;
+  template: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  body_blocks: string;
+  author_name: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  canonical_url: string | null;
+  noindex: number;
+  sponsor_disclosure: string | null;
+  status: string;
+  published_at: string | null;
+  updated_at: string;
+}
+
+const PAGE_COLS = `p.id, p.template, p.slug, p.title, p.excerpt, p.body_blocks, p.author_name, p.seo_title, p.seo_description,
+  p.canonical_url, p.noindex, p.sponsor_disclosure, p.status, p.published_at, p.updated_at`;
+
+export async function getPage(db: D1Database, template: string, slug: string, preview = false) {
+  return db
+    .prepare(`SELECT ${PAGE_COLS} FROM pages p WHERE p.template = ? AND p.slug = ? AND ${live("p", preview)}`)
+    .bind(template, slug)
+    .first<PublicPage>();
+}
+
+export async function listPages(db: D1Database, template: string, limit = 50) {
+  return (
+    await db
+      .prepare(
+        `SELECT ${PAGE_COLS} FROM pages p WHERE p.template = ? AND ${live("p", false)} ORDER BY p.published_at DESC LIMIT ?`,
+      )
+      .bind(template, limit)
+      .all<PublicPage>()
+  ).results;
+}
+
+/** FTS query over live software only. User input is reduced to quoted prefix tokens (no FTS syntax injection). */
+export function ftsQuery(q: string): string | null {
+  const tokens = q
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .match(/[a-z0-9]+/g);
+  if (!tokens?.length) return null;
+  return tokens
+    .slice(0, 8)
+    .map((t) => `"${t}"*`)
+    .join(" ");
+}
+
+export async function searchSoftware(db: D1Database, q: string, limit = 30): Promise<SoftwareCard[]> {
+  const match = ftsQuery(q);
+  if (!match) return [];
+  return (
+    await db
+      .prepare(
+        `SELECT ${CARD_COLS} FROM software_fts f JOIN software s ON s.id = f.software_id
+         WHERE software_fts MATCH ? AND ${live("s", false)} ORDER BY bm25(software_fts, 0, 10.0, 3.0, 1.0) LIMIT ?`,
+      )
+      .bind(match, limit)
+      .all<SoftwareCard>()
+  ).results;
+}
+
+export interface SitemapEntry {
+  path: string;
+  lastmod: string;
+}
+
+/** Canonical, indexable, live URLs only (SEO_CONTENT.md). */
+export async function sitemapEntries(db: D1Database): Promise<SitemapEntry[]> {
+  const out: SitemapEntry[] = [];
+  const sw = (
+    await db
+      .prepare(
+        `SELECT s.slug, s.updated_at,
+           EXISTS (SELECT 1 FROM alternatives a JOIN software c ON c.id = a.candidate_software_id
+                   WHERE a.source_software_id = s.id AND a.status = 'published' AND ${live("c", false)}) AS has_alts
+         FROM software s WHERE ${live("s", false)} AND s.noindex = 0`,
+      )
+      .all<{ slug: string; updated_at: string; has_alts: number }>()
+  ).results;
+  for (const s of sw) {
+    out.push({ path: `/software/${s.slug}/`, lastmod: s.updated_at });
+    if (s.has_alts) out.push({ path: `/alternatives/${s.slug}/`, lastmod: s.updated_at });
+  }
+  const cats = (
+    await db
+      .prepare(`SELECT slug, updated_at FROM categories c WHERE ${live("c", false)} AND noindex = 0`)
+      .all<{ slug: string; updated_at: string }>()
+  ).results;
+  if (cats.length)
+    out.push({
+      path: "/categories/",
+      lastmod:
+        cats
+          .map((c) => c.updated_at)
+          .sort()
+          .at(-1) ?? "",
+    });
+  for (const c of cats) out.push({ path: `/categories/${c.slug}/`, lastmod: c.updated_at });
+  const cmp = (
+    await db
+      .prepare(
+        `SELECT c.slug, c.updated_at FROM comparisons c JOIN software a ON a.id = c.software_a_id JOIN software b ON b.id = c.software_b_id
+         WHERE ${live("c", false)} AND c.noindex = 0 AND ${live("a", false)} AND ${live("b", false)}`,
+      )
+      .all<{ slug: string; updated_at: string }>()
+  ).results;
+  for (const c of cmp) out.push({ path: `/compare/${c.slug}/`, lastmod: c.updated_at });
+  const pages = (
+    await db
+      .prepare(
+        `SELECT template, slug, updated_at FROM pages p WHERE ${live("p", false)} AND noindex = 0 AND canonical_url IS NULL`,
+      )
+      .all<{ template: string; slug: string; updated_at: string }>()
+  ).results;
+  for (const p of pages) {
+    const path =
+      p.template === "home"
+        ? "/"
+        : p.template === "guide"
+          ? `/guides/${p.slug}/`
+          : p.template === "sponsored"
+            ? `/sponsored/${p.slug}/`
+            : p.template === "collection"
+              ? ROOT_COLLECTIONS.has(p.slug)
+                ? `/${p.slug}/`
+                : `/collections/${p.slug}/`
+              : `/${p.slug}/`;
+    out.push({ path, lastmod: p.updated_at });
+  }
+  if (!out.some((e) => e.path === "/")) out.unshift({ path: "/", lastmod: new Date().toISOString() });
+  return out;
+}
+
+export function sitemapXml(origin: string, entries: SitemapEntry[]): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map((e) => `  <url><loc>${esc(origin + e.path)}</loc><lastmod>${e.lastmod.slice(0, 10)}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+}
