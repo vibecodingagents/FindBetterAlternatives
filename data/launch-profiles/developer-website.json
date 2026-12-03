@@ -1,0 +1,456 @@
+[
+  {
+    "slug": "github",
+    "tagline": "A platform for hosting Git repositories, reviewing code and automating builds.",
+    "summary": "GitHub, owned by Microsoft, hosts Git repositories and is where many open-source and company projects collaborate. Developers propose changes through pull requests with code review, track work in issues and projects, and automate testing and deployment with GitHub Actions. It also offers cloud development environments (Codespaces), security scanning, package hosting and GitHub Copilot for AI coding assistance.",
+    "use_cases": [
+      "Hosting private and open-source code",
+      "Code review through pull requests",
+      "CI/CD pipelines with GitHub Actions",
+      "Tracking issues and project plans"
+    ],
+    "features": [
+      "Git repository hosting",
+      "Pull requests and code review",
+      "GitHub Actions automation",
+      "Issues and Projects",
+      "Codespaces, security scanning and Copilot"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "GitHub: Features for Developers and Alternatives",
+    "seo_description": "An independent overview of GitHub's repositories, pull requests, Actions and Copilot, with alternatives for code hosting.",
+    "alternatives": [
+      {
+        "slug": "gitlab",
+        "best_for": "A single DevSecOps platform, including self-hosting",
+        "rationale": "GitLab combines repositories, CI/CD and security scanning in one application and can be self-managed.",
+        "tradeoffs": "Smaller open-source community presence."
+      },
+      {
+        "slug": "replit",
+        "best_for": "Building and hosting small apps in the browser",
+        "rationale": "Replit lets people write, run and deploy code online without local setup.",
+        "tradeoffs": "Not a replacement for team code review and repository management."
+      },
+      {
+        "slug": "vercel",
+        "best_for": "Deploying frontend projects from a repository",
+        "rationale": "Vercel connects to repositories to build and preview every change, covering the deploy part of the workflow.",
+        "tradeoffs": "Does not host source code."
+      }
+    ],
+    "verify": ["desktop app (GitHub Desktop) platforms", "Copilot positioning", "mobile apps"],
+    "conflict_note": "This site's own code is hosted on GitHub; keep the comparison neutral."
+  },
+  {
+    "slug": "gitlab",
+    "tagline": "A DevSecOps platform for source control, CI/CD, security and planning in one app.",
+    "summary": "GitLab is a complete software development platform covering source code management, merge requests, built-in CI/CD pipelines, security and compliance scanning, package and container registries, and planning tools. It is available as a hosted service at GitLab.com or as a self-managed installation, and its core is open source. Organisations often choose it to consolidate the development lifecycle into one tool.",
+    "use_cases": [
+      "Source control and code review",
+      "Built-in CI/CD pipelines",
+      "Security scanning in the development process",
+      "Self-hosted development platform"
+    ],
+    "features": [
+      "Git repositories and merge requests",
+      "Integrated CI/CD",
+      "Security and compliance scanning",
+      "Package and container registries",
+      "Issues, epics and planning boards"
+    ],
+    "platforms": ["web", "api", "self_hosted"],
+    "license": "Open core (MIT for Community Edition)",
+    "is_open_source": true,
+    "self_hosted": true,
+    "seo_title": "GitLab: DevSecOps Platform Features and Alternatives",
+    "seo_description": "What GitLab offers for source control, CI/CD and security, hosted and self-managed options, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "github",
+        "best_for": "The largest developer community and ecosystem",
+        "rationale": "GitHub is the main alternative, with the biggest open-source community, Actions and Copilot.",
+        "tradeoffs": "Self-hosting requires the Enterprise Server product."
+      },
+      {
+        "slug": "docker",
+        "best_for": "Container builds and image distribution",
+        "rationale": "Teams using GitLab's container registry often compare it with Docker Hub for images.",
+        "tradeoffs": "Covers containers only, not source control."
+      },
+      {
+        "slug": "sentry",
+        "best_for": "Monitoring errors after deployment",
+        "rationale": "GitLab's monitoring is limited; Sentry specialises in application error tracking.",
+        "tradeoffs": "A complementary tool rather than a full replacement."
+      }
+    ],
+    "verify": ["licence wording for CE/EE", "feature tiers", "self-managed options"]
+  },
+  {
+    "slug": "visual-studio-code",
+    "tagline": "Microsoft's free, extensible code editor for Windows, macOS and Linux.",
+    "summary": "Visual Studio Code is a free source-code editor from Microsoft. It supports most programming languages through extensions, and includes IntelliSense code completion, debugging, an integrated terminal and built-in Git. A very large extension marketplace adds languages, themes and tools, and it can work on code in containers, remote servers and WSL. GitHub Copilot integrates for AI assistance. It is built on the open-source Code - OSS project.",
+    "use_cases": [
+      "Everyday coding in many languages",
+      "Web and JavaScript/TypeScript development",
+      "Remote development on servers and containers",
+      "Editing configuration and scripts"
+    ],
+    "features": [
+      "IntelliSense and debugging",
+      "Integrated terminal and Git",
+      "Extension marketplace",
+      "Remote development (SSH, containers, WSL)",
+      "AI assistance through extensions"
+    ],
+    "platforms": ["web", "windows", "macos", "linux"],
+    "license": "Free; source available as MIT-licensed Code - OSS",
+    "is_open_source": true,
+    "seo_title": "Visual Studio Code: Features and Editor Alternatives",
+    "seo_description": "An independent overview of VS Code's editing, debugging, extensions and remote development, with alternative code editors.",
+    "alternatives": [
+      {
+        "slug": "cursor",
+        "best_for": "AI-first coding",
+        "rationale": "Cursor is built on VS Code's codebase with AI features deeply integrated, so it feels familiar to VS Code users.",
+        "tradeoffs": "Some extensions or settings may differ; paid plans for heavier AI use."
+      },
+      {
+        "slug": "jetbrains-intellij-idea",
+        "best_for": "Java and JVM development with deep IDE features",
+        "rationale": "IntelliJ IDEA provides advanced refactoring and language intelligence as a full IDE.",
+        "tradeoffs": "Heavier and focused on specific languages."
+      },
+      {
+        "slug": "replit",
+        "best_for": "Coding in the browser without setup",
+        "rationale": "Replit runs code in the cloud, useful for learning and quick projects.",
+        "tradeoffs": "Less suited to large local projects."
+      }
+    ],
+    "verify": ["licence wording", "web version (vscode.dev)", "platform list"]
+  },
+  {
+    "slug": "cursor",
+    "tagline": "An AI-first code editor built on the VS Code codebase.",
+    "summary": "Cursor is a code editor designed around AI assistance. It is built on the open-source codebase behind Visual Studio Code, so most VS Code extensions, themes and keybindings carry over. Developers can chat about their codebase, request multi-file edits, use an agent that runs commands and makes changes, and accept predictive tab completions. Teams use it to speed up writing, refactoring and understanding code.",
+    "use_cases": [
+      "Writing and refactoring code with AI help",
+      "Asking questions about an unfamiliar codebase",
+      "Agent-driven multi-file changes",
+      "Generating tests and documentation"
+    ],
+    "features": [
+      "AI chat with codebase context",
+      "Agent mode for multi-step changes",
+      "Predictive tab completion",
+      "Choice of AI models",
+      "Compatibility with VS Code extensions"
+    ],
+    "platforms": ["windows", "macos", "linux"],
+    "seo_title": "Cursor AI Code Editor: Features and Alternatives",
+    "seo_description": "What the Cursor code editor does, its AI chat, agent and completion features, and the coding tools to compare it with.",
+    "alternatives": [
+      {
+        "slug": "visual-studio-code",
+        "best_for": "A free editor with optional AI extensions",
+        "rationale": "VS Code with an AI extension such as GitHub Copilot covers many of the same needs in the original editor.",
+        "tradeoffs": "AI features are added on rather than built in."
+      },
+      {
+        "slug": "jetbrains-intellij-idea",
+        "best_for": "Full IDE features with AI assistance",
+        "rationale": "JetBrains IDEs offer deep language tooling and their own AI assistant.",
+        "tradeoffs": "Heavier; language-specific IDEs."
+      },
+      {
+        "slug": "replit",
+        "best_for": "Building apps from prompts in the browser",
+        "rationale": "Replit's agent can build and deploy small apps without a local editor.",
+        "tradeoffs": "Less control for large professional codebases."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Chat-based coding help and terminal agents",
+        "rationale": "General assistants such as Claude help with code in chat and through a command-line coding tool.",
+        "tradeoffs": "Not an editor."
+      }
+    ],
+    "verify": ["current feature names (agent, tab)", "model choices", "platform list"]
+  },
+  {
+    "slug": "replit",
+    "tagline": "A browser-based platform to build, run and deploy apps, with an AI agent.",
+    "summary": "Replit is an online development environment where people write and run code in the browser without installing anything. Its AI agent can create working applications from a plain-language description, and projects can be deployed and hosted from the same place, with built-in databases and authentication options. It is used for learning to code, prototyping, internal tools and small production apps.",
+    "use_cases": [
+      "Building prototypes from a description",
+      "Learning and teaching programming",
+      "Hosting small web apps and bots",
+      "Collaborative coding in the browser"
+    ],
+    "features": [
+      "Cloud development environment",
+      "AI agent that builds apps",
+      "One-click deployments and hosting",
+      "Built-in database and secrets management",
+      "Real-time collaboration"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "seo_title": "Replit: Features, AI Agent and Alternatives",
+    "seo_description": "An independent overview of Replit's browser IDE, AI agent and hosting, who it suits, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "cursor",
+        "best_for": "Professional developers working locally",
+        "rationale": "Cursor offers AI-assisted coding in a full local editor for larger codebases.",
+        "tradeoffs": "Needs local setup and separate hosting."
+      },
+      {
+        "slug": "vercel",
+        "best_for": "Hosting web frontends at scale",
+        "rationale": "Vercel focuses on deploying web apps with previews and a global network.",
+        "tradeoffs": "Not a coding environment."
+      },
+      {
+        "slug": "github",
+        "best_for": "Team collaboration on code",
+        "rationale": "GitHub (with Codespaces) covers cloud environments and team workflows around repositories.",
+        "tradeoffs": "No app-building agent of the same kind."
+      },
+      {
+        "slug": "supabase",
+        "best_for": "A managed backend for your own frontend",
+        "rationale": "Developers building elsewhere often pair a frontend with Supabase for database and auth.",
+        "tradeoffs": "Backend only."
+      }
+    ],
+    "verify": ["desktop and mobile apps", "agent feature naming", "deployment types"]
+  },
+  {
+    "slug": "vercel",
+    "tagline": "A cloud platform for deploying and scaling web applications and frontends.",
+    "summary": "Vercel is a hosting and deployment platform for web applications, created by the makers of the Next.js framework. Connecting a Git repository gives automatic builds, a preview URL for every change and production deployments on a global network. It provides serverless and edge functions, image optimisation, analytics, storage integrations and an AI SDK, and supports many frameworks beyond Next.js.",
+    "use_cases": [
+      "Hosting Next.js and other frontend frameworks",
+      "Preview deployments for every pull request",
+      "Serverless APIs alongside the frontend",
+      "Building AI-powered web apps"
+    ],
+    "features": [
+      "Git-based deployments with previews",
+      "Global edge network",
+      "Serverless and edge functions",
+      "Web analytics and observability",
+      "AI SDK and storage integrations"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Vercel: Deployment Platform Features and Alternatives",
+    "seo_description": "What Vercel offers for deploying web apps, previews, functions and AI tooling, and the hosting alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "netlify",
+        "best_for": "Jamstack sites and framework-agnostic hosting",
+        "rationale": "Netlify offers a very similar Git-based workflow with previews, functions and forms.",
+        "tradeoffs": "Different strengths for specific frameworks."
+      },
+      {
+        "slug": "cloudflare",
+        "best_for": "Edge-first apps with low-cost global hosting",
+        "rationale": "Cloudflare Workers and Pages run apps on Cloudflare's network with storage and databases nearby.",
+        "tradeoffs": "Runtime differs from Node.js in some areas."
+      },
+      {
+        "slug": "render",
+        "best_for": "Full-stack apps, background workers and databases",
+        "rationale": "Render hosts long-running services, workers and managed databases, not only frontends.",
+        "tradeoffs": "Less focus on frontend preview workflows."
+      },
+      {
+        "slug": "railway",
+        "best_for": "Quickly deploying backends and databases",
+        "rationale": "Railway makes it simple to deploy services and provision databases from a dashboard.",
+        "tradeoffs": "Fewer frontend-specific optimisations."
+      }
+    ],
+    "verify": ["product names (AI SDK, v0)", "framework support"]
+  },
+  {
+    "slug": "cloudflare",
+    "tagline": "A global network providing CDN, security, DNS and a developer platform for apps.",
+    "summary": "Cloudflare runs a large global network that sits in front of websites to speed them up and protect them, with CDN caching, DNS, DDoS protection, a web application firewall and bot management. Its Zero Trust products secure access for employees. For developers, Cloudflare offers Workers for running code at the edge, plus storage and data services such as R2 object storage, D1 databases and KV.",
+    "use_cases": [
+      "Speeding up and protecting websites",
+      "Managing DNS",
+      "Running serverless apps at the edge",
+      "Secure remote access for teams"
+    ],
+    "features": [
+      "CDN and caching",
+      "DDoS protection and web application firewall",
+      "DNS and domain registration",
+      "Workers, R2, D1 and KV developer platform",
+      "Zero Trust access and gateway"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Cloudflare: CDN, Security and Developer Platform Overview",
+    "seo_description": "An independent overview of Cloudflare's CDN, security, DNS and Workers platform, with alternatives for hosting and edge apps.",
+    "alternatives": [
+      {
+        "slug": "vercel",
+        "best_for": "Frontend teams using Next.js",
+        "rationale": "Vercel offers a polished deployment workflow for frontend frameworks.",
+        "tradeoffs": "Not a security, DNS or network provider."
+      },
+      {
+        "slug": "netlify",
+        "best_for": "Simple Git-based site hosting",
+        "rationale": "Netlify covers static and serverless site hosting with previews.",
+        "tradeoffs": "No equivalent network security products."
+      },
+      {
+        "slug": "render",
+        "best_for": "Traditional long-running servers",
+        "rationale": "Render hosts containers and services that need a full server runtime.",
+        "tradeoffs": "Not an edge network."
+      }
+    ],
+    "verify": ["product list naming", "domain registration wording"],
+    "conflict_note": "This site runs on Cloudflare Workers, D1 and R2; keep the comparison neutral."
+  },
+  {
+    "slug": "supabase",
+    "tagline": "An open-source Postgres development platform with auth, storage and realtime.",
+    "summary": "Supabase gives each project a dedicated Postgres database with instant APIs, plus authentication, file storage, realtime subscriptions, edge functions and vector search for AI applications. It is open source and can be self-hosted, or used as a managed cloud service. Developers often describe it as an open-source alternative to Firebase that keeps the full power of SQL.",
+    "use_cases": [
+      "Backends for web and mobile apps",
+      "User sign-in and row-level security",
+      "Realtime features such as live updates",
+      "Vector search for AI applications"
+    ],
+    "features": [
+      "Managed Postgres with auto-generated APIs",
+      "Authentication",
+      "File storage",
+      "Realtime subscriptions",
+      "Edge functions and vector embeddings"
+    ],
+    "platforms": ["web", "api", "self_hosted"],
+    "license": "Apache-2.0 (core projects)",
+    "is_open_source": true,
+    "self_hosted": true,
+    "seo_title": "Supabase: Features, Open Source Backend and Alternatives",
+    "seo_description": "What Supabase offers: Postgres, auth, storage, realtime and edge functions, plus the backend alternatives worth comparing.",
+    "alternatives": [
+      {
+        "slug": "firebase",
+        "best_for": "Mobile-first apps in Google's ecosystem",
+        "rationale": "Firebase provides auth, a NoSQL database, hosting and mobile tooling backed by Google Cloud.",
+        "tradeoffs": "NoSQL data model and no self-hosting."
+      },
+      {
+        "slug": "neon",
+        "best_for": "Serverless Postgres only",
+        "rationale": "Neon offers serverless Postgres with branching, for teams who only need the database.",
+        "tradeoffs": "No built-in auth or storage."
+      },
+      {
+        "slug": "mongodb-atlas",
+        "best_for": "Document databases",
+        "rationale": "MongoDB Atlas suits teams that prefer a document model over SQL.",
+        "tradeoffs": "Different data model and query language."
+      },
+      {
+        "slug": "planetscale",
+        "best_for": "Scalable managed databases",
+        "rationale": "PlanetScale provides managed databases focused on scale and developer workflows.",
+        "tradeoffs": "Database only; check current engine options."
+      }
+    ],
+    "verify": ["licence wording", "self-hosting scope", "PlanetScale engine options (MySQL/Postgres)"]
+  },
+  {
+    "slug": "firebase",
+    "tagline": "Google's app development platform with auth, databases, hosting and analytics.",
+    "summary": "Firebase is Google's platform for building web and mobile apps. It provides authentication, the Firestore and Realtime Database NoSQL databases, cloud storage, hosting, Cloud Functions, and tools to monitor and grow apps such as Crashlytics, performance monitoring, analytics, remote config and messaging. SDKs cover iOS, Android, web, Flutter and other frameworks, and it runs on Google Cloud.",
+    "use_cases": [
+      "Backends for mobile apps",
+      "User authentication",
+      "Realtime data sync",
+      "Crash reporting and push notifications"
+    ],
+    "features": [
+      "Authentication",
+      "Firestore and Realtime Database",
+      "Hosting and Cloud Functions",
+      "Crashlytics and performance monitoring",
+      "Cloud Messaging and Remote Config"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Firebase: Features for App Developers and Alternatives",
+    "seo_description": "An independent overview of Firebase's auth, databases, hosting and app tools, with backend alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "supabase",
+        "best_for": "SQL-based backends and open source",
+        "rationale": "Supabase covers similar backend features on Postgres and can be self-hosted.",
+        "tradeoffs": "Fewer mobile growth tools such as crash reporting."
+      },
+      {
+        "slug": "mongodb-atlas",
+        "best_for": "Document data with more query power",
+        "rationale": "MongoDB Atlas offers a managed document database with rich querying.",
+        "tradeoffs": "Does not include auth, hosting or mobile tooling."
+      },
+      {
+        "slug": "vercel",
+        "best_for": "Hosting web frontends",
+        "rationale": "For web hosting specifically, Vercel provides previews and fast global deployment.",
+        "tradeoffs": "Not a backend database or auth provider."
+      }
+    ],
+    "verify": ["product list", "AI features (Genkit / Firebase Studio) naming"]
+  },
+  {
+    "slug": "postman",
+    "tagline": "An API platform for designing, testing, documenting and collaborating on APIs.",
+    "summary": "Postman is a platform for working with APIs. Developers send requests, inspect responses and organise them into collections; teams share workspaces, write automated tests, run collections in CI, create mock servers and publish documentation. It supports REST, GraphQL, gRPC and WebSocket APIs, and includes AI features to help build and debug requests.",
+    "use_cases": [
+      "Exploring and debugging APIs",
+      "Automated API testing",
+      "Sharing API collections with a team",
+      "Documenting and mocking APIs"
+    ],
+    "features": [
+      "Request builder and collections",
+      "Tests and collection runner",
+      "Mock servers",
+      "API documentation",
+      "Team workspaces and CLI"
+    ],
+    "platforms": ["web", "windows", "macos", "linux", "api"],
+    "seo_title": "Postman: API Platform Features and Alternatives",
+    "seo_description": "What Postman offers for building, testing and documenting APIs, its collaboration features, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "visual-studio-code",
+        "best_for": "Testing APIs inside the editor",
+        "rationale": "VS Code extensions can send HTTP requests from files kept alongside code.",
+        "tradeoffs": "Fewer team collaboration and documentation features."
+      },
+      {
+        "slug": "jetbrains-intellij-idea",
+        "best_for": "JetBrains users",
+        "rationale": "JetBrains IDEs include an HTTP client for testing APIs from the IDE.",
+        "tradeoffs": "No shared workspaces or mock servers of the same kind."
+      },
+      {
+        "slug": "datadog",
+        "best_for": "Monitoring APIs in production",
+        "rationale": "Datadog's synthetic monitoring checks APIs continuously after deployment.",
+        "tradeoffs": "A monitoring tool, not an API design workspace."
+      }
+    ],
+    "verify": ["supported protocols", "AI feature naming"]
+  }
+]

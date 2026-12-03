@@ -1,0 +1,458 @@
+[
+  {
+    "slug": "hubspot",
+    "tagline": "A customer platform combining CRM with marketing, sales, service and content tools.",
+    "summary": "HubSpot is a customer relationship platform built around a shared CRM. Its products, called Hubs, cover marketing automation and email, sales pipelines and outreach, customer service ticketing, website content management, operations and commerce. Free CRM tools let small businesses start without paying, and paid tiers add automation, reporting and AI features. It is popular with small and mid-sized businesses.",
+    "use_cases": [
+      "Managing contacts, companies and deals",
+      "Email marketing and automated nurture campaigns",
+      "Sales pipelines and outreach sequences",
+      "Customer support tickets and help desk"
+    ],
+    "features": [
+      "Shared CRM database",
+      "Marketing automation and email",
+      "Sales pipelines, sequences and meetings",
+      "Service help desk and knowledge base",
+      "Reporting, AI tools and app marketplace"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "HubSpot: CRM and Marketing Features and Alternatives",
+    "seo_description": "An independent overview of HubSpot's CRM, marketing, sales and service hubs, who it suits, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "salesforce",
+        "best_for": "Large organisations needing deep customisation",
+        "rationale": "Salesforce is the main enterprise CRM, with extensive customisation and a large ecosystem.",
+        "tradeoffs": "More complex to set up and administer."
+      },
+      {
+        "slug": "pipedrive",
+        "best_for": "Small sales teams focused on pipelines",
+        "rationale": "Pipedrive offers a simple, visual sales pipeline CRM.",
+        "tradeoffs": "Fewer marketing and service features."
+      },
+      {
+        "slug": "zoho-crm",
+        "best_for": "Budget-conscious businesses wanting a broad suite",
+        "rationale": "Zoho CRM is part of a large suite of business apps and covers sales and marketing needs.",
+        "tradeoffs": "Interface and integrations vary across Zoho apps."
+      },
+      {
+        "slug": "mailchimp",
+        "best_for": "Email marketing without a full CRM",
+        "rationale": "If the main need is email campaigns, Mailchimp is a simpler starting point.",
+        "tradeoffs": "Limited sales and service features."
+      }
+    ],
+    "verify": ["current Hub names", "free tools scope", "AI feature naming"]
+  },
+  {
+    "slug": "salesforce",
+    "tagline": "An enterprise CRM platform for sales, service, marketing and custom business apps.",
+    "summary": "Salesforce is one of the most widely used CRM platforms for larger organisations. Sales Cloud manages leads, opportunities and forecasts; Service Cloud handles customer support; and further clouds cover marketing, commerce and analytics. Its platform lets companies build custom objects, automations and apps, AppExchange offers third-party extensions, and Agentforce adds AI agents. Salesforce also owns Slack and Tableau.",
+    "use_cases": [
+      "Enterprise sales pipeline and forecasting",
+      "Customer service operations",
+      "Custom business applications on the platform",
+      "Marketing automation at scale"
+    ],
+    "features": [
+      "Sales Cloud and Service Cloud",
+      "Custom objects, flows and apps",
+      "AppExchange marketplace",
+      "Reports, dashboards and analytics",
+      "Agentforce AI agents"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Salesforce: CRM Platform Overview and Alternatives",
+    "seo_description": "What Salesforce offers across sales, service and marketing, its platform and AI features, and the CRM alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "hubspot",
+        "best_for": "Small and mid-sized businesses wanting ease of use",
+        "rationale": "HubSpot is easier to adopt and combines CRM with marketing and service tools.",
+        "tradeoffs": "Less customisable for complex enterprise processes."
+      },
+      {
+        "slug": "zoho-crm",
+        "best_for": "Cost-sensitive teams wanting broad features",
+        "rationale": "Zoho CRM provides extensive CRM features within a wider business suite.",
+        "tradeoffs": "Smaller enterprise ecosystem."
+      },
+      {
+        "slug": "pipedrive",
+        "best_for": "Straightforward deal tracking",
+        "rationale": "Pipedrive suits small sales teams that need a simple pipeline.",
+        "tradeoffs": "Not designed for complex enterprise use."
+      },
+      {
+        "slug": "freshsales",
+        "best_for": "Sales teams wanting built-in phone and email",
+        "rationale": "Freshsales offers a sales CRM with built-in communication tools.",
+        "tradeoffs": "Smaller app ecosystem."
+      }
+    ],
+    "verify": ["product (cloud) names", "Agentforce naming"]
+  },
+  {
+    "slug": "semrush",
+    "tagline": "An online visibility platform for SEO, content, advertising and competitor research.",
+    "summary": "Semrush is a suite of tools for search engine optimisation and online marketing. It provides keyword research, position tracking, site audits, backlink analysis and competitor traffic insights, plus tools for content planning, local SEO, pay-per-click advertising research and social media. Marketers and agencies use it to plan content, monitor rankings and understand competitors' search strategies.",
+    "use_cases": [
+      "Keyword research for content planning",
+      "Technical SEO site audits",
+      "Tracking search rankings",
+      "Analysing competitors' organic and paid search"
+    ],
+    "features": [
+      "Keyword research tools",
+      "Site audit",
+      "Position tracking",
+      "Backlink analytics",
+      "Competitor, content and advertising research"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Semrush: SEO Toolkit Features and Alternatives",
+    "seo_description": "An independent overview of Semrush's keyword research, site audit, rank tracking and competitor tools, with alternatives.",
+    "alternatives": [
+      {
+        "slug": "ahrefs",
+        "best_for": "Backlink research and SEO-focused teams",
+        "rationale": "Ahrefs is the closest competitor, known for its backlink index and SEO tools.",
+        "tradeoffs": "Less coverage of advertising and social tools."
+      },
+      {
+        "slug": "hubspot",
+        "best_for": "SEO recommendations inside a marketing platform",
+        "rationale": "HubSpot's content tools include basic SEO guidance alongside publishing and email.",
+        "tradeoffs": "Not a dedicated SEO research suite."
+      },
+      {
+        "slug": "hootsuite",
+        "best_for": "Social media management",
+        "rationale": "For teams whose focus is social rather than search, Hootsuite covers scheduling and analytics.",
+        "tradeoffs": "No SEO research tools."
+      }
+    ],
+    "verify": ["toolkit names", "ownership status (reported acquisition)"]
+  },
+  {
+    "slug": "ahrefs",
+    "tagline": "An SEO toolset for backlink analysis, keyword research, site audits and rank tracking.",
+    "summary": "Ahrefs is a search engine optimisation platform built on its own large web crawler and backlink index. Site Explorer shows a website's backlinks and organic traffic, Keywords Explorer helps find and evaluate keywords, Site Audit finds technical issues, and Rank Tracker monitors positions. It also offers content research, AI-assisted content tools and free Webmaster Tools for site owners.",
+    "use_cases": [
+      "Researching backlinks and link-building opportunities",
+      "Finding keywords and content gaps",
+      "Auditing websites for technical SEO problems",
+      "Monitoring search rankings"
+    ],
+    "features": [
+      "Site Explorer and backlink index",
+      "Keywords Explorer",
+      "Site Audit",
+      "Rank Tracker",
+      "Content Explorer and free Webmaster Tools"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Ahrefs: SEO Tools Overview and Alternatives",
+    "seo_description": "What Ahrefs offers for backlinks, keyword research, site audits and rank tracking, and the SEO alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "semrush",
+        "best_for": "A broader marketing toolkit",
+        "rationale": "Semrush covers SEO plus advertising, social and content marketing tools.",
+        "tradeoffs": "Different data sources; compare metrics on your own sites."
+      },
+      {
+        "slug": "hubspot",
+        "best_for": "Basic SEO alongside a CMS and CRM",
+        "rationale": "HubSpot's content hub includes on-page SEO suggestions within a marketing platform.",
+        "tradeoffs": "No backlink index or keyword database of comparable depth."
+      },
+      {
+        "slug": "wordpress",
+        "best_for": "On-site SEO via plugins",
+        "rationale": "WordPress sites can handle on-page SEO with plugins, which covers some needs without a research suite.",
+        "tradeoffs": "Not a replacement for competitive research."
+      }
+    ],
+    "verify": ["tool names", "AI content tools", "Webmaster Tools availability"]
+  },
+  {
+    "slug": "mailchimp",
+    "tagline": "An email and marketing automation platform for small and growing businesses.",
+    "summary": "Mailchimp, owned by Intuit, is an email marketing platform used by many small businesses. It provides a drag-and-drop email builder, audience management and segmentation, automated customer journeys, landing pages, forms and SMS marketing, with reporting and integrations with e-commerce platforms. AI tools help write content and predict audience behaviour.",
+    "use_cases": [
+      "Newsletters and promotional emails",
+      "Automated welcome and abandoned-cart emails",
+      "Growing a list with signup forms and landing pages",
+      "Segmenting customers for targeted campaigns"
+    ],
+    "features": [
+      "Email builder and templates",
+      "Audience segmentation",
+      "Customer journey automation",
+      "Landing pages, forms and SMS",
+      "Reporting and e-commerce integrations"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Mailchimp: Email Marketing Features and Alternatives",
+    "seo_description": "An independent overview of Mailchimp's email builder, automation and segmentation, with email marketing alternatives.",
+    "alternatives": [
+      {
+        "slug": "klaviyo",
+        "best_for": "E-commerce stores",
+        "rationale": "Klaviyo is built for online stores, using purchase data for segmentation and automated flows.",
+        "tradeoffs": "Focused on e-commerce rather than general newsletters."
+      },
+      {
+        "slug": "brevo",
+        "best_for": "Email, SMS and transactional email in one place",
+        "rationale": "Brevo combines marketing campaigns with transactional email and a simple CRM.",
+        "tradeoffs": "Different template and automation depth."
+      },
+      {
+        "slug": "convertkit",
+        "best_for": "Creators and newsletter writers",
+        "rationale": "ConvertKit (Kit) is designed for creators selling to an audience.",
+        "tradeoffs": "Simpler design tools."
+      },
+      {
+        "slug": "activecampaign",
+        "best_for": "Advanced automation",
+        "rationale": "ActiveCampaign offers powerful automation workflows and CRM features.",
+        "tradeoffs": "Steeper learning curve."
+      }
+    ],
+    "verify": ["SMS availability by country", "AI feature naming", "ConvertKit/Kit naming"]
+  },
+  {
+    "slug": "klaviyo",
+    "tagline": "An email and SMS marketing platform built for e-commerce brands.",
+    "summary": "Klaviyo is a marketing automation platform designed for online stores. It connects to e-commerce platforms such as Shopify to collect customer and purchase data, then uses it for segmentation, personalised email and SMS campaigns, and automated flows like welcome series, browse abandonment and post-purchase follow-ups. It includes predictive analytics, product recommendations, reviews and a customer data platform.",
+    "use_cases": [
+      "Abandoned cart and browse abandonment flows",
+      "Segmented promotional campaigns",
+      "SMS marketing for online stores",
+      "Personalised product recommendations"
+    ],
+    "features": [
+      "Deep e-commerce integrations",
+      "Email and SMS campaigns",
+      "Automated flows",
+      "Segmentation and predictive analytics",
+      "Customer data platform and reviews"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Klaviyo: E-commerce Marketing Features and Alternatives",
+    "seo_description": "What Klaviyo offers online stores for email, SMS and automation, its integrations, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "mailchimp",
+        "best_for": "General-purpose email marketing",
+        "rationale": "Mailchimp suits businesses of all kinds and also integrates with online stores.",
+        "tradeoffs": "Less depth in e-commerce data and flows."
+      },
+      {
+        "slug": "brevo",
+        "best_for": "Cost-conscious stores sending email and SMS",
+        "rationale": "Brevo offers email, SMS and automation with transactional email included.",
+        "tradeoffs": "Fewer e-commerce analytics features."
+      },
+      {
+        "slug": "activecampaign",
+        "best_for": "Complex automation across channels",
+        "rationale": "ActiveCampaign provides flexible automation and CRM for many business types.",
+        "tradeoffs": "Not e-commerce specific."
+      },
+      {
+        "slug": "shopify",
+        "best_for": "Stores wanting built-in email",
+        "rationale": "Shopify's own email marketing app covers basic campaigns for Shopify stores.",
+        "tradeoffs": "Much simpler than a dedicated platform."
+      }
+    ],
+    "verify": ["mobile app availability", "reviews and CDP product names"]
+  },
+  {
+    "slug": "hootsuite",
+    "tagline": "Social media management for scheduling, engagement, analytics and listening.",
+    "summary": "Hootsuite helps businesses manage multiple social media accounts from one dashboard. Teams can plan and schedule posts across networks, respond to messages and comments in a unified inbox, measure performance with analytics reports, and monitor brand mentions with social listening. Approval workflows and permissions support larger teams and agencies, and AI tools help write captions.",
+    "use_cases": [
+      "Scheduling posts across social networks",
+      "Managing comments and messages in one inbox",
+      "Reporting on social performance",
+      "Monitoring brand and competitor mentions"
+    ],
+    "features": [
+      "Content planner and scheduling",
+      "Unified social inbox",
+      "Analytics and reports",
+      "Social listening",
+      "Team approvals and AI caption help"
+    ],
+    "platforms": ["web", "ios", "android", "browser_extension"],
+    "seo_title": "Hootsuite: Social Media Management and Alternatives",
+    "seo_description": "An independent overview of Hootsuite's scheduling, inbox, analytics and listening tools, with social media alternatives.",
+    "alternatives": [
+      {
+        "slug": "buffer",
+        "best_for": "Small businesses and creators",
+        "rationale": "Buffer offers simpler scheduling and analytics for smaller teams.",
+        "tradeoffs": "Lighter listening and enterprise features."
+      },
+      {
+        "slug": "hubspot",
+        "best_for": "Social as part of a marketing suite",
+        "rationale": "HubSpot includes social publishing and monitoring alongside email and CRM.",
+        "tradeoffs": "Social tools are less specialised."
+      },
+      {
+        "slug": "canva",
+        "best_for": "Designing and scheduling posts together",
+        "rationale": "Canva can schedule designs to social accounts directly after creating them.",
+        "tradeoffs": "No inbox or listening."
+      },
+      {
+        "slug": "semrush",
+        "best_for": "Marketers already using an SEO suite",
+        "rationale": "Semrush includes social media tools as part of its broader toolkit.",
+        "tradeoffs": "Less depth than a dedicated social platform."
+      }
+    ],
+    "verify": ["supported networks", "browser extension", "listening tier"]
+  },
+  {
+    "slug": "buffer",
+    "tagline": "Simple social media scheduling, analytics and engagement for small teams.",
+    "summary": "Buffer is a social media tool focused on simplicity. Users connect their social accounts, then plan and schedule posts from a shared queue and calendar, see analytics on how posts perform, and reply to comments in one place. It also offers a simple link-in-bio start page and an AI assistant for ideas and captions. Its straightforward design makes it popular with creators, small businesses and nonprofits.",
+    "use_cases": [
+      "Scheduling posts for several social accounts",
+      "Planning a content calendar",
+      "Tracking post performance",
+      "Replying to comments from one place"
+    ],
+    "features": [
+      "Publishing queue and calendar",
+      "Analytics",
+      "Engagement for comments",
+      "Start page (link in bio)",
+      "AI assistant for post ideas"
+    ],
+    "platforms": ["web", "ios", "android", "browser_extension"],
+    "seo_title": "Buffer: Social Media Scheduling Features and Alternatives",
+    "seo_description": "What Buffer offers for social media scheduling, analytics and engagement, who it suits, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "hootsuite",
+        "best_for": "Larger teams needing listening and approvals",
+        "rationale": "Hootsuite adds social listening, a unified inbox and enterprise controls.",
+        "tradeoffs": "More complex."
+      },
+      {
+        "slug": "canva",
+        "best_for": "Creating and scheduling visuals",
+        "rationale": "Canva combines design with a content planner for scheduling posts.",
+        "tradeoffs": "Limited analytics and engagement tools."
+      },
+      {
+        "slug": "hubspot",
+        "best_for": "Businesses already on HubSpot",
+        "rationale": "HubSpot's marketing tools include social scheduling connected to the CRM.",
+        "tradeoffs": "Heavier platform."
+      }
+    ],
+    "verify": ["supported networks", "feature names"]
+  },
+  {
+    "slug": "zapier",
+    "tagline": "No-code automation that connects thousands of apps into automated workflows.",
+    "summary": "Zapier lets people automate work between web apps without writing code. A workflow, called a Zap, starts with a trigger in one app (such as a new form response) and runs actions in others (such as adding a CRM contact and sending a message). It supports multi-step workflows with filters, paths and formatting, and adds Tables, Interfaces, chatbots and AI agents for building lightweight tools and AI-powered processes.",
+    "use_cases": [
+      "Moving data between apps automatically",
+      "Lead routing from forms to CRM",
+      "Notifications and alerts across tools",
+      "Building simple internal tools and AI workflows"
+    ],
+    "features": [
+      "Large app integration library",
+      "Multi-step Zaps with filters and paths",
+      "Tables and Interfaces",
+      "AI steps, chatbots and agents",
+      "Team sharing and admin controls"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Zapier: Automation Features and the Best Alternatives",
+    "seo_description": "An independent overview of Zapier's no-code automations, integrations and AI features, with automation alternatives.",
+    "alternatives": [
+      {
+        "slug": "make",
+        "best_for": "Complex visual scenarios",
+        "rationale": "Make offers a visual builder for branching workflows with detailed data handling.",
+        "tradeoffs": "Steeper learning curve for beginners."
+      },
+      {
+        "slug": "n8n",
+        "best_for": "Self-hosting and developer control",
+        "rationale": "n8n can be self-hosted and lets developers add code to workflows.",
+        "tradeoffs": "More technical to run and maintain."
+      },
+      {
+        "slug": "ifttt",
+        "best_for": "Simple personal and smart-home automations",
+        "rationale": "IFTTT connects consumer apps and devices with simple applets.",
+        "tradeoffs": "Not designed for business workflows."
+      }
+    ],
+    "verify": ["integration count wording (do not state a number)", "product names (Tables, Interfaces, Agents)"]
+  },
+  {
+    "slug": "shopify",
+    "tagline": "A commerce platform for building online stores and selling in person and online.",
+    "summary": "Shopify lets businesses create an online store, manage products and inventory, accept payments and handle orders and shipping from one admin. Themes and an app store extend the storefront, while point-of-sale hardware and software support in-person selling. Merchants can also sell through social channels and marketplaces, and use built-in marketing, analytics and AI tools. It serves businesses from first-time sellers to large brands.",
+    "use_cases": [
+      "Launching an online store",
+      "Selling in person with point of sale",
+      "Selling across social channels and marketplaces",
+      "Managing inventory and fulfilment"
+    ],
+    "features": [
+      "Online store builder and themes",
+      "Payments and checkout",
+      "Point of sale",
+      "App store",
+      "Marketing, analytics and AI tools"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Shopify: E-commerce Features and Alternatives",
+    "seo_description": "What Shopify offers for online stores, payments and point of sale, who it suits, and the e-commerce alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "wix",
+        "best_for": "Small businesses wanting a website with a shop",
+        "rationale": "Wix includes e-commerce within an easy website builder.",
+        "tradeoffs": "Fewer commerce apps and scaling features."
+      },
+      {
+        "slug": "squarespace",
+        "best_for": "Design-led brands with smaller catalogues",
+        "rationale": "Squarespace offers attractive templates with built-in commerce.",
+        "tradeoffs": "Less extensive app ecosystem."
+      },
+      {
+        "slug": "wordpress",
+        "best_for": "Full control with open-source e-commerce",
+        "rationale": "WordPress with WooCommerce gives full control of an open-source store.",
+        "tradeoffs": "Requires hosting, maintenance and security work."
+      },
+      {
+        "slug": "webflow",
+        "best_for": "Custom-designed stores",
+        "rationale": "Webflow lets designers build custom storefronts with its e-commerce features.",
+        "tradeoffs": "Smaller commerce feature set."
+      }
+    ],
+    "verify": ["POS availability by country", "AI feature naming"]
+  }
+]

@@ -1,0 +1,458 @@
+[
+  {
+    "slug": "canva",
+    "tagline": "An online design platform with templates for social posts, presentations, videos and print.",
+    "summary": "Canva is a browser-based design tool aimed at people who are not professional designers as well as teams. It provides a large library of templates, photos, graphics and fonts, and drag-and-drop editing for social media graphics, presentations, documents, videos, websites and print materials. Brand kits keep colours, fonts and logos consistent, and AI tools help generate images, text and edits.",
+    "use_cases": [
+      "Social media graphics and short videos",
+      "Presentations and documents",
+      "Marketing materials and print designs",
+      "Keeping team designs on brand"
+    ],
+    "features": [
+      "Large template and stock asset library",
+      "Drag-and-drop editor",
+      "Brand kits and team collaboration",
+      "AI image and text tools",
+      "Print, presentation and website publishing"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "seo_title": "Canva: Features, Uses and the Best Alternatives",
+    "seo_description": "An independent overview of Canva's templates, editor, brand kits and AI tools, and the design alternatives worth comparing.",
+    "alternatives": [
+      {
+        "slug": "adobe-express",
+        "best_for": "Quick designs with Adobe assets",
+        "rationale": "Adobe Express is the closest like-for-like alternative, with templates and quick editing tools backed by Adobe Stock and fonts.",
+        "tradeoffs": "Smaller community template ecosystem."
+      },
+      {
+        "slug": "figma",
+        "best_for": "Interface design and design teams",
+        "rationale": "Figma suits designers creating product interfaces and design systems, with more precise layout tools.",
+        "tradeoffs": "Steeper learning curve for non-designers."
+      },
+      {
+        "slug": "adobe-photoshop",
+        "best_for": "Professional photo editing and compositing",
+        "rationale": "For detailed image editing beyond templates, Photoshop is the professional standard.",
+        "tradeoffs": "Much more complex and not template-driven."
+      },
+      {
+        "slug": "capcut",
+        "best_for": "Short-form video editing",
+        "rationale": "If the main output is social video, CapCut offers stronger video editing tools.",
+        "tradeoffs": "Weaker for static graphics and print."
+      }
+    ],
+    "verify": ["AI tool naming", "desktop apps", "platform list"]
+  },
+  {
+    "slug": "figma",
+    "tagline": "A collaborative design tool for interfaces, prototypes, whiteboarding and developer handoff.",
+    "summary": "Figma is a design and prototyping tool that runs in the browser and as a desktop app, with real-time multiplayer editing. Designers use it to create user interfaces, components and design systems, link screens into interactive prototypes, and hand specifications to developers in a dedicated developer mode. The wider product family includes FigJam for whiteboarding and tools for slides and websites.",
+    "use_cases": [
+      "Designing app and website interfaces",
+      "Building and maintaining design systems",
+      "Interactive prototypes for user testing",
+      "Team brainstorming and workshops in FigJam"
+    ],
+    "features": [
+      "Real-time collaborative design",
+      "Components, variables and auto layout",
+      "Interactive prototyping",
+      "Dev Mode for developer handoff",
+      "FigJam whiteboards and plugins"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "Figma: Features for Design Teams and Alternatives",
+    "seo_description": "What Figma offers for interface design, prototyping and handoff, its product family, and the alternatives teams compare it with.",
+    "alternatives": [
+      {
+        "slug": "framer",
+        "best_for": "Designers who want to publish websites",
+        "rationale": "Framer lets designers lay out and publish responsive websites directly from a design canvas.",
+        "tradeoffs": "Focused on websites rather than app interface design and systems."
+      },
+      {
+        "slug": "canva",
+        "best_for": "Non-designers creating marketing assets",
+        "rationale": "Canva is simpler for social graphics, presentations and documents using templates.",
+        "tradeoffs": "Not suited to product interface design."
+      },
+      {
+        "slug": "adobe-illustrator",
+        "best_for": "Vector illustration and print graphics",
+        "rationale": "Illustrator is the professional tool for logos, illustrations and print-ready vector artwork.",
+        "tradeoffs": "Not a collaborative interface design tool."
+      },
+      {
+        "slug": "miro",
+        "best_for": "Whiteboarding and workshops",
+        "rationale": "Miro competes with FigJam for collaborative whiteboards, diagrams and workshop facilitation.",
+        "tradeoffs": "Not a design tool for interfaces."
+      }
+    ],
+    "verify": ["product family names (Slides, Sites, Make)", "mobile app capabilities", "platform list"]
+  },
+  {
+    "slug": "adobe-photoshop",
+    "tagline": "Adobe's professional image editing and compositing software.",
+    "summary": "Adobe Photoshop is the long-established professional application for editing photos and creating raster graphics. It offers layers, masks, adjustment layers, retouching and selection tools, along with generative AI features such as Generative Fill to add, remove or extend content. It is used by photographers, designers and digital artists, and is available on desktop and in lighter versions for tablets, phones and the web.",
+    "use_cases": [
+      "Retouching and correcting photographs",
+      "Compositing multiple images",
+      "Creating digital art and graphics",
+      "Preparing images for web and print"
+    ],
+    "features": [
+      "Layers, masks and adjustment layers",
+      "Advanced selection and retouching tools",
+      "Generative Fill and other AI features",
+      "Brushes for digital painting",
+      "Integration with Lightroom and Creative Cloud"
+    ],
+    "platforms": ["web", "windows", "macos", "ios"],
+    "seo_title": "Adobe Photoshop: Features, Uses and Alternatives",
+    "seo_description": "An independent overview of Adobe Photoshop's editing and AI features, where it runs, and the image editing alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "canva",
+        "best_for": "Quick edits and template-based graphics",
+        "rationale": "Canva handles simple photo edits, background removal and graphics with far less complexity.",
+        "tradeoffs": "Lacks advanced layers, masks and retouching."
+      },
+      {
+        "slug": "adobe-express",
+        "best_for": "Fast social and marketing images",
+        "rationale": "Adobe Express provides quick edits and templates using some of the same Adobe technology.",
+        "tradeoffs": "Not a full photo editor."
+      },
+      {
+        "slug": "adobe-illustrator",
+        "best_for": "Vector artwork rather than photos",
+        "rationale": "For logos and scalable illustrations, Illustrator's vector tools fit better than Photoshop's pixel editing.",
+        "tradeoffs": "Not designed for photo retouching."
+      }
+    ],
+    "verify": ["mobile (iPhone/Android) availability", "AI feature names", "platform list"]
+  },
+  {
+    "slug": "adobe-illustrator",
+    "tagline": "Adobe's vector graphics software for logos, illustrations and print design.",
+    "summary": "Adobe Illustrator is professional software for creating vector graphics, which stay sharp at any size. Designers use it for logos, icons, illustrations, typography, infographics and print layouts such as packaging. It provides pen and shape tools, artboards for multiple sizes, advanced type controls and AI-assisted features, and works closely with other Creative Cloud apps.",
+    "use_cases": [
+      "Logo and brand identity design",
+      "Icons and illustrations",
+      "Packaging and print graphics",
+      "Infographics and typographic layouts"
+    ],
+    "features": [
+      "Pen, shape and path tools",
+      "Multiple artboards",
+      "Advanced typography",
+      "AI-assisted vector features",
+      "Creative Cloud libraries and integration"
+    ],
+    "platforms": ["windows", "macos", "ios"],
+    "seo_title": "Adobe Illustrator: Features, Uses and Alternatives",
+    "seo_description": "What Adobe Illustrator is used for, its vector design features, where it runs, and the alternatives designers consider.",
+    "alternatives": [
+      {
+        "slug": "figma",
+        "best_for": "Interface and web graphics with collaboration",
+        "rationale": "Figma's vector tools cover icons and UI graphics with real-time team collaboration.",
+        "tradeoffs": "Fewer print and illustration-specific tools."
+      },
+      {
+        "slug": "canva",
+        "best_for": "Non-designers needing quick graphics",
+        "rationale": "Canva's templates let non-designers produce logos and graphics without learning vector tools.",
+        "tradeoffs": "Limited precision and print control."
+      },
+      {
+        "slug": "adobe-photoshop",
+        "best_for": "Photo-based and raster artwork",
+        "rationale": "When the work is photographic or painterly, Photoshop is the better Adobe tool.",
+        "tradeoffs": "Raster graphics do not scale cleanly."
+      }
+    ],
+    "verify": ["iPad version availability", "AI feature names"]
+  },
+  {
+    "slug": "adobe-express",
+    "tagline": "Adobe's quick design app for social graphics, flyers, short videos and more.",
+    "summary": "Adobe Express is Adobe's simplified design app for creating social posts, flyers, presentations, short videos and other marketing content from templates. It includes quick actions such as background removal, resizing and video trimming, access to Adobe Stock images and Adobe Fonts, and generative AI features powered by Adobe Firefly. Teams can share brand assets and schedule social posts.",
+    "use_cases": [
+      "Social media posts and stories",
+      "Flyers, posters and invitations",
+      "Short promotional videos",
+      "Quick image edits such as background removal"
+    ],
+    "features": [
+      "Templates for many formats",
+      "Quick actions for images and video",
+      "Adobe Stock and Adobe Fonts",
+      "Firefly generative AI",
+      "Brand kits and social scheduling"
+    ],
+    "platforms": ["web", "ios", "android"],
+    "seo_title": "Adobe Express: Features, Uses and Alternatives",
+    "seo_description": "An independent overview of Adobe Express templates, quick actions and AI features, with alternatives for quick design work.",
+    "alternatives": [
+      {
+        "slug": "canva",
+        "best_for": "The widest template library and team features",
+        "rationale": "Canva is the main alternative for template-based design across social, presentations and print.",
+        "tradeoffs": "Different asset libraries; compare templates for your use case."
+      },
+      {
+        "slug": "capcut",
+        "best_for": "Short-form social video",
+        "rationale": "CapCut offers more video editing depth for TikTok-style content.",
+        "tradeoffs": "Weaker for static graphics."
+      },
+      {
+        "slug": "adobe-photoshop",
+        "best_for": "Detailed image editing",
+        "rationale": "When quick actions are not enough, Photoshop provides full professional editing.",
+        "tradeoffs": "Much steeper learning curve."
+      }
+    ],
+    "verify": ["desktop availability", "social scheduling feature", "platform list"]
+  },
+  {
+    "slug": "capcut",
+    "tagline": "A video editor for social media creators, with templates, effects and AI tools.",
+    "summary": "CapCut is a video editing app developed by ByteDance, popular for short-form content on platforms such as TikTok, Instagram Reels and YouTube Shorts. It combines a timeline editor with templates, transitions, effects, music and text styles, and adds automatic captions, background removal and other AI-assisted tools. It is available on phones, desktop computers and in the browser.",
+    "use_cases": [
+      "Editing short social media videos",
+      "Adding automatic captions and subtitles",
+      "Creating videos from templates",
+      "Quick edits on a phone"
+    ],
+    "features": [
+      "Multi-track timeline editing",
+      "Templates, effects and transitions",
+      "Automatic captions",
+      "Background removal and AI tools",
+      "Text-to-speech voices"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "seo_title": "CapCut: Video Editing Features and Alternatives",
+    "seo_description": "What CapCut offers social video creators, its key editing and AI features, platforms, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "descript",
+        "best_for": "Talking-head videos and podcasts",
+        "rationale": "Descript edits video by editing the transcript, efficient for interviews, tutorials and podcasts.",
+        "tradeoffs": "Fewer social effects and templates."
+      },
+      {
+        "slug": "davinci-resolve",
+        "best_for": "Professional editing and colour grading",
+        "rationale": "DaVinci Resolve offers professional editing, colour and audio tools, with a capable free version.",
+        "tradeoffs": "Much steeper learning curve and higher hardware demands."
+      },
+      {
+        "slug": "adobe-express",
+        "best_for": "Simple promo videos alongside graphics",
+        "rationale": "Adobe Express covers basic video along with social graphics and templates.",
+        "tradeoffs": "Less capable video editor."
+      },
+      {
+        "slug": "canva",
+        "best_for": "Teams making graphics and simple videos",
+        "rationale": "Canva's video editor suits teams already designing graphics there.",
+        "tradeoffs": "Fewer video-specific tools."
+      }
+    ],
+    "verify": ["availability by country", "which features require paid plans", "platform list"]
+  },
+  {
+    "slug": "descript",
+    "tagline": "Edit audio and video by editing the transcript, with AI tools for creators.",
+    "summary": "Descript is an audio and video editor that transcribes recordings automatically so creators can cut and rearrange media by editing text, like a document. It includes multitrack editing, screen and webcam recording, filler-word removal, studio-quality sound clean-up, captions and AI voice features. Podcasters, video creators and teams use it to produce interviews, tutorials and social clips.",
+    "use_cases": [
+      "Editing podcasts and interviews",
+      "Recording and editing screen tutorials",
+      "Turning long videos into social clips",
+      "Adding captions and cleaning up audio"
+    ],
+    "features": [
+      "Transcript-based editing",
+      "Screen and webcam recording",
+      "Filler-word removal and audio enhancement",
+      "Automatic captions",
+      "AI voice and editing assistant"
+    ],
+    "platforms": ["web", "windows", "macos"],
+    "seo_title": "Descript: Transcript-Based Editing and Alternatives",
+    "seo_description": "An independent overview of Descript's text-based audio and video editing, AI features and platforms, with alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "capcut",
+        "best_for": "Short social videos with effects",
+        "rationale": "CapCut is stronger for effects-heavy short-form video and templates.",
+        "tradeoffs": "Editing is timeline-based rather than transcript-based."
+      },
+      {
+        "slug": "davinci-resolve",
+        "best_for": "Professional video post-production",
+        "rationale": "DaVinci Resolve offers professional editing, colour grading and audio mixing.",
+        "tradeoffs": "Complex and not transcript-driven."
+      },
+      {
+        "slug": "loom",
+        "best_for": "Quick screen recordings for colleagues",
+        "rationale": "Loom suits fast async video messages without heavy editing.",
+        "tradeoffs": "Minimal editing tools."
+      },
+      {
+        "slug": "elevenlabs",
+        "best_for": "High-quality AI voices and dubbing",
+        "rationale": "If the main need is synthetic speech or dubbing, ElevenLabs specialises in voice.",
+        "tradeoffs": "Not a video editor."
+      }
+    ],
+    "verify": ["web app availability", "AI feature names", "platform list"]
+  },
+  {
+    "slug": "framer",
+    "tagline": "A design-first website builder for publishing fast, responsive sites.",
+    "summary": "Framer is a website builder aimed at designers. Pages are laid out on a visual canvas with responsive breakpoints, animations and interactions, then published directly with hosting included. It provides a CMS for blogs and collections, localisation, forms, SEO settings and analytics, along with AI features to generate starting layouts. Startups and agencies use it for marketing sites and landing pages.",
+    "use_cases": [
+      "Startup and product marketing websites",
+      "Landing pages for campaigns",
+      "Portfolios for designers",
+      "Content sites using the built-in CMS"
+    ],
+    "features": [
+      "Visual canvas with responsive breakpoints",
+      "Animations and interactions",
+      "Built-in CMS and hosting",
+      "Localisation and SEO settings",
+      "AI layout generation"
+    ],
+    "platforms": ["web", "windows", "macos"],
+    "seo_title": "Framer: Website Builder Features and Alternatives",
+    "seo_description": "What Framer offers designers building websites, its CMS, hosting and animation features, and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "webflow",
+        "best_for": "Complex sites with fine-grained control",
+        "rationale": "Webflow is the main alternative for designer-built sites, with deeper control over HTML/CSS structure and a powerful CMS.",
+        "tradeoffs": "Steeper learning curve."
+      },
+      {
+        "slug": "wix",
+        "best_for": "Small businesses wanting an easy builder",
+        "rationale": "Wix offers templates and business features for owners who are not designers.",
+        "tradeoffs": "Less design freedom for professionals."
+      },
+      {
+        "slug": "squarespace",
+        "best_for": "Polished templates with little setup",
+        "rationale": "Squarespace provides well-designed templates and built-in commerce.",
+        "tradeoffs": "Less flexible custom layouts and animation."
+      },
+      {
+        "slug": "figma",
+        "best_for": "Design work before handoff to developers",
+        "rationale": "Teams who build sites in code often design in Figma first.",
+        "tradeoffs": "Does not host or publish sites itself (check current Figma Sites offering)."
+      }
+    ],
+    "verify": ["desktop apps", "AI feature names", "Figma Sites comparison wording"]
+  },
+  {
+    "slug": "webflow",
+    "tagline": "A visual web development platform with a CMS, hosting and e-commerce.",
+    "summary": "Webflow lets designers and marketing teams build production websites visually while controlling the underlying structure and styles much like hand-written HTML and CSS. It includes a flexible CMS for structured content, managed hosting, interactions and animations, e-commerce, and tools for localisation, SEO and team editing. Agencies and in-house teams use it for marketing sites that non-developers can update.",
+    "use_cases": [
+      "Company marketing websites",
+      "CMS-driven blogs and resource libraries",
+      "Agency-built client sites",
+      "Landing pages updated by marketing teams"
+    ],
+    "features": [
+      "Visual designer with full style control",
+      "Structured CMS collections",
+      "Managed hosting",
+      "Interactions and animations",
+      "E-commerce, localisation and SEO tools"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Webflow: Features, Who It Suits and Alternatives",
+    "seo_description": "An independent overview of Webflow's visual development, CMS and hosting, who it suits, and the website builders to compare.",
+    "alternatives": [
+      {
+        "slug": "framer",
+        "best_for": "Faster design-to-publish for marketing sites",
+        "rationale": "Framer offers a simpler, design-tool-like workflow for publishing marketing sites quickly.",
+        "tradeoffs": "Less granular control over structure."
+      },
+      {
+        "slug": "wordpress",
+        "best_for": "Open-source flexibility and plugins",
+        "rationale": "WordPress is open source with a huge plugin and theme ecosystem and many hosting choices.",
+        "tradeoffs": "Requires more maintenance and security care."
+      },
+      {
+        "slug": "wix",
+        "best_for": "Small businesses without designers",
+        "rationale": "Wix is easier for non-designers with templates and built-in business apps.",
+        "tradeoffs": "Less control for complex designs."
+      },
+      {
+        "slug": "squarespace",
+        "best_for": "Simple, polished sites",
+        "rationale": "Squarespace suits creatives and small businesses that want an attractive site with little effort.",
+        "tradeoffs": "Limited CMS flexibility."
+      }
+    ],
+    "verify": ["e-commerce feature status", "API availability", "localisation feature"]
+  },
+  {
+    "slug": "davinci-resolve",
+    "tagline": "Blackmagic Design's professional editing, colour grading, VFX and audio software.",
+    "summary": "DaVinci Resolve from Blackmagic Design combines video editing, colour correction, visual effects (Fusion) and audio post-production (Fairlight) in a single application. It is used in film and television post-production and by independent creators. A free version includes most core tools, while the paid Studio version adds features such as higher resolutions, more AI tools and advanced effects. It runs on Windows, macOS and Linux, with a version for iPad.",
+    "use_cases": [
+      "Editing films, documentaries and YouTube videos",
+      "Professional colour grading",
+      "Visual effects and motion graphics",
+      "Audio mixing and post-production"
+    ],
+    "features": [
+      "Edit and cut pages for different workflows",
+      "Industry-standard colour grading",
+      "Fusion visual effects",
+      "Fairlight audio post-production",
+      "Collaboration and AI-assisted tools (Studio)"
+    ],
+    "platforms": ["windows", "macos", "linux", "ios"],
+    "seo_title": "DaVinci Resolve: Features, Free vs Studio, Alternatives",
+    "seo_description": "An independent overview of DaVinci Resolve's editing, colour, VFX and audio tools, free and Studio versions, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "capcut",
+        "best_for": "Quick social videos",
+        "rationale": "CapCut is far simpler for short-form social content with templates and effects.",
+        "tradeoffs": "Not suited to professional post-production."
+      },
+      {
+        "slug": "descript",
+        "best_for": "Podcasts and talking-head videos",
+        "rationale": "Descript's transcript-based editing is faster for dialogue-heavy content.",
+        "tradeoffs": "Limited colour and effects tools."
+      },
+      {
+        "slug": "adobe-express",
+        "best_for": "Simple promotional clips",
+        "rationale": "For basic marketing videos, Adobe Express is quicker to learn.",
+        "tradeoffs": "Very limited compared with a professional editor."
+      }
+    ],
+    "verify": ["free vs Studio feature differences", "iPad version", "Linux support"]
+  }
+]

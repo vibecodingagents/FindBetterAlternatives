@@ -1,0 +1,447 @@
+[
+  {
+    "slug": "chatgpt",
+    "tagline": "OpenAI's general-purpose AI assistant for writing, research, analysis and coding help.",
+    "summary": "ChatGPT is OpenAI's conversational assistant. People use it to draft and edit text, brainstorm, summarise documents, analyse uploaded files and data, write and explain code, and ask questions in plain language. It works through typed chat or voice, can generate images, and can search the web for current information. Individuals use it on a free tier or paid plans; businesses can use team and enterprise editions with admin controls.",
+    "use_cases": [
+      "Drafting and rewriting emails, articles and reports",
+      "Summarising long documents, PDFs and meeting notes",
+      "Explaining, writing and debugging code",
+      "Exploring spreadsheets and data files in conversation"
+    ],
+    "features": [
+      "Chat and voice conversations",
+      "File and image uploads for analysis",
+      "Image generation",
+      "Web search with links to sources",
+      "Custom GPTs and project workspaces"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "seo_title": "ChatGPT: What It Does, Platforms and Best Alternatives",
+    "seo_description": "An independent overview of ChatGPT: main uses, key features, supported platforms and the AI assistants worth comparing it with.",
+    "alternatives": [
+      {
+        "slug": "claude",
+        "best_for": "Long documents, careful writing and coding work",
+        "rationale": "Claude covers the same general-assistant jobs (writing, analysis, coding) and is often chosen for working through long documents and large codebases in a single conversation.",
+        "tradeoffs": "Feature set differs: check image generation and voice support against your needs."
+      },
+      {
+        "slug": "google-gemini",
+        "best_for": "People who live in Gmail, Docs and Android",
+        "rationale": "Gemini is a general assistant with close ties to Google's apps and Android, so it suits users who want AI help inside the Google ecosystem.",
+        "tradeoffs": "Some integrations depend on having a Google account and the right Workspace plan."
+      },
+      {
+        "slug": "microsoft-copilot",
+        "best_for": "Windows and Microsoft 365 users",
+        "rationale": "Copilot offers chat-based help built into Windows and Edge, and Microsoft 365 Copilot extends it to Word, Excel and Outlook.",
+        "tradeoffs": "The consumer Copilot app and Microsoft 365 Copilot are different products with different access."
+      },
+      {
+        "slug": "perplexity",
+        "best_for": "Research questions where sources matter",
+        "rationale": "Perplexity is built around answering questions with cited web sources, which suits research more than open-ended drafting.",
+        "tradeoffs": "Less suited to long creative writing or extended coding sessions."
+      }
+    ],
+    "verify": ["current platform list and desktop apps", "feature names (GPTs, projects, search) are current", "plan names; do not add prices"]
+  },
+  {
+    "slug": "claude",
+    "tagline": "Anthropic's AI assistant for writing, analysis, research and software development.",
+    "summary": "Claude is an AI assistant made by Anthropic. It is used for drafting and editing writing, analysing long documents and files, research, and programming. Conversations can be organised into projects with shared files and instructions, and it can produce standalone documents, code and small apps alongside the chat. Anthropic also offers Claude through an API for developers and a command-line coding tool.",
+    "use_cases": [
+      "Reviewing and summarising long reports, contracts and research papers",
+      "Writing and editing with a consistent tone",
+      "Programming help, from explanations to multi-file changes",
+      "Analysing data files and producing charts or documents"
+    ],
+    "features": [
+      "Large context for long documents and codebases",
+      "Projects with shared knowledge and instructions",
+      "Artifacts: documents, code and small apps generated next to the chat",
+      "File and image understanding",
+      "Developer API and command-line coding tool"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "Claude AI: Features, Platforms and Alternatives to Compare",
+    "seo_description": "What Anthropic's Claude is used for, its main features and platforms, and how it compares with other AI assistants.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "An all-round assistant with image generation and voice",
+        "rationale": "ChatGPT is the most widely used general assistant and covers the same writing, analysis and coding tasks, with built-in image generation and voice mode.",
+        "tradeoffs": "Differences show up in long-document handling and writing style; compare on your own tasks."
+      },
+      {
+        "slug": "google-gemini",
+        "best_for": "Google Workspace and Android users",
+        "rationale": "Gemini handles similar tasks and connects to Gmail, Docs and Drive for people already working in Google's tools.",
+        "tradeoffs": "Best experience depends on using Google's ecosystem."
+      },
+      {
+        "slug": "mistral-ai",
+        "best_for": "Teams that want open-weight models or European hosting",
+        "rationale": "Mistral AI offers both an assistant (Le Chat) and models that can be self-hosted, which appeals to teams with data-residency or customisation needs.",
+        "tradeoffs": "Smaller ecosystem of integrations than the largest assistants."
+      },
+      {
+        "slug": "cursor",
+        "best_for": "Developers who want AI inside their editor",
+        "rationale": "For programming specifically, Cursor puts AI assistance directly into a code editor instead of a chat window.",
+        "tradeoffs": "A coding tool only; not a general writing or research assistant."
+      }
+    ],
+    "verify": ["desktop and mobile app availability", "current feature names (Projects, Artifacts)", "plan names; do not add prices"],
+    "conflict_note": "This profile was drafted by Claude, Anthropic's assistant. A human editor should check it for neutrality."
+  },
+  {
+    "slug": "google-gemini",
+    "tagline": "Google's AI assistant, available on the web, on Android and inside Google apps.",
+    "summary": "Gemini is Google's AI assistant and the name of the model family behind it. It answers questions, helps with writing and planning, analyses images and files, and can connect to Google services such as Gmail, Drive, Docs, Maps and YouTube. On many Android phones it can replace Google Assistant, and Workspace customers can use it inside Docs, Sheets, Gmail and Meet.",
+    "use_cases": [
+      "Writing help inside Gmail and Google Docs",
+      "Finding and summarising information across a Google account",
+      "Planning trips and tasks using Google services",
+      "Asking questions about photos, screenshots and files"
+    ],
+    "features": [
+      "Chat with text, voice and images",
+      "Connections to Gmail, Drive, Maps and YouTube",
+      "Workspace integration for business accounts",
+      "Deep research reports",
+      "Developer access through Google AI Studio and Vertex AI"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "Google Gemini: Uses, Features and Alternatives",
+    "seo_description": "An independent look at Google Gemini: what it does, where it works, how it connects to Google apps, and alternatives to consider.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "A widely used assistant that is not tied to one ecosystem",
+        "rationale": "ChatGPT does the same general jobs and works the same way whichever email, documents or phone platform you use.",
+        "tradeoffs": "No built-in access to your Google account data."
+      },
+      {
+        "slug": "microsoft-copilot",
+        "best_for": "People who use Microsoft 365 instead of Google Workspace",
+        "rationale": "Copilot is Microsoft's equivalent, with AI help in Windows, Edge and (on business plans) Word, Excel and Outlook.",
+        "tradeoffs": "Best for Microsoft-centred setups."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Long documents and detailed writing or coding",
+        "rationale": "Claude is a strong option for working through long documents and code, independent of any office suite.",
+        "tradeoffs": "Fewer consumer-app integrations than Gemini on Android."
+      },
+      {
+        "slug": "perplexity",
+        "best_for": "Source-cited answers to research questions",
+        "rationale": "Perplexity focuses on search-style answers with citations, an alternative for people mainly using Gemini to look things up.",
+        "tradeoffs": "Not integrated with Gmail or Docs."
+      }
+    ],
+    "verify": ["which Google services can be connected", "Workspace availability wording", "Android assistant replacement status"]
+  },
+  {
+    "slug": "microsoft-copilot",
+    "tagline": "Microsoft's AI companion for Windows, Edge, mobile and the web.",
+    "summary": "Microsoft Copilot is Microsoft's consumer AI assistant. It answers questions, helps write and rewrite text, creates images, and can talk through voice conversations. It is built into Windows and the Edge browser and is available as a mobile and web app. A separate business product, Microsoft 365 Copilot, brings AI help into Word, Excel, PowerPoint, Outlook and Teams using an organisation's own data.",
+    "use_cases": [
+      "Quick answers and writing help from the Windows taskbar or Edge",
+      "Summarising web pages and PDFs open in Edge",
+      "Creating images from text descriptions",
+      "Drafting documents and emails in Microsoft 365 (business plans)"
+    ],
+    "features": [
+      "Chat and voice conversations",
+      "Built into Windows and Microsoft Edge",
+      "Image creation",
+      "Web answers with links to sources",
+      "Microsoft 365 Copilot for work accounts"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android"],
+    "seo_title": "Microsoft Copilot: Features, Platforms and Alternatives",
+    "seo_description": "What Microsoft Copilot does, how it differs from Microsoft 365 Copilot, which platforms it supports, and alternatives worth comparing.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "A standalone assistant across all platforms",
+        "rationale": "ChatGPT covers the same everyday assistant tasks and is not tied to Windows or Microsoft accounts.",
+        "tradeoffs": "No built-in Windows or Office integration."
+      },
+      {
+        "slug": "google-gemini",
+        "best_for": "Google Workspace and Android users",
+        "rationale": "Gemini is the equivalent assistant for people whose email, documents and phone are in Google's ecosystem.",
+        "tradeoffs": "Deep integration only with Google services."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Long-form writing and document analysis",
+        "rationale": "Claude is a general assistant often chosen for careful writing and for working with long files.",
+        "tradeoffs": "No operating-system integration."
+      }
+    ],
+    "verify": ["macOS app availability", "naming of consumer vs Microsoft 365 Copilot", "current feature list"]
+  },
+  {
+    "slug": "perplexity",
+    "tagline": "An AI answer engine that responds to questions with cited web sources.",
+    "summary": "Perplexity is an AI-powered search and answer tool. Instead of returning a list of links, it writes a direct answer and shows the sources it used, so readers can check the claims. It supports follow-up questions, deeper multi-step research reports, file uploads and focused searches, and offers a choice of underlying AI models on paid plans. The company also makes an AI-centred web browser.",
+    "use_cases": [
+      "Researching a topic with sources to check",
+      "Comparing products, places or options quickly",
+      "Following up a search with conversational questions",
+      "Producing longer research summaries on a subject"
+    ],
+    "features": [
+      "Answers with inline source citations",
+      "Follow-up questions in a thread",
+      "Deep research mode for longer reports",
+      "File and image uploads",
+      "Collections (Spaces) for organising research"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "Perplexity AI: How It Works, Features and Alternatives",
+    "seo_description": "An independent overview of Perplexity, the AI answer engine with cited sources: main uses, features, platforms and alternatives.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "General assistance beyond search",
+        "rationale": "ChatGPT also searches the web with sources and adds broader drafting, analysis and coding help.",
+        "tradeoffs": "Search is one feature among many rather than the core product."
+      },
+      {
+        "slug": "google-gemini",
+        "best_for": "Research that connects to Google services",
+        "rationale": "Gemini offers research and question answering backed by Google, with links into Google apps.",
+        "tradeoffs": "Citation display differs; check how sources are shown."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Analysing documents you already have",
+        "rationale": "When the research material is your own files rather than the web, Claude is a strong choice for reading and summarising them.",
+        "tradeoffs": "Check its current web-search capability for your plan."
+      }
+    ],
+    "verify": ["desktop app availability", "browser product name", "API product name"]
+  },
+  {
+    "slug": "poe",
+    "tagline": "A single app for chatting with many different AI models and custom bots.",
+    "summary": "Poe, made by Quora, lets people use AI models from several companies in one place, switching between them in the same app. Users can also create their own bots by giving a model instructions and knowledge files, and browse bots made by others. It is useful for comparing how different models answer the same question without keeping separate accounts for each provider.",
+    "use_cases": [
+      "Comparing answers from different AI models",
+      "Using several assistants with one subscription",
+      "Building simple custom bots with instructions",
+      "Trying image, video and audio generation models"
+    ],
+    "features": [
+      "Access to text, image, video and audio models from multiple providers",
+      "Custom bot creation",
+      "Public bot directory",
+      "Group chats with multiple bots",
+      "Developer API"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "Poe by Quora: Features, Platforms and Alternatives",
+    "seo_description": "What Poe is, how it gives access to many AI models in one app, its key features and the alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "A single, full-featured assistant",
+        "rationale": "If you mostly use one model, a provider's own app such as ChatGPT gives the full feature set for that model.",
+        "tradeoffs": "Only OpenAI models."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Using Claude with all of Anthropic's own features",
+        "rationale": "Anthropic's app includes features such as projects and artifacts that a multi-model app may not offer.",
+        "tradeoffs": "Only Anthropic models."
+      },
+      {
+        "slug": "perplexity",
+        "best_for": "Research with a choice of models",
+        "rationale": "Perplexity also lets paid users pick between models, focused on sourced answers.",
+        "tradeoffs": "Centred on search rather than custom bots."
+      }
+    ],
+    "verify": ["which model providers are currently available", "desktop apps", "points-based usage wording"]
+  },
+  {
+    "slug": "grammarly",
+    "tagline": "An AI writing assistant that checks and improves writing across apps and websites.",
+    "summary": "Grammarly reviews writing as you type, flagging spelling, grammar and punctuation errors and suggesting clearer, more concise phrasing and an appropriate tone. It works in the browser through an extension, in desktop apps through a system-wide app, and on phones through a keyboard. It also offers AI help to draft, rewrite and summarise text, plus team features such as style guides and brand tones.",
+    "use_cases": [
+      "Proofreading emails, documents and social posts",
+      "Adjusting tone for professional or casual writing",
+      "Rewriting or shortening text with AI help",
+      "Keeping a team's writing consistent with a style guide"
+    ],
+    "features": [
+      "Grammar, spelling and punctuation checks",
+      "Clarity and tone suggestions",
+      "Generative AI drafting and rewriting",
+      "Plagiarism and AI-text detection (on some plans)",
+      "Team style guides and brand tones"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "browser_extension"],
+    "seo_title": "Grammarly: Features, Where It Works and Alternatives",
+    "seo_description": "An independent overview of Grammarly: what it checks, where it works, its AI writing features, and alternatives to consider.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "Rewriting and drafting on request",
+        "rationale": "General assistants such as ChatGPT can proofread and rewrite text you paste in, which covers many of the same editing needs.",
+        "tradeoffs": "No as-you-type checking inside other apps."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Careful editing of long documents",
+        "rationale": "Claude can edit long pieces for clarity and tone while keeping the author's voice.",
+        "tradeoffs": "Works in its own app rather than inside every text box."
+      },
+      {
+        "slug": "jasper",
+        "best_for": "Marketing teams writing on-brand content",
+        "rationale": "Jasper focuses on generating marketing copy that follows a brand voice, overlapping with Grammarly's team tone features.",
+        "tradeoffs": "Not a proofreading tool for everyday writing."
+      }
+    ],
+    "verify": ["company/product naming after the 2025 rebrand", "plagiarism and AI-detection plan availability", "platform list"]
+  },
+  {
+    "slug": "jasper",
+    "tagline": "An AI content platform for marketing teams that keeps output on brand.",
+    "summary": "Jasper is an AI writing platform built for marketing teams. It generates and edits campaign copy, blog posts, emails, ads and social content while following a company's brand voice, style rules and product knowledge. Teams can use templates and multi-step workflows to produce content at scale, and collaborate with review and approval inside the platform.",
+    "use_cases": [
+      "Producing campaign copy across channels",
+      "Writing blog drafts and briefs",
+      "Repurposing one piece of content into many formats",
+      "Keeping AI output consistent with brand guidelines"
+    ],
+    "features": [
+      "Brand voice and style guide controls",
+      "Marketing templates and workflows",
+      "Company knowledge for product facts",
+      "Team collaboration features",
+      "Browser extension"
+    ],
+    "platforms": ["web", "browser_extension", "api"],
+    "seo_title": "Jasper AI: Features for Marketing Teams and Alternatives",
+    "seo_description": "What Jasper does for marketing content, its brand-voice and workflow features, and the alternatives marketers compare it with.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "General-purpose writing at lower complexity",
+        "rationale": "Many teams use a general assistant like ChatGPT for marketing drafts, with custom instructions standing in for brand rules.",
+        "tradeoffs": "Fewer marketing-specific workflows and brand governance features."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Long-form content and careful editing",
+        "rationale": "Claude's projects can hold brand guidelines and reference material for consistent long-form drafts.",
+        "tradeoffs": "Not built specifically for marketing teams."
+      },
+      {
+        "slug": "grammarly",
+        "best_for": "Editing and tone consistency for everyone",
+        "rationale": "Grammarly's brand tones and style guides help keep everyday writing on brand, a lighter-weight option.",
+        "tradeoffs": "Focused on editing rather than generating campaigns."
+      },
+      {
+        "slug": "hubspot",
+        "best_for": "Teams that want AI content inside their marketing platform",
+        "rationale": "HubSpot includes AI content tools alongside email, CRM and campaign management.",
+        "tradeoffs": "Content features are part of a larger, broader platform."
+      }
+    ],
+    "verify": ["API availability", "current product positioning", "browser extension"]
+  },
+  {
+    "slug": "elevenlabs",
+    "tagline": "AI voice generation for lifelike speech, voice cloning, dubbing and voice agents.",
+    "summary": "ElevenLabs develops AI audio tools. Its text-to-speech turns written text into natural-sounding speech in many languages and voices, and users can design new voices or create a clone of their own voice with consent. It also offers dubbing that translates video audio into other languages, speech-to-text, sound effects and a platform for building conversational voice agents. Developers can use the same features through an API.",
+    "use_cases": [
+      "Narrating videos, audiobooks and e-learning",
+      "Translating and dubbing video content",
+      "Building voice assistants and phone agents",
+      "Generating sound effects for media"
+    ],
+    "features": [
+      "Text-to-speech in many languages",
+      "Voice design and voice cloning",
+      "AI dubbing",
+      "Speech-to-text transcription",
+      "Conversational AI agent platform and API"
+    ],
+    "platforms": ["web", "ios", "android", "api"],
+    "seo_title": "ElevenLabs: AI Voice Features, Uses and Alternatives",
+    "seo_description": "An independent overview of ElevenLabs: text-to-speech, voice cloning, dubbing and voice agents, with alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "descript",
+        "best_for": "Creators editing podcasts and videos",
+        "rationale": "Descript combines transcript-based editing with AI voice features, which suits creators who also need an editor.",
+        "tradeoffs": "Voice generation is one feature of an editor rather than the core product."
+      },
+      {
+        "slug": "capcut",
+        "best_for": "Short social videos with built-in voices",
+        "rationale": "CapCut offers text-to-speech voices inside a video editor, enough for many short-form videos.",
+        "tradeoffs": "Fewer voice controls and no voice-agent platform."
+      },
+      {
+        "slug": "chatgpt",
+        "best_for": "Voice conversations with an assistant",
+        "rationale": "For spoken back-and-forth rather than producing audio files, ChatGPT's voice mode may be enough.",
+        "tradeoffs": "Not a production audio or dubbing tool."
+      }
+    ],
+    "verify": ["mobile app (reader app) availability", "product names (agents platform)", "language count wording; do not add a number"]
+  },
+  {
+    "slug": "mistral-ai",
+    "tagline": "A European AI company offering the Le Chat assistant and open-weight and commercial models.",
+    "summary": "Mistral AI is a French company that builds large language models. It publishes some models with open weights that organisations can run on their own infrastructure, and offers others through its developer platform. Its assistant, Le Chat, provides chat, web search, document analysis and image generation for individuals and businesses. Mistral is often considered by organisations that want European providers or self-hosted deployment.",
+    "use_cases": [
+      "Running language models on company infrastructure",
+      "Building applications on a model API",
+      "Everyday assistance through Le Chat",
+      "Projects with European data-residency preferences"
+    ],
+    "features": [
+      "Le Chat assistant on web and mobile",
+      "Open-weight models for self-hosting",
+      "Developer API (La Plateforme)",
+      "Code-focused models",
+      "Enterprise and on-premises deployment options"
+    ],
+    "platforms": ["web", "ios", "android", "api", "self_hosted"],
+    "seo_title": "Mistral AI: Le Chat, Models and Alternatives",
+    "seo_description": "What Mistral AI offers: the Le Chat assistant, open-weight and commercial models, deployment options, and alternatives to compare.",
+    "alternatives": [
+      {
+        "slug": "chatgpt",
+        "best_for": "The most widely used consumer assistant",
+        "rationale": "ChatGPT is the main comparison for Le Chat as an everyday assistant.",
+        "tradeoffs": "No self-hosted option."
+      },
+      {
+        "slug": "claude",
+        "best_for": "Writing, analysis and coding through app or API",
+        "rationale": "Anthropic offers a comparable assistant and API for building applications.",
+        "tradeoffs": "Models are not available as open weights."
+      },
+      {
+        "slug": "google-gemini",
+        "best_for": "Google Cloud customers",
+        "rationale": "Gemini models are available through Google's cloud with an assistant for consumers.",
+        "tradeoffs": "Tied to Google's platform."
+      }
+    ],
+    "verify": ["which models are open-weight and their licences", "Le Chat feature list", "self-hosting terms"]
+  }
+]

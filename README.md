@@ -59,6 +59,12 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
   (always labeled) and the homepage sections, built from validated content blocks.
 - **Bulk import** (`/admin/import/`): CSV upload → dry-run preview (new / duplicate / conflict / invalid) →
   approval → batched commit of drafts. See [`docs/IMPORT_CSV.md`](docs/IMPORT_CSV.md).
+- **Launch profile drafts** (`data/launch-profiles/*.json`): AI-drafted summaries, use cases, features, platforms,
+  SEO text and 3–5 alternatives for the 50 launch products, written without prices and flagged "needs verification".
+  `scripts/apply-launch-profiles.ts` applies them through the admin forms (validation, revisions, audit log) to
+  imported records that are still untouched drafts, saves the alternatives as drafts and submits each profile to
+  In review. A human editor verifies facts, ticks the checklist, approves and publishes.
+  `FBA_EMAIL=… FBA_PASSWORD_FILE=… npx tsx scripts/apply-launch-profiles.ts --base <url> [--dry-run]`
 - **Media library** (`/admin/media/`): image uploads to R2 (type sniffed from bytes, SVG refused) with alt text and a
   rights note; used for logos, image blocks and promotion creatives.
 - **Inquiries** (`/admin/inquiries/`): messages from the contact, tool submission, correction and advertising forms.
