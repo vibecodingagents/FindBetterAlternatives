@@ -4,7 +4,8 @@ Software alternatives and comparison directory with an editorial CMS. Stack: Ast
 Workers, D1, R2, Tailwind CSS 4, strict TypeScript. See `docs/PHASE_0_ARCHITECTURE.md` for the architecture decisions
 and phase plan. `CLAUDE.md` and `docs/` hold the project requirements.
 
-**Status:** Phase 1 foundation (app shell, config, CI). Not deployed.
+**Status:** Phases 1–7 built (CMS, bulk import, monetization, analytics, MFA, inquiries). Staging deploys from GitHub
+Actions (see Environments); production is not deployed.
 
 ## Local development
 
