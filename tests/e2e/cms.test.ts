@@ -73,7 +73,7 @@ describe("CMS publishing over HTTP", () => {
     expect((await anon.req(`/preview/software/${swId}/`)).res.status).toBe(303);
     const preview = await c.req(`/preview/software/${swId}/`);
     expect(preview.res.status).toBe(200);
-    expect(preview.text).toContain("is not public");
+    expect(preview.text).toContain("This content is not public.");
     expect(preview.res.headers.get("x-robots-tag")).toContain("noindex");
 
     for (const a of ["submit", "approve", "publish"]) await workflow(c, swEdit, a);
@@ -81,9 +81,11 @@ describe("CMS publishing over HTTP", () => {
     expect(live.res.status).toBe(200);
     expect(live.text).toContain(`E2E App ${run}`);
     expect(live.text).toContain(`<link rel="canonical" href="https://findbetteralternatives.com/software/${swSlug}/"`);
-    expect(live.text).not.toContain("is not public");
+    expect(live.text).not.toContain("Preview (status");
     expect((await anon.req(`/categories/${catSlug}/`)).text).toContain(`/software/${swSlug}/`);
-    expect((await anon.req(`/search/?q=${encodeURIComponent(`E2E App ${run}`)}`)).text).toContain(`/software/${swSlug}/`);
+    expect((await anon.req(`/search/?q=${encodeURIComponent(`E2E App ${run}`)}`)).text).toContain(
+      `/software/${swSlug}/`,
+    );
 
     // Slug change on a published record leaves a 301 from the old URL.
     const editPage = await c.req(swEdit);
@@ -104,7 +106,9 @@ describe("CMS publishing over HTTP", () => {
       title: `E2E Page ${run}`,
       slug: pageSlug,
       excerpt: "A page created from the admin.",
-      body_blocks: JSON.stringify([{ type: "rich_text", markdown: "Hello from the **CMS**. <script>alert(1)</script>" }]),
+      body_blocks: JSON.stringify([
+        { type: "rich_text", markdown: "Hello from the **CMS**. <script>alert(1)</script>" },
+      ]),
     });
     expect((await anon.req(`/${pageSlug}/`)).res.status).toBe(404);
     for (const a of ["submit", "approve", "publish"]) await workflow(c, pageEdit, a);

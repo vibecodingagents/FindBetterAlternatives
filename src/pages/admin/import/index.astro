@@ -1,0 +1,133 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny, fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { COLUMN_HELP, createImportJob, listJobs } from "~/lib/import/jobs";
+import { IGNORED_COLUMNS, MAX_ROWS, SCHEMA_VERSION } from "~/lib/import/schema";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+let error: string | null = null;
+if (Astro.request.method === "POST") {
+  if (Number(Astro.request.headers.get("content-length") ?? 0) > 2 * 1024 * 1024) {
+    error = "The upload is too large (limit 1 MB).";
+    Astro.response.status = 413;
+  } else {
+    const form = await Astro.request.formData();
+    const file = form.get("file");
+    if (!(file instanceof File) || file.size === 0) {
+      error = "Choose a CSV file to upload.";
+      Astro.response.status = 422;
+    } else {
+      try {
+        const { jobId } = await createImportJob(
+          env.DB,
+          { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) },
+          await actorFrom(Astro.locals, Astro.request),
+        );
+        return Astro.redirect(`/admin/import/${jobId}/`, 303);
+      } catch (e) {
+        const f = toFailure(e);
+        error = Object.values(f.fieldErrors).join(" ") || f.message;
+        Astro.response.status = f.status;
+      }
+    }
+  }
+}
+const jobs = await listJobs(env.DB);
+---
+
+<AdminLayout title="Bulk import">
+  <Alert tone="error" message={error} />
+  <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
+    <section class="rounded-lg bg-white p-5 shadow">
+      <h2 class="mb-2 text-lg font-semibold">Upload a CSV</h2>
+      <p class="mb-4 text-sm text-slate-600">
+        Step 1 of 3. Uploading runs a <strong>dry run</strong>: nothing is created until you review the preview and
+        approve it. Imported products are always created as <strong>drafts</strong> that need review before publishing.
+        Existing records are never changed.
+      </p>
+      <form method="post" enctype="multipart/form-data" class="flex flex-wrap items-end gap-3">
+        <Csrf />
+        <label class="text-sm">
+          <span class="mb-1 block font-medium">CSV file (UTF-8, up to {MAX_ROWS} rows, 1 MB)</span>
+          <input name="file" type="file" accept=".csv,text/csv" required class="block text-sm" />
+        </label>
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Upload and preview</button>
+      </form>
+      <p class="mt-4 text-sm">
+        <a href="/admin/import/template.csv" class="text-brand-700 underline">
+          Download the CSV template
+        </a>
+        (schema version {SCHEMA_VERSION})
+      </p>
+    </section>
+    <aside class="rounded-lg bg-white p-5 text-sm shadow">
+      <h2 class="mb-2 font-semibold">Columns</h2>
+      <dl class="space-y-1">
+        {COLUMN_HELP.map((c) => (
+          <div>
+            <dt class="inline font-mono text-xs">
+              {c.name}
+              {c.required && "*"}
+            </dt>
+            <dd class="inline text-slate-600"> — {c.help}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-3 text-slate-600">
+        Tolerated but never applied: <span class="font-mono text-xs">{IGNORED_COLUMNS.join(", ")}</span>.
+      </p>
+    </aside>
+  </div>
+
+  <h2 class="mt-8 mb-3 text-lg font-semibold">Recent imports</h2>
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">#</th>
+          <th class="p-3">File</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Rows</th>
+          <th class="p-3">New / dup / conflict / invalid</th>
+          <th class="p-3">Created drafts</th>
+          <th class="p-3">Uploaded</th>
+        </tr>
+      </thead>
+      <tbody>
+        {jobs.map((j) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3">
+              <a class="text-brand-700 underline" href={`/admin/import/${j.id}/`}>
+                {j.id}
+              </a>
+            </td>
+            <td class="p-3">{j.filename}</td>
+            <td class="p-3">{j.status}</td>
+            <td class="p-3">{j.total_rows}</td>
+            <td class="p-3">
+              {j.new_rows} / {j.duplicate_rows} / {j.conflict_rows} / {j.invalid_rows}
+            </td>
+            <td class="p-3">{j.committed_rows}</td>
+            <td class="p-3">
+              {fmt(j.created_at)}
+              {j.created_by_name && <span class="block text-xs text-slate-500">{j.created_by_name}</span>}
+            </td>
+          </tr>
+        ))}
+        {jobs.length === 0 && (
+          <tr>
+            <td colspan="7" class="p-6 text-center text-slate-600">
+              No imports yet.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>

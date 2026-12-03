@@ -6,6 +6,7 @@ import SiteFooter from "~/components/common/SiteFooter.astro";
 import Breadcrumbs from "~/components/public/Breadcrumbs.astro";
 import { SITE, isIndexable } from "~/lib/site";
 import { getSettings } from "~/lib/settings";
+import { isPublicStatus } from "~/lib/workflow";
 
 export interface Crumb {
   label: string;
@@ -64,7 +65,10 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     </a>
     {preview && (
       <div role="status" class="bg-amber-400 px-4 py-2 text-center text-sm font-medium text-amber-950">
-        Preview: this content is <strong>{preview.status.replace("_", " ")}</strong> and is not public.
+        Preview (status: <strong>{preview.status.replace("_", " ")}</strong>).
+        {isPublicStatus(preview.status)
+          ? "This page is live; unpublished related items may also be shown here."
+          : "This content is not public."}
         <a class="ml-2 underline" href={preview.editHref}>
           Back to editor
         </a>

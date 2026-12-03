@@ -7,6 +7,11 @@ export default async function setup() {
     env: { ...process.env, ADMIN_PASSWORD },
     stdio: "ignore",
   });
+  // Repeated local runs share one D1; reset login/search rate-limit buckets so runs are repeatable.
+  if (!process.env["E2E_BASE_URL"])
+    execFileSync("npx", ["wrangler", "d1", "execute", "DB", "--local", "--command", "DELETE FROM rate_limits"], {
+      stdio: "ignore",
+    });
   for (let i = 0; i < 60; i++) {
     try {
       if ((await fetch(`${BASE}/healthz/`)).ok) return;

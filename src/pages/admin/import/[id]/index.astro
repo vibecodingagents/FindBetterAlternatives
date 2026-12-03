@@ -1,0 +1,257 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny, fmt, idParam, notFound } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { str } from "~/lib/forms";
+import {
+  approveJob,
+  cancelJob,
+  commitBatch,
+  getJob,
+  listRows,
+  plannedCategories,
+  type Classification,
+  type ImportMessage,
+} from "~/lib/import/jobs";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+const id = idParam(Astro.params.id);
+if (!id) return notFound();
+let message: string | null = null;
+let error: string | null = null;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  try {
+    const op = str(form, "op");
+    if (op === "approve") {
+      await approveJob(env.DB, id, actor);
+      message = "Import approved. Create the drafts below.";
+    } else if (op === "cancel") {
+      await cancelJob(env.DB, id, actor);
+      message = "Import cancelled. Drafts already created are kept.";
+    } else if (op === "commit") {
+      const r = await commitBatch(env.DB, id, actor);
+      message =
+        r.status === "completed"
+          ? `Done: ${r.committed} drafts created in this batch. The import is complete.`
+          : `${r.committed} drafts created; ${r.remaining} rows remaining. Continue with the next batch.`;
+    }
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    Astro.response.status = f.status;
+  }
+}
+
+const job = await getJob(env.DB, id);
+if (!job) return notFound();
+const FILTERS: (Classification | "all")[] = ["all", "new", "duplicate", "conflict", "invalid"];
+const filterParam = Astro.url.searchParams.get("show");
+const filter = FILTERS.includes(filterParam as Classification) ? (filterParam as Classification | "all") : "all";
+const page = Math.max(1, Number(Astro.url.searchParams.get("page")) || 1);
+const PAGE = 100;
+const { rows, total } = await listRows(env.DB, id, {
+  classification: filter === "all" ? null : filter,
+  limit: PAGE,
+  offset: (page - 1) * PAGE,
+});
+const newCats = await plannedCategories(env.DB, id);
+const warnings = JSON.parse(job.warnings || "[]") as string[];
+const remaining = job.new_rows - job.committed_rows;
+const canCommit = job.status === "approved" || job.status === "committing";
+const badge: Record<Classification, string> = {
+  new: "bg-green-100 text-green-900",
+  duplicate: "bg-slate-200 text-slate-800",
+  conflict: "bg-amber-100 text-amber-900",
+  invalid: "bg-red-100 text-red-900",
+};
+const counts: Record<string, number> = {
+  all: job.total_rows,
+  new: job.new_rows,
+  duplicate: job.duplicate_rows,
+  conflict: job.conflict_rows,
+  invalid: job.invalid_rows,
+};
+---
+
+<AdminLayout title={`Import #${job.id}: ${job.filename}`} crumbs={[["Bulk import", "/admin/import/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  {job.last_error && (
+    <Alert tone="error" message={`The last batch failed and was rolled back: ${job.last_error}. Retry to continue.`} />
+  )}
+  {warnings.map((w) => (
+    <Alert tone="warning" message={w} />
+  ))}
+
+  <section class="mb-6 rounded-lg bg-white p-5 shadow">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-sm text-slate-600">
+          Uploaded {fmt(job.created_at)}
+          {job.created_by_name ? ` by ${job.created_by_name}` : ""} · schema v{job.schema_version}· status{" "}
+          <strong>{job.status}</strong>
+        </p>
+        <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {[
+            ["Rows", job.total_rows],
+            ["New", job.new_rows],
+            ["Duplicates (skipped)", job.duplicate_rows],
+            ["Conflicts (manual)", job.conflict_rows],
+            ["Invalid", job.invalid_rows],
+          ].map(([k, v]) => (
+            <div class="rounded bg-slate-50 p-3">
+              <dt class="text-xs text-slate-500">{k}</dt>
+              <dd class="text-2xl font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3 text-sm">
+          Drafts created: <strong data-testid="committed">{job.committed_rows}</strong> of {job.new_rows}
+        </p>
+      </div>
+      <div class="flex flex-col gap-2">
+        {(job.invalid_rows > 0 || job.conflict_rows > 0 || job.duplicate_rows > 0) && (
+          <a
+            href={`/admin/import/${job.id}/errors.csv`}
+            class="rounded border border-slate-300 px-3 py-2 text-center text-sm"
+          >
+            Download error report (CSV)
+          </a>
+        )}
+        {job.status === "previewed" && (
+          <form method="post">
+            <Csrf />
+            <input type="hidden" name="op" value="approve" />
+            <button class="w-full rounded bg-brand-700 px-4 py-2 text-sm text-white">
+              Approve import ({job.new_rows} new drafts)
+            </button>
+          </form>
+        )}
+        {canCommit && remaining > 0 && (
+          <form method="post" id="commit-form" data-job={String(job.id)}>
+            <Csrf />
+            <input type="hidden" name="op" value="commit" />
+            <button class="w-full rounded bg-green-700 px-4 py-2 text-sm text-white">
+              {job.status === "approved" ? "Create drafts" : "Continue: create next batch"}
+            </button>
+            <p class="mt-1 text-xs text-slate-500">Runs in batches of 50; safe to retry.</p>
+            <p id="commit-progress" role="status" class="mt-1 text-sm" />
+          </form>
+        )}
+        {["previewed", "approved", "committing"].includes(job.status) && (
+          <form method="post">
+            <Csrf />
+            <input type="hidden" name="op" value="cancel" />
+            <button class="w-full rounded border border-red-300 px-4 py-2 text-sm text-red-800">Cancel import</button>
+          </form>
+        )}
+        {job.status === "completed" && (
+          <a href="/admin/software/?status=draft" class="rounded bg-brand-700 px-4 py-2 text-center text-sm text-white">
+            Review the drafts
+          </a>
+        )}
+      </div>
+    </div>
+    {newCats.length > 0 && job.status !== "completed" && job.status !== "cancelled" && (
+      <p class="mt-4 rounded bg-sky-50 p-3 text-sm text-sky-900">
+        These categories do not exist yet and will be created as <strong>draft</strong> categories:
+        {newCats.join(", ")}.
+      </p>
+    )}
+  </section>
+
+  <nav aria-label="Filter rows" class="mb-3 flex flex-wrap gap-2 text-sm">
+    {FILTERS.map((f) => (
+      <a
+        href={`?show=${f}`}
+        aria-current={filter === f ? "page" : undefined}
+        class:list={["rounded px-3 py-1", filter === f ? "bg-brand-700 text-white" : "bg-white shadow"]}
+      >
+        {f} ({counts[f]})
+      </a>
+    ))}
+  </nav>
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">Line</th>
+          <th class="p-3">Result</th>
+          <th class="p-3">Name / slug</th>
+          <th class="p-3">Website</th>
+          <th class="p-3">Category</th>
+          <th class="p-3">Messages</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => {
+          const raw = JSON.parse(r.raw) as Record<string, string>;
+          const msgs = JSON.parse(r.messages) as ImportMessage[];
+          return (
+            <tr class="border-t border-slate-100 align-top">
+              <td class="p-3">{r.line_number}</td>
+              <td class="p-3">
+                <span class:list={["rounded px-2 py-0.5 text-xs", badge[r.classification]]}>{r.classification}</span>
+                {r.committed === 1 && r.result_software_id && (
+                  <a
+                    class="mt-1 block text-xs text-brand-700 underline"
+                    href={`/admin/software/${r.result_software_id}/`}
+                  >
+                    draft #{r.result_software_id}
+                  </a>
+                )}
+                {r.match_software_id && (
+                  <a
+                    class="mt-1 block text-xs text-brand-700 underline"
+                    href={`/admin/software/${r.match_software_id}/`}
+                  >
+                    existing #{r.match_software_id}
+                  </a>
+                )}
+              </td>
+              <td class="p-3">
+                {raw["name"]}
+                <span class="block font-mono text-xs text-slate-500">{raw["slug"]}</span>
+              </td>
+              <td class="p-3 break-all">{raw["official_url"]}</td>
+              <td class="p-3">{raw["category"]}</td>
+              <td class="p-3">
+                <ul class="space-y-1">
+                  {msgs.map((m) => (
+                    <li class:list={[m.level === "error" ? "text-red-800" : "text-slate-600"]}>
+                      {m.field !== "_row" && <span class="font-mono text-xs">{m.field}: </span>}
+                      {m.message}
+                      {m.current !== undefined && (
+                        <span class="block text-xs">
+                          existing “{m.current ?? ""}” → CSV “{m.incoming ?? ""}”
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  {total > page * PAGE && (
+    <p class="mt-3">
+      <a class="text-brand-700 underline" href={`?show=${filter}&page=${page + 1}`}>
+        Next {PAGE} rows
+      </a>
+    </p>
+  )}
+  <script>
+    import "../../../../client/import-commit";
+  </script>
+</AdminLayout>

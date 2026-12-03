@@ -18,7 +18,8 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "smoke": "node scripts/smoke.mjs",
     "admin:create": "tsx scripts/create-admin.ts",
-    "test:e2e": "vitest run --config vitest.e2e.config.ts"
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "seed:import": "tsx scripts/seed-import.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

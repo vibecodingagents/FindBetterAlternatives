@@ -17,10 +17,10 @@ export interface Relations {
   categoryIds?: number[];
 }
 
-type IdRef = { sql: string; binds: SqlValue[] };
+export type IdRef = { sql: string; binds: SqlValue[] };
 
-const GUARD = (db: D1Database) => db.prepare("INSERT INTO write_guards (ok) VALUES (changes())");
-const GUARD_CLEAN = (db: D1Database) => db.prepare("DELETE FROM write_guards");
+export const GUARD = (db: D1Database) => db.prepare("INSERT INTO write_guards (ok) VALUES (changes())");
+export const GUARD_CLEAN = (db: D1Database) => db.prepare("DELETE FROM write_guards");
 
 function snapshotSql(type: EntityType): string {
   const def = ENTITIES[type];
@@ -97,7 +97,7 @@ function translateDbError(err: unknown): never {
   throw err;
 }
 
-async function runBatch(db: D1Database, stmts: D1PreparedStatement[]) {
+export async function runBatch(db: D1Database, stmts: D1PreparedStatement[]) {
   try {
     return await db.batch(stmts);
   } catch (e) {
@@ -130,21 +130,24 @@ function keyRef(type: EntityType, values: Row): IdRef {
   return { sql: `(SELECT id FROM ${t} WHERE slug = ? AND deleted_at IS NULL)`, binds: [values["slug"] ?? null] };
 }
 
-/** Creates a draft. Insert, relations, revision 1 and audit entry commit atomically. */
-export async function createRecord(
+/**
+ * Statements that create a draft (insert, relations, revision 1, audit) addressed by slug, so callers such as the
+ * bulk importer can add their own statements to the same atomic batch.
+ */
+export function createStatements(
   db: D1Database,
   type: EntityType,
   values: Row,
   actor: Actor,
   rel?: Relations,
-  extra: { importJobId?: number } = {},
-): Promise<number> {
+  extra: { importJobId?: number; now?: string } = {},
+): { stmts: D1PreparedStatement[]; ref: IdRef } {
   assertCan(actor.role, "content.edit");
   const v = { ...values };
   const template = type === "page" ? v["template"] : undefined;
   delete v["template"];
   assertEditable(type, v);
-  const now = nowIso();
+  const now = extra.now ?? nowIso();
   const cols: Row = {
     ...v,
     status: "draft",
@@ -158,14 +161,40 @@ export async function createRecord(
   if (extra.importJobId !== undefined) cols["import_job_id"] = extra.importJobId;
   const names = Object.keys(cols);
   const ref = keyRef(type, cols);
-  await runBatch(db, [
-    db
-      .prepare(`INSERT INTO ${ENTITIES[type].table} (${names.join(", ")}) VALUES (${names.map(() => "?").join(", ")})`)
-      .bind(...names.map((n) => cols[n] ?? null)),
-    ...relationStmts(db, type, ref, rel),
-    revisionStmt(db, type, ref, actor, now),
-    auditRefStmt(db, type, ref, `${type}.create`, String(cols[ENTITIES[type].titleColumn] ?? ""), actor, now),
-  ]);
+  return {
+    ref,
+    stmts: [
+      db
+        .prepare(
+          `INSERT INTO ${ENTITIES[type].table} (${names.join(", ")}) VALUES (${names.map(() => "?").join(", ")})`,
+        )
+        .bind(...names.map((n) => cols[n] ?? null)),
+      ...relationStmts(db, type, ref, rel),
+      revisionStmt(db, type, ref, actor, now),
+      auditRefStmt(
+        db,
+        type,
+        ref,
+        extra.importJobId !== undefined ? `${type}.import` : `${type}.create`,
+        String(cols[ENTITIES[type].titleColumn] ?? ""),
+        actor,
+        now,
+      ),
+    ],
+  };
+}
+
+/** Creates a draft. Insert, relations, revision 1 and audit entry commit atomically. */
+export async function createRecord(
+  db: D1Database,
+  type: EntityType,
+  values: Row,
+  actor: Actor,
+  rel?: Relations,
+  extra: { importJobId?: number } = {},
+): Promise<number> {
+  const { stmts, ref } = createStatements(db, type, values, actor, rel, extra);
+  await runBatch(db, stmts);
   const created = await db
     .prepare(`SELECT id FROM ${ENTITIES[type].table} WHERE id = ${ref.sql}`)
     .bind(...ref.binds)
