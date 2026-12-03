@@ -2,10 +2,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTestDb, type TestDb } from "../helpers/db";
 import { actors, publishedCategory, readySoftware } from "../helpers/fixtures";
 import { deleteMedia, getMediaByKey, listMedia, sniffImage, uploadMedia } from "~/lib/media";
-import { createRecord } from "~/lib/content/store";
+import { createRecord, getRecord } from "~/lib/content/store";
+import { uploadSoftwareLogo } from "~/lib/content/logo";
 import { getSoftwareBySlug, resolveBlocks } from "~/lib/public/content";
 import { ForbiddenError } from "~/lib/auth/permissions";
-import { ValidationError, WorkflowError } from "~/lib/errors";
+import { ConflictError, ValidationError, WorkflowError } from "~/lib/errors";
 
 // 1×1 PNG and a tiny GIF.
 const PNG = Uint8Array.from(
@@ -83,5 +84,27 @@ describe("media library", () => {
     const spare = await uploadMedia(t.db, t.bucket, { filename: "s.png", bytes: PNG, alt: "S", rights: "R" }, a.editor);
     await deleteMedia(t.db, spare, a.editor);
     expect((await listMedia(t.db)).rows.some((r) => r.id === spare)).toBe(false);
+  });
+
+  it("uploads a logo and attaches it to a profile in one step, refusing stale or unauthorised forms", async () => {
+    const cat = await publishedCategory(t.db, a, "logo-cat");
+    const sw = readySoftware("logo-app", cat);
+    const id = await createRecord(t.db, "software", sw.values, a.editor, sw.rel);
+    const version = Number((await getRecord(t.db, "software", id))?.["version"]);
+    const input = { filename: "logo.png", bytes: PNG, alt: "Logo App logo", rights: "Vendor press kit" };
+    const before = (await listMedia(t.db)).total;
+
+    await expect(uploadSoftwareLogo(t.db, t.bucket, id, version + 7, input, a.editor)).rejects.toThrow(ConflictError);
+    await expect(uploadSoftwareLogo(t.db, t.bucket, id, version, input, a.viewer)).rejects.toThrow(ForbiddenError);
+    await expect(uploadSoftwareLogo(t.db, t.bucket, id, version, { ...input, rights: "" }, a.editor)).rejects.toThrow(
+      ValidationError,
+    );
+    expect((await listMedia(t.db)).total).toBe(before); // nothing stored by refused attempts
+
+    const mediaId = await uploadSoftwareLogo(t.db, t.bucket, id, version, input, a.editor);
+    const rec = await getRecord(t.db, "software", id);
+    expect(rec?.["logo_media_id"]).toBe(mediaId);
+    expect(rec?.["version"]).toBe(version + 1);
+    expect((await listMedia(t.db)).rows.find((r) => r.id === mediaId)?.rights_note).toBe("Vendor press kit");
   });
 });
