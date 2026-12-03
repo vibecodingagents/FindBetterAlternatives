@@ -1,0 +1,73 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import { can } from "~/lib/auth/permissions";
+import { PLACEMENT_LABELS } from "~/lib/monetization/common";
+import { listCampaigns } from "~/lib/monetization/promotions";
+import { nowIso } from "~/lib/time";
+
+const campaigns = await listCampaigns(env.DB);
+const now = nowIso();
+const live = (c: (typeof campaigns)[number]) =>
+  c.status === "active" &&
+  (c.paid_status === "paid" || c.paid_status === "waived") &&
+  c.start_at <= now &&
+  now < c.end_at;
+---
+
+<AdminLayout title="Promotions" crumbs={[["Monetization", "/admin/monetization/"]]}>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <p class="max-w-3xl text-sm text-slate-600">
+      A campaign is shown only while it is <strong>active</strong>, <strong>paid or waived</strong> and inside its
+      schedule. Sponsored units are always labeled and never change editorial rankings. Times are UTC.
+    </p>
+    {can(Astro.locals.user?.role, "monetization.manage") && (
+      <a href="/admin/monetization/promotions/new/" class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+        New campaign
+      </a>
+    )}
+  </div>
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">Headline</th>
+          <th class="p-3">Advertiser</th>
+          <th class="p-3">Placement</th>
+          <th class="p-3">Window (UTC)</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Payment</th>
+          <th class="p-3">Live now</th>
+        </tr>
+      </thead>
+      <tbody>
+        {campaigns.map((c) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3">
+              <a class="text-brand-700 underline" href={`/admin/monetization/promotions/${c.id}/`}>
+                {c.headline}
+              </a>
+            </td>
+            <td class="p-3">{c.advertiser_name}</td>
+            <td class="p-3">{PLACEMENT_LABELS[c.placement]}</td>
+            <td class="p-3 whitespace-nowrap">
+              {c.start_at.slice(0, 16).replace("T", " ")} → {c.end_at.slice(0, 16).replace("T", " ")}
+            </td>
+            <td class="p-3">{c.status}</td>
+            <td class="p-3">{c.paid_status}</td>
+            <td class="p-3">
+              {live(c) ? <span class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-900">live</span> : "—"}
+            </td>
+          </tr>
+        ))}
+        {campaigns.length === 0 && (
+          <tr>
+            <td colspan="7" class="p-6 text-center text-slate-600">
+              No campaigns yet.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>

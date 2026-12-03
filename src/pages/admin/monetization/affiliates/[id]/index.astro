@@ -1,0 +1,113 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import AffiliateForm from "~/components/admin/forms/AffiliateForm.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt, idParam, notFound } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { affiliateInput, formEcho } from "~/lib/admin/monetization-forms";
+import { can } from "~/lib/auth/permissions";
+import { int, str } from "~/lib/forms";
+import {
+  deleteAffiliateLink,
+  getAffiliateLink,
+  setAffiliateActive,
+  updateAffiliateLink,
+} from "~/lib/monetization/affiliates";
+import { getSettings } from "~/lib/settings";
+
+const id = idParam(Astro.params.id);
+if (!id) return notFound();
+const canManage = can(Astro.locals.user?.role, "monetization.manage");
+let message: string | null = Astro.url.searchParams.has("created")
+  ? "Created. It stays inactive until you activate it."
+  : null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: Record<string, string> | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  const op = str(form, "op");
+  const version = int(form, "version") ?? -1;
+  try {
+    if (op === "save") {
+      await updateAffiliateLink(env.DB, id, version, affiliateInput(form), actor);
+      message = "Saved. The link is inactive until you activate it again.";
+    } else if (op === "activate" || op === "deactivate") {
+      await setAffiliateActive(env.DB, id, version, op === "activate", actor);
+      message =
+        op === "activate"
+          ? "Activated: product buttons now use this link."
+          : "Deactivated: buttons use the official website.";
+    } else if (op === "delete") {
+      await deleteAffiliateLink(env.DB, id, actor);
+      return Astro.redirect("/admin/monetization/affiliates/", 303);
+    }
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    if (op === "save") echo = formEcho(form);
+    Astro.response.status = f.status;
+  }
+}
+const link = await getAffiliateLink(env.DB, id);
+if (!link) return notFound();
+const sw = await env.DB.prepare("SELECT name, slug FROM software WHERE id = ?")
+  .bind(link.software_id)
+  .first<{ name: string; slug: string }>();
+const settings = await getSettings(env.DB);
+const rec = echo
+  ? { ...echo, version: link.version, software_id: link.software_id }
+  : (link as unknown as Record<string, string | number | null>);
+---
+
+<AdminLayout
+  title={`Affiliate link: ${sw?.name ?? ""}`}
+  crumbs={[
+    ["Monetization", "/admin/monetization/"],
+    ["Affiliate links", "/admin/monetization/affiliates/"],
+  ]}
+>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <section class="mb-6 flex flex-wrap items-center gap-4 rounded-lg bg-white p-4 shadow">
+    <p class="text-sm">
+      Status: <strong>{link.active ? "active" : "inactive"}</strong> · partnership verified:
+      {link.partnership_verified_at ? link.partnership_verified_at.slice(0, 10) : "no"} · updated {fmt(link.updated_at)}
+    </p>
+    {canManage && (
+      <form method="post" class="flex gap-2">
+        <Csrf />
+        <input type="hidden" name="version" value={String(link.version)} />
+        {link.active ? (
+          <button name="op" value="deactivate" class="rounded border border-slate-300 px-3 py-1.5 text-sm">
+            Deactivate
+          </button>
+        ) : (
+          <button name="op" value="activate" class="rounded bg-green-700 px-3 py-1.5 text-sm text-white">
+            Activate
+          </button>
+        )}
+        <button name="op" value="delete" class="rounded border border-red-300 px-3 py-1.5 text-sm text-red-800">
+          Delete
+        </button>
+      </form>
+    )}
+    {sw && (
+      <a class="text-sm text-brand-700 underline" href={`/software/${sw.slug}/`}>
+        View public page
+      </a>
+    )}
+  </section>
+  {canManage ? (
+    <AffiliateForm rec={rec} software={[]} errors={errors} defaultDisclosure={settings.disclosures.affiliate} />
+  ) : (
+    <p class="text-sm">
+      Destination: <code class="break-all">{link.approved_url}</code>
+    </p>
+  )}
+</AdminLayout>

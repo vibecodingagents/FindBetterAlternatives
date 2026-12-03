@@ -1,0 +1,41 @@
+---
+import { env } from "cloudflare:workers";
+import { adsContext, CONSENT_COOKIE, type AdPlacement } from "~/lib/monetization/ads";
+
+/**
+ * One AdSense unit. Renders nothing unless ads are enabled, configured for this placement and consented to.
+ * Space is reserved (min-height) to avoid layout shift, and the unit is labeled "Advertisement".
+ */
+interface Props {
+  placement: AdPlacement;
+  preview?: boolean;
+}
+const { placement, preview = false } = Astro.props;
+const ads = await adsContext(Astro.locals, env.DB, Astro.cookies.get(CONSENT_COOKIE)?.value);
+const slot = ads.slots.get(placement);
+---
+
+{preview && slot && (
+  <div
+    class="my-6 flex items-center justify-center rounded border border-dashed border-slate-300 text-xs text-slate-500"
+    style={`min-height:${slot.reserved_min_height}px`}
+  >
+    Ad slot: {slot.label}
+  </div>
+)}
+{!preview && ads.active && slot && (
+  <aside aria-label="Advertisement" class="my-6">
+    <p class="mb-1 text-xs tracking-wide text-slate-500 uppercase">Advertisement</p>
+    <div style={`min-height:${slot.reserved_min_height}px`}>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-fba-slot={placement}
+        data-ad-client={ads.publisherId}
+        data-ad-slot={slot.publisher_slot_id}
+        data-ad-format={slot.ad_format}
+        data-full-width-responsive="true"
+      />
+    </div>
+  </aside>
+)}

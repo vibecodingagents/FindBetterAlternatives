@@ -1,32 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { Client } from "./client";
+import { admin, create, versionOf, workflow } from "./flows";
 
 /** Full editorial path over HTTP: create → submit → approve → publish → visible; drafts stay private. */
 const run = Date.now().toString(36);
-const versionOf = (html: string) => html.match(/name="version" value="(\d+)"/)?.[1] ?? "";
-
-async function admin() {
-  const c = new Client();
-  await c.login();
-  return c;
-}
-
-async function create(c: Client, path: string, form: Record<string, string>): Promise<string> {
-  const { res, text } = await c.req(path, { method: "POST", form: { ...form, _csrf: await c.csrf() } });
-  expect(res.status, text.slice(0, 500)).toBe(303);
-  return res.headers.get("location")?.replace(/\?.*$/, "") ?? "";
-}
-
-async function workflow(c: Client, editPath: string, action: string) {
-  const page = await c.req(editPath);
-  const { res, text } = await c.req(editPath, {
-    method: "POST",
-    form: { op: "workflow", action, version: versionOf(page.text), _csrf: await c.csrf() },
-  });
-  expect(res.status, text.match(/role="alert"[^]*?<\/div>/)?.[0]).toBe(200);
-  return text;
-}
-
 describe("CMS publishing over HTTP", () => {
   it("publishes a category, software and a CMS page, and keeps drafts private", async () => {
     const c = await admin();

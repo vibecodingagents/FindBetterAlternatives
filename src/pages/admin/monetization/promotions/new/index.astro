@@ -1,0 +1,60 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import CampaignForm from "~/components/admin/forms/CampaignForm.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { categoryOptions, softwareOptions } from "~/lib/admin/lookups";
+import { campaignInput, formEcho } from "~/lib/admin/monetization-forms";
+import { toFailure } from "~/lib/admin/result";
+import { mediaOptions } from "~/lib/media";
+import { createCampaign, listAdvertisers } from "~/lib/monetization/promotions";
+
+const denied = deny(Astro.locals.user?.role, "monetization.manage");
+if (denied) return denied;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: Record<string, string> = {};
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    const id = await createCampaign(env.DB, campaignInput(form), await actorFrom(Astro.locals, Astro.request));
+    return Astro.redirect(`/admin/monetization/promotions/${id}/?created=1`, 303);
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    echo = formEcho(form);
+    Astro.response.status = f.status;
+  }
+}
+const [advertisers, software, categories, media] = await Promise.all([
+  listAdvertisers(env.DB),
+  softwareOptions(env.DB),
+  categoryOptions(env.DB),
+  mediaOptions(env.DB),
+]);
+---
+
+<AdminLayout
+  title="New campaign"
+  crumbs={[
+    ["Monetization", "/admin/monetization/"],
+    ["Promotions", "/admin/monetization/promotions/"],
+  ]}
+>
+  <Alert tone="error" message={error} />
+  <p class="mb-4 max-w-3xl text-sm text-slate-600">
+    New campaigns start as drafts. Activate them from the campaign page once payment is recorded.
+  </p>
+  <CampaignForm
+    rec={echo}
+    advertisers={advertisers}
+    software={software}
+    categories={categories}
+    media={media}
+    errors={errors}
+    submitLabel="Create draft campaign"
+  />
+</AdminLayout>

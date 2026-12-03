@@ -1,0 +1,123 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import { clickSummary, expiringCampaigns } from "~/lib/monetization/metrics";
+import { getAdsense, listAdSlots } from "~/lib/monetization/ads";
+import { PLACEMENT_LABELS, type Placement } from "~/lib/monetization/common";
+import { fmt } from "~/lib/admin/guard";
+
+const [summary, expiring, adsense, slots, affiliateCount] = await Promise.all([
+  clickSummary(env.DB, 30),
+  expiringCampaigns(env.DB, 7),
+  getAdsense(env.DB),
+  listAdSlots(env.DB),
+  env.DB.prepare("SELECT COUNT(*) AS n FROM affiliate_links WHERE active = 1").first<{ n: number }>(),
+]);
+const clicks = (t: string) => summary.byType.find((r) => r.link_type === t)?.clicks ?? 0;
+const links: [string, string][] = [
+  ["Affiliate links", "/admin/monetization/affiliates/"],
+  ["Advertisers", "/admin/monetization/advertisers/"],
+  ["Promotions", "/admin/monetization/promotions/"],
+  ["AdSense & ad slots", "/admin/monetization/ads/"],
+];
+---
+
+<AdminLayout title="Monetization">
+  <nav aria-label="Monetization sections" class="mb-6 flex flex-wrap gap-2 text-sm">
+    {links.map(([l, h]) => (
+      <a href={h} class="rounded bg-white px-3 py-1.5 shadow hover:underline">
+        {l}
+      </a>
+    ))}
+  </nav>
+  <p class="mb-4 text-sm text-slate-600">
+    Outbound clicks and sponsored impressions since {summary.since} (UTC). Counts are approximate daily aggregates: bots
+    are excluded by user agent and no visitor identifiers are stored. Revenue is not shown because no verified revenue
+    source is connected.
+  </p>
+  <dl class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
+    {[
+      ["Official-site clicks", clicks("official")],
+      ["Affiliate clicks", clicks("affiliate")],
+      ["Promotion clicks", clicks("promotion")],
+      ["Active affiliate links", affiliateCount?.n ?? 0],
+      ["AdSense", adsense.enabled ? `On (${slots.filter((s) => s.enabled).length} slots)` : "Off"],
+    ].map(([k, v]) => (
+      <div class="rounded-lg bg-white p-4 shadow">
+        <dt class="text-xs text-slate-500">{k}</dt>
+        <dd class="text-2xl font-semibold">{v}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="rounded-lg bg-white p-4 shadow">
+      <h2 class="mb-2 font-semibold">Campaigns ending within 7 days</h2>
+      {expiring.length === 0 && <p class="text-sm text-slate-600">None.</p>}
+      <ul class="space-y-1 text-sm">
+        {expiring.map((c) => (
+          <li>
+            <a class="text-brand-700 underline" href={`/admin/monetization/promotions/${c.id}/`}>
+              {c.headline}
+            </a>{" "}
+            · ends {fmt(c.end_at)}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="rounded-lg bg-white p-4 shadow">
+      <h2 class="mb-2 font-semibold">Top outbound clicks by product</h2>
+      {summary.topSoftware.length === 0 && <p class="text-sm text-slate-600">No clicks recorded yet.</p>}
+      <table class="w-full text-left text-sm">
+        <tbody>
+          {summary.topSoftware.map((r) => (
+            <tr class="border-t border-slate-100">
+              <td class="py-1">{r.name}</td>
+              <td class="py-1 text-slate-500">{r.link_type}</td>
+              <td class="py-1 text-right">{r.clicks}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <section class="mt-6 overflow-x-auto rounded-lg bg-white shadow">
+    <h2 class="p-4 pb-0 font-semibold">Promotions (current and recent)</h2>
+    <table class="mt-2 w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">Campaign</th>
+          <th class="p-3">Placement</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Payment</th>
+          <th class="p-3">Ends</th>
+          <th class="p-3 text-right">Impressions</th>
+          <th class="p-3 text-right">Clicks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {summary.promotions.map((p) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3">
+              <a class="text-brand-700 underline" href={`/admin/monetization/promotions/${p.id}/`}>
+                {p.headline}
+              </a>
+            </td>
+            <td class="p-3">{PLACEMENT_LABELS[p.placement as Placement] ?? p.placement}</td>
+            <td class="p-3">{p.status}</td>
+            <td class="p-3">{p.paid_status}</td>
+            <td class="p-3">{fmt(p.end_at)}</td>
+            <td class="p-3 text-right">{p.impressions}</td>
+            <td class="p-3 text-right">{p.clicks}</td>
+          </tr>
+        ))}
+        {summary.promotions.length === 0 && (
+          <tr>
+            <td colspan="7" class="p-4 text-center text-slate-600">
+              No promotions.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </section>
+</AdminLayout>

@@ -12,20 +12,22 @@ import {
 } from "./content";
 import { ROOT_COLLECTIONS } from "../content/entities";
 import { PLATFORMS } from "../content/forms";
+import { activeAffiliate } from "../monetization/outbound";
 
 /**
  * View models shared by the public routes and the admin preview route, so a preview renders exactly the
  * template visitors will see. `preview` widens queries to unpublished records (admin-only).
  */
 export async function loadSoftwareView(db: D1Database, sw: PublicSoftware, preview: boolean) {
-  const [categories, alternatives, comparisons, body] = await Promise.all([
+  const [categories, alternatives, comparisons, body, affiliate] = await Promise.all([
     categoriesForSoftware(db, sw.id, preview),
     alternativesFor(db, sw.id, preview),
     comparisonsFor(db, sw.id),
     resolveBlocks(db, sw.body_blocks, preview),
+    activeAffiliate(db, sw.id),
   ]);
   const primary = categories.find((c) => c.id === sw.primary_category_id) ?? categories[0] ?? null;
-  return { sw, categories, primary, alternatives, comparisons, body };
+  return { sw, categories, primary, alternatives, comparisons, body, affiliate };
 }
 export type SoftwareView = Awaited<ReturnType<typeof loadSoftwareView>>;
 
@@ -81,13 +83,24 @@ export type CategoryView = Awaited<ReturnType<typeof loadCategoryView>>;
 
 /** Returns null when either product is not visible (a comparison is only public while both sides are). */
 export async function loadComparisonView(db: D1Database, cmp: PublicComparison, preview: boolean) {
-  const [a, b, body] = await Promise.all([
+  const [a, b, body, affA, affB] = await Promise.all([
     getSoftwareById(db, cmp.software_a_id, preview),
     getSoftwareById(db, cmp.software_b_id, preview),
     resolveBlocks(db, cmp.body_blocks, preview),
+    activeAffiliate(db, cmp.software_a_id),
+    activeAffiliate(db, cmp.software_b_id),
   ]);
   if (!a || !b) return null;
-  return { cmp, a, b, body };
+  return {
+    cmp,
+    a,
+    b,
+    body,
+    affiliates: new Map([
+      [a.id, affA],
+      [b.id, affB],
+    ]),
+  };
 }
 export type ComparisonView = NonNullable<Awaited<ReturnType<typeof loadComparisonView>>>;
 

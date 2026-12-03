@@ -1,0 +1,160 @@
+---
+import Field from "../Field.astro";
+import Select from "../Select.astro";
+import Csrf from "../Csrf.astro";
+import { MAX_SLOTS, PLACEMENTS, PLACEMENT_LABELS, toUtcInput } from "~/lib/monetization/common";
+import { LABELS, PAID_STATUSES } from "~/lib/monetization/promotions";
+
+interface Opt {
+  id: number;
+  name: string;
+}
+interface Props {
+  rec: Record<string, string | number | null>;
+  advertisers: Opt[];
+  software: (Opt & { status: string })[];
+  categories: (Opt & { status: string })[];
+  media: { id: number; filename: string; alt_text: string }[];
+  errors: Record<string, string>;
+  submitLabel: string;
+}
+const { rec, advertisers, software, categories, media, errors, submitLabel } = Astro.props;
+const v = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+// Stored values are ISO strings; echoed form values are already in datetime-local format.
+const dt = (k: string) => toUtcInput(v(k).replace(/Z$/, ""));
+const named = (o: Opt & { status?: string }) => ({
+  value: o.id,
+  label: `${o.name}${o.status && o.status !== "published" ? ` (${o.status})` : ""}`,
+});
+---
+
+<form method="post" class="max-w-3xl rounded-lg bg-white p-5 shadow">
+  <Csrf />
+  <input type="hidden" name="op" value="save" />
+  {rec["version"] !== undefined && <input type="hidden" name="version" value={v("version")} />}
+  <div class="grid gap-x-4 md:grid-cols-2">
+    <Select
+      name="advertiser_id"
+      label="Advertiser"
+      empty="— choose —"
+      value={v("advertiser_id")}
+      error={errors["advertiser_id"]}
+      options={advertisers.map(named)}
+      hint="Add advertisers on the Advertisers page."
+    />
+    <Select
+      name="placement"
+      label="Placement"
+      empty="— choose —"
+      value={v("placement")}
+      error={errors["placement"]}
+      options={PLACEMENTS.map((p) => ({
+        value: p,
+        label: `${PLACEMENT_LABELS[p]} (${MAX_SLOTS[p]} slot${MAX_SLOTS[p] === 1 ? "" : "s"})`,
+      }))}
+    />
+    <Select
+      name="target_category_id"
+      label="Category page (category feature only)"
+      empty="—"
+      value={v("target_category_id")}
+      error={errors["target_category_id"]}
+      options={categories.map(named)}
+    />
+    <Select
+      name="target_software_id"
+      label="Alternatives page of (sponsored alternative only)"
+      empty="—"
+      value={v("target_software_id")}
+      error={errors["target_software_id"]}
+      options={software.map(named)}
+    />
+  </div>
+  <Select
+    name="software_id"
+    label="Promoted product in our directory (optional)"
+    empty="— none —"
+    value={v("software_id")}
+    error={errors["software_id"]}
+    options={software.map(named)}
+  />
+  <Field name="headline" label="Headline" value={v("headline")} error={errors["headline"]} required maxlength={90} />
+  <Field
+    name="body"
+    label="Short text"
+    type="textarea"
+    rows={2}
+    value={v("body")}
+    error={errors["body"]}
+    maxlength={300}
+  />
+  <Field
+    name="destination_url"
+    label="Destination URL"
+    type="url"
+    mono
+    value={v("destination_url")}
+    error={errors["destination_url"]}
+    required
+    hint="https:// only. Visitors go through /go/promo/{id}/; the URL is never taken from the request."
+  />
+  <Select
+    name="creative_media_id"
+    label="Image (optional)"
+    empty="— none —"
+    value={v("creative_media_id")}
+    error={errors["creative_media_id"]}
+    options={media.map((m) => ({ value: m.id, label: `#${m.id} ${m.filename}` }))}
+  />
+  <div class="grid gap-x-4 md:grid-cols-3">
+    <Select
+      name="disclosure_label"
+      label="Disclosure label"
+      value={v("disclosure_label") || "Sponsored"}
+      error={errors["disclosure_label"]}
+      options={LABELS.map((l) => ({ value: l, label: l }))}
+    />
+    <Field
+      name="start_at"
+      label="Starts (UTC)"
+      type="datetime-local"
+      value={dt("start_at")}
+      error={errors["start_at"]}
+      required
+    />
+    <Field
+      name="end_at"
+      label="Ends (UTC)"
+      type="datetime-local"
+      value={dt("end_at")}
+      error={errors["end_at"]}
+      required
+    />
+  </div>
+  <div class="grid gap-x-4 md:grid-cols-3">
+    <Select
+      name="paid_status"
+      label="Payment status"
+      value={v("paid_status") || "unpaid"}
+      error={errors["paid_status"]}
+      options={PAID_STATUSES.map((s) => ({ value: s, label: s }))}
+      hint="Only paid or waived campaigns are shown."
+    />
+    <Field
+      name="payment_reference"
+      label="Invoice / payment reference"
+      value={v("payment_reference")}
+      error={errors["payment_reference"]}
+      maxlength={200}
+    />
+    <Field
+      name="priority"
+      label="Priority"
+      type="number"
+      value={v("priority") || "0"}
+      error={errors["priority"]}
+      hint="Higher shows first among sponsored units."
+    />
+  </div>
+  <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">{submitLabel}</button>
+</form>

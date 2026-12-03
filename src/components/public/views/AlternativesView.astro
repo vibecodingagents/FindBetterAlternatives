@@ -4,6 +4,9 @@ import { safeHttpUrl } from "~/lib/validation";
 import { longDate } from "~/lib/public/labels";
 import { PRICE_LABELS } from "~/lib/public/labels";
 import type { SoftwareView } from "~/lib/public/views";
+import { env } from "cloudflare:workers";
+import { getSettings } from "~/lib/settings";
+import SponsoredModule from "../SponsoredModule.astro";
 
 interface Props {
   view: SoftwareView;
@@ -11,6 +14,7 @@ interface Props {
 }
 const { view, preview = null } = Astro.props;
 const { sw, primary, alternatives } = view;
+const { disclosures } = await getSettings(env.DB);
 const path = `/alternatives/${sw.slug}/`;
 const year = new Date().getUTCFullYear();
 const description = `${alternatives.length} editorially reviewed alternatives to ${sw.name}, with what each is best for and the trade-offs to consider.`;
@@ -87,9 +91,13 @@ const jsonLd = [
               <span>{PRICE_LABELS[a.price_model] ?? a.price_model}</span>
               {a.is_open_source === 1 && <span>Open source</span>}
               {a.last_verified_at && <span>Verified {longDate(a.last_verified_at)}</span>}
-              {official && (
-                <a href={official} rel="noopener" class="text-brand-700 underline">
-                  Official website
+              {(official || a.has_affiliate === 1) && (
+                <a
+                  href={`/go/${a.slug}/?from=alternatives`}
+                  rel={a.has_affiliate ? "sponsored noopener noreferrer" : "noopener"}
+                  class="text-brand-700 underline"
+                >
+                  Official website{a.has_affiliate ? " (affiliate link)" : ""}
                 </a>
               )}
             </p>
@@ -97,5 +105,16 @@ const jsonLd = [
         );
       })}
     </ol>
+    {alternatives.some((x) => x.has_affiliate === 1) && (
+      <p class="mt-6 text-sm text-slate-600" role="note">
+        {disclosures.affiliate}
+      </p>
+    )}
+    <SponsoredModule
+      placement="sponsored_alternative"
+      softwareId={sw.id}
+      title={`Sponsored alternative to ${sw.name}`}
+      preview={!!preview}
+    />
   </div>
 </BaseLayout>

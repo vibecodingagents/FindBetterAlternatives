@@ -117,6 +117,7 @@ export interface PublicAlternative extends SoftwareCard {
   last_verified_at: string | null;
   official_url: string | null;
   relationship_status: string;
+  has_affiliate: number;
 }
 
 export async function alternativesFor(db: D1Database, sourceId: number, preview = false) {
@@ -124,7 +125,9 @@ export async function alternativesFor(db: D1Database, sourceId: number, preview 
     await db
       .prepare(
         `SELECT ${CARD_COLS}, s.last_verified_at, s.official_url, a.editorial_rank, a.best_for, a.rationale, a.tradeoffs,
-                a.status AS relationship_status
+                a.status AS relationship_status,
+                EXISTS (SELECT 1 FROM affiliate_links l WHERE l.software_id = s.id AND l.active = 1
+                        AND l.partnership_verified_at IS NOT NULL) AS has_affiliate
          FROM alternatives a JOIN software s ON s.id = a.candidate_software_id
          WHERE a.source_software_id = ? AND ${live("s", preview)} ${preview ? "" : "AND a.status = 'published'"}
          ORDER BY a.editorial_rank, s.name LIMIT 30`,

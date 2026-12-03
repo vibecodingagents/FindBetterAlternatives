@@ -7,6 +7,8 @@ import Breadcrumbs from "~/components/public/Breadcrumbs.astro";
 import { SITE, isIndexable } from "~/lib/site";
 import { getSettings } from "~/lib/settings";
 import { isPublicStatus } from "~/lib/workflow";
+import ConsentBanner from "~/components/public/ConsentBanner.astro";
+import { adsContext, CONSENT_COOKIE } from "~/lib/monetization/ads";
 
 export interface Crumb {
   label: string;
@@ -32,6 +34,9 @@ const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const desc = description || SITE.defaultDescription;
 const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
 const settings = await getSettings(env.DB);
+const consent = Astro.cookies.get(CONSENT_COOKIE)?.value;
+const ads = await adsContext(Astro.locals, env.DB, consent);
+const showConsent = !preview && ads.configured && consent !== "granted" && consent !== "denied";
 // JSON-LD is a data block (not executed); "<" is escaped so content can never close the script element.
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
 ---
@@ -80,5 +85,6 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
       <slot />
     </main>
     <SiteFooter groups={settings.footer} />
+    {showConsent && <ConsentBanner />}
   </body>
 </html>

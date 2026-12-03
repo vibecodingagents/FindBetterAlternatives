@@ -4,6 +4,7 @@
 declare namespace Cloudflare {
   interface Env {
     SESSION_SECRET?: string;
+    TOTP_ENC_KEY?: string;
   }
 }
 
@@ -11,5 +12,7 @@ declare namespace App {
   interface Locals {
     user: import("~/lib/auth/session").SessionUser | null;
     session: import("~/lib/auth/session").SessionRecord | null;
+    /** Per-request memo of the ads configuration and consent state (see lib/monetization/ads.ts). */
+    ads?: Promise<import("~/lib/monetization/ads").AdsContext>;
   }
 }

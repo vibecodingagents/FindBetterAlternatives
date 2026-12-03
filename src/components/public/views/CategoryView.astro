@@ -5,6 +5,8 @@ import SoftwareCard from "../SoftwareCard.astro";
 import { isFiltered, type CategoryView } from "~/lib/public/views";
 import { PLATFORMS } from "~/lib/content/forms";
 import { PLATFORM_LABELS } from "~/lib/public/labels";
+import AdSlot from "../AdSlot.astro";
+import SponsoredModule from "../SponsoredModule.astro";
 
 interface Props {
   view: CategoryView;
@@ -48,6 +50,7 @@ const qs = (p: number) => {
         <Blocks {...intro} />
       </div>
     )}
+    {page === 1 && <SponsoredModule placement="category_feature" categoryId={category.id} preview={!!preview} />}
     <form
       method="get"
       action={base}
@@ -98,6 +101,7 @@ const qs = (p: number) => {
         <SoftwareCard card={c} />
       ))}
     </div>
+    <AdSlot placement="list_inline" preview={!!preview} />
     {pages > 1 && (
       <nav aria-label="Pagination" class="mt-8 flex gap-4">
         {page > 1 && (

@@ -1,0 +1,29 @@
+---
+/** First-party consent banner, shown only when ads are configured and the visitor has not chosen yet. No JS needed. */
+const next = Astro.url.pathname + Astro.url.search;
+---
+
+<section
+  aria-label="Cookie consent"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-300 bg-white p-4 shadow-lg"
+>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm">
+    <p class="max-w-3xl text-slate-800">
+      We would like to show ads from Google, which uses cookies. Ads are non-personalized. You can decline and the site
+      works the same. See our{" "}
+      <a href="/privacy/" class="text-brand-700 underline">
+        privacy policy
+      </a>
+      .
+    </p>
+    <form method="post" action="/consent/" class="flex gap-2">
+      <input type="hidden" name="next" value={next} />
+      <button name="choice" value="denied" class="rounded border border-slate-400 px-4 py-2">
+        Decline
+      </button>
+      <button name="choice" value="granted" class="rounded bg-brand-700 px-4 py-2 text-white">
+        Accept ads
+      </button>
+    </form>
+  </div>
+</section>

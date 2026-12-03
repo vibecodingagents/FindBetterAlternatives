@@ -1,0 +1,99 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import AffiliateForm from "~/components/admin/forms/AffiliateForm.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { softwareOptions } from "~/lib/admin/lookups";
+import { affiliateInput, formEcho } from "~/lib/admin/monetization-forms";
+import { can } from "~/lib/auth/permissions";
+import { createAffiliateLink, listAffiliateLinks } from "~/lib/monetization/affiliates";
+import { getSettings } from "~/lib/settings";
+
+const canManage = can(Astro.locals.user?.role, "monetization.manage");
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: Record<string, string> = {};
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    const id = await createAffiliateLink(env.DB, affiliateInput(form), await actorFrom(Astro.locals, Astro.request));
+    return Astro.redirect(`/admin/monetization/affiliates/${id}/?created=1`, 303);
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    echo = formEcho(form);
+    Astro.response.status = f.status;
+  }
+}
+const [links, software, settings] = await Promise.all([
+  listAffiliateLinks(env.DB),
+  softwareOptions(env.DB),
+  getSettings(env.DB),
+]);
+---
+
+<AdminLayout title="Affiliate links" crumbs={[["Monetization", "/admin/monetization/"]]}>
+  <Alert tone="error" message={error} />
+  <p class="mb-4 max-w-3xl text-sm text-slate-600">
+    Product buttons go to the official website unless an <strong>active, verified</strong> affiliate link exists.
+    Visitors always see <code>/go/{"{slug}"}/</code>; the destination is looked up on the server. Affiliate links never
+    change editorial rankings.
+  </p>
+  <div class="mb-8 overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="p-3">Product</th>
+          <th class="p-3">Partner</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Verified</th>
+          <th class="p-3">Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {links.map((l) => (
+          <tr class="border-t border-slate-100">
+            <td class="p-3">
+              <a class="text-brand-700 underline" href={`/admin/monetization/affiliates/${l.id}/`}>
+                {l.software_name}
+              </a>
+            </td>
+            <td class="p-3">{l.partner}</td>
+            <td class="p-3">
+              {l.active ? (
+                <span class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-900">active</span>
+              ) : (
+                "inactive"
+              )}
+            </td>
+            <td class="p-3">{l.partnership_verified_at ? l.partnership_verified_at.slice(0, 10) : "not verified"}</td>
+            <td class="p-3">{fmt(l.updated_at)}</td>
+          </tr>
+        ))}
+        {links.length === 0 && (
+          <tr>
+            <td colspan="5" class="p-6 text-center text-slate-600">
+              No affiliate links. Add one only when a real partnership exists.
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  {canManage && (
+    <>
+      <h2 class="mb-3 text-lg font-semibold">Add an affiliate link</h2>
+      <AffiliateForm
+        rec={echo}
+        software={software}
+        errors={errors}
+        defaultDisclosure={settings.disclosures.affiliate}
+        isNew
+      />
+    </>
+  )}
+</AdminLayout>

@@ -20,6 +20,15 @@ const checks = [
     test: (body) => (expectIndexable ? body.includes("Disallow: /admin/") : body.includes("Disallow: /\n")),
   },
   { path: "/this-page-does-not-exist/", status: 404 },
+  {
+    path: "/ads.txt",
+    status: 200,
+    test: (body, res) =>
+      res.headers.get("content-type")?.startsWith("text/plain") &&
+      (body === "" || /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0\n$/.test(body)),
+  },
+  { path: "/go/smoke-test-unknown-product/", status: 404 },
+  { path: "/sitemap.xml", status: 200, test: (body) => body.includes("<urlset") },
 ];
 
 let failed = 0;

@@ -1,0 +1,95 @@
+---
+import Field from "../Field.astro";
+import Select from "../Select.astro";
+import Csrf from "../Csrf.astro";
+
+interface Props {
+  rec: Record<string, string | number | null>;
+  software: { id: number; name: string; status: string }[];
+  errors: Record<string, string>;
+  defaultDisclosure: string;
+  isNew?: boolean;
+}
+const { rec, software, errors, defaultDisclosure, isNew = false } = Astro.props;
+const v = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
+---
+
+<form method="post" class="max-w-3xl rounded-lg bg-white p-5 shadow">
+  <Csrf />
+  <input type="hidden" name="op" value="save" />
+  {!isNew && <input type="hidden" name="version" value={v("version")} />}
+  {isNew ? (
+    <Select
+      name="software_id"
+      label="Product"
+      empty="— choose —"
+      value={v("software_id")}
+      error={errors["software_id"]}
+      options={software.map((s) => ({
+        value: s.id,
+        label: `${s.name}${s.status !== "published" ? ` (${s.status})` : ""}`,
+      }))}
+    />
+  ) : (
+    <input type="hidden" name="software_id" value={v("software_id")} />
+  )}
+  <Field
+    name="partner"
+    label="Affiliate programme / network"
+    value={v("partner")}
+    error={errors["partner"]}
+    required
+    maxlength={120}
+  />
+  <Field
+    name="approved_url"
+    label="Approved destination URL"
+    type="url"
+    value={v("approved_url")}
+    error={errors["approved_url"]}
+    required
+    mono
+    hint="The exact https:// link the partner issued. Tracking parameters are kept as provided."
+  />
+  <Field
+    name="button_label"
+    label="Button label (optional)"
+    value={v("button_label")}
+    error={errors["button_label"]}
+    maxlength={60}
+    placeholder="Visit official website"
+  />
+  <Field
+    name="disclosure"
+    label="Disclosure shown next to the button"
+    type="textarea"
+    rows={2}
+    value={v("disclosure") || defaultDisclosure}
+    error={errors["disclosure"]}
+    required
+    maxlength={300}
+  />
+  <div class="grid gap-x-4 md:grid-cols-2">
+    <Field
+      name="partnership_verified_at"
+      label="Partnership verified on"
+      type="date"
+      value={v("partnership_verified_at").slice(0, 10)}
+      error={errors["partnership_verified_at"]}
+      hint="Required before the link can be activated. Only record a real, confirmed partnership."
+    />
+    <Field
+      name="last_reviewed_at"
+      label="Last reviewed on"
+      type="date"
+      value={v("last_reviewed_at").slice(0, 10)}
+      error={errors["last_reviewed_at"]}
+    />
+  </div>
+  {!isNew && (
+    <p class="mb-3 text-xs text-slate-500">Saving changes deactivates the link until it is activated again.</p>
+  )}
+  <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+    {isNew ? "Create (inactive)" : "Save changes"}
+  </button>
+</form>

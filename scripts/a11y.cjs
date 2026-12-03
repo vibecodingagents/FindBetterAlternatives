@@ -2,6 +2,7 @@
 /**
  * Accessibility scan (WCAG 2.x A/AA rules via axe-core) of public pages and the admin login on a running server.
  *   node scripts/a11y.cjs http://localhost:8787 [/extra/path/ ...]
+ * With A11Y_EMAIL and A11Y_PASSWORD set, it also signs in and scans the main admin screens.
  * Requires Playwright with Chromium (pre-installed in CI images; otherwise `npx playwright install chromium`).
  */
 const { chromium } = require("playwright");
@@ -18,13 +19,39 @@ const paths = [
   "/admin/login/",
   ...process.argv.slice(3),
 ];
+const adminPaths = [
+  "/admin/",
+  "/admin/software/",
+  "/admin/media/",
+  "/admin/import/",
+  "/admin/monetization/",
+  "/admin/monetization/affiliates/",
+  "/admin/monetization/advertisers/",
+  "/admin/monetization/promotions/",
+  "/admin/monetization/promotions/new/",
+  "/admin/monetization/ads/",
+];
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ bypassCSP: true }); // our CSP correctly blocks injected scripts
   let failures = 0;
-  for (const p of paths) {
-    await page.goto(base + p);
+  const scan = [...paths];
+  if (process.env.A11Y_EMAIL && process.env.A11Y_PASSWORD) scan.push("@login", ...adminPaths);
+  for (const p of scan) {
+    if (p === "@login") {
+      await page.goto(`${base}/admin/login/`);
+      await page.fill('input[name="email"]', process.env.A11Y_EMAIL);
+      await page.fill('input[name="password"]', process.env.A11Y_PASSWORD);
+      await Promise.all([page.waitForNavigation(), page.click("main form button")]);
+      continue;
+    }
+    const res = await page.goto(base + p);
+    if (p.startsWith("/admin/") && p !== "/admin/login/" && res && res.url().includes("/admin/login/")) {
+      console.log(`FAIL ${p} (not signed in)`);
+      failures++;
+      continue;
+    }
     await page.addScriptTag({ content: axeSource });
     const result = await page.evaluate(() =>
       // eslint-disable-next-line no-undef

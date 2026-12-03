@@ -1,0 +1,124 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { formEcho } from "~/lib/admin/monetization-forms";
+import { can } from "~/lib/auth/permissions";
+import { int, str } from "~/lib/forms";
+import { listAdvertisers, saveAdvertiser } from "~/lib/monetization/promotions";
+
+const canManage = can(Astro.locals.user?.role, "monetization.manage");
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let echo: Record<string, string> = {};
+let failedId: number | null = null;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const id = int(form, "id");
+  try {
+    await saveAdvertiser(
+      env.DB,
+      id,
+      { name: str(form, "name"), email: str(form, "contact_email"), notes: str(form, "notes") },
+      await actorFrom(Astro.locals, Astro.request),
+    );
+    message = id ? "Advertiser updated." : "Advertiser added.";
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    echo = formEcho(form);
+    failedId = id ?? 0;
+    Astro.response.status = f.status;
+  }
+}
+const advertisers = await listAdvertisers(env.DB);
+const val = (id: number, k: string, fallback: string | null) => (failedId === id ? (echo[k] ?? "") : (fallback ?? ""));
+const err = (id: number, k: string) => (failedId === id ? errors[k] : undefined);
+---
+
+<AdminLayout title="Advertisers" crumbs={[["Monetization", "/admin/monetization/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <p class="mb-4 max-w-3xl text-sm text-slate-600">
+    Advertisers who buy manually administered promotions. Contact details are only visible in admin.
+  </p>
+  <div class="space-y-3">
+    {advertisers.map((a) => (
+      <details class="rounded-lg bg-white p-4 shadow" open={failedId === a.id}>
+        <summary class="cursor-pointer">
+          <span class="font-medium">{a.name}</span>
+          <span class="ml-2 text-sm text-slate-500">
+            {a.contact_email ?? "no email"} · updated {fmt(a.updated_at)}
+          </span>
+        </summary>
+        {canManage ? (
+          <form method="post" class="mt-4 max-w-2xl">
+            <Csrf />
+            <input type="hidden" name="id" value={String(a.id)} />
+            <Field
+              name="name"
+              label="Name"
+              value={val(a.id, "name", a.name)}
+              error={err(a.id, "name")}
+              required
+              maxlength={120}
+            />
+            <Field
+              name="contact_email"
+              label="Contact email"
+              type="email"
+              value={val(a.id, "contact_email", a.contact_email)}
+              error={err(a.id, "contact_email")}
+            />
+            <Field
+              name="notes"
+              label="Internal notes"
+              type="textarea"
+              rows={3}
+              value={val(a.id, "notes", a.notes)}
+              error={err(a.id, "notes")}
+              maxlength={2000}
+            />
+            <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save</button>
+          </form>
+        ) : (
+          a.notes && <p class="mt-3 whitespace-pre-line text-sm">{a.notes}</p>
+        )}
+      </details>
+    ))}
+    {advertisers.length === 0 && (
+      <p class="rounded-lg bg-white p-6 text-center text-slate-600 shadow">No advertisers yet.</p>
+    )}
+  </div>
+  {canManage && (
+    <form method="post" class="mt-8 max-w-2xl rounded-lg bg-white p-5 shadow">
+      <h2 class="mb-3 text-lg font-semibold">Add an advertiser</h2>
+      <Csrf />
+      <Field name="name" label="Name" value={val(0, "name", "")} error={err(0, "name")} required maxlength={120} />
+      <Field
+        name="contact_email"
+        label="Contact email"
+        type="email"
+        value={val(0, "contact_email", "")}
+        error={err(0, "contact_email")}
+      />
+      <Field
+        name="notes"
+        label="Internal notes"
+        type="textarea"
+        rows={3}
+        value={val(0, "notes", "")}
+        error={err(0, "notes")}
+        maxlength={2000}
+      />
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Add advertiser</button>
+    </form>
+  )}
+</AdminLayout>

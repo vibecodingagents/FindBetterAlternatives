@@ -1,0 +1,155 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import Field from "~/components/admin/Field.astro";
+import Select from "~/components/admin/Select.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { fmt } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { can } from "~/lib/auth/permissions";
+import { bool, int, str } from "~/lib/forms";
+import { AD_FORMATS, getAdsense, listAdSlots, saveAdSlot, saveAdsense } from "~/lib/monetization/ads";
+
+const canManage = can(Astro.locals.user?.role, "monetization.manage");
+let message: string | null = null;
+let error: string | null = null;
+let errors: Record<string, string> = {};
+let failedForm: string | null = null;
+let echo: Record<string, string> = {};
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const op = str(form, "op");
+  const actor = await actorFrom(Astro.locals, Astro.request);
+  try {
+    if (op === "adsense") {
+      const v = str(form, "version");
+      await saveAdsense(
+        env.DB,
+        { enabled: bool(form, "enabled"), publisherId: str(form, "publisher_id") },
+        v === "" ? null : Number(v),
+        actor,
+      );
+      message = "AdSense settings saved.";
+    } else if (op === "slot") {
+      await saveAdSlot(
+        env.DB,
+        {
+          placement: str(form, "placement"),
+          enabled: bool(form, "enabled"),
+          slotId: str(form, "slot_id"),
+          format: str(form, "format"),
+          minHeight: int(form, "min_height"),
+        },
+        actor,
+      );
+      message = "Ad slot saved.";
+    }
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    errors = f.fieldErrors;
+    failedForm = op === "slot" ? str(form, "placement") : op;
+    echo = {
+      publisher_id: str(form, "publisher_id"),
+      slot_id: str(form, "slot_id"),
+      min_height: str(form, "min_height"),
+    };
+    Astro.response.status = f.status;
+  }
+}
+const [adsense, slots] = await Promise.all([getAdsense(env.DB), listAdSlots(env.DB)]);
+const err = (form: string, k: string) => (failedForm === form ? errors[k] : undefined);
+---
+
+<AdminLayout title="AdSense & ad slots" crumbs={[["Monetization", "/admin/monetization/"]]}>
+  <Alert tone="success" message={message} />
+  <Alert tone="error" message={error} />
+  <div class="mb-6 max-w-3xl space-y-2 text-sm text-slate-600">
+    <p>
+      Ads load only when AdSense is enabled with a valid publisher ID, the slot is enabled with its slot ID, and the
+      visitor has accepted ads in the consent banner. Ads are requested as non-personalized. Admin, preview, search and
+      sponsored pages never show ads.
+    </p>
+    <p>
+      <code>/ads.txt</code> is generated from the publisher ID and stays empty until one is saved. Do not enter an ID
+      that is not from your own approved AdSense account.
+    </p>
+  </div>
+
+  <section class="mb-8 max-w-2xl rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-3 text-lg font-semibold">AdSense account</h2>
+    {canManage ? (
+      <form method="post">
+        <Csrf />
+        <input type="hidden" name="op" value="adsense" />
+        <input type="hidden" name="version" value={adsense.version === null ? "" : String(adsense.version)} />
+        <Field
+          name="publisher_id"
+          label="Publisher ID"
+          mono
+          value={failedForm === "adsense" ? echo["publisher_id"] : adsense.publisherId}
+          error={err("adsense", "publisher_id")}
+          placeholder="ca-pub-0000000000000000"
+        />
+        <label class="mb-4 flex items-center gap-2 text-sm">
+          <input type="checkbox" name="enabled" value="1" checked={adsense.enabled} /> Enable AdSense on public pages
+        </label>
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save</button>
+      </form>
+    ) : (
+      <p class="text-sm">
+        {adsense.enabled ? "Enabled" : "Disabled"} · {adsense.publisherId || "no publisher ID"}
+      </p>
+    )}
+  </section>
+
+  <h2 class="mb-3 text-lg font-semibold">Ad slots</h2>
+  <div class="grid gap-4 md:grid-cols-3">
+    {slots.map((s) => (
+      <section class="rounded-lg bg-white p-4 shadow" aria-label={s.label}>
+        <h3 class="font-medium">{s.label}</h3>
+        <p class="mb-3 text-xs text-slate-500">
+          {s.enabled ? "enabled" : "disabled"}
+          {s.updated_at && ` · updated ${fmt(s.updated_at)}`}
+        </p>
+        {canManage ? (
+          <form method="post">
+            <Csrf />
+            <input type="hidden" name="op" value="slot" />
+            <input type="hidden" name="placement" value={s.placement_key} />
+            <Field
+              name="slot_id"
+              label="Ad unit slot ID"
+              mono
+              value={failedForm === s.placement_key ? echo["slot_id"] : s.publisher_slot_id}
+              error={err(s.placement_key, "slot_id")}
+            />
+            <Select
+              name="format"
+              label="Format"
+              value={s.ad_format}
+              error={err(s.placement_key, "format")}
+              options={AD_FORMATS.map((f) => ({ value: f, label: f }))}
+            />
+            <Field
+              name="min_height"
+              label="Reserved height (px)"
+              type="number"
+              value={failedForm === s.placement_key ? echo["min_height"] : s.reserved_min_height}
+              error={err(s.placement_key, "min_height")}
+              hint="Prevents layout shift while the ad loads."
+            />
+            <label class="mb-3 flex items-center gap-2 text-sm">
+              <input type="checkbox" name="enabled" value="1" checked={s.enabled === 1} /> Enabled
+            </label>
+            <button class="rounded bg-brand-700 px-3 py-1.5 text-sm text-white">Save slot</button>
+          </form>
+        ) : (
+          <p class="text-sm">Slot ID: {s.publisher_slot_id ?? "—"}</p>
+        )}
+      </section>
+    ))}
+  </div>
+</AdminLayout>

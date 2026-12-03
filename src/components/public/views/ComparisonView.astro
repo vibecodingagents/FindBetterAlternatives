@@ -13,7 +13,7 @@ interface Props {
   preview?: { status: string; editHref: string } | null;
 }
 const { view, preview = null } = Astro.props;
-const { cmp, a, b, body } = view;
+const { cmp, a, b, body, affiliates } = view;
 const path = `/compare/${cmp.slug}/`;
 const both = [a, b];
 const plat = (s: typeof a) =>
@@ -82,11 +82,16 @@ const description =
             </th>
             {both.map((s) => {
               const u = safeHttpUrl(s.official_url ?? "");
+              const aff = affiliates.get(s.id);
               return (
                 <td class="p-2">
-                  {u ? (
-                    <a href={u} rel="noopener" class="text-brand-700 underline">
-                      Official site
+                  {u || aff ? (
+                    <a
+                      href={`/go/${s.slug}/?from=comparison`}
+                      rel={aff ? "sponsored noopener noreferrer" : "noopener"}
+                      class="text-brand-700 underline"
+                    >
+                      {aff ? "Official site (affiliate link)" : "Official site"}
                     </a>
                   ) : (
                     "—"
@@ -98,6 +103,12 @@ const description =
         </tbody>
       </table>
     </div>
+
+    {[...affiliates.values()].some(Boolean) && (
+      <p class="mt-3 text-sm text-slate-600" role="note">
+        {[...affiliates.values()].find(Boolean)?.disclosure}
+      </p>
+    )}
 
     {body.blocks.length > 0 && (
       <div class="mt-8">

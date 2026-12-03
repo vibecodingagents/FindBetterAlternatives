@@ -4,7 +4,7 @@ interface Props {
   name: string;
   label: string;
   value?: string | number | null | undefined;
-  type?: "text" | "email" | "password" | "url" | "date" | "number" | "textarea";
+  type?: "text" | "email" | "password" | "url" | "date" | "datetime-local" | "number" | "textarea";
   rows?: number;
   required?: boolean;
   hint?: string;
@@ -58,9 +58,8 @@ const cls = [
       aria-invalid={error ? "true" : undefined}
       aria-describedby={describedBy}
       class={cls}
-    >
-        {value ?? ""}
-      </textarea>
+      set:text={String(value ?? "")}
+    ></textarea>
   ) : (
     <input
       id={id}

@@ -1,0 +1,72 @@
+---
+import { env } from "cloudflare:workers";
+import { livePromotions, recordImpressions } from "~/lib/monetization/promotions";
+import { isBot } from "~/lib/monetization/common";
+import type { Placement } from "~/lib/monetization/common";
+import { mediaUrl } from "~/lib/media";
+
+/**
+ * Paid promotions, always in their own labeled module and never interleaved with editorial rankings.
+ * Links go through /go/promo/{id}/ with rel="sponsored". Impressions are counted server-side, once per render.
+ */
+interface Props {
+  placement: Placement;
+  categoryId?: number;
+  softwareId?: number;
+  title?: string;
+  preview?: boolean;
+}
+const { placement, categoryId, softwareId, title = "Sponsored", preview = false } = Astro.props;
+const promos = await livePromotions(env.DB, placement, {
+  ...(categoryId !== undefined ? { categoryId } : {}),
+  ...(softwareId !== undefined ? { softwareId } : {}),
+});
+if (!preview && promos.length && !isBot(Astro.request.headers.get("user-agent")))
+  await recordImpressions(env.DB, promos);
+const from =
+  placement === "home_feature"
+    ? "home"
+    : placement === "category_feature"
+      ? "category"
+      : placement === "banner"
+        ? "banner"
+        : "alternatives";
+---
+
+{promos.length > 0 && (
+  <section aria-label={title} class="my-8 rounded-lg border-2 border-amber-300 bg-amber-50/60 p-4">
+    <h2 class="mb-3 flex items-center gap-2 text-sm font-semibold text-amber-950">
+      <span class="rounded bg-amber-300 px-2 py-0.5 text-xs uppercase">
+        {promos[0]?.disclosure_label ?? "Sponsored"}
+      </span>
+      {title !== "Sponsored" && title}
+    </h2>
+    <ul class:list={["grid gap-4", promos.length > 1 && "sm:grid-cols-2 lg:grid-cols-3"]}>
+      {promos.map((p) => (
+        <li class="rounded border border-amber-200 bg-white p-4">
+          {p.creative_key && (
+            <img
+              src={mediaUrl(p.creative_key)}
+              alt={p.creative_alt ?? ""}
+              loading="lazy"
+              class="mb-3 max-h-32 w-auto object-contain"
+            />
+          )}
+          <p class="text-xs text-slate-500">
+            {p.disclosure_label} · {p.advertiser_name}
+          </p>
+          <p class="mt-1 font-semibold">
+            <a
+              href={`/go/promo/${p.id}/?from=${from}`}
+              rel="sponsored noopener noreferrer"
+              class="text-brand-700 underline"
+            >
+              {p.headline}
+            </a>
+          </p>
+          {p.body && <p class="mt-1 text-sm text-slate-700">{p.body}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
