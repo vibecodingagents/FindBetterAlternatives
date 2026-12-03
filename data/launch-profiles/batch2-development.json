@@ -287,8 +287,7 @@
    "Usage-based resource billing"
   ],
   "platforms": [
-   "web",
-   "api"
+   "web"
   ],
   "seo_title": "Railway: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Railway: quick deploys for apps and databases, who it suits, and the alternatives worth comparing.",
@@ -383,7 +382,7 @@
   "slug": "jetbrains-intellij-idea",
   "official_url": "https://www.jetbrains.com/idea/",
   "tagline": "An IDE from JetBrains for Java, Kotlin and other JVM languages.",
-  "summary": "IntelliJ IDEA is an integrated development environment from JetBrains, designed mainly for Java and Kotlin. It offers deep code understanding, refactoring, debugging, testing and build-tool integration, with support for frameworks and databases in its commercial edition. AI assistance is available through JetBrains' AI tools.",
+  "summary": "IntelliJ IDEA is an integrated development environment from JetBrains, designed mainly for Java and Kotlin. It provides deep code understanding, refactoring, debugging, testing and build-tool integration, and is offered as a free download with a paid Ultimate tier. AI assistance is available through JetBrains' AI tools.",
   "use_cases": [
    "Java and Kotlin application development",
    "Large enterprise codebases",
@@ -606,7 +605,7 @@
   "slug": "neon",
   "official_url": "https://neon.com",
   "tagline": "Serverless Postgres with branching and scale-to-zero.",
-  "summary": "Neon is a serverless Postgres service that separates storage from compute. Databases can scale automatically and pause when idle, and branching lets developers create instant copies of a database for testing or preview environments. Its core is open source.",
+  "summary": "Neon is a serverless Postgres service that separates storage from compute. Databases can scale automatically and pause when idle, and branching lets developers create instant copies of a database for testing or preview environments.",
   "use_cases": [
    "Postgres for serverless and edge apps",
    "Database branches for previews and tests",
@@ -714,8 +713,8 @@
  {
   "slug": "prisma",
   "official_url": "https://www.prisma.io",
-  "tagline": "An open-source ORM for TypeScript and Node.js, plus managed database tools.",
-  "summary": "Prisma is an open-source object-relational mapper (ORM) for TypeScript and Node.js. Developers describe their data model in a schema file, and Prisma generates a type-safe client and database migrations. It supports PostgreSQL, MySQL, SQLite, SQL Server, MongoDB and more. The company also offers managed services, including Prisma Postgres.",
+  "tagline": "An open-source ORM for TypeScript and Node.js, plus managed Postgres.",
+  "summary": "Prisma is an open-source object-relational mapper (ORM) for TypeScript and Node.js. Developers describe their data model in a schema file, and Prisma generates a type-safe client and database migrations. It works with Postgres and other databases, and the company also offers managed Postgres and app hosting.",
   "use_cases": [
    "Type-safe database access in TypeScript",
    "Managing schema migrations",
@@ -727,11 +726,7 @@
    "Migrations",
    "Prisma Studio data browser"
   ],
-  "platforms": [
-   "windows",
-   "macos",
-   "linux"
-  ],
+  "platforms": [],
   "seo_title": "Prisma: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Prisma: an open-source TypeScript ORM with migrations, who it suits, and the alternatives worth comparing.",
   "alternatives": [
@@ -767,6 +762,6 @@
    "Prisma Postgres naming"
   ],
   "is_open_source": true,
-  "license": "Apache-2.0"
+  "license": ""
  }
 ]

@@ -248,10 +248,7 @@
   ],
   "platforms": [
    "web",
-   "windows",
-   "macos",
-   "ios",
-   "android"
+   "ios"
   ],
   "seo_title": "Basecamp: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Basecamp: simple project management and team communication, who it suits, and the alternatives worth comparing.",
@@ -305,8 +302,6 @@
   ],
   "platforms": [
    "web",
-   "windows",
-   "macos",
    "ios",
    "android"
   ],
@@ -647,9 +642,7 @@
   ],
   "platforms": [
    "web",
-   "windows",
    "macos",
-   "linux",
    "ios",
    "android"
   ],

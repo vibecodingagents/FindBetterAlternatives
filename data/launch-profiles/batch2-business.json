@@ -110,7 +110,7 @@
  },
  {
   "slug": "ifttt",
-  "official_url": "https://ifttt.com",
+  "official_url": "https://ifttt.ai/",
   "tagline": "Simple automations that connect apps and smart-home devices.",
   "summary": "IFTTT, short for If This Then That, connects apps, web services and smart-home devices through simple automations called applets. When something happens in one service, such as a new photo or a weather change, IFTTT triggers an action in another. It is aimed mainly at individuals and smart-home users.",
   "use_cases": [
@@ -288,9 +288,7 @@
    "Integration with the Zoho suite"
   ],
   "platforms": [
-   "web",
-   "ios",
-   "android"
+   "web"
   ],
   "seo_title": "Zoho CRM: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Zoho CRM: a customisable CRM within the Zoho suite, who it suits, and the alternatives worth comparing.",
@@ -400,8 +398,6 @@
   ],
   "platforms": [
    "web",
-   "ios",
-   "android",
    "api"
   ],
   "seo_title": "Zendesk: Features, Uses and the Best Alternatives",
@@ -457,8 +453,7 @@
   "platforms": [
    "web",
    "ios",
-   "android",
-   "api"
+   "android"
   ],
   "seo_title": "Freshdesk: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Freshdesk: ticketing and customer support from Freshworks, who it suits, and the alternatives worth comparing.",
@@ -624,8 +619,6 @@
   ],
   "platforms": [
    "web",
-   "ios",
-   "android",
    "api"
   ],
   "seo_title": "ActiveCampaign: Features, Uses and the Best Alternatives",

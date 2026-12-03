@@ -75,7 +75,6 @@
   ],
   "platforms": [
    "web",
-   "windows",
    "macos",
    "ios",
    "android"
@@ -298,7 +297,7 @@
   "slug": "proton-mail",
   "official_url": "https://proton.me/mail",
   "tagline": "End-to-end encrypted email from Switzerland-based Proton.",
-  "summary": "Proton Mail is an email service built around end-to-end encryption and privacy. Messages between Proton users are encrypted automatically, and encrypted messages can also be sent to people on other providers. It is part of a wider Proton suite that includes calendar, cloud storage, a password manager and VPN, and supports custom domains on paid plans.",
+  "summary": "Proton Mail is an email service built around end-to-end encryption and privacy. Messages between Proton users are encrypted automatically. It is part of a wider Proton suite that includes calendar, cloud storage, a password manager and VPN, and supports custom domains on paid plans.",
   "use_cases": [
    "Private personal email",
    "Encrypted communication with clients",
@@ -307,7 +306,6 @@
   ],
   "features": [
    "End-to-end encrypted email",
-   "Encrypted messages to non-Proton recipients",
    "Integrated calendar and storage in the Proton suite"
   ],
   "platforms": [
@@ -599,8 +597,7 @@
   ],
   "platforms": [
    "web",
-   "ios",
-   "android"
+   "ios"
   ],
   "seo_title": "Squarespace: Features, Uses and the Best Alternatives",
   "seo_description": "An independent overview of Squarespace: designed templates and an all-in-one website builder, who it suits, and the alternatives worth comparing.",
@@ -640,7 +637,7 @@
   "slug": "ghost",
   "official_url": "https://ghost.org",
   "tagline": "Open-source publishing for blogs, newsletters and paid memberships.",
-  "summary": "Ghost is an open-source publishing platform for independent writers and media businesses. It combines a clean editor, a website and built-in newsletters, and lets publishers offer free and paid memberships. It can be self-hosted or run on Ghost(Pro), the hosted service from the non-profit Ghost Foundation.",
+  "summary": "Ghost is an open-source publishing platform for independent writers and media businesses. It combines a clean editor, a website and built-in newsletters, and lets publishers offer free and paid memberships. It can be installed on your own server or run on Ghost's own hosting service.",
   "use_cases": [
    "Independent newsletters and blogs",
    "Paid membership publications",
@@ -692,6 +689,6 @@
   ],
   "is_open_source": true,
   "self_hosted": true,
-  "license": "MIT"
+  "license": ""
  }
 ]
