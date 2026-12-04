@@ -99,7 +99,7 @@ const jsonLd = [
           <h2 id="at-a-glance" class="mb-3 text-lg font-semibold">
             At a glance
           </h2>
-          <div class="overflow-hidden rounded-xl border border-slate-200">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-left text-sm">
               <thead class="bg-slate-50 text-slate-600">
                 <tr>
@@ -109,13 +109,13 @@ const jsonLd = [
                   <th scope="col" class="px-4 py-2.5 font-medium">
                     Best for
                   </th>
-                  <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell">
+                  <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell whitespace-nowrap">
                     Pricing
                   </th>
-                  <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell">
+                  <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell whitespace-nowrap">
                     Open source
                   </th>
-                  <th scope="col" class="hidden px-4 py-2.5 font-medium lg:table-cell">
+                  <th scope="col" class="hidden px-4 py-2.5 font-medium lg:table-cell whitespace-nowrap">
                     Self-hosting
                   </th>
                   <th scope="col" class="hidden px-4 py-2.5 font-medium lg:table-cell">
@@ -158,13 +158,13 @@ const jsonLd = [
                       )}
                     </th>
                     <td class="px-4 py-3 text-slate-700">{a.best_for}</td>
-                    <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
+                    <td class="hidden px-4 py-3 text-slate-700 md:table-cell whitespace-nowrap">
                       {PRICE_LABELS[a.price_model] ?? a.price_model}
                     </td>
-                    <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
+                    <td class="hidden px-4 py-3 text-slate-700 md:table-cell whitespace-nowrap">
                       {a.is_open_source === 1 ? "Yes" : "No"}
                     </td>
-                    <td class="hidden px-4 py-3 text-slate-700 lg:table-cell">
+                    <td class="hidden px-4 py-3 text-slate-700 lg:table-cell whitespace-nowrap">
                       {a.self_hosted ? "Available" : "Not offered"}
                     </td>
                     <td class="hidden px-4 py-3 text-slate-700 lg:table-cell">{platformsOf(a.platforms) || "—"}</td>
