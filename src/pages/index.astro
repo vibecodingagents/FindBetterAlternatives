@@ -1,7 +1,9 @@
 ---
 import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import Blocks from "~/components/public/Blocks.astro";
+import HomeBlocks from "~/components/public/home/HomeBlocks.astro";
+import CategoryIcon from "~/components/public/CategoryIcon.astro";
+import { categoryIcon, columnsClass, evenColumns } from "~/lib/public/category-directory";
 import { SITE } from "~/lib/site";
 import SponsoredModule from "~/components/public/SponsoredModule.astro";
 import { getPage, listCategories, listPages, resolveBlocks } from "~/lib/public/content";
@@ -14,7 +16,14 @@ const [body, categories, guides] = await Promise.all([
   listCategories(env.DB),
   listPages(env.DB, "guide", 6),
 ]);
-const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 12);
+const featured = categories.filter((c) => (c.software_count ?? 0) > 0);
+const withIcons = featured.map((c) => ({ ...c, icon: categoryIcon(c.slug, c.name) }));
+// The largest categories for the version B hero panel.
+const popular = [...withIcons].sort((x, y) => (y.software_count ?? 0) - (x.software_count ?? 0)).slice(0, 6);
+// Two designs under review. Outside production, ?layout=b shows the split hero with category tiles; production shows A.
+const variant = env.APP_ENV !== "production" && Astro.url.searchParams.get("layout") === "b" ? "b" : "a";
+const tileGrid = `grid gap-3 grid-cols-2 sm:grid-cols-3 ${columnsClass("lg", evenColumns(withIcons.length, [4, 3]))}`;
+const products = (n: number | undefined) => `${n ?? 0} product${n === 1 ? "" : "s"}`;
 ---
 
 <BaseLayout
@@ -32,24 +41,81 @@ const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 
   ]}
 >
   <section class="bg-gradient-to-b from-brand-50 to-white">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-      <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-        {home?.title || "Find better software alternatives"}
-      </h1>
-      <p class="mt-4 max-w-2xl text-lg text-slate-700">{home?.excerpt || SITE.tagline}</p>
-      <form action="/search/" method="get" role="search" class="mt-8 flex max-w-xl">
-        <label for="home-search" class="sr-only">
-          Search software
-        </label>
-        <input
-          id="home-search"
-          name="q"
-          type="search"
-          placeholder="Which tool do you want to replace?"
-          class="min-w-0 flex-1 rounded-l border border-slate-300 px-4 py-3"
-        />
-        <button class="rounded-r bg-brand-700 px-5 py-3 font-medium text-white">Search</button>
-      </form>
+    <div
+      class:list={[
+        "mx-auto max-w-6xl px-4 pt-10 pb-8 sm:pt-14 sm:pb-10",
+        variant === "b" && "lg:grid lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-center lg:gap-12",
+      ]}
+    >
+      <div>
+        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          {home?.title || "Find better software alternatives"}
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-slate-700">{home?.excerpt || SITE.tagline}</p>
+        <form action="/search/" method="get" role="search" class="mt-7 flex max-w-2xl">
+          <label for="home-search" class="sr-only">
+            Search software
+          </label>
+          <input
+            id="home-search"
+            name="q"
+            type="search"
+            placeholder="Which tool do you want to replace?"
+            class="min-w-0 flex-1 rounded-l-xl border border-slate-300 bg-white px-4 py-3.5 text-base shadow-sm placeholder:text-slate-500 max-sm:placeholder:text-sm"
+          />
+          <button class="rounded-r-xl bg-brand-700 px-5 py-3.5 font-medium text-white hover:bg-brand-900 sm:px-7">
+            Search
+          </button>
+        </form>
+        {featured.length > 0 && (
+          <nav aria-label="Categories" class:list={["mt-6", variant === "b" && "lg:hidden"]}>
+            <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              {withIcons.map((c) => (
+                <li class="shrink-0">
+                  <a
+                    href={`/categories/${c.slug}/`}
+                    class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm whitespace-nowrap text-slate-700 hover:border-brand-600 hover:text-brand-700"
+                  >
+                    <CategoryIcon icon={c.icon} class="h-4 w-4 text-brand-700" />
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+      {variant === "b" && popular.length > 0 && (
+        <nav
+          aria-labelledby="popular-categories"
+          class="hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 lg:block"
+        >
+          <h2 id="popular-categories" class="text-sm font-semibold text-slate-600">
+            Popular categories
+          </h2>
+          <ul class="mt-3 grid grid-cols-2 gap-2.5">
+            {popular.map((c) => (
+              <li>
+                <a
+                  href={`/categories/${c.slug}/`}
+                  class="flex h-full flex-col gap-2 rounded-2xl border border-slate-200 p-3 hover:border-brand-600 hover:bg-brand-50"
+                >
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                    <CategoryIcon icon={c.icon} class="h-5 w-5" />
+                  </span>
+                  <span class="text-sm leading-snug font-semibold">{c.name}</span>
+                  <span class="text-xs text-slate-600">{products(c.software_count)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-sm">
+            <a href="/categories/" class="font-medium text-brand-700 underline">
+              All categories
+            </a>
+          </p>
+        </nav>
+      )}
     </div>
   </section>
 
@@ -58,31 +124,36 @@ const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 
   </div>
 
   {body.blocks.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-10">
-      <Blocks {...body} />
-    </section>
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <HomeBlocks {...body} variant={variant} />
+    </div>
   )}
 
   {featured.length > 0 && (
     <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="browse">
-      <h2 id="browse" class="mb-4 text-2xl font-bold">
+      <h2 id="browse" class="mb-4 text-xl font-bold tracking-tight sm:text-2xl">
         Browse by category
       </h2>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {featured.map((c) => (
+      <ul class={tileGrid}>
+        {withIcons.map((c) => (
           <li>
             <a
               href={`/categories/${c.slug}/`}
-              class="block rounded border border-slate-200 bg-white p-4 hover:border-brand-600"
+              class="flex h-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 hover:border-brand-600 hover:shadow-sm sm:p-4"
             >
-              <span class="font-semibold">{c.name}</span>
-              <span class="block text-sm text-slate-500">{c.software_count} products</span>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                <CategoryIcon icon={c.icon} class="h-5 w-5" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm leading-snug font-semibold sm:text-base">{c.name}</span>
+                <span class="block text-xs text-slate-600 sm:text-sm">{c.software_count} products</span>
+              </span>
             </a>
           </li>
         ))}
       </ul>
       <p class="mt-4">
-        <a href="/categories/" class="text-brand-700 underline">
+        <a href="/categories/" class="font-medium text-brand-700 underline">
           All categories
         </a>
       </p>

@@ -1,0 +1,68 @@
+---
+import type { SoftwareCard } from "~/lib/public/content";
+import { parseJsonArray } from "~/lib/public/content";
+import { PLATFORM_LABELS, PRICE_LABELS } from "~/lib/public/labels";
+import { mediaUrl } from "~/lib/media";
+
+/** Homepage tool card: "row" (logo beside the text, compact) or "tile" (logo on top, app-store style). */
+interface Props {
+  card: SoftwareCard;
+  variant: "row" | "tile";
+}
+const { card, variant } = Astro.props;
+const platforms = parseJsonArray(card.platforms);
+const initial = (card.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
+const tile = variant === "tile";
+const logoSize = tile ? "h-12 w-12" : "h-11 w-11";
+---
+
+<article
+  class:list={[
+    "flex h-full rounded-2xl border border-slate-200 bg-white transition hover:border-brand-600 hover:shadow-md",
+    tile ? "flex-col p-5" : "gap-3 p-4",
+  ]}
+>
+  {card.logo_key ? (
+    <img
+      src={mediaUrl(card.logo_key)}
+      alt=""
+      width="48"
+      height="48"
+      loading="lazy"
+      class:list={[logoSize, "shrink-0 rounded-xl border border-slate-100 bg-white object-contain p-1.5"]}
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={[
+        logoSize,
+        "flex shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-semibold text-slate-500",
+      ]}
+    >
+      {initial}
+    </span>
+  )}
+  <div class:list={["flex min-w-0 flex-1 flex-col", tile && "mt-3"]}>
+    <h3 class:list={["font-semibold", tile ? "text-lg" : "text-base"]}>
+      <a href={`/software/${card.slug}/`} class="hover:text-brand-700 hover:underline">
+        {card.name}
+      </a>
+    </h3>
+    {card.tagline && <p class="mt-1 line-clamp-2 text-sm text-slate-600">{card.tagline}</p>}
+    <ul class="mt-2.5 flex flex-wrap gap-1 text-xs text-slate-700" aria-label="Attributes">
+      {card.price_model !== "unknown" && (
+        <li class="rounded-full bg-slate-100 px-2 py-0.5">{PRICE_LABELS[card.price_model] ?? card.price_model}</li>
+      )}
+      {card.is_open_source === 1 && <li class="rounded-full bg-green-50 px-2 py-0.5 text-green-900">Open source</li>}
+      {card.self_hosted === 1 && <li class="rounded-full bg-sky-50 px-2 py-0.5 text-sky-900">Self-hosted</li>}
+      {platforms.slice(0, tile ? 4 : 3).map((p) => (
+        <li class="rounded-full bg-slate-100 px-2 py-0.5">{PLATFORM_LABELS[p] ?? p.replace("_", " ")}</li>
+      ))}
+    </ul>
+    <p class="mt-auto pt-3 text-sm">
+      <a href={`/alternatives/${card.slug}/`} class="inline-block py-1 font-medium text-brand-700 underline">
+        View alternatives
+      </a>
+    </p>
+  </div>
+</article>

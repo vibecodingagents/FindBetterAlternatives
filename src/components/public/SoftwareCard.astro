@@ -1,7 +1,7 @@
 ---
 import type { SoftwareCard } from "~/lib/public/content";
 import { parseJsonArray } from "~/lib/public/content";
-import { PRICE_LABELS } from "~/lib/public/labels";
+import { PLATFORM_LABELS, PRICE_LABELS } from "~/lib/public/labels";
 import { mediaUrl } from "~/lib/media";
 interface Props {
   card: SoftwareCard;
@@ -45,7 +45,7 @@ const initial = (card.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
     {card.is_open_source === 1 && <li class="rounded bg-green-50 px-2 py-0.5 text-green-900">Open source</li>}
     {card.self_hosted === 1 && <li class="rounded bg-sky-50 px-2 py-0.5 text-sky-900">Self-hosted</li>}
     {platforms.slice(0, 4).map((p) => (
-      <li class="rounded bg-slate-100 px-2 py-0.5">{p.replace("_", " ")}</li>
+      <li class="rounded bg-slate-100 px-2 py-0.5">{PLATFORM_LABELS[p] ?? p.replace("_", " ")}</li>
     ))}
   </ul>
   <p class="mt-auto pt-3 text-sm">

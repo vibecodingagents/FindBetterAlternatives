@@ -1,0 +1,176 @@
+---
+import type { Block } from "~/lib/blocks";
+import type { SoftwareCard as Card } from "~/lib/public/content";
+import type { MediaRow } from "~/lib/media";
+import { renderMarkdown } from "~/lib/markdown";
+import { safeHref } from "~/lib/validation";
+import { columnsClass, evenColumns } from "~/lib/public/category-directory";
+import Blocks from "../Blocks.astro";
+import HomeToolCard from "./HomeToolCard.astro";
+
+/**
+ * Renders the homepage's CMS blocks as store-style sections. Every block stays editable in the admin; this only
+ * groups and styles them: a callout becomes the trust strip, each tool list a shelf (swipe row on small screens,
+ * grid on desktop), a heading with its text and buttons a banner, and the FAQ with any buttons after it one section.
+ * Blocks this layout does not know are rendered by the normal block renderer.
+ */
+interface Props {
+  blocks: Block[];
+  cards: Map<string, Card>;
+  media?: Map<number, MediaRow>;
+  variant: "a" | "b";
+}
+const { blocks, cards, media = new Map<number, MediaRow>(), variant } = Astro.props;
+
+type Cta = Extract<Block, { type: "cta" }>;
+type Section =
+  | { kind: "trust"; block: Extract<Block, { type: "callout" }> }
+  | { kind: "shelf"; block: Extract<Block, { type: "software_cards" }>; items: Card[] }
+  | { kind: "banner"; heading: Extract<Block, { type: "heading" }>; body: Block[]; ctas: Cta[] }
+  | { kind: "faq"; block: Extract<Block, { type: "faq" }>; ctas: Cta[] }
+  | { kind: "other"; blocks: Block[] };
+
+const sections: Section[] = [];
+for (const b of blocks) {
+  const last = sections[sections.length - 1];
+  if (b.type === "callout") sections.push({ kind: "trust", block: b });
+  else if (b.type === "software_cards") {
+    const items = b.slugs.map((s) => cards.get(s)).filter((c): c is Card => !!c);
+    if (items.length) sections.push({ kind: "shelf", block: b, items });
+  } else if (b.type === "heading") sections.push({ kind: "banner", heading: b, body: [], ctas: [] });
+  else if (b.type === "faq") sections.push({ kind: "faq", block: b, ctas: [] });
+  else if (b.type === "cta" && (last?.kind === "banner" || last?.kind === "faq")) last.ctas.push(b);
+  else if (last?.kind === "banner" && last.ctas.length === 0) last.body.push(b);
+  else if (last?.kind === "other") last.blocks.push(b);
+  else sections.push({ kind: "other", blocks: [b] });
+}
+
+const ctaClass = (c: Cta) =>
+  c.style === "primary"
+    ? "inline-flex items-center rounded-xl bg-brand-700 px-5 py-2.5 font-medium text-white hover:bg-brand-900"
+    : "inline-flex items-center rounded-xl border border-brand-700 bg-white px-5 py-2.5 font-medium text-brand-700 hover:bg-brand-50";
+// Swipe row below lg (the next card peeks in); from lg a grid that fills whole rows.
+const shelfGrid = (n: number) => `lg:grid lg:gap-4 ${columnsClass("lg", evenColumns(n, [3, 4, 2]))}`;
+const tile = variant === "b";
+---
+
+<div class="space-y-10 sm:space-y-12">
+  {sections.map((s) => {
+    switch (s.kind) {
+      case "trust":
+        return (
+          <aside class="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 sm:items-center sm:px-5">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="mt-0.5 h-5 w-5 shrink-0 text-brand-700 sm:mt-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <div class="md" set:html={renderMarkdown(s.block.markdown)} />
+          </aside>
+        );
+      case "shelf":
+        return (
+          <section class:list={[tile && "rounded-3xl bg-slate-50 px-4 py-6 sm:px-6"]}>
+            {s.block.title && <h2 class="mb-4 text-xl font-bold tracking-tight sm:text-2xl">{s.block.title}</h2>}
+            <ul
+              class:list={[
+                "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0",
+                tile && "sm:-mx-6 sm:px-6",
+                shelfGrid(s.items.length),
+              ]}
+            >
+              {s.items.map((c) => (
+                <li class="w-[78%] max-w-[20rem] shrink-0 snap-start sm:w-72 lg:w-auto lg:max-w-none">
+                  <HomeToolCard card={c} variant={tile ? "tile" : "row"} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      case "banner":
+        return (
+          <section
+            class:list={[
+              "rounded-3xl p-6 sm:p-8",
+              tile
+                ? "bg-gradient-to-r from-brand-50 to-sky-50 md:flex md:items-center md:justify-between md:gap-10"
+                : "border border-brand-100 bg-brand-50",
+            ]}
+          >
+            <div class="max-w-2xl">
+              {s.heading.level === 2 ? (
+                <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{s.heading.text}</h2>
+              ) : (
+                <h3 class="text-lg font-semibold">{s.heading.text}</h3>
+              )}
+              {s.body.length > 0 && (
+                <div class="mt-3 text-slate-700">
+                  <Blocks blocks={s.body} cards={cards} media={media} />
+                </div>
+              )}
+            </div>
+            {s.ctas.length > 0 && (
+              <p class:list={["mt-5 flex flex-wrap gap-3", tile && "md:mt-0 md:shrink-0 md:flex-col"]}>
+                {s.ctas.map((c) => {
+                  const href = safeHref(c.href);
+                  return href ? (
+                    <a href={href} rel={href.startsWith("http") ? "noopener" : undefined} class={ctaClass(c)}>
+                      {c.label}
+                    </a>
+                  ) : null;
+                })}
+              </p>
+            )}
+          </section>
+        );
+      case "faq":
+        return (
+          <section class="max-w-3xl">
+            <h2 class="mb-4 text-xl font-bold tracking-tight sm:text-2xl">Frequently asked questions</h2>
+            <div class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+              {s.block.items.map((i) => (
+                <details class="group px-4 sm:px-5">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
+                    {i.q}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      class="h-5 w-5 shrink-0 text-slate-500 transition group-open:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div class="md space-y-2 pb-4 text-slate-700" set:html={renderMarkdown(i.a)} />
+                </details>
+              ))}
+            </div>
+            {s.ctas.length > 0 && (
+              <p class="mt-5 flex flex-wrap gap-3">
+                {s.ctas.map((c) => {
+                  const href = safeHref(c.href);
+                  return href ? (
+                    <a href={href} rel={href.startsWith("http") ? "noopener" : undefined} class={ctaClass(c)}>
+                      {c.label}
+                    </a>
+                  ) : null;
+                })}
+              </p>
+            )}
+          </section>
+        );
+      default:
+        return <Blocks blocks={s.blocks} cards={cards} media={media} />;
+    }
+  })}
+</div>
