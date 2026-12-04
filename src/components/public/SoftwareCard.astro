@@ -10,10 +10,12 @@ interface Props {
 const { card, headingLevel = 3 } = Astro.props;
 const H = headingLevel === 2 ? "h2" : "h3";
 const platforms = parseJsonArray(card.platforms);
+// Products without a logo get a neutral letter tile so every card in a grid lines up.
+const initial = (card.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
 ---
 
 <article class="flex h-full flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-  {card.logo_key && (
+  {card.logo_key ? (
     <img
       src={mediaUrl(card.logo_key)}
       alt=""
@@ -22,6 +24,13 @@ const platforms = parseJsonArray(card.platforms);
       loading="lazy"
       class="mb-2 h-10 w-10 object-contain"
     />
+  ) : (
+    <span
+      aria-hidden="true"
+      class="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-lg font-semibold text-slate-500"
+    >
+      {initial}
+    </span>
   )}
   <H class="text-lg font-semibold">
     <a href={`/software/${card.slug}/`} class="inline-block hover:text-brand-700 hover:underline">
