@@ -70,16 +70,16 @@ const guideText =
           {toolCount(totalTools)}
         </span>
       </div>
-      {summary && <p class="mt-2 max-w-3xl text-lg text-slate-700">{summary}</p>}
+      {summary && <p class="mt-2 max-w-3xl text-base text-slate-700 sm:text-lg">{summary}</p>}
     </header>
 
     <form
       method="get"
       action={base}
-      class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+      class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm sm:px-4 sm:py-3"
     >
       {variant === "b" && <input type="hidden" name="layout" value="b" />}
-      <fieldset class="flex flex-wrap gap-x-5 gap-y-2">
+      <fieldset class="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-5">
         <legend class="sr-only">Filter products</legend>
         <label class="flex min-h-6 items-center gap-2">
           <input type="checkbox" class="h-5 w-5" name="free" value="1" checked={!!filter.free} /> Free plan
@@ -93,18 +93,20 @@ const guideText =
           Self-hosted
         </label>
       </fieldset>
-      <label class="flex min-h-6 items-center gap-2">
-        Platform
-        <select name="platform" class="rounded border border-slate-300 bg-white px-2 py-1">
-          <option value="">Any</option>
-          {PLATFORMS.map((p) => (
-            <option value={p} selected={filter.platform === p}>
-              {PLATFORM_LABELS[p] ?? p}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button class="rounded bg-brand-700 px-3 py-1.5 text-white hover:bg-brand-900">Apply filters</button>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <label class="flex min-h-6 items-center gap-2">
+          Platform
+          <select name="platform" class="rounded border border-slate-300 bg-white px-2 py-1">
+            <option value="">Any</option>
+            {PLATFORMS.map((p) => (
+              <option value={p} selected={filter.platform === p}>
+                {PLATFORM_LABELS[p] ?? p}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button class="rounded bg-brand-700 px-3 py-1.5 text-white hover:bg-brand-900">Apply filters</button>
+      </div>
       {filtered && (
         <a href={variant === "b" ? `${base}?layout=b` : base} class="text-brand-700 underline">
           Clear filters
