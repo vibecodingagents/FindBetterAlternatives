@@ -32,6 +32,7 @@ const qs = (p: number) => {
 ---
 
 <BaseLayout
+  shareImage="categories"
   title={(category.seo_title || `${category.name} software`) + (page > 1 ? ` (page ${page})` : "")}
   description={category.seo_description || category.description}
   canonical={path}

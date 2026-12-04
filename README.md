@@ -72,6 +72,11 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
   `FBA_EMAIL=… FBA_PASSWORD_FILE=… npx tsx scripts/apply-pages.ts --base <url> [--dry-run] [--publish]`
 - **Media library** (`/admin/media/`): image uploads to R2 (type sniffed from bytes, SVG refused) with alt text and a
   rights note; used for logos, image blocks and promotion creatives.
+- **Social share images** (`public/og/*.jpg`): 1200×630 cards shown when a page is shared (Open Graph and X).
+  Product profiles and alternatives pages use the "alternatives" card, comparisons "compare", category pages
+  "categories", everything else "default". They show only the site's own branding. Change the copy in
+  `scripts/share-images/render.cjs`, run `node scripts/share-images/render.cjs` (needs Playwright) and commit the
+  images; bump the version in both that script and `src/lib/share-image.ts` so platforms refresh cached copies.
 - **Inquiries** (`/admin/inquiries/`): messages from the contact, tool submission, correction and advertising forms.
   Add the form to any CMS page with the "Contact / submission form" block; it posts to `/inquiry/` and works without
   JavaScript. Spam defences: honeypot field, signed render time (too-fast or stale posts are refused), 5 posts per

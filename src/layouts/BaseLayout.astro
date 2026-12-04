@@ -12,6 +12,7 @@ import { adsContext } from "~/lib/monetization/ads";
 import { analyticsSettings } from "~/lib/analytics";
 import { readConsent } from "~/lib/consent";
 import GoogleScripts from "~/components/public/GoogleScripts.astro";
+import { shareImage, SHARE_IMAGE_HEIGHT, SHARE_IMAGE_WIDTH, type ShareImageKind } from "~/lib/share-image";
 
 export interface Crumb {
   label: string;
@@ -28,13 +29,25 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Admin preview of unpublished content. */
   preview?: { status: string; editHref: string } | null;
+  /** Which social share card to show when the page is shared. */
+  shareImage?: ShareImageKind;
 }
 
-const { title, description, canonical, noindex = false, breadcrumbs = [], jsonLd = [], preview = null } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  breadcrumbs = [],
+  jsonLd = [],
+  preview = null,
+  shareImage: shareKind = "default",
+} = Astro.props;
 const siteUrl = Astro.site ?? new URL("https://findbetteralternatives.com");
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const desc = description || SITE.defaultDescription;
+const share = shareImage(shareKind, Astro.url.origin);
 const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
 const settings = await getSettings(env.DB);
 const consent = readConsent(Astro.cookies);
@@ -65,7 +78,16 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={share.url} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(SHARE_IMAGE_WIDTH)} />
+    <meta property="og:image:height" content={String(SHARE_IMAGE_HEIGHT)} />
+    <meta property="og:image:alt" content={share.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={share.url} />
+    <meta name="twitter:image:alt" content={share.alt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {!preview && <GoogleScripts />}
     {jsonLd.map((o) => (
