@@ -149,17 +149,18 @@ export async function alternativesFor(db: D1Database, sourceId: number, preview 
   ).results;
 }
 
+/** Published comparisons that include this product, with the slug of the product it is compared with. */
 export async function comparisonsFor(db: D1Database, softwareId: number) {
   return (
     await db
       .prepare(
-        `SELECT c.slug, c.title FROM comparisons c
+        `SELECT c.slug, c.title, CASE WHEN c.software_a_id = ?1 THEN b.slug ELSE a.slug END AS other_slug FROM comparisons c
          JOIN software a ON a.id = c.software_a_id JOIN software b ON b.id = c.software_b_id
          WHERE (c.software_a_id = ?1 OR c.software_b_id = ?1) AND ${live("c", false)} AND ${live("a", false)} AND ${live("b", false)}
          ORDER BY c.title LIMIT 20`,
       )
       .bind(softwareId)
-      .all<{ slug: string; title: string }>()
+      .all<{ slug: string; title: string; other_slug: string }>()
   ).results;
 }
 

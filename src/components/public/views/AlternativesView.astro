@@ -2,7 +2,8 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import { safeHttpUrl } from "~/lib/validation";
-import { PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { parseJsonArray } from "~/lib/public/content";
 import { mediaUrl } from "~/lib/media";
 import type { SoftwareView } from "~/lib/public/views";
 import { env } from "cloudflare:workers";
@@ -14,9 +15,20 @@ interface Props {
   preview?: { status: string; editHref: string } | null;
 }
 const { view, preview = null } = Astro.props;
-const { sw, primary, alternatives } = view;
+const { sw, primary, alternatives, comparisons } = view;
 const { disclosures } = await getSettings(env.DB);
 const initial = (name: string) => (name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
+// A published head-to-head comparison with this product, keyed by the other product's slug.
+const compareWith = new Map(comparisons.map((c) => [c.other_slug, c.slug]));
+// The most recent date an editor verified any listed alternative (ISO dates sort as text).
+const lastChecked = alternatives.reduce<string | null>(
+  (max, a) => (a.last_verified_at && (!max || a.last_verified_at > max) ? a.last_verified_at : max),
+  null,
+);
+const platformsOf = (v: string) =>
+  parseJsonArray(v)
+    .map((p) => PLATFORM_LABELS[p] ?? p)
+    .join(", ");
 const countLabel = `${alternatives.length} alternative${alternatives.length === 1 ? "" : "s"}`;
 const path = `/alternatives/${sw.slug}/`;
 const year = new Date().getUTCFullYear();
@@ -71,6 +83,11 @@ const jsonLd = [
         . The order reflects editorial judgement for common use cases, not payment. Sponsored listings, where present,
         are labeled separately.
       </p>
+      {lastChecked && (
+        <p class="mt-2 text-sm text-slate-600">
+          List last checked <time datetime={lastChecked}>{longDate(lastChecked)}</time>
+        </p>
+      )}
     </header>
 
     <div class="mt-8">
@@ -97,6 +114,12 @@ const jsonLd = [
                   </th>
                   <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell">
                     Open source
+                  </th>
+                  <th scope="col" class="hidden px-4 py-2.5 font-medium lg:table-cell">
+                    Self-hosting
+                  </th>
+                  <th scope="col" class="hidden px-4 py-2.5 font-medium lg:table-cell">
+                    Platforms
                   </th>
                 </tr>
               </thead>
@@ -125,6 +148,14 @@ const jsonLd = [
                           <span class="text-slate-500">{i + 1}.</span> {a.name}
                         </span>
                       </a>
+                      {compareWith.has(a.slug) && (
+                        <a
+                          href={`/compare/${compareWith.get(a.slug)}/`}
+                          class="mt-1 block pl-8 text-xs font-normal text-brand-700 underline"
+                        >
+                          Compare with {sw.name}
+                        </a>
+                      )}
                     </th>
                     <td class="px-4 py-3 text-slate-700">{a.best_for}</td>
                     <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
@@ -133,6 +164,10 @@ const jsonLd = [
                     <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
                       {a.is_open_source === 1 ? "Yes" : "No"}
                     </td>
+                    <td class="hidden px-4 py-3 text-slate-700 lg:table-cell">
+                      {a.self_hosted ? "Available" : "Not offered"}
+                    </td>
+                    <td class="hidden px-4 py-3 text-slate-700 lg:table-cell">{platformsOf(a.platforms) || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -149,6 +184,12 @@ const jsonLd = [
               {a.is_open_source === 1 && <span>Open source</span>}
               {a.last_verified_at && <span>Verified {longDate(a.last_verified_at)}</span>}
             </>
+          );
+          const compareSlug = compareWith.get(a.slug);
+          const compare = compareSlug && (
+            <a href={`/compare/${compareSlug}/`} class="font-medium text-brand-700 underline">
+              Compare with {sw.name}
+            </a>
           );
           // On desktop the facts and website button sit in a column on the right; on smaller screens, under the text.
           const visit = (official || a.has_affiliate === 1) && (
@@ -212,11 +253,13 @@ const jsonLd = [
                 </div>
                 <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600 lg:hidden">
                   {meta}
+                  {compare}
                   {visit}
                 </div>
               </div>
               <div class="hidden flex-col gap-1.5 self-start rounded-lg bg-slate-50 p-4 text-sm text-slate-600 lg:flex">
                 {meta}
+                {compare && <div class="mt-1">{compare}</div>}
                 {visit && <div class="mt-2">{visit}</div>}
               </div>
             </li>
