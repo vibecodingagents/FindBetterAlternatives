@@ -24,7 +24,7 @@ const platforms = parseJsonArray(card.platforms);
     />
   )}
   <H class="text-lg font-semibold">
-    <a href={`/software/${card.slug}/`} class="hover:text-brand-700 hover:underline">
+    <a href={`/software/${card.slug}/`} class="inline-block hover:text-brand-700 hover:underline">
       {card.name}
     </a>
   </H>
@@ -40,7 +40,7 @@ const platforms = parseJsonArray(card.platforms);
     ))}
   </ul>
   <p class="mt-auto pt-3 text-sm">
-    <a href={`/alternatives/${card.slug}/`} class="text-brand-700 underline">
+    <a href={`/alternatives/${card.slug}/`} class="inline-block py-1 text-brand-700 underline">
       View alternatives
     </a>
   </p>

@@ -13,15 +13,17 @@ const ld = JSON.stringify({
 }).replace(/</g, "\\u003c");
 ---
 
-<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-4 text-sm text-slate-600">
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-4 pt-3 text-sm text-slate-600">
   <ol class="flex flex-wrap gap-1">
     {all.map((c, i) => (
-      <li class="flex gap-1">
+      <li class="flex items-center gap-1">
         {i > 0 && <span aria-hidden="true">/</span>}
         {i === all.length - 1 ? (
-          <span aria-current="page">{c.label}</span>
+          <span aria-current="page" class="py-1">
+            {c.label}
+          </span>
         ) : (
-          <a href={c.href} class="hover:underline">
+          <a href={c.href} class="inline-block py-1 hover:underline">
             {c.label}
           </a>
         )}
