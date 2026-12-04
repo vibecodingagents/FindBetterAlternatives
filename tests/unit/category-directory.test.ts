@@ -40,6 +40,13 @@ describe("category directory helpers", () => {
     expect(out.endsWith("…")).toBe(true);
     expect(out).not.toMatch(/wor…$/);
     expect(shortSummary(null)).toBe("");
+    // Several joining words in a row are all dropped ("devices and with…" → "devices…").
+    expect(
+      shortSummary(
+        "Services for storing, syncing and sharing files across devices and with other people. Some focus on families.",
+        75,
+      ),
+    ).toBe("Services for storing, syncing and sharing files across devices…");
   });
 
   it("never leaves a single card on the last row of the wide grid when another column count avoids it", () => {

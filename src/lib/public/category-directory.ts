@@ -31,7 +31,7 @@ export function shortSummary(text: string | null | undefined, max = 95): string 
     comma = prev;
   }
   const cut = comma >= 40 ? head.slice(0, comma) : head.slice(0, Math.max(head.lastIndexOf(" "), 40));
-  return `${cut.replace(/\s+(and|or|with|to|for|of|the|a|an)$/i, "").replace(/[,;:\s]+$/, "")}…`;
+  return `${cut.replace(/(\s+(and|or|with|to|for|of|the|a|an))+$/i, "").replace(/[,;:\s]+$/, "")}…`;
 }
 
 /**
