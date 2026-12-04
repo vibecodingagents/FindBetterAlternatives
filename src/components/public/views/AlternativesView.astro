@@ -16,8 +16,11 @@ interface Props {
 const { view, preview = null } = Astro.props;
 const { sw, primary, alternatives } = view;
 const { disclosures } = await getSettings(env.DB);
-// Two designs under review. Outside production, ?layout=b shows the "About" box beside the list; production shows A.
-const variant = env.APP_ENV !== "production" && Astro.url.searchParams.get("layout") === "b" ? "b" : "a";
+// Designs under review. Outside production, ?layout=b shows the "About" box beside the list and ?layout=c adds an
+// "At a glance" table above the wide rows; production shows A.
+const requested = env.APP_ENV !== "production" ? Astro.url.searchParams.get("layout") : null;
+const variant = requested === "b" || requested === "c" ? requested : "a";
+const wideRows = variant !== "b";
 const initial = (name: string) => (name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
 const countLabel = `${alternatives.length} alternative${alternatives.length === 1 ? "" : "s"}`;
 const path = `/alternatives/${sw.slug}/`;
@@ -86,6 +89,69 @@ const jsonLd = [
         {alternatives.length === 0 && (
           <p class="rounded-lg bg-amber-50 p-4">No alternatives have been published for this product yet.</p>
         )}
+        {variant === "c" && alternatives.length > 1 && (
+          <section aria-labelledby="at-a-glance" class="mb-8">
+            <h2 id="at-a-glance" class="mb-3 text-lg font-semibold">
+              At a glance
+            </h2>
+            <div class="overflow-hidden rounded-xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 font-medium">
+                      Alternative
+                    </th>
+                    <th scope="col" class="px-4 py-2.5 font-medium">
+                      Best for
+                    </th>
+                    <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell">
+                      Pricing
+                    </th>
+                    <th scope="col" class="hidden px-4 py-2.5 font-medium md:table-cell">
+                      Open source
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {alternatives.map((a, i) => (
+                    <tr class="align-top">
+                      <th scope="row" class="px-4 py-3 font-medium whitespace-nowrap">
+                        <a href={`#alt-${a.slug}`} class="inline-flex items-center gap-2 hover:text-brand-700">
+                          {a.logo_key ? (
+                            <img
+                              src={mediaUrl(a.logo_key)}
+                              alt=""
+                              width="24"
+                              height="24"
+                              class="h-6 w-6 shrink-0 object-contain"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-slate-100 text-xs font-semibold text-slate-500"
+                            >
+                              {initial(a.name)}
+                            </span>
+                          )}
+                          <span>
+                            <span class="text-slate-400">{i + 1}.</span> {a.name}
+                          </span>
+                        </a>
+                      </th>
+                      <td class="px-4 py-3 text-slate-700">{a.best_for}</td>
+                      <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
+                        {PRICE_LABELS[a.price_model] ?? a.price_model}
+                      </td>
+                      <td class="hidden px-4 py-3 text-slate-700 md:table-cell">
+                        {a.is_open_source === 1 ? "Yes" : "No"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <ol class="space-y-4 sm:space-y-5">
           {alternatives.map((a, i) => {
             const official = safeHttpUrl(a.official_url ?? "");
@@ -102,7 +168,7 @@ const jsonLd = [
                 rel={a.has_affiliate ? "sponsored noopener noreferrer" : "noopener"}
                 class:list={[
                   "font-medium text-brand-700",
-                  variant === "a"
+                  wideRows
                     ? "inline-flex items-center justify-center rounded-lg border border-brand-700 px-3 py-1.5 hover:bg-brand-50"
                     : "inline-block underline",
                 ]}
@@ -112,9 +178,10 @@ const jsonLd = [
             );
             return (
               <li
+                id={`alt-${a.slug}`}
                 class:list={[
-                  "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5",
-                  variant === "a" && "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8",
+                  "scroll-mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5",
+                  wideRows && "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8",
                 ]}
               >
                 <div class="min-w-0">
@@ -165,14 +232,14 @@ const jsonLd = [
                   <div
                     class:list={[
                       "mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600",
-                      variant === "a" && "lg:hidden",
+                      wideRows && "lg:hidden",
                     ]}
                   >
                     {meta}
                     {visit}
                   </div>
                 </div>
-                {variant === "a" && (
+                {wideRows && (
                   <div class="hidden flex-col gap-1.5 self-start rounded-lg bg-slate-50 p-4 text-sm text-slate-600 lg:flex">
                     {meta}
                     {visit && <div class="mt-2">{visit}</div>}
