@@ -1,7 +1,7 @@
 name: Deploy production
 
-# Deploys the production Worker (findbetteralternatives) only when a release tag "production-*" is pushed, after the
-# full check suite passes. Never runs on ordinary pushes.
+# Deploys the production Worker (findbetteralternatives) only when release/PRODUCTION changes (a deliberate release
+# commit), after the full check suite passes. Never runs on ordinary pushes.
 #  - Applies pending D1 migrations to fba-production.
 #  - First release only: copies the reviewed content from staging (scripts/copy-content.mjs refuses to touch a
 #    production database that already has content).
@@ -11,7 +11,8 @@ name: Deploy production
 
 on:
   push:
-    tags: ["production-*"]
+    branches: [main, claude/brave-clarke-jwgghd]
+    paths: ["release/PRODUCTION"]
   workflow_dispatch:
 
 permissions:
