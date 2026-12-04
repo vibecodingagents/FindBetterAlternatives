@@ -16,6 +16,15 @@ export const AD_PLACEMENTS = {
   alternatives_inline: "Alternatives list (after the 3rd alternative)",
 } as const;
 export type AdPlacement = keyof typeof AD_PLACEMENTS;
+/** Site information pages (template "page") that never show AdSense, whatever the slot settings. */
+export const NO_AD_PAGES: readonly string[] = ["about", "privacy", "contact"];
+
+/** Whether a CMS page may show the "Below guide and page content" ad slot. */
+export function pageAllowsAds(page: { template: string; slug: string }): boolean {
+  if (page.template === "home" || page.template === "sponsored") return false;
+  return !(page.template === "page" && NO_AD_PAGES.includes(page.slug));
+}
+
 export const AD_FORMATS = ["auto", "rectangle", "horizontal", "vertical"] as const;
 
 export const PUBLISHER_RE = /^ca-pub-\d{16}$/;

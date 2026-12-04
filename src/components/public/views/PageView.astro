@@ -4,6 +4,7 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import Blocks from "../Blocks.astro";
 import SoftwareCard from "../SoftwareCard.astro";
 import AdSlot from "../AdSlot.astro";
+import { pageAllowsAds } from "~/lib/monetization/ads";
 import { getSettings } from "~/lib/settings";
 import { longDate } from "~/lib/public/labels";
 import { pagePath, type PageView } from "~/lib/public/views";
@@ -72,7 +73,7 @@ const jsonLd: Record<string, unknown>[] = isArticle
     <div class="mt-8">
       <Blocks {...body} />
     </div>
-    {!sponsored && page.template !== "home" && <AdSlot placement="article_inline" preview={!!preview} />}
+    {pageAllowsAds(page) && <AdSlot placement="article_inline" preview={!!preview} />}
     {listing && (
       <section class="mt-10" aria-labelledby="listing">
         <h2 id="listing" class="mb-4 text-xl font-semibold">

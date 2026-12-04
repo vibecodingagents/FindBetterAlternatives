@@ -22,7 +22,7 @@ import {
   updateCampaign,
   type CampaignInput,
 } from "~/lib/monetization/promotions";
-import { adsForRequest, adsTxt, getAdsense, saveAdSlot, saveAdsense } from "~/lib/monetization/ads";
+import { adsForRequest, adsTxt, getAdsense, pageAllowsAds, saveAdSlot, saveAdsense } from "~/lib/monetization/ads";
 import { isBot, utcInput } from "~/lib/monetization/common";
 import { clickSummary } from "~/lib/monetization/metrics";
 
@@ -313,5 +313,15 @@ describe("AdSense settings", () => {
     expect((await getAdsense(t.db)).googleConsent).toBe(false);
     expect(await adsForRequest(t.db, undefined, true)).toMatchObject({ active: false, cmp: "site" });
     expect(await adsForRequest(t.db, "granted", true)).toMatchObject({ active: true, cmp: "site" });
+  });
+});
+
+describe("pages without ads", () => {
+  it("keeps AdSense off the about, privacy and contact pages, the homepage and sponsored pages", () => {
+    for (const slug of ["about", "privacy", "contact"]) expect(pageAllowsAds({ template: "page", slug })).toBe(false);
+    expect(pageAllowsAds({ template: "home", slug: "home" })).toBe(false);
+    expect(pageAllowsAds({ template: "sponsored", slug: "x" })).toBe(false);
+    expect(pageAllowsAds({ template: "page", slug: "terms" })).toBe(true);
+    expect(pageAllowsAds({ template: "guide", slug: "about" })).toBe(true);
   });
 });

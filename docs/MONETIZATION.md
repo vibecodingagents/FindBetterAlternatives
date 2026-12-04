@@ -10,7 +10,7 @@
 - Placements (each off until a slot ID is entered and enabled): software profile (below alternatives and
   comparisons), category listings (below the cards), guides and content pages (below the content), and the
   alternatives list (after the 3rd alternative, or below the list when there are 3 or fewer). No ads on the homepage,
-  comparison, search, sponsored, admin or preview pages.
+  comparison, search, sponsored, admin or preview pages, or the About, Privacy and Contact pages.
 - Consent: visitors in the EEA, UK and Switzerland (or whose country is unknown) get Google's certified consent
   message (AdSense Privacy & messaging, IAB TCF), which decides on personalized ads; everyone else sees ads only after
   accepting the site banner, and those ads are non-personalized. The Google message can be switched off in admin, which
