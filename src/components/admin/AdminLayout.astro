@@ -39,7 +39,9 @@ const isActive = (href: string) => (href === "/admin/" ? path === "/admin/" : pa
     <meta name="robots" content="noindex, nofollow" />
     <meta name="csrf-token" content={csrf} />
     <title>{title} · Admin · FindBetterAlternatives</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/findbetteralternatives-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   </head>
   <body class="min-h-screen bg-slate-100 text-slate-900">
     <a

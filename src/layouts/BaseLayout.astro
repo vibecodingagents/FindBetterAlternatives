@@ -106,7 +106,9 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={share.url} />
     <meta name="twitter:image:alt" content={share.alt} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/findbetteralternatives-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {!preview && <GoogleScripts />}
     {jsonLd.map((o) => (
       <script is:inline type="application/ld+json" set:html={ld(o)} />
