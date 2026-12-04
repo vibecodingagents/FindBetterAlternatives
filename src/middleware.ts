@@ -6,9 +6,9 @@ import { sessionCookieName, validateSession } from "~/lib/auth/session";
 import { hasValidCsrfToken, isSafeMethod, isSameOriginRequest } from "~/lib/auth/csrf";
 import { findRedirect } from "~/lib/redirects";
 import { serveMedia } from "~/lib/media";
-import { getAdsense } from "~/lib/monetization/ads";
+import { adsContext } from "~/lib/monetization/ads";
 import { analyticsSettings } from "~/lib/analytics";
-import { readConsent } from "~/lib/consent";
+import { inConsentRegion, readConsent, requestCountry } from "~/lib/consent";
 
 const isPrivatePath = (p: string) => p === "/admin" || p.startsWith("/admin/") || p.startsWith("/preview/");
 
@@ -22,6 +22,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const isPrivate = isPrivatePath(path);
   locals.user = null;
   locals.session = null;
+  locals.consentRegion = inConsentRegion(requestCountry(request));
 
   let response: Response;
   if (isPrivate) {
@@ -64,12 +65,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // Responses (e.g. redirects) may have immutable headers; copy before decorating.
   const res = new Response(response.body, response);
-  // Google origins are allowed only on public pages where they can actually load (configured + consent given).
+  // Google origins are allowed only on public pages where they can actually load (configured + consent given, or
+  // Google's certified consent message handling consent for EEA/UK/Swiss visitors).
   const consent = readConsent(context.cookies);
-  const allowAdsense = !isPrivate && consent.ads === "granted" && (await getAdsense(env.DB)).enabled;
+  const ads = isPrivate ? null : await adsContext(locals, env.DB, consent.ads);
+  const allowAdsense = !!ads?.active;
   const allowAnalytics =
     !isPrivate && consent.analytics === "granted" && (await analyticsSettings(locals, env.DB, env)).enabled;
-  applySecurityHeaders(res.headers, { allowAdsense, allowAnalytics });
+  applySecurityHeaders(res.headers, { allowAdsense, allowAnalytics, allowConsentMessages: ads?.cmp === "google" });
   if (isPrivate || !isIndexable(env.APP_ENV)) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isPrivate) res.headers.set("Cache-Control", "private, no-store");
   return res;

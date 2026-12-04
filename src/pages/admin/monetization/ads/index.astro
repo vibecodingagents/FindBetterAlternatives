@@ -27,7 +27,11 @@ if (Astro.request.method === "POST") {
       const v = str(form, "version");
       await saveAdsense(
         env.DB,
-        { enabled: bool(form, "enabled"), publisherId: str(form, "publisher_id") },
+        {
+          enabled: bool(form, "enabled"),
+          publisherId: str(form, "publisher_id"),
+          googleConsent: bool(form, "google_consent"),
+        },
         v === "" ? null : Number(v),
         actor,
       );
@@ -68,9 +72,14 @@ const err = (form: string, k: string) => (failedForm === form ? errors[k] : unde
   <Alert tone="error" message={error} />
   <div class="mb-6 max-w-3xl space-y-2 text-sm text-slate-600">
     <p>
-      Ads load only when AdSense is enabled with a valid publisher ID, the slot is enabled with its slot ID, and the
-      visitor has accepted ads in the consent banner. Ads are requested as non-personalized. Admin, preview, search and
-      sponsored pages never show ads.
+      Ads load only when AdSense is enabled with a valid publisher ID and the slot is enabled with its slot ID. Admin,
+      preview, search and sponsored pages never show ads.
+    </p>
+    <p>
+      <strong>Consent.</strong> Visitors outside the EEA, UK and Switzerland see ads only after accepting them in the
+      site's cookie banner, and those ads are non-personalized. For visitors in the EEA, UK and Switzerland, Google
+      requires a Google-certified consent message: with the option below on, Google's own message (set up in AdSense
+      under <em>Privacy &amp; messaging</em>) asks those visitors instead of the site banner.
     </p>
     <p>
       <code>/ads.txt</code> is generated from the publisher ID and stays empty until one is saved. Do not enter an ID
@@ -96,17 +105,26 @@ const err = (form: string, k: string) => (failedForm === form ? errors[k] : unde
         <label class="mb-4 flex items-center gap-2 text-sm">
           <input type="checkbox" name="enabled" value="1" checked={adsense.enabled} /> Enable AdSense on public pages
         </label>
+        <label class="mb-1 flex items-start gap-2 text-sm">
+          <input type="checkbox" name="google_consent" value="1" checked={adsense.googleConsent} class="mt-0.5" />
+          <span>Use Google's consent message for visitors in the EEA, UK and Switzerland</span>
+        </label>
+        <p class="mb-4 ml-6 text-xs text-slate-600">
+          Before switching ads on, create and publish a "European regulations" message in AdSense → Privacy &amp;
+          messaging. Without one, Google will not show ads to visitors there.
+        </p>
         <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">Save</button>
       </form>
     ) : (
       <p class="text-sm">
-        {adsense.enabled ? "Enabled" : "Disabled"} · {adsense.publisherId || "no publisher ID"}
+        {adsense.enabled ? "Enabled" : "Disabled"} · {adsense.publisherId || "no publisher ID"} · Google consent message
+        for EEA/UK/Swiss visitors {adsense.googleConsent ? "on" : "off"}
       </p>
     )}
   </section>
 
   <h2 class="mb-3 text-lg font-semibold">Ad slots</h2>
-  <div class="grid gap-4 md:grid-cols-3">
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
     {slots.map((s) => (
       <section class="rounded-lg bg-white p-4 shadow" aria-label={s.label}>
         <h3 class="font-medium">{s.label}</h3>

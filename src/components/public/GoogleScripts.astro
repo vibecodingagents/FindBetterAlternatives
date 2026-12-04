@@ -7,7 +7,8 @@ import { adsContext } from "~/lib/monetization/ads";
 /**
  * Third-party scripts for public pages, each only when configured in admin AND accepted by the visitor:
  *   - GA4 / Tag Manager (analytics consent)
- *   - AdSense loader (advertising consent; the slots themselves are rendered by AdSlot.astro)
+ *   - AdSense loader (advertising consent; the slots themselves are rendered by AdSlot.astro). For EEA/UK/Swiss
+ *     visitors Google's certified consent message (Privacy & messaging) loads first and asks for consent instead.
  * Never rendered on admin or preview pages (the caller omits this component there).
  */
 const consent = readConsent(Astro.cookies);
@@ -33,12 +34,22 @@ const loadAnalytics = analytics.enabled && consent.analytics === "granted";
 )}
 {ads.active && (
   <>
+    {ads.cmp === "google" && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://fundingchoicesmessages.google.com/i/${ads.publisherId.replace(/^ca-/, "")}?ers=1`}
+        />
+        <script is:inline defer src="/fc-init.js" />
+      </>
+    )}
     <script
       is:inline
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.publisherId}`}
       crossorigin="anonymous"
     />
-    <script is:inline defer src="/ads-init.js" />
+    <script is:inline defer src="/ads-init.js" data-consent={ads.cmp} />
   </>
 )}

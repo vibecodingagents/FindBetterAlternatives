@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clearAnalyticsCookies, safeNext } from "~/lib/consent";
+import { clearAnalyticsCookies, inConsentRegion, requestCountry, safeNext } from "~/lib/consent";
 
 describe("consent helpers", () => {
   it("expires only Google Analytics cookies, host-only and on every parent domain", () => {
@@ -20,5 +20,21 @@ describe("consent helpers", () => {
     expect(safeNext("//evil.example/")).toBe("/");
     expect(safeNext("https://evil.example/")).toBe("/");
     expect(safeNext("/admin/users/")).toBe("/");
+  });
+});
+
+describe("consent region (EEA, UK, Switzerland)", () => {
+  it("covers the EEA, UK and Switzerland but not other countries", () => {
+    for (const c of ["DE", "FR", "IE", "NO", "IS", "LI", "GB", "CH", "RE", "gb"]) expect(inConsentRegion(c)).toBe(true);
+    for (const c of ["US", "IN", "CA", "AU", "BR", "JP"]) expect(inConsentRegion(c)).toBe(false);
+  });
+  it("treats an unknown or hidden country as in the region", () => {
+    for (const c of [null, undefined, "", "XX", "T1"]) expect(inConsentRegion(c)).toBe(true);
+  });
+  it("reads the country from Cloudflare's request data or header", () => {
+    const withCf = Object.assign(new Request("https://x.test/"), { cf: { country: "de" } });
+    expect(requestCountry(withCf)).toBe("DE");
+    expect(requestCountry(new Request("https://x.test/", { headers: { "cf-ipcountry": "US" } }))).toBe("US");
+    expect(requestCountry(new Request("https://x.test/"))).toBeNull();
   });
 });

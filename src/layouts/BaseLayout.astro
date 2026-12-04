@@ -74,7 +74,8 @@ const [ads, analytics] = await Promise.all([
   analyticsSettings(Astro.locals, env.DB, env),
 ]);
 // Ask only about purposes that are actually in use and not yet decided.
-const askAds = ads.configured && !consent.ads;
+// EEA/UK/Swiss visitors are asked about ads by Google's consent message, not by the site banner.
+const askAds = ads.configured && ads.cmp === "site" && !consent.ads;
 const askAnalytics = analytics.enabled && !consent.analytics;
 const showConsent = !preview && (askAds || askAnalytics) && Astro.url.pathname !== "/consent/";
 const cookieSettings = ads.configured || analytics.enabled;

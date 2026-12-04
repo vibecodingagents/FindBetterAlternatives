@@ -295,9 +295,23 @@ describe("AdSense settings", () => {
     expect(await adsForRequest(t.db, undefined)).toMatchObject({ configured: true, active: false });
     expect(await adsForRequest(t.db, "denied")).toMatchObject({ configured: true, active: false });
     expect(await adsForRequest(t.db, "granted")).toMatchObject({ configured: true, active: true });
+    // EEA/UK/Swiss visitors: Google's certified consent message asks instead of the site banner (on by default).
+    expect(await adsForRequest(t.db, undefined, true)).toMatchObject({ configured: true, active: true, cmp: "google" });
+    expect(await adsForRequest(t.db, "denied", false)).toMatchObject({ active: false, cmp: "site" });
     // A stale settings version is refused.
     await expect(
       saveAdsense(t.db, { enabled: false, publisherId: "" }, (s.version ?? 0) - 1, a.monetization),
     ).rejects.toThrow();
+    // With Google's message switched off, EEA/UK/Swiss visitors fall back to the site banner.
+    expect(s.googleConsent).toBe(true);
+    await saveAdsense(
+      t.db,
+      { enabled: true, publisherId: "ca-pub-1234567890123456", googleConsent: false },
+      s.version,
+      a.monetization,
+    );
+    expect((await getAdsense(t.db)).googleConsent).toBe(false);
+    expect(await adsForRequest(t.db, undefined, true)).toMatchObject({ active: false, cmp: "site" });
+    expect(await adsForRequest(t.db, "granted", true)).toMatchObject({ active: true, cmp: "site" });
   });
 });

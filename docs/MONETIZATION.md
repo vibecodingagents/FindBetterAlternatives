@@ -7,6 +7,14 @@
 - Reserve layout space where useful to reduce cumulative layout shift.
 - Keep ads distinct from navigation, editorial recommendations and sponsored listings; never encourage invalid clicks.
 - AdSense integration does **not** guarantee account or site approval, fill rate or earnings.
+- Placements (each off until a slot ID is entered and enabled): software profile (below alternatives and
+  comparisons), category listings (below the cards), guides and content pages (below the content), and the
+  alternatives list (after the 3rd alternative, or below the list when there are 3 or fewer). No ads on the homepage,
+  comparison, search, sponsored, admin or preview pages.
+- Consent: visitors in the EEA, UK and Switzerland (or whose country is unknown) get Google's certified consent
+  message (AdSense Privacy & messaging, IAB TCF), which decides on personalized ads; everyone else sees ads only after
+  accepting the site banner, and those ads are non-personalized. The Google message can be switched off in admin, which
+  falls back to the site banner everywhere. Publish a "European regulations" message in AdSense before enabling ads.
 
 ## B. Affiliate buttons
 - Default product button goes to official product website.

@@ -16,8 +16,10 @@ const [ads, analytics] = await Promise.all([
 ]);
 const purposes: Purpose[] = [
   ...(analytics.enabled ? (["analytics"] as const) : []),
-  ...(ads.configured ? (["ads"] as const) : []),
+  ...(ads.configured && ads.cmp === "site" ? (["ads"] as const) : []),
 ];
+// EEA/UK/Swiss visitors choose ad cookies in Google's certified consent message; this page can reopen it.
+const googleAds = ads.configured && ads.cmp === "google";
 
 if (Astro.request.method === "POST") {
   if (!isSameOriginRequest(Astro.request, Astro.url))
@@ -63,9 +65,28 @@ const LABELS: Record<Purpose, { title: string; text: string }> = {
       </a>
       .
     </p>
-    {purposes.length === 0 ? (
+    {googleAds && (
+      <section class="mb-4 rounded border border-slate-200 bg-white p-4" aria-labelledby="consent-google-ads">
+        <h2 id="consent-google-ads" class="font-semibold">
+          Advertising
+        </h2>
+        <p class="text-sm text-slate-700">
+          Google AdSense shows ads that help fund the site. In your region, Google's consent message asks for your
+          choices about advertising cookies and personalized ads, and you can change them here at any time.
+        </p>
+        <button
+          type="button"
+          id="fc-revoke"
+          hidden
+          class="mt-3 rounded border border-brand-700 px-4 py-2 text-sm font-medium text-brand-700 hover:bg-brand-50"
+        >
+          Change ad choices
+        </button>
+      </section>
+    )}
+    {purposes.length === 0 && !googleAds ? (
       <p class="rounded bg-slate-50 p-4">This site currently uses no optional cookies.</p>
-    ) : (
+    ) : purposes.length === 0 ? null : (
       <form method="post" class="space-y-4">
         <input type="hidden" name="next" value={next} />
         <input type="hidden" name="choice" value="custom" />

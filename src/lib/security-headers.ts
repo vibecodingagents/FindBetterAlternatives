@@ -6,14 +6,25 @@
 export interface CspOptions {
   allowAdsense?: boolean;
   allowAnalytics?: boolean;
+  /** Google's certified consent message (AdSense Privacy & messaging), for EEA/UK/Swiss visitors. */
+  allowConsentMessages?: boolean;
 }
 
-export function buildCsp({ allowAdsense = false, allowAnalytics = false }: CspOptions = {}): string {
+export function buildCsp({
+  allowAdsense = false,
+  allowAnalytics = false,
+  allowConsentMessages = false,
+}: CspOptions = {}): string {
+  const fc = allowAdsense && allowConsentMessages ? " https://fundingchoicesmessages.google.com" : "";
+  // *.adtrafficquality.google is Google's ad-quality (spam and fraud) check that the AdSense loader runs.
   const adsenseScript = allowAdsense
-    ? " https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com"
+    ? ` https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://*.adtrafficquality.google${fc}`
     : "";
   const adsenseFrame = allowAdsense
-    ? " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com"
+    ? ` https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.adtrafficquality.google${fc}`
+    : "";
+  const adsenseConnect = allowAdsense
+    ? ` https://pagead2.googlesyndication.com https://*.adtrafficquality.google${fc}`
     : "";
   // Google's documented CSP for GA4 / Tag Manager (wildcards cover regional collection endpoints).
   const analyticsScript = allowAnalytics ? " https://*.googletagmanager.com" : "";
@@ -25,8 +36,8 @@ export function buildCsp({ allowAdsense = false, allowAnalytics = false }: CspOp
     `script-src 'self'${adsenseScript}${analyticsScript}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
-    "font-src 'self'",
-    `connect-src 'self'${allowAdsense ? " https://pagead2.googlesyndication.com" : ""}${analyticsConnect}`,
+    `font-src 'self'${fc ? " https://fonts.gstatic.com" : ""}`,
+    `connect-src 'self'${adsenseConnect}${analyticsConnect}`,
     `frame-src${adsenseFrame || " 'none'"}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",

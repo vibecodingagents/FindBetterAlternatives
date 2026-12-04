@@ -13,6 +13,7 @@ export const AD_PLACEMENTS = {
   software_sidebar: "Software profile sidebar",
   list_inline: "Below category listings",
   article_inline: "Below guide and page content",
+  alternatives_inline: "Alternatives list (after the 3rd alternative)",
 } as const;
 export type AdPlacement = keyof typeof AD_PLACEMENTS;
 export const AD_FORMATS = ["auto", "rectangle", "horizontal", "vertical"] as const;
@@ -23,6 +24,11 @@ export const CONSENT_COOKIE = "fba_consent";
 export interface AdsenseSettings {
   enabled: boolean;
   publisherId: string;
+  /**
+   * Visitors in the EEA, UK and Switzerland get Google's certified consent message (AdSense "Privacy & messaging")
+   * instead of the site's own banner. On unless an administrator switches it off.
+   */
+  googleConsent: boolean;
 }
 
 export interface AdSlot {
@@ -43,15 +49,20 @@ export async function getAdsense(db: D1Database): Promise<AdsenseSettings & { ve
   try {
     const v = JSON.parse(row?.value ?? "{}") as Partial<AdsenseSettings>;
     const publisherId = typeof v.publisherId === "string" && PUBLISHER_RE.test(v.publisherId) ? v.publisherId : "";
-    return { enabled: v.enabled === true && !!publisherId, publisherId, version: row?.version ?? null };
+    return {
+      enabled: v.enabled === true && !!publisherId,
+      publisherId,
+      googleConsent: v.googleConsent !== false,
+      version: row?.version ?? null,
+    };
   } catch {
-    return { enabled: false, publisherId: "", version: row?.version ?? null };
+    return { enabled: false, publisherId: "", googleConsent: true, version: row?.version ?? null };
   }
 }
 
 export async function saveAdsense(
   db: D1Database,
-  input: { enabled: boolean; publisherId: string },
+  input: { enabled: boolean; publisherId: string; googleConsent?: boolean },
   expectedVersion: number | null,
   actor: Actor,
 ) {
@@ -64,7 +75,11 @@ export async function saveAdsense(
   if (input.enabled && !pub)
     throw new ValidationError({ publisher_id: "Ads cannot be enabled without a publisher ID." });
   const now = nowIso();
-  const json = JSON.stringify({ enabled: input.enabled, publisherId: pub });
+  const json = JSON.stringify({
+    enabled: input.enabled,
+    publisherId: pub,
+    googleConsent: input.googleConsent !== false,
+  });
   const stmt =
     expectedVersion === null
       ? db
@@ -85,7 +100,7 @@ export async function saveAdsense(
         actorId: actor.id,
         action: "adsense.update",
         entityType: "settings",
-        summary: `enabled=${input.enabled}`,
+        summary: `enabled=${input.enabled} googleConsent=${input.googleConsent !== false}`,
       }),
       db.prepare("DELETE FROM write_guards"),
     ]);
@@ -151,21 +166,31 @@ export async function saveAdSlot(
 
 export type AdsContext = Awaited<ReturnType<typeof adsForRequest>>;
 
-/** Memoizes the ads context for the current request so the layout and every slot share one lookup. */
+/**
+ * Memoizes the ads context for the current request so the layout and every slot share one lookup. The visitor's
+ * region is set by middleware; if it is missing, the stricter EEA/UK/Swiss handling applies.
+ */
 export function adsContext(locals: App.Locals, db: D1Database, consent: string | undefined): Promise<AdsContext> {
-  locals.ads ??= adsForRequest(db, consent);
+  locals.ads ??= adsForRequest(db, consent, locals.consentRegion ?? true);
   return locals.ads;
 }
 
-/** What a public page may render: only enabled, configured slots, and only when ads are on and consent was given. */
-export async function adsForRequest(db: D1Database, consent: string | undefined) {
+/**
+ * What a public page may render: only enabled, configured slots, and only when ads are on and consent was given.
+ *   cmp "google": EEA/UK/Swiss visitor and Google's consent message is on. The AdSense and consent-message scripts
+ *                 load, and Google's certified message asks for consent (IAB TCF) before ads are personalized.
+ *   cmp "site":   everyone else. Ads load only after "Accept" in the site's own banner, and are non-personalized.
+ */
+export async function adsForRequest(db: D1Database, consent: string | undefined, consentRegion = false) {
   const settings = await getAdsense(db);
+  const cmp: "google" | "site" = settings.googleConsent && consentRegion ? "google" : "site";
   if (!settings.enabled)
-    return { configured: false, active: false, publisherId: "", slots: new Map<AdPlacement, AdSlot>() };
+    return { configured: false, active: false, cmp, publisherId: "", slots: new Map<AdPlacement, AdSlot>() };
   const slots = new Map<AdPlacement, AdSlot>();
   for (const s of await listAdSlots(db)) if (s.enabled && s.publisher_slot_id) slots.set(s.placement_key, s);
   const configured = slots.size > 0;
-  return { configured, active: configured && consent === "granted", publisherId: settings.publisherId, slots };
+  const active = configured && (cmp === "google" || consent === "granted");
+  return { configured, active, cmp, publisherId: settings.publisherId, slots };
 }
 
 export function adsTxt(settings: AdsenseSettings): string {

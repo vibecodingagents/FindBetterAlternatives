@@ -17,5 +17,7 @@ declare namespace App {
     mfaPendingUserId?: number;
     analytics?: ReturnType<typeof import("~/lib/analytics").getAnalytics>;
     ads?: Promise<import("~/lib/monetization/ads").AdsContext>;
+    /** Visitor is in the EEA, UK or Switzerland (or the country is unknown); set by middleware. */
+    consentRegion?: boolean;
   }
 }

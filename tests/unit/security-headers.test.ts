@@ -14,6 +14,16 @@ describe("security headers", () => {
     expect(buildCsp({ allowAdsense: true })).toContain("https://pagead2.googlesyndication.com");
   });
 
+  it("Google's consent message origin appears only with AdSense in EEA/UK/Swiss mode", () => {
+    expect(buildCsp({ allowAdsense: true })).not.toContain("fundingchoicesmessages");
+    expect(buildCsp({ allowConsentMessages: true })).not.toContain("fundingchoicesmessages");
+    const csp = buildCsp({ allowAdsense: true, allowConsentMessages: true });
+    const directive = (name: string) => csp.split("; ").find((d) => d.startsWith(name)) ?? "";
+    for (const d of ["script-src", "frame-src", "connect-src"])
+      expect(directive(d)).toContain("https://fundingchoicesmessages.google.com");
+    expect(directive("script-src")).not.toContain("unsafe-inline");
+  });
+
   it("GA4 / Tag Manager origins appear only when analytics is allowed", () => {
     expect(buildCsp()).not.toContain("googletagmanager");
     const csp = buildCsp({ allowAnalytics: true });

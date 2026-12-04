@@ -48,6 +48,32 @@ export function clearAnalyticsCookies(request: Request, url: URL): string[] {
   ]);
 }
 
+/**
+ * Google requires a Google-certified consent tool (IAB TCF) before showing ads to visitors in the European Economic
+ * Area, the UK and Switzerland. Includes EU outermost regions that have their own country codes.
+ */
+const CONSENT_REGION = new Set(
+  (
+    "AT BE BG HR CY CZ DK EE FI FR DE GR IE IT LV LT LU MT NL PL PT RO SK SI ES SE " + // EU
+    "GF GP MQ RE YT MF AX " + // EU outermost regions / Åland
+    "IS LI NO " + // rest of the EEA
+    "GB CH"
+  ).split(/\s+/),
+);
+
+/** Visitor country from Cloudflare (request.cf, or the CF-IPCountry header). */
+export function requestCountry(request: Request): string | null {
+  const cf = (request as Request & { cf?: { country?: unknown } }).cf;
+  const c = typeof cf?.country === "string" ? cf.country : request.headers.get("cf-ipcountry");
+  return c ? c.toUpperCase() : null;
+}
+
+/** True for the EEA, UK and Switzerland, and (to be safe) when the country is unknown or hidden (XX, Tor). */
+export function inConsentRegion(country: string | null | undefined): boolean {
+  if (!country || country === "XX" || country === "T1") return true;
+  return CONSENT_REGION.has(country.toUpperCase());
+}
+
 /** Only same-site relative paths outside admin may be used as the post-consent redirect. */
 export const safeNext = (next: string): string =>
   /^\/(?!\/)[^\\\s]*$/.test(next) && !next.startsWith("/admin") ? next : "/";
