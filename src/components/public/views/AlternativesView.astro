@@ -126,7 +126,7 @@ const jsonLd = [
               <tbody class="divide-y divide-slate-100">
                 {alternatives.map((a, i) => (
                   <tr class="align-top">
-                    <th scope="row" class="px-4 py-3 font-medium whitespace-nowrap">
+                    <th scope="row" class="px-4 py-3 font-medium md:whitespace-nowrap">
                       <a href={`#alt-${a.slug}`} class="inline-flex items-center gap-2 hover:text-brand-700">
                         {a.logo_key ? (
                           <img
@@ -151,7 +151,7 @@ const jsonLd = [
                       {compareWith.has(a.slug) && (
                         <a
                           href={`/compare/${compareWith.get(a.slug)}/`}
-                          class="mt-1 block pl-8 text-xs font-normal text-brand-700 underline"
+                          class="mt-1 hidden pl-8 text-xs font-normal text-brand-700 underline md:block"
                         >
                           Compare with {sw.name}
                         </a>
