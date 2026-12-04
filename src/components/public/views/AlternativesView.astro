@@ -2,8 +2,8 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import { safeHttpUrl } from "~/lib/validation";
-import { longDate } from "~/lib/public/labels";
-import { PRICE_LABELS } from "~/lib/public/labels";
+import { PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { mediaUrl } from "~/lib/media";
 import type { SoftwareView } from "~/lib/public/views";
 import { env } from "cloudflare:workers";
 import { getSettings } from "~/lib/settings";
@@ -16,6 +16,10 @@ interface Props {
 const { view, preview = null } = Astro.props;
 const { sw, primary, alternatives } = view;
 const { disclosures } = await getSettings(env.DB);
+// Two designs under review. Outside production, ?layout=b shows the "About" box beside the list; production shows A.
+const variant = env.APP_ENV !== "production" && Astro.url.searchParams.get("layout") === "b" ? "b" : "a";
+const initial = (name: string) => (name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
+const countLabel = `${alternatives.length} alternative${alternatives.length === 1 ? "" : "s"}`;
 const path = `/alternatives/${sw.slug}/`;
 const year = new Date().getUTCFullYear();
 const description = `${alternatives.length} editorially reviewed alternatives to ${sw.name}, with what each is best for and the trade-offs to consider.`;
@@ -51,73 +55,204 @@ const jsonLd = [
   preview={preview}
   customShareImage={recordShareImage(sw, Astro.url.origin)}
 >
-  <div class="mx-auto max-w-4xl px-4 py-8">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Alternatives to {sw.name}</h1>
-    <p class="mt-3 text-lg text-slate-700">
-      Our editors picked these {alternatives.length} alternatives to{" "}
-      <a href={`/software/${sw.slug}/`} class="text-brand-700 underline">
-        {sw.name}
-      </a>
-      . The order reflects editorial judgement for common use cases, not payment. Sponsored listings, where present, are
-      labeled separately.
-    </p>
-    {alternatives.length === 0 && (
-      <p class="mt-6 rounded bg-amber-50 p-4">No alternatives have been published for this product yet.</p>
-    )}
-    <ol class="mt-8 space-y-6">
-      {alternatives.map((a, i) => {
-        const official = safeHttpUrl(a.official_url ?? "");
-        return (
-          <li class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 class="text-xl font-semibold">
-              <span class="mr-2 text-slate-400">{i + 1}.</span>
-              <a href={`/software/${a.slug}/`} class="hover:text-brand-700 hover:underline">
-                {a.name}
-              </a>
-              {preview && a.relationship_status !== "published" && (
-                <span class="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal">{a.relationship_status}</span>
-              )}
-            </h2>
-            {a.tagline && <p class="mt-1 text-slate-600">{a.tagline}</p>}
-            {a.best_for && (
-              <p class="mt-3">
-                <strong>Best for:</strong> {a.best_for}
-              </p>
-            )}
-            <p class="mt-2 text-slate-800">{a.rationale}</p>
-            {a.tradeoffs && (
-              <p class="mt-2 text-slate-700">
-                <strong>Trade-offs:</strong> {a.tradeoffs}
-              </p>
-            )}
-            <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
-              <span>{PRICE_LABELS[a.price_model] ?? a.price_model}</span>
-              {a.is_open_source === 1 && <span>Open source</span>}
-              {a.last_verified_at && <span>Verified {longDate(a.last_verified_at)}</span>}
-              {(official || a.has_affiliate === 1) && (
-                <a
-                  href={`/go/${a.slug}/?from=alternatives`}
-                  rel={a.has_affiliate ? "sponsored noopener noreferrer" : "noopener"}
-                  class="inline-block py-1 text-brand-700 underline"
-                >
-                  Official website{a.has_affiliate ? " (affiliate link)" : ""}
-                </a>
-              )}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
-    {alternatives.some((x) => x.has_affiliate === 1) && (
-      <p class="mt-6 text-sm text-slate-600" role="note">
-        {disclosures.affiliate}
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <header>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Alternatives to {sw.name}</h1>
+        {alternatives.length > 0 && (
+          <span class="rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold whitespace-nowrap text-brand-900">
+            {countLabel}
+          </span>
+        )}
+      </div>
+      <p class="mt-3 max-w-3xl text-lg text-slate-700">
+        Our editors picked these {alternatives.length} alternatives to{" "}
+        <a href={`/software/${sw.slug}/`} class="text-brand-700 underline">
+          {sw.name}
+        </a>
+        . The order reflects editorial judgement for common use cases, not payment. Sponsored listings, where present,
+        are labeled separately.
       </p>
-    )}
-    <SponsoredModule
-      placement="sponsored_alternative"
-      softwareId={sw.id}
-      title={`Sponsored alternative to ${sw.name}`}
-      preview={!!preview}
-    />
+    </header>
+
+    <div
+      class:list={[
+        "mt-8",
+        variant === "b" &&
+          "lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]",
+      ]}
+    >
+      <div class="min-w-0">
+        {alternatives.length === 0 && (
+          <p class="rounded-lg bg-amber-50 p-4">No alternatives have been published for this product yet.</p>
+        )}
+        <ol class="space-y-4 sm:space-y-5">
+          {alternatives.map((a, i) => {
+            const official = safeHttpUrl(a.official_url ?? "");
+            const meta = (
+              <>
+                <span>{PRICE_LABELS[a.price_model] ?? a.price_model}</span>
+                {a.is_open_source === 1 && <span>Open source</span>}
+                {a.last_verified_at && <span>Verified {longDate(a.last_verified_at)}</span>}
+              </>
+            );
+            const visit = (official || a.has_affiliate === 1) && (
+              <a
+                href={`/go/${a.slug}/?from=alternatives`}
+                rel={a.has_affiliate ? "sponsored noopener noreferrer" : "noopener"}
+                class:list={[
+                  "font-medium text-brand-700",
+                  variant === "a"
+                    ? "inline-flex items-center justify-center rounded-lg border border-brand-700 px-3 py-1.5 hover:bg-brand-50"
+                    : "inline-block underline",
+                ]}
+              >
+                Official website{a.has_affiliate ? " (affiliate link)" : ""}
+              </a>
+            );
+            return (
+              <li
+                class:list={[
+                  "rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5",
+                  variant === "a" && "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8",
+                ]}
+              >
+                <div class="min-w-0">
+                  <div class="flex items-center gap-3">
+                    {a.logo_key ? (
+                      <img
+                        src={mediaUrl(a.logo_key)}
+                        alt=""
+                        width="40"
+                        height="40"
+                        loading={i < 3 ? "eager" : "lazy"}
+                        class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-semibold text-slate-500"
+                      >
+                        {initial(a.name)}
+                      </span>
+                    )}
+                    <h2 class="text-xl font-semibold">
+                      <span class="mr-1.5 text-slate-400">{i + 1}.</span>
+                      <a href={`/software/${a.slug}/`} class="hover:text-brand-700 hover:underline">
+                        {a.name}
+                      </a>
+                      {preview && a.relationship_status !== "published" && (
+                        <span class="ml-2 rounded bg-amber-200 px-2 py-0.5 text-xs font-normal">
+                          {a.relationship_status}
+                        </span>
+                      )}
+                    </h2>
+                  </div>
+                  <div class="max-w-3xl">
+                    {a.tagline && <p class="mt-2 text-slate-600">{a.tagline}</p>}
+                    {a.best_for && (
+                      <p class="mt-3">
+                        <strong>Best for:</strong> {a.best_for}
+                      </p>
+                    )}
+                    <p class="mt-2 leading-relaxed text-slate-800">{a.rationale}</p>
+                    {a.tradeoffs && (
+                      <p class="mt-2 leading-relaxed text-slate-700">
+                        <strong>Trade-offs:</strong> {a.tradeoffs}
+                      </p>
+                    )}
+                  </div>
+                  <div
+                    class:list={[
+                      "mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600",
+                      variant === "a" && "lg:hidden",
+                    ]}
+                  >
+                    {meta}
+                    {visit}
+                  </div>
+                </div>
+                {variant === "a" && (
+                  <div class="hidden flex-col gap-1.5 self-start rounded-lg bg-slate-50 p-4 text-sm text-slate-600 lg:flex">
+                    {meta}
+                    {visit && <div class="mt-2">{visit}</div>}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        {alternatives.some((x) => x.has_affiliate === 1) && (
+          <p class="mt-6 max-w-3xl text-sm text-slate-600" role="note">
+            {disclosures.affiliate}
+          </p>
+        )}
+        <SponsoredModule
+          placement="sponsored_alternative"
+          softwareId={sw.id}
+          title={`Sponsored alternative to ${sw.name}`}
+          preview={!!preview}
+        />
+      </div>
+
+      {variant === "b" && (
+        <aside
+          aria-labelledby="about-product"
+          class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:sticky lg:top-6 lg:mt-0"
+        >
+          <div class="flex items-center gap-3">
+            {sw.logo_key ? (
+              <img
+                src={mediaUrl(sw.logo_key)}
+                alt=""
+                width="40"
+                height="40"
+                class="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white font-semibold text-slate-500"
+              >
+                {initial(sw.name)}
+              </span>
+            )}
+            <h2 id="about-product" class="text-lg font-semibold">
+              About {sw.name}
+            </h2>
+          </div>
+          {sw.tagline && <p class="mt-3 text-sm leading-relaxed text-slate-700">{sw.tagline}</p>}
+          <p class="mt-3 text-sm text-slate-600">{PRICE_LABELS[sw.price_model] ?? sw.price_model}</p>
+          <a
+            href={`/software/${sw.slug}/`}
+            class="mt-4 inline-block rounded-lg border border-brand-700 bg-white px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50"
+          >
+            {sw.name} profile
+          </a>
+        </aside>
+      )}
+    </div>
+
+    <nav aria-label="Browse" class="mt-10 border-t border-slate-200 pt-6 text-sm">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li>
+          <a href={`/software/${sw.slug}/`} class="font-medium text-brand-700 underline">
+            <span aria-hidden="true">←</span> {sw.name}
+          </a>
+        </li>
+        {primary && (
+          <li>
+            <a href={`/categories/${primary.slug}/`} class="font-medium text-brand-700 underline">
+              {primary.name}
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="/categories/" class="font-medium text-brand-700 underline">
+            All categories
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </BaseLayout>
