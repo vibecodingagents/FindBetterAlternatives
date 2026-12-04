@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { categoryIcon, shortSummary, toolCount, wideColumnsClass } from "~/lib/public/category-directory";
+import {
+  categoryIcon,
+  columnsClass,
+  evenColumns,
+  shortSummary,
+  toolCount,
+  wideColumnsClass,
+} from "~/lib/public/category-directory";
 
 describe("category directory helpers", () => {
   it("ends a long first sentence at a natural break, never mid-phrase", () => {
@@ -59,5 +66,15 @@ describe("category directory helpers", () => {
 
   it("labels the tool count", () => {
     expect([toolCount(0), toolCount(1), toolCount(8)]).toEqual(["No tools yet", "1 tool", "8 tools"]);
+  });
+
+  it("picks a card column count that leaves no single card on the last row", () => {
+    expect(evenColumns(10, [3, 4])).toBe(4); // 3+3+3+1 would orphan; 4+4+2 doesn't
+    expect(evenColumns(9, [3, 4])).toBe(3);
+    expect(evenColumns(2, [3, 4])).toBe(3); // fewer cards than columns is fine
+    expect(evenColumns(13, [3, 4])).toBe(3); // both orphan: keep the first choice
+    expect(evenColumns(10, [3, 2])).toBe(2);
+    expect(columnsClass("lg", 4)).toBe("lg:grid-cols-4");
+    expect(columnsClass("xl", 2)).toBe("xl:grid-cols-2");
   });
 });

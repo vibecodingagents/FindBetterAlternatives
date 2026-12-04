@@ -4,6 +4,7 @@ import {
   comparisonsFor,
   getSoftwareById,
   listSoftwareCards,
+  relatedCategories,
   resolveBlocks,
   type PublicCategory,
   type PublicComparison,
@@ -60,7 +61,7 @@ export async function loadCategoryView(
   preview: boolean,
   filter: ListingFilter = {},
 ) {
-  const [listing, intro] = await Promise.all([
+  const [listing, intro, related] = await Promise.all([
     listSoftwareCards(db, {
       ...filter,
       categoryId: category.id,
@@ -69,9 +70,16 @@ export async function loadCategoryView(
       preview,
     }),
     resolveBlocks(db, category.intro_blocks, preview),
+    relatedCategories(db, category.id),
   ]);
+  // The header badge always shows the category's full size, even while a filter narrows the list.
+  const totalTools = isFiltered(filter)
+    ? (await listSoftwareCards(db, { categoryId: category.id, limit: 1, offset: 0, preview })).total
+    : listing.total;
   return {
     category,
+    related,
+    totalTools,
     page,
     listing,
     intro,

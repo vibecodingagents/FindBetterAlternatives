@@ -500,3 +500,48 @@ export async function categorySamples(db: D1Database, per = 4): Promise<Map<numb
   }
   return map;
 }
+
+export interface RelatedCategory {
+  slug: string;
+  name: string;
+  software_count: number;
+}
+
+/**
+ * Categories related to this one, from the site's own data: categories that share products with it score 3 per
+ * product, and categories holding a published alternative to (or from) one of its products score 1 per link.
+ * When fewer than `limit` score, the rest are filled with the largest other categories.
+ */
+export async function relatedCategories(db: D1Database, categoryId: number, limit = 4): Promise<RelatedCategory[]> {
+  const count = `(SELECT COUNT(*) FROM software_categories sc2 JOIN software s2 ON s2.id = sc2.software_id
+                   WHERE sc2.category_id = c.id AND ${live("s2", false)})`;
+  const rows = (
+    await db
+      .prepare(
+        `WITH mine AS (
+           SELECT sc.software_id AS id FROM software_categories sc JOIN software s ON s.id = sc.software_id
+            WHERE sc.category_id = ?1 AND ${live("s", false)}),
+         links AS (
+           SELECT a.candidate_software_id AS other FROM alternatives a
+            WHERE a.status = 'published' AND a.source_software_id IN (SELECT id FROM mine)
+           UNION ALL
+           SELECT a.source_software_id FROM alternatives a
+            WHERE a.status = 'published' AND a.candidate_software_id IN (SELECT id FROM mine)),
+         scores AS (
+           SELECT sc.category_id AS cid, 3 AS w FROM software_categories sc WHERE sc.software_id IN (SELECT id FROM mine)
+           UNION ALL
+           SELECT sc.category_id, 1 FROM links l
+             JOIN software s ON s.id = l.other AND ${live("s", false)}
+             JOIN software_categories sc ON sc.software_id = l.other)
+         SELECT c.slug, c.name, ${count} AS software_count,
+                COALESCE((SELECT SUM(w) FROM scores WHERE cid = c.id), 0) AS score
+           FROM categories c
+          WHERE c.id <> ?1 AND ${live("c", false)} AND ${count} > 0
+          ORDER BY score DESC, software_count DESC, c.name COLLATE NOCASE
+          LIMIT ?2`,
+      )
+      .bind(categoryId, limit)
+      .all<RelatedCategory & { score: number }>()
+  ).results;
+  return rows.map(({ slug, name, software_count }) => ({ slug, name, software_count }));
+}

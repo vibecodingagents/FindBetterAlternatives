@@ -4,7 +4,7 @@ import { actors, publishThrough, publishedCategory, readySoftware } from "../hel
 import { createRecord, getRecord, setSoftwareCategory, softDeleteRecord } from "~/lib/content/store";
 import { WorkflowError } from "~/lib/errors";
 import { ForbiddenError } from "~/lib/auth/permissions";
-import { listCategories } from "~/lib/public/content";
+import { listCategories, relatedCategories } from "~/lib/public/content";
 
 let t: TestDb;
 let a: Awaited<ReturnType<typeof actors>>;
@@ -101,5 +101,27 @@ describe("deleting a category", () => {
     await setSoftwareCategory(t.db, id, await version("software", id), keep, "move", a.editor);
     await softDeleteRecord(t.db, "category", doomed, await version("category", doomed), a.admin);
     expect((await getRecord(t.db, "category", doomed))?.["deleted_at"]).toBeTruthy();
+  });
+});
+
+describe("related categories", () => {
+  it("ranks categories that share products first, then fills with the largest others", async () => {
+    const home = await publishedCategory(t.db, a, "rel-home");
+    const sharing = await publishedCategory(t.db, a, "rel-sharing");
+    const big = await publishedCategory(t.db, a, "rel-big");
+    await publishedCategory(t.db, a, "rel-empty");
+    const s1 = readySoftware("relone", home);
+    const id1 = await createRecord(t.db, "software", s1.values, a.editor, { categoryIds: [home, sharing] });
+    await publishThrough(t.db, "software", id1, a);
+    for (const slug of ["relbig1", "relbig2"]) {
+      const s = readySoftware(slug, big);
+      await publishThrough(t.db, "software", await createRecord(t.db, "software", s.values, a.editor, s.rel), a);
+    }
+    const related = await relatedCategories(t.db, home, 10);
+    expect(related[0]?.slug).toBe("rel-sharing");
+    expect(related.map((r) => r.slug)).toContain("rel-big");
+    // Never itself, never an empty category.
+    expect(related.map((r) => r.slug)).not.toContain("rel-home");
+    expect(related.map((r) => r.slug)).not.toContain("rel-empty");
   });
 });
