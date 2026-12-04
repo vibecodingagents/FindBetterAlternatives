@@ -5,7 +5,7 @@
  * and both fit. A first sentence that is too long ends at a natural break (colon, semicolon or dash, else a comma)
  * rather than mid-phrase. Never cuts a word.
  */
-export function shortSummary(text: string | null | undefined, max = 110): string {
+export function shortSummary(text: string | null | undefined, max = 95): string {
   const t = (text ?? "").replace(/\s+/g, " ").trim();
   if (!t) return "";
   const sentences = t.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((x) => x.trim()) ?? [t];
