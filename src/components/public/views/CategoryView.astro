@@ -58,17 +58,18 @@ const qs = (p: number) => {
     >
       <fieldset class="flex flex-wrap gap-4">
         <legend class="sr-only">Filter products</legend>
-        <label class="flex items-center gap-2">
-          <input type="checkbox" name="free" value="1" checked={!!filter.free} /> Free plan
+        <label class="flex min-h-6 items-center gap-2">
+          <input type="checkbox" class="h-5 w-5" name="free" value="1" checked={!!filter.free} /> Free plan
         </label>
-        <label class="flex items-center gap-2">
-          <input type="checkbox" name="open_source" value="1" checked={!!filter.openSource} /> Open source
+        <label class="flex min-h-6 items-center gap-2">
+          <input type="checkbox" class="h-5 w-5" name="open_source" value="1" checked={!!filter.openSource} /> Open
+          source
         </label>
-        <label class="flex items-center gap-2">
+        <label class="flex min-h-6 items-center gap-2">
           <input type="checkbox" name="self_hosted" value="1" checked={!!filter.selfHosted} /> Self-hosted
         </label>
       </fieldset>
-      <label class="flex items-center gap-2">
+      <label class="flex min-h-6 items-center gap-2">
         Platform
         <select name="platform" class="rounded border border-slate-300 bg-white px-2 py-1">
           <option value="">Any</option>

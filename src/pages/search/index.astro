@@ -27,7 +27,13 @@ if (q) {
       <label for="q" class="sr-only">
         Search
       </label>
-      <input id="q" name="q" type="search" value={q} class="flex-1 rounded-l border border-slate-300 px-3 py-2" />
+      <input
+        id="q"
+        name="q"
+        type="search"
+        value={q}
+        class="min-w-0 flex-1 rounded-l border border-slate-300 px-3 py-2"
+      />
       <button class="rounded-r bg-brand-700 px-4 py-2 text-white">Search</button>
     </form>
     {limited && (

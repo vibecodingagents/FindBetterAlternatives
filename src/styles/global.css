@@ -20,6 +20,12 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-600;
   }
+  /* Long product names and words must wrap instead of widening the page on small screens. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
 }
 
 /* Text rendered from editor Markdown (lib/markdown.ts). Preflight removes list markers and link styling. */
