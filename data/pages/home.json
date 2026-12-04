@@ -1,0 +1,73 @@
+{
+  "template": "home",
+  "slug": "home",
+  "title": "Find better software alternatives",
+  "excerpt": "Compare popular software with the alternatives worth considering: what each one is best for, the trade-offs, and the date we last checked it against official sources.",
+  "seo_title": "Software Alternatives and Comparisons",
+  "seo_description": "Find better alternatives to the software you use. Independent, editor-checked profiles that explain what each tool is best for, its trade-offs and alternatives.",
+  "body_blocks": [
+    {
+      "type": "software_cards",
+      "title": "Popular tools people look to replace",
+      "slugs": [
+        "chatgpt",
+        "notion",
+        "slack",
+        "figma",
+        "trello",
+        "asana",
+        "mailchimp",
+        "hubspot",
+        "shopify"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How it works"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "1. **Search or browse.** Look up the tool you use now, or browse a category to see what is available.\n2. **Compare the alternatives.** For each alternative we explain why it is worth considering, who it is best for and the trade-offs.\n3. **Check the details and decide.** Each profile links to the official website and shows when we last checked it, so you can confirm current features and pricing before you choose."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why you can trust our lists"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "- **Checked against official sources.** Every profile is reviewed by an editor before it is published and shows the date it was last checked.\n- **No made-up numbers.** We do not publish ratings, reviews, user counts or prices that we have not verified.\n- **Independent rankings.** Vendors cannot pay to be listed or ranked higher. Sponsored placements are always labeled and kept separate, and affiliate links never change the order.\n\nRead our [editorial policy](/editorial-policy/) to see how we work."
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "q": "Is FindBetterAlternatives free to use?",
+          "a": "Yes. You can search, browse and compare software without an account. The site is funded by affiliate links, labeled sponsored placements and ads."
+        },
+        {
+          "q": "How do you choose the alternatives for each product?",
+          "a": "Editors list products that do the same job or cover an important part of it, and write why each one is worth considering, who it suits and its trade-offs. They are ordered by how closely they match the main uses of the original product."
+        },
+        {
+          "q": "Can a company pay to be listed or ranked higher?",
+          "a": "No. Listings and rankings are editorial decisions. Companies can buy sponsored placements, but those are always labeled \"Sponsored\" and shown separately from our editorial lists."
+        },
+        {
+          "q": "Why don't you show prices or star ratings?",
+          "a": "Prices change often and ratings are easy to inflate, so we only publish details we have checked against official sources. We describe each product's pricing model and link to the official website so you can see current prices."
+        },
+        {
+          "q": "I found a mistake. How do I report it?",
+          "a": "Please use our corrections page and include a link to an official source. We check every correction before updating a profile."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "markdown": "**Know a tool we're missing?** Suggest it on our [submit a tool](/submit-a-tool/) page. Being listed is free, and every suggestion is reviewed by an editor."
+    }
+  ]
+}

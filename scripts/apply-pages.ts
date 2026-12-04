@@ -94,7 +94,12 @@ const tally = { created: 0, published: 0, skipped: 0, failed: 0 };
 for (const p of pages) {
   try {
     const list = await req(`/admin/pages/?q=${encodeURIComponent(p.slug)}`);
-    if (new RegExp(`/${p.slug}/<`).test(list.text) || new RegExp(`>/${p.slug}/`).test(list.text)) {
+    // The admin list shows each page's public URL; the homepage (template "home") is listed as "/".
+    const exists =
+      p.template === "home"
+        ? />\s*\/\s*</.test(list.text)
+        : new RegExp(`/${p.slug}/<`).test(list.text) || new RegExp(`>/${p.slug}/`).test(list.text);
+    if (exists) {
       console.log(`skip  ${p.slug}: a page with this URL already exists`);
       tally.skipped++;
       continue;

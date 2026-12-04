@@ -25,7 +25,7 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
         );
       case "rich_text":
         // renderMarkdown escapes all input before formatting (see lib/markdown.ts).
-        return <div class="space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(b.markdown)} />;
+        return <div class="md space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(b.markdown)} />;
       case "callout":
         return (
           <aside
@@ -34,7 +34,7 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
               b.tone === "warning" ? "border-amber-500 bg-amber-50" : "border-sky-500 bg-sky-50",
             ]}
           >
-            <div class="space-y-2" set:html={renderMarkdown(b.markdown)} />
+            <div class="md space-y-2" set:html={renderMarkdown(b.markdown)} />
           </aside>
         );
       case "software_cards": {
@@ -87,7 +87,7 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
               {b.items.map((i) => (
                 <details class="rounded border border-slate-200 bg-white p-3">
                   <summary class="cursor-pointer font-medium">{i.q}</summary>
-                  <div class="mt-2 space-y-2 text-slate-700" set:html={renderMarkdown(i.a)} />
+                  <div class="md mt-2 space-y-2 text-slate-700" set:html={renderMarkdown(i.a)} />
                 </details>
               ))}
             </div>

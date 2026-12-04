@@ -46,7 +46,7 @@ const description =
 >
   <article class="mx-auto max-w-5xl px-4 py-8">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{cmp.title}</h1>
-    {cmp.summary && <div class="mt-4 space-y-3 text-lg text-slate-700" set:html={renderMarkdown(cmp.summary)} />}
+    {cmp.summary && <div class="md mt-4 space-y-3 text-lg text-slate-700" set:html={renderMarkdown(cmp.summary)} />}
 
     <div class="mt-8 overflow-x-auto">
       <table class="w-full border-collapse text-left text-sm">
@@ -121,7 +121,7 @@ const description =
         <h2 id="verdict" class="mb-2 text-xl font-bold">
           Our verdict
         </h2>
-        <div class="space-y-2" set:html={renderMarkdown(cmp.verdict)} />
+        <div class="md space-y-2" set:html={renderMarkdown(cmp.verdict)} />
       </section>
     )}
     <p class="mt-8 flex flex-wrap gap-4">

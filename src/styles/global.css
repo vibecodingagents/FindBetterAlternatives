@@ -21,3 +21,16 @@
     @apply outline-2 outline-offset-2 outline-brand-600;
   }
 }
+
+/* Text rendered from editor Markdown (lib/markdown.ts). Preflight removes list markers and link styling. */
+@layer components {
+  .md ul {
+    @apply list-disc space-y-1 pl-6;
+  }
+  .md ol {
+    @apply list-decimal space-y-1 pl-6;
+  }
+  .md a {
+    @apply text-brand-700 underline hover:text-brand-900;
+  }
+}
