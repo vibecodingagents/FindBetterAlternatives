@@ -5,6 +5,10 @@ declare namespace Cloudflare {
   interface Env {
     SESSION_SECRET?: string;
     TOTP_ENC_KEY?: string;
+    /** Resend API key (sending access only). Without it, inquiries are not emailed. */
+    RESEND_API_KEY?: string;
+    NOTIFY_EMAIL_TO?: string;
+    NOTIFY_EMAIL_FROM?: string;
   }
 }
 

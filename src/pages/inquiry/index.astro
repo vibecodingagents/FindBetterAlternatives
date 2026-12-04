@@ -6,7 +6,8 @@ import { hashIp } from "~/lib/auth/crypto";
 import { rateLimit } from "~/lib/auth/rate-limit";
 import { toFailure } from "~/lib/admin/result";
 import { str } from "~/lib/forms";
-import { checkFormToken, KINDS, saveInquiry, type InquiryKind } from "~/lib/inquiries";
+import { checkFormToken, KINDS, saveInquiry, spamScore, validateInquiry, type InquiryKind } from "~/lib/inquiries";
+import { sendInquiryEmail } from "~/lib/notify";
 
 /** Handles inquiry form posts (and shows a standalone form on GET). Never indexed. */
 const safeFrom = (v: string) => (/^\/(?!\/)[^\\\s]*$/.test(v) && !v.startsWith("/admin") ? v : "/");
@@ -46,14 +47,24 @@ if (Astro.request.method === "POST") {
           : "This form has expired. Please send it again.";
     } else {
       try {
-        await saveInquiry(env.DB, {
+        const input = {
           kind: values["kind"] ?? "",
           name: values["name"] ?? "",
           email: values["email"] ?? "",
           subjectUrl: values["subject_url"] ?? "",
           message: values["message"] ?? "",
-        });
+        };
+        const id = await saveInquiry(env.DB, input);
         sent = true;
+        // Email the inbox (only once a Resend key is configured; messages filed as spam are not emailed). Sent after
+        // the response so the visitor never waits for it.
+        const v = validateInquiry(input);
+        if (spamScore(v.message) < 0.5) {
+          const mail = sendInquiryEmail(env, { id, ...v }, Astro.url.origin);
+          const ctx = (Astro.locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;
+          if (ctx) ctx.waitUntil(mail);
+          else await mail;
+        }
       } catch (e) {
         const f = toFailure(e);
         error = f.message;
