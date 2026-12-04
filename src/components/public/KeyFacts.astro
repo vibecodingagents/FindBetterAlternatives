@@ -20,6 +20,7 @@ const shown =
   (categories.length ? 1 : 0) -
   (sw.last_verified_at ? 0 : 1);
 const wide = shown % 4 === 0 || (shown % 3 !== 0 && shown % 4 !== 1) ? "lg:grid-cols-4" : "lg:grid-cols-3";
+// In the phone box the two long facts (platforms, categories) go last, so the short ones pair up in rows.
 const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
 ---
 
@@ -59,13 +60,13 @@ const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
     <dd class="font-medium">{sw.self_hosted ? "Available" : "Not offered"}</dd>
   </div>
   {platforms.length > 0 && (
-    <div class:list={[strip ? tile : "col-span-2 lg:col-span-1"]}>
+    <div class:list={[strip ? tile : "col-span-2 max-lg:order-1 lg:col-span-1"]}>
       <dt class="text-slate-500">Platforms</dt>
       <dd class="font-medium">{platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ")}</dd>
     </div>
   )}
   {categories.length > 0 && (
-    <div class:list={[strip ? tile : "col-span-2 lg:col-span-1"]}>
+    <div class:list={[strip ? tile : "col-span-2 max-lg:order-1 lg:col-span-1"]}>
       <dt class="text-slate-500">Categories</dt>
       <dd class="font-medium">
         {categories.map((c, i) => (

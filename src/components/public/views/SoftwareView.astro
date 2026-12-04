@@ -237,7 +237,7 @@ const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold 
         )}
 
         {variant === "a" && <AdSlot placement="software_sidebar" preview={!!preview} />}
-        <div class="max-w-3xl">
+        <div class:list={[variant === "a" && "max-w-3xl"]}>
           <Sources urls={sources} verifiedAt={sw.last_verified_at} />
         </div>
         <SponsoredModule placement="banner" preview={!!preview} />
