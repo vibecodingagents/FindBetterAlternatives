@@ -17,5 +17,7 @@ export default defineConfig({
   security: { checkOrigin: true },
   vite: {
     plugins: [tailwindcss()],
+    // Never inline scripts into pages: the CSP allows only same-origin script files (script-src 'self').
+    build: { assetsInlineLimit: 0 },
   },
 });
