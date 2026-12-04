@@ -1,5 +1,4 @@
 ---
-import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
@@ -22,15 +21,12 @@ const filtered = isFiltered(filter);
 // Filtered variants are noindex and canonicalize to the unfiltered listing (no near-duplicate pages).
 const path = filtered ? base : page > 1 ? `${base}?page=${page}` : base;
 const thin = listing.total === 0;
-// Two designs under review. Outside production, ?layout=b shows the "Buying tips" sidebar; production shows A.
-const variant = env.APP_ENV !== "production" && Astro.url.searchParams.get("layout") === "b" ? "b" : "a";
 const qs = (p: number) => {
   const u = new URLSearchParams();
   if (filter.free) u.set("free", "1");
   if (filter.openSource) u.set("open_source", "1");
   if (filter.selfHosted) u.set("self_hosted", "1");
   if (filter.platform) u.set("platform", filter.platform);
-  if (variant === "b") u.set("layout", "b");
   if (p > 1) u.set("page", String(p));
   const s = u.toString();
   return s ? `${base}?${s}` : base;
@@ -39,11 +35,8 @@ const qs = (p: number) => {
 const summary = shortSummary(category.description, 160);
 const guide = page === 1 && intro.blocks.length > 0;
 const count = listing.rows.length;
-// Cards fill whole rows where possible: no single card left alone on the last desktop row.
-const gridClass =
-  variant === "a"
-    ? `sm:grid-cols-2 ${columnsClass("lg", evenColumns(count, [3, 4]))}`
-    : `sm:grid-cols-2 ${columnsClass("xl", evenColumns(count, [3, 2]))}`;
+// Cards fill whole rows where possible: no single card left alone on the last row beside the tips box.
+const gridClass = `sm:grid-cols-2 ${columnsClass("xl", evenColumns(count, [3, 2]))}`;
 // Shared styling for the editor's "What to look for" blocks: smaller heading and text, tidy bullets.
 const guideText =
   "[&_.prose-fba]:space-y-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-base [&_.md]:text-sm [&_.md]:leading-relaxed [&_.md]:text-slate-700 [&_li]:break-inside-avoid";
@@ -78,7 +71,6 @@ const guideText =
       action={base}
       class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm sm:px-4 sm:py-3"
     >
-      {variant === "b" && <input type="hidden" name="layout" value="b" />}
       <fieldset class="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-5">
         <legend class="sr-only">Filter products</legend>
         <label class="flex min-h-6 items-center gap-2">
@@ -108,13 +100,13 @@ const guideText =
         <button class="rounded bg-brand-700 px-3 py-1.5 text-white hover:bg-brand-900">Apply filters</button>
       </div>
       {filtered && (
-        <a href={variant === "b" ? `${base}?layout=b` : base} class="text-brand-700 underline">
+        <a href={base} class="text-brand-700 underline">
           Clear filters
         </a>
       )}
     </form>
 
-    <div class:list={["mt-6", variant === "b" && "lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-8"]}>
+    <div class="mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-8">
       <div class="min-w-0">
         <h2 class="mb-3 text-sm font-medium text-slate-600">
           {listing.total} product{listing.total === 1 ? "" : "s"} in {category.name}
@@ -152,7 +144,7 @@ const guideText =
         )}
       </div>
 
-      {variant === "b" && guide && (
+      {guide && (
         <aside
           aria-label="Buying tips"
           class={`mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5 lg:sticky lg:top-6 lg:mt-0 ${guideText} md:max-lg:[&_ul]:columns-2 md:max-lg:[&_ul]:gap-x-10`}
@@ -162,14 +154,6 @@ const guideText =
         </aside>
       )}
     </div>
-
-    {variant === "a" && guide && (
-      <section
-        class={`mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6 ${guideText} md:[&_ul]:columns-2 md:[&_ul]:gap-x-10`}
-      >
-        <Blocks {...intro} />
-      </section>
-    )}
 
     {category.description && (
       <section class="mt-10 max-w-3xl">
