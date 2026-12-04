@@ -48,7 +48,10 @@
         { "pattern": "findbetteralternatives.com", "custom_domain": true },
         { "pattern": "www.findbetteralternatives.com", "custom_domain": true },
       ],
-      "workers_dev": true,
+      // The site is served only on findbetteralternatives.com: no workers.dev address and no preview URLs
+      // (switched off by the owner 2026-12-04).
+      "workers_dev": false,
+      "preview_urls": false,
       "vars": {
         "APP_ENV": "production",
         "PUBLIC_SITE_URL": "https://findbetteralternatives.com",

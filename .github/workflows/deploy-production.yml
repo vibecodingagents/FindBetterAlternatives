@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  # Switched off (workers_dev: false); the deploy checks that it no longer serves the site.
   WORKERS_DEV_URL: https://findbetteralternatives.raghavendramarena.workers.dev
   SITE_URL: https://findbetteralternatives.com
 
@@ -71,10 +72,6 @@ jobs:
               echo "$name created."
             fi
           done
-      - name: Smoke test production (workers.dev)
-        run: |
-          for i in $(seq 1 30); do curl -sf -o /dev/null "$WORKERS_DEV_URL/healthz/" && break; sleep 2; done
-          node scripts/smoke.mjs "$WORKERS_DEV_URL" --production
       - name: Smoke test production (findbetteralternatives.com)
         run: |
           # A new custom domain's certificate can take a few minutes to be issued.
@@ -89,3 +86,13 @@ jobs:
           done
           echo "www: $code"
           [ "$code" = "$want" ]
+      - name: Check the workers.dev address is switched off
+        run: |
+          # Turning workers.dev off can take a minute to reach every Cloudflare location.
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$WORKERS_DEV_URL/healthz/" || true)
+            [ "$code" != "200" ] && break
+            sleep 10
+          done
+          echo "workers.dev /healthz/: $code"
+          [ "$code" != "200" ]
