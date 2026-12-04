@@ -36,7 +36,13 @@ const summary = shortSummary(category.description, 160);
 const guide = page === 1 && intro.blocks.length > 0;
 const count = listing.rows.length;
 // Cards fill whole rows where possible: no single card left alone on the last row beside the tips box.
-const gridClass = `sm:grid-cols-2 ${columnsClass("xl", evenColumns(count, [3, 2]))}`;
+// Tablets (no sidebar) can fit 3; small laptops have the sidebar beside the list, so 2; wide screens 3 or 2.
+const gridClass = [
+  "sm:grid-cols-2",
+  columnsClass("md", evenColumns(count, [2, 3])),
+  "lg:grid-cols-2",
+  columnsClass("xl", evenColumns(count, [3, 2])),
+].join(" ");
 // Shared styling for the editor's "What to look for" blocks: smaller heading and text, tidy bullets.
 const guideText =
   "[&_.prose-fba]:space-y-3 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-base [&_.md]:text-sm [&_.md]:leading-relaxed [&_.md]:text-slate-700 [&_li]:break-inside-avoid";

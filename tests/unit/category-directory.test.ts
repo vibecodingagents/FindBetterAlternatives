@@ -76,5 +76,6 @@ describe("category directory helpers", () => {
     expect(evenColumns(10, [3, 2])).toBe(2);
     expect(columnsClass("lg", 4)).toBe("lg:grid-cols-4");
     expect(columnsClass("xl", 2)).toBe("xl:grid-cols-2");
+    expect(columnsClass("md", evenColumns(5, [2, 3]))).toBe("md:grid-cols-3");
   });
 });

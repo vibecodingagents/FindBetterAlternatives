@@ -43,6 +43,7 @@ export function wideColumnsClass(count: number): string {
   return "lg:grid-cols-4";
 }
 
+const MD_COLS: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" };
 const LG_COLS: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 const XL_COLS: Record<number, string> = { 2: "xl:grid-cols-2", 3: "xl:grid-cols-3", 4: "xl:grid-cols-4" };
 
@@ -54,8 +55,9 @@ export function evenColumns(count: number, choices: number[]): number {
   const first = choices[0] ?? 3;
   return choices.find((c) => count <= c || count % c !== 1) ?? first;
 }
-/** Tailwind class for `evenColumns` at the lg or xl breakpoint (written out in full so the build keeps it). */
-export const columnsClass = (bp: "lg" | "xl", cols: number) => (bp === "lg" ? LG_COLS : XL_COLS)[cols] ?? "";
+/** Tailwind class for `evenColumns` at a breakpoint (written out in full so the build keeps it). */
+export const columnsClass = (bp: "md" | "lg" | "xl", cols: number) =>
+  ({ md: MD_COLS, lg: LG_COLS, xl: XL_COLS })[bp][cols] ?? "";
 
 export type CategoryIconKey =
   | "ai"
