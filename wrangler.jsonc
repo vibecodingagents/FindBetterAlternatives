@@ -42,6 +42,13 @@
     },
     "production": {
       "name": "findbetteralternatives",
+      // Custom domains: Cloudflare creates the DNS records and certificates (approved by the owner 2026-12-04).
+      // www redirects to the apex in middleware (wwwRedirect in src/lib/site.ts).
+      "routes": [
+        { "pattern": "findbetteralternatives.com", "custom_domain": true },
+        { "pattern": "www.findbetteralternatives.com", "custom_domain": true },
+      ],
+      "workers_dev": true,
       "vars": {
         "APP_ENV": "production",
         "PUBLIC_SITE_URL": "https://findbetteralternatives.com",

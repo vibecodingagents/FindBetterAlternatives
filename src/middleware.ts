@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { env } from "cloudflare:workers";
 import { applySecurityHeaders } from "~/lib/security-headers";
-import { isIndexable } from "~/lib/site";
+import { isIndexable, wwwRedirect } from "~/lib/site";
 import { sessionCookieName, validateSession } from "~/lib/auth/session";
 import { hasValidCsrfToken, isSafeMethod, isSameOriginRequest } from "~/lib/auth/csrf";
 import { findRedirect } from "~/lib/redirects";
@@ -19,6 +19,8 @@ function plain(status: number, body: string): Response {
 export const onRequest = defineMiddleware(async (context, next) => {
   const { request, url, locals } = context;
   const path = url.pathname;
+  const toApex = wwwRedirect(url, env.PUBLIC_SITE_URL);
+  if (toApex) return new Response(null, { status: 301, headers: { Location: toApex } });
   const isPrivate = isPrivatePath(path);
   locals.user = null;
   locals.session = null;

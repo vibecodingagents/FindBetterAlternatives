@@ -24,6 +24,7 @@ concurrency:
 
 env:
   WORKERS_DEV_URL: https://findbetteralternatives.raghavendramarena.workers.dev
+  SITE_URL: https://findbetteralternatives.com
 
 jobs:
   deploy:
@@ -74,3 +75,11 @@ jobs:
         run: |
           for i in $(seq 1 30); do curl -sf -o /dev/null "$WORKERS_DEV_URL/healthz/" && break; sleep 2; done
           node scripts/smoke.mjs "$WORKERS_DEV_URL" --production
+      - name: Smoke test production (findbetteralternatives.com)
+        run: |
+          # A new custom domain's certificate can take a few minutes to be issued.
+          for i in $(seq 1 60); do curl -sf -o /dev/null "$SITE_URL/healthz/" && break; sleep 10; done
+          node scripts/smoke.mjs "$SITE_URL" --production
+          code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.findbetteralternatives.com/about/?x=1")
+          echo "www: $code"
+          [ "$code" = "301 https://findbetteralternatives.com/about/?x=1" ]

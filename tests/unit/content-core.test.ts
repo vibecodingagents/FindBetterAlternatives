@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { availableActions, editPermissionFor, planTransition } from "~/lib/workflow";
 import { normalizeDomain, normalizeName, safeHref, safeHttpUrl, slugify } from "~/lib/validation";
+import { wwwRedirect } from "~/lib/site";
 import { renderMarkdown, markdownToText } from "~/lib/markdown";
 import { parseBlocks } from "~/lib/blocks";
 
@@ -109,5 +110,20 @@ describe("content blocks", () => {
   });
   it("reports invalid JSON", () => {
     expect(parseBlocks("{oops")).toEqual({ ok: false, error: "Content blocks are not valid JSON." });
+  });
+});
+
+describe("www redirect", () => {
+  const site = "https://findbetteralternatives.com";
+  it("sends www to the apex with the same path and query", () => {
+    expect(wwwRedirect(new URL("https://www.findbetteralternatives.com/about/?x=1"), site)).toBe(
+      "https://findbetteralternatives.com/about/?x=1",
+    );
+  });
+  it("leaves every other host alone", () => {
+    expect(wwwRedirect(new URL("https://findbetteralternatives.com/"), site)).toBeNull();
+    expect(wwwRedirect(new URL("https://findbetteralternatives.raghavendramarena.workers.dev/"), site)).toBeNull();
+    expect(wwwRedirect(new URL("https://www.example.com/"), site)).toBeNull();
+    expect(wwwRedirect(new URL("https://www.findbetteralternatives.com/"), undefined)).toBeNull();
   });
 });
