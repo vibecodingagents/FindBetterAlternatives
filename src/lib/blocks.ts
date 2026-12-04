@@ -17,6 +17,8 @@ export const blockSchema = z.discriminatedUnion("type", [
     type: z.literal("software_cards"),
     title: optText(200),
     slugs: z.array(z.string().regex(SLUG_RE, "Invalid software slug")).min(1).max(24),
+    /** Optional "See more" target; without it the homepage links to the category most of these products are in. */
+    more_href: href.optional(),
   }),
   z.object({
     type: z.literal("comparison_table"),

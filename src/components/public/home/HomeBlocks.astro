@@ -4,7 +4,7 @@ import type { SoftwareCard as Card } from "~/lib/public/content";
 import type { MediaRow } from "~/lib/media";
 import { renderMarkdown } from "~/lib/markdown";
 import { safeHref } from "~/lib/validation";
-import { columnsClass, evenColumns } from "~/lib/public/category-directory";
+import { columnsClass, evenColumns, majorityCategory } from "~/lib/public/category-directory";
 import Blocks from "../Blocks.astro";
 import HomeToolCard from "./HomeToolCard.astro";
 
@@ -18,14 +18,13 @@ interface Props {
   blocks: Block[];
   cards: Map<string, Card>;
   media?: Map<number, MediaRow>;
-  variant: "a" | "b";
 }
-const { blocks, cards, media = new Map<number, MediaRow>(), variant } = Astro.props;
+const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
 
 type Cta = Extract<Block, { type: "cta" }>;
 type Section =
   | { kind: "trust"; block: Extract<Block, { type: "callout" }> }
-  | { kind: "shelf"; block: Extract<Block, { type: "software_cards" }>; items: Card[] }
+  | { kind: "shelf"; block: Extract<Block, { type: "software_cards" }>; items: Card[]; more: string | null }
   | { kind: "banner"; heading: Extract<Block, { type: "heading" }>; body: Block[]; ctas: Cta[] }
   | { kind: "faq"; block: Extract<Block, { type: "faq" }>; ctas: Cta[] }
   | { kind: "other"; blocks: Block[] };
@@ -36,7 +35,13 @@ for (const b of blocks) {
   if (b.type === "callout") sections.push({ kind: "trust", block: b });
   else if (b.type === "software_cards") {
     const items = b.slugs.map((s) => cards.get(s)).filter((c): c is Card => !!c);
-    if (items.length) sections.push({ kind: "shelf", block: b, items });
+    if (items.length) {
+      // "See more": the editor's link if set, else the category most of these products belong to.
+      const editorLink = b.more_href ? safeHref(b.more_href) : null;
+      const category = majorityCategory(items.map((c) => c.primary_category_slug));
+      const more = editorLink ?? (category ? `/categories/${category}/` : null);
+      sections.push({ kind: "shelf", block: b, items, more });
+    }
   } else if (b.type === "heading") sections.push({ kind: "banner", heading: b, body: [], ctas: [] });
   else if (b.type === "faq") sections.push({ kind: "faq", block: b, ctas: [] });
   else if (b.type === "cta" && (last?.kind === "banner" || last?.kind === "faq")) last.ctas.push(b);
@@ -51,7 +56,6 @@ const ctaClass = (c: Cta) =>
     : "inline-flex items-center rounded-xl border border-brand-700 bg-white px-5 py-2.5 font-medium text-brand-700 hover:bg-brand-50";
 // Swipe row below lg (the next card peeks in); from lg a grid that fills whole rows.
 const shelfGrid = (n: number) => `lg:grid lg:gap-4 ${columnsClass("lg", evenColumns(n, [3, 4, 2]))}`;
-const tile = variant === "b";
 ---
 
 <div class="space-y-10 sm:space-y-12">
@@ -78,18 +82,31 @@ const tile = variant === "b";
         );
       case "shelf":
         return (
-          <section class:list={[tile && "rounded-3xl bg-slate-50 px-4 py-6 sm:px-6"]}>
-            {s.block.title && <h2 class="mb-4 text-xl font-bold tracking-tight sm:text-2xl">{s.block.title}</h2>}
+          <section>
+            {(s.block.title || s.more) && (
+              <div class="mb-4 flex items-baseline justify-between gap-4">
+                {s.block.title && <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{s.block.title}</h2>}
+                {s.more && (
+                  <a
+                    href={s.more}
+                    class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-sm font-medium text-brand-700 hover:border-brand-600 hover:bg-brand-50"
+                  >
+                    See more
+                    {s.block.title && <span class="sr-only"> {s.block.title}</span>}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            )}
             <ul
               class:list={[
                 "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0",
-                tile && "sm:-mx-6 sm:px-6",
                 shelfGrid(s.items.length),
               ]}
             >
               {s.items.map((c) => (
                 <li class="w-[78%] max-w-[20rem] shrink-0 snap-start sm:w-72 lg:w-auto lg:max-w-none">
-                  <HomeToolCard card={c} variant={tile ? "tile" : "row"} />
+                  <HomeToolCard card={c} />
                 </li>
               ))}
             </ul>
@@ -97,14 +114,7 @@ const tile = variant === "b";
         );
       case "banner":
         return (
-          <section
-            class:list={[
-              "rounded-3xl p-6 sm:p-8",
-              tile
-                ? "bg-gradient-to-r from-brand-50 to-sky-50 md:flex md:items-center md:justify-between md:gap-10"
-                : "border border-brand-100 bg-brand-50",
-            ]}
-          >
+          <section class="rounded-3xl border border-brand-100 bg-brand-50 p-6 sm:p-8">
             <div class="max-w-2xl">
               {s.heading.level === 2 ? (
                 <h2 class="text-xl font-bold tracking-tight sm:text-2xl">{s.heading.text}</h2>
@@ -118,7 +128,7 @@ const tile = variant === "b";
               )}
             </div>
             {s.ctas.length > 0 && (
-              <p class:list={["mt-5 flex flex-wrap gap-3", tile && "md:mt-0 md:shrink-0 md:flex-col"]}>
+              <p class="mt-5 flex flex-wrap gap-3">
                 {s.ctas.map((c) => {
                   const href = safeHref(c.href);
                   return href ? (

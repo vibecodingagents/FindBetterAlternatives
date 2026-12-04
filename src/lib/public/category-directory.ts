@@ -98,4 +98,16 @@ export function categoryIcon(slug: string, name: string): CategoryIconKey {
   return rules.find(([re]) => re.test(s))?.[1] ?? "grid";
 }
 
+/**
+ * The category a group of products mostly belongs to (by primary category), for a "See more" link.
+ * Ties go to the category that appears first; products without a public category are ignored.
+ */
+export function majorityCategory(categorySlugs: (string | null | undefined)[]): string | null {
+  const counts = new Map<string, number>();
+  for (const c of categorySlugs) if (c) counts.set(c, (counts.get(c) ?? 0) + 1);
+  let best: string | null = null;
+  for (const [slug, n] of counts) if (best === null || n > (counts.get(best) ?? 0)) best = slug;
+  return best;
+}
+
 export const toolCount = (n: number) => (n === 0 ? "No tools yet" : `${n} tool${n === 1 ? "" : "s"}`);

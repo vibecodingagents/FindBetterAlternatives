@@ -18,6 +18,12 @@ const FIELDS: Record<string, FieldDef[]> = {
       kind: "text",
       help: "Comma-separated, e.g. notion, obsidian. Only published profiles appear.",
     },
+    {
+      key: "more_href",
+      label: "See more link (optional)",
+      kind: "text",
+      help: "Homepage only, e.g. /categories/ai-assistants/. Leave empty to link to the category most of these products are in.",
+    },
   ],
   comparison_table: [
     { key: "caption", label: "Caption (optional)", kind: "text" },

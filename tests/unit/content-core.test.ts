@@ -100,6 +100,13 @@ describe("content blocks", () => {
     );
     expect(r).toEqual({ ok: false, error: expect.stringContaining("needs 2 cells") });
   });
+  it("accepts an optional safe See more link on software cards", () => {
+    const cards = (more_href?: string) =>
+      parseBlocks(JSON.stringify([{ type: "software_cards", slugs: ["notion"], ...(more_href ? { more_href } : {}) }]));
+    expect(cards().ok).toBe(true);
+    expect(cards("/categories/ai-assistants/").ok).toBe(true);
+    expect(cards("javascript:alert(1)").ok).toBe(false);
+  });
   it("reports invalid JSON", () => {
     expect(parseBlocks("{oops")).toEqual({ ok: false, error: "Content blocks are not valid JSON." });
   });

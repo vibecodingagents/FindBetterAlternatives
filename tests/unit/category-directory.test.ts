@@ -3,6 +3,7 @@ import {
   categoryIcon,
   columnsClass,
   evenColumns,
+  majorityCategory,
   shortSummary,
   toolCount,
   wideColumnsClass,
@@ -84,5 +85,21 @@ describe("category directory helpers", () => {
     expect(columnsClass("lg", 4)).toBe("lg:grid-cols-4");
     expect(columnsClass("xl", 2)).toBe("xl:grid-cols-2");
     expect(columnsClass("md", evenColumns(5, [2, 3]))).toBe("md:grid-cols-3");
+  });
+});
+
+describe("majorityCategory", () => {
+  it("picks the category most products are in", () => {
+    expect(majorityCategory(["a", "b", "b", "c", "b", "a"])).toBe("b");
+  });
+  it("breaks a tie in favour of the first category seen", () => {
+    expect(majorityCategory(["x", "y", "y", "x"])).toBe("x");
+  });
+  it("ignores products without a published category", () => {
+    expect(majorityCategory([null, undefined, "a", null])).toBe("a");
+  });
+  it("returns null when there is nothing to link to", () => {
+    expect(majorityCategory([])).toBeNull();
+    expect(majorityCategory([null, null])).toBeNull();
   });
 });

@@ -80,11 +80,14 @@ export interface SoftwareCard {
   self_hosted: number;
   platforms: string;
   logo_key: string | null;
+  /** The product's primary category when that category is public; null otherwise. */
+  primary_category_slug: string | null;
 }
 
 const CARD_COLS =
   "s.slug, s.name, s.tagline, s.price_model, s.is_open_source, s.self_hosted, s.platforms, " +
-  "(SELECT r2_key FROM media WHERE id = s.logo_media_id AND deleted_at IS NULL) AS logo_key";
+  "(SELECT r2_key FROM media WHERE id = s.logo_media_id AND deleted_at IS NULL) AS logo_key, " +
+  `(SELECT slug FROM categories WHERE id = s.primary_category_id AND status IN ${PUBLIC_STATUS_SQL} AND deleted_at IS NULL) AS primary_category_slug`;
 
 export const parseJsonArray = (v: string | null | undefined): string[] => {
   try {
