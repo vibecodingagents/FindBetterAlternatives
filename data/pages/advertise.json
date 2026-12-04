@@ -1,0 +1,68 @@
+{
+  "template": "page",
+  "slug": "advertise",
+  "title": "Advertise with us",
+  "excerpt": "Sponsored placements on FindBetterAlternatives.com: homepage, category and alternatives page features and banners, always labeled and separate from editorial rankings.",
+  "seo_title": "Advertise",
+  "seo_description": "Promote your software on FindBetterAlternatives.com with clearly labeled sponsored placements on the homepage, category pages and alternatives pages.",
+  "body_blocks": [
+    {
+      "type": "rich_text",
+      "markdown": "FindBetterAlternatives.com is used by people who are actively comparing software and looking for an alternative. If you make software, a sponsored placement puts your product in front of them, clearly labeled and alongside our independent editorial content."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Placements"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "- **Homepage feature**: your product in the sponsored section of the homepage (up to 3 at a time).\n- **Category feature**: your product in the sponsored section of a category page you choose (up to 2 per category).\n- **Sponsored alternative**: your product shown as a sponsored option on the alternatives page of a product you choose (1 per product).\n- **Banner**: a sponsored banner (1 at a time).\n\nEach placement shows a headline of up to 90 characters, a short description of up to 300 characters, an optional image and a link to your website. Because the number of placements is limited, availability depends on the dates you want."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How sponsored placements are shown"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "- Every placement is labeled \"Sponsored\" (or \"Advertisement\") and names the advertiser.\n- Placements appear in their own space, separate from our editorial lists, and never change our editorial rankings or what we write about any product.\n- Links are marked as sponsored links for search engines.\n- A placement runs only for its agreed dates and disappears when the campaign ends.\n\nRead our [advertising disclosure](/advertising-disclosure/) for the full rules we follow."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What sponsorship does not include"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Paying for a placement does not get your product listed as an editorial alternative, ranked higher, reviewed more favorably or described differently. It does not let you remove or change content about competitors. Being listed in our editorial directory is free: to suggest your product, use [submit a tool](/submit-a-tool/)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How it works"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "1. **Tell us what you need** using the form below: your product, the placement you are interested in, the dates and any page you want to target.\n2. **We reply with availability and terms.** We review every request and may decline a promotion, for example if it is misleading or does not fit our readers.\n3. **We agree the details in writing**, including dates, price and payment.\n4. **We set up your campaign** with your headline, description, image and link. It goes live on the agreed start date once payment is confirmed.\n5. **We count impressions and clicks** for your placement and can share them with you."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Content guidelines"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "Sponsored content must be accurate and must not make misleading claims, imitate our editorial content or criticize named competitors. Links must go to your own official website over a secure (https) connection. Images must be ones you have the right to use; we do not accept SVG files. We may ask for changes before a campaign goes live."
+    },
+    {
+      "type": "inquiry_form",
+      "kind": "advertising",
+      "title": "Ask about advertising"
+    },
+    {
+      "type": "rich_text",
+      "markdown": "We handle your details as described in our [privacy policy](/privacy/). Please don't include payment details in the form: we agree payment separately."
+    }
+  ]
+}
