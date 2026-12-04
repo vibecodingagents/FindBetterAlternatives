@@ -2,3 +2,4 @@
 # Add a line per release; production deploys need the owner's explicit approval.
 production-v1 2026-12-04 first launch: content copied from staging, findbetteralternatives.com
 production-v2 2026-12-04 attach findbetteralternatives.com and www (www redirects to the apex)
+production-v3 2026-12-04 re-verify the www redirect once its DNS record resolves (same code as v2)

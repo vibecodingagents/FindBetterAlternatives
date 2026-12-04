@@ -80,6 +80,12 @@ jobs:
           # A new custom domain's certificate can take a few minutes to be issued.
           for i in $(seq 1 60); do curl -sf -o /dev/null "$SITE_URL/healthz/" && break; sleep 10; done
           node scripts/smoke.mjs "$SITE_URL" --production
-          code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.findbetteralternatives.com/about/?x=1")
+          # A newly created www record can take a few minutes to resolve everywhere.
+          want="301 https://findbetteralternatives.com/about/?x=1"
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://www.findbetteralternatives.com/about/?x=1" || true)
+            [ "$code" = "$want" ] && break
+            sleep 10
+          done
           echo "www: $code"
-          [ "$code" = "301 https://findbetteralternatives.com/about/?x=1" ]
+          [ "$code" = "$want" ]
