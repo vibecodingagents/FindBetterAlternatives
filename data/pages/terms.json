@@ -25,7 +25,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "Our software profiles, comparisons and guides are general information to help you research tools. Software features, platforms, prices and terms change often. We check profiles against official sources on the date shown on each page, but we cannot guarantee that every detail is complete, accurate or current. Please confirm the details on the vendor's own website before you buy, subscribe or rely on a product.\n\nNothing on the site is professional, legal, financial or security advice. If you spot a mistake, please tell us with the [correction form](/inquiry/) and we will review it."
+   "markdown": "Our software profiles, comparisons and guides are general information to help you research tools. Software features, platforms, prices and terms change often. We check profiles against official sources on the date shown on each page, but we cannot guarantee that every detail is complete, accurate or current. Please confirm the details on the vendor's own website before you buy, subscribe or rely on a product.\n\nNothing on the site is professional, legal, financial or security advice. If you spot a mistake, please tell us through our [corrections page](/corrections/) and we will review it."
   },
   {
    "type": "heading",
@@ -61,7 +61,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "Paid promotions are arranged separately and in writing. Paying for a promotion does not buy a better editorial ranking, a different description or the removal of a competitor. Vendors who believe a profile is inaccurate can ask for a correction through the [correction form](/inquiry/)."
+   "markdown": "Paid promotions are arranged separately and in writing. Paying for a promotion does not buy a better editorial ranking, a different description or the removal of a competitor. Vendors who believe a profile is inaccurate can ask for a correction through our [corrections page](/corrections/)."
   },
   {
    "type": "heading",
@@ -97,7 +97,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "Questions about these terms can be sent through our [contact form](/inquiry/): choose \"General contact\"."
+   "markdown": "Questions about these terms can be sent through our [contact form](/contact/)."
   }
  ]
 }

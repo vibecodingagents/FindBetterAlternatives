@@ -16,7 +16,7 @@
     },
     {
       "type": "rich_text",
-      "markdown": "We add software that helps our readers make a real choice. Before suggesting a tool, please check that it:\n\n- is available to use now, not only announced or on a waiting list;\n- has an official website that explains what it does, its platforms and how it is priced;\n- is actively maintained;\n- is a genuine alternative to at least one product we already list, or fits one of our [categories](/categories/).\n\nPlease use [search](/search/) first to check that we don't already list it. If we do and something is wrong or missing, send a [correction](/inquiry/) instead."
+      "markdown": "We add software that helps our readers make a real choice. Before suggesting a tool, please check that it:\n\n- is available to use now, not only announced or on a waiting list;\n- has an official website that explains what it does, its platforms and how it is priced;\n- is actively maintained;\n- is a genuine alternative to at least one product we already list, or fits one of our [categories](/categories/).\n\nPlease use [search](/search/) first to check that we don't already list it. If we do and something is wrong or missing, send a [correction](/corrections/) instead."
     },
     {
       "type": "inquiry_form",
@@ -43,7 +43,7 @@
     },
     {
       "type": "rich_text",
-      "markdown": "You are welcome to suggest your own product. Being listed is free, and it is an editorial decision: paying cannot get a product listed, ranked higher or described differently. If you would like a labeled sponsored placement, that is separate; see our [advertising disclosure](/advertising-disclosure/) and choose \"Advertising\" on the [contact form](/inquiry/).\n\nIf your product is already listed and you spot a mistake, please send a [correction](/inquiry/) with a link to an official source."
+      "markdown": "You are welcome to suggest your own product. Being listed is free, and it is an editorial decision: paying cannot get a product listed, ranked higher or described differently. If you would like a labeled sponsored placement, that is separate; see our [advertising disclosure](/advertising-disclosure/) and choose \"Advertising\" on the [contact form](/inquiry/).\n\nIf your product is already listed and you spot a mistake, please send a [correction](/corrections/) with a link to an official source."
     }
   ]
 }
