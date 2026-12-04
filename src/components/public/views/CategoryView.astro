@@ -33,8 +33,10 @@ const qs = (p: number) => {
 };
 // One or two lines under the heading; the full description stays in "About" further down.
 const summary = shortSummary(category.description, 160);
-// Phones get a shorter cut (two lines); it ends at a natural break like the longer one.
+// Phones get shorter cuts so the intro stays at two lines (an even shorter one below 360px wide);
+// each ends at a natural break like the longer one.
 const phoneSummary = shortSummary(category.description, 75);
+const tinySummary = shortSummary(category.description, 66);
 const guide = page === 1 && intro.blocks.length > 0;
 const count = listing.rows.length;
 // Cards fill whole rows where possible: no single card left alone on the last row beside the tips box.
@@ -72,7 +74,10 @@ const guideText =
         </span>
       </div>
       {phoneSummary && (
-        <p class="mt-2 line-clamp-2 text-base text-slate-700 max-[359px]:text-[0.9375rem] sm:hidden">{phoneSummary}</p>
+        <div class="mt-2 text-base text-slate-700 sm:hidden">
+          <p class="line-clamp-2 max-[359px]:hidden">{phoneSummary}</p>
+          <p class="line-clamp-2 min-[360px]:hidden">{tinySummary}</p>
+        </div>
       )}
       {summary && <p class="mt-2 hidden max-w-3xl text-lg text-slate-700 sm:block">{summary}</p>}
     </header>
