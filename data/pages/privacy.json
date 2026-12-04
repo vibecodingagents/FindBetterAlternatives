@@ -3,11 +3,11 @@
  "slug": "privacy",
  "title": "Privacy policy",
  "excerpt": "How FindBetterAlternatives.com handles information: what we collect, cookies and consent, Google Analytics and ads, outbound links, and your rights.",
- "seo_description": "What FindBetterAlternatives.com collects, how cookies, Google Analytics and non-personalized ads work, how long we keep data, and your privacy rights.",
+ "seo_description": "What FindBetterAlternatives.com collects, how cookies, Google Analytics and Google ads work, how long we keep data, and your privacy rights.",
  "body_blocks": [
   {
    "type": "rich_text",
-   "markdown": "**Last updated: 3 December 2026**\n\nThis policy explains what information FindBetterAlternatives.com (\"we\", \"us\") collects when you use this website, why, how long we keep it, and the choices you have. We have designed the site to collect as little personal information as possible: you can read every page without an account, and optional cookies are only used if you agree to them."
+   "markdown": "**Last updated: 4 December 2026**\n\nFindBetterAlternatives.com is operated by Gofizo Pvt Ltd (\"we\", \"us\"), a company registered in India. This policy explains what information we collect when you use this website, why, how long we keep it, and the choices you have. We have designed the site to collect as little personal information as possible: you can read every page without an account, and optional cookies are only used if you agree to them."
   },
   {
    "type": "heading",
@@ -16,7 +16,16 @@
   },
   {
    "type": "rich_text",
-   "markdown": "- You can browse the whole site without giving us any personal information.\n- Google Analytics and Google ads only run if you accept them. You can decline and the site works the same.\n- Ads, when shown, are non-personalized.\n- If you contact us through a form, we keep your message only to deal with it.\n- We count clicks on outbound links as daily totals only, with no IP address, cookie or user ID.\n- We do not sell your personal information."
+   "markdown": "- You can browse the whole site without giving us any personal information.\n- Google Analytics only runs if you accept it, and Google ads use advertising cookies only if you accept them. You can decline and the site works the same.\n- Outside the European Economic Area, the UK and Switzerland, ads are non-personalized. In those regions, Google's consent message lets you choose whether ads may be personalized.\n- If you contact us through a form, we keep your message only to deal with it.\n- We count clicks on outbound links as daily totals only, with no IP address, cookie or user ID.\n- We do not sell your personal information."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Who we are"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "This website is operated by Gofizo Pvt Ltd, No. 1, 3rd Floor, Acharaya College Road, Ganapathi Nagar, Chikkabanavara, Bengaluru, Karnataka 560090, India. Gofizo Pvt Ltd is responsible for the personal information described in this policy (the \"controller\" under the GDPR and UK GDPR, and the \"data fiduciary\" under India's Digital Personal Data Protection Act, 2023).\n\nFor privacy questions or requests, email hello@findbetteralternatives.com."
   },
   {
    "type": "heading",
@@ -25,7 +34,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "**When you browse.** Our hosting provider, Cloudflare, processes technical data such as your IP address, browser type and the page requested in order to deliver the site and protect it from abuse. Our own application does not store your raw IP address. Where we need to limit repeated requests (for example, form submissions), we store a short one-way fingerprint derived from the IP address with a secret key, which cannot be turned back into the address.\n\n**When you contact us.** Our contact, software submission, correction and advertising forms ask for your name, email address, your message and, optionally, a related web address. We use this only to read and reply to your message and to act on it (for example, to review a correction).\n\n**When you click an outbound link.** Links to software vendors pass through a short redirect on our site. We record only a daily total of clicks per product and link type, with no IP address, cookie or other identifier.\n\n**Analytics and ads (only with your consent).** If you accept analytics, Google Analytics collects information about how the site is used, such as pages viewed and approximate location, using cookies. If you accept advertising, Google may show ads on some pages. We request non-personalized ads only, which are based on the page content rather than your browsing history."
+   "markdown": "**When you browse.** Our hosting provider, Cloudflare, processes technical data such as your IP address, browser type and the page requested in order to deliver the site and protect it from abuse. Our own application does not store your raw IP address. Where we need to limit repeated requests (for example, form submissions), we store a short one-way fingerprint derived from the IP address with a secret key, which cannot be turned back into the address.\n\n**When you contact us.** Our contact, software submission, correction and advertising forms ask for your name, email address, your message and, optionally, a related web address. We use this only to read and reply to your message and to act on it (for example, to review a correction).\n\n**When you click an outbound link.** Links to software vendors pass through a short redirect on our site. We record only a daily total of clicks per product and link type, with no IP address, cookie or other identifier.\n\n**Analytics and ads.** If you accept analytics, Google Analytics collects information about how the site is used, such as pages viewed and approximate location, using cookies. Some pages may show Google ads:\n\n- **In the European Economic Area, the UK and Switzerland**, Google's consent message (a Google-certified consent tool) asks for your choices about advertising cookies and personalized ads. If you decline, Google may still show limited ads, which do not use cookies or other storage on your device.\n- **Everywhere else**, ads load only if you accept advertising cookies in our banner, and we request non-personalized ads only, which are based on the page content rather than your browsing history."
   },
   {
    "type": "heading",
@@ -38,11 +47,11 @@
   },
   {
    "type": "rich_text",
-   "markdown": "- **fba_consent**: remembers whether you accepted or declined advertising cookies. Set by us; kept for 180 days.\n- **fba_analytics**: remembers whether you accepted or declined analytics cookies. Set by us; kept for 180 days.\n- **Google Analytics cookies** (such as _ga and _ga_<ID>): set by Google only if you accept analytics; used to distinguish visits and count usage. Google sets these for up to 2 years.\n- **Google advertising cookies**: set by Google only if you accept advertising. For non-personalized ads Google may still use cookies for frequency capping, aggregated ad reporting and to combat fraud and abuse.\n- **__Host-fba_session**: a sign-in cookie used only by our editors in the admin area. Visitors never receive it."
+   "markdown": "- **fba_consent**: remembers whether you accepted or declined advertising cookies. Set by us; kept for 180 days.\n- **fba_analytics**: remembers whether you accepted or declined analytics cookies. Set by us; kept for 180 days.\n- **Google Analytics cookies** (such as _ga and _ga_<ID>): set by Google only if you accept analytics; used to distinguish visits and count usage. Google sets these for up to 2 years.\n- **Google advertising cookies**: set by Google only if you agree to them, in our banner or (in the EEA, the UK and Switzerland) in Google's consent message. Even for non-personalized ads, Google may use cookies for frequency capping, aggregated ad reporting and to combat fraud and abuse.\n- **Google consent message cookies** (such as FCCDCF and FCNEC): in the EEA, the UK and Switzerland, Google stores your ad choices so that it does not ask you again.\n- **__Host-fba_session**: a sign-in cookie used only by our editors in the admin area. Visitors never receive it."
   },
   {
    "type": "rich_text",
-   "markdown": "You can change your choice at any time on the [Cookie settings](/consent/) page, also linked in the footer. If you withdraw analytics consent, we delete the Google Analytics cookies we can reach. You can also block or delete cookies in your browser settings."
+   "markdown": "You can change your choice at any time on the [Cookie settings](/consent/) page, also linked in the footer. In the EEA, the UK and Switzerland, that page has a button that reopens Google's consent message. If you withdraw analytics consent, we delete the Google Analytics cookies we can reach. You can also block or delete cookies in your browser settings."
   },
   {
    "type": "heading",
@@ -51,7 +60,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "- **Cloudflare** hosts and protects this website and stores our database and images. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).\n- **Google** provides Google Analytics and Google ads (AdSense) when you consent to them. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).\n- **Software vendors and affiliate partners.** When you follow a link to another website, that website's own privacy policy applies. Some outbound links are affiliate links; the destination or affiliate network may use its own cookies to record that you arrived from our site. Affiliate and sponsored links are always disclosed."
+   "markdown": "- **Cloudflare** hosts and protects this website and stores our database and images. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).\n- **Google** provides Google Analytics (only if you consent) and Google ads (AdSense), including the consent message shown to visitors in the EEA, the UK and Switzerland. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).\n- **Software vendors and affiliate partners.** When you follow a link to another website, that website's own privacy policy applies. Some outbound links are affiliate links; the destination or affiliate network may use its own cookies to record that you arrived from our site. Affiliate and sponsored links are always disclosed."
   },
   {
    "type": "heading",
@@ -78,7 +87,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "Depending on where you live, you may have the right to ask for access to, correction of, or deletion of personal information we hold about you, to object to or restrict how we use it, and to withdraw consent at any time. If you are in the European Economic Area or the United Kingdom, you can also complain to your local data protection authority.\n\nWe do not sell your personal information, and we do not use it for personalized advertising. To make a request, contact us using the details below. We may need to confirm your identity before acting on a request."
+   "markdown": "Depending on where you live, you may have the right to ask for access to, correction of, or deletion of personal information we hold about you, to object to or restrict how we use it, and to withdraw consent at any time. If you are in the European Economic Area or the United Kingdom, you can also complain to your local data protection authority. If you are in India, you have rights under the Digital Personal Data Protection Act, 2023, including to access, correct and erase your personal data, to have your complaints addressed and to nominate another person to exercise your rights, and you can complain to the Data Protection Board of India if we do not resolve your complaint.\n\nWe do not sell your personal information. Google shows personalized ads only to visitors in the EEA, the UK and Switzerland who agree to them in Google's consent message. To make a request, email hello@findbetteralternatives.com or contact us using the details below. We may need to confirm your identity before acting on a request."
   },
   {
    "type": "heading",
@@ -114,7 +123,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "For privacy questions or requests, use our [contact form](/contact/)."
+   "markdown": "For privacy questions or requests, email hello@findbetteralternatives.com or use our [contact form](/contact/).\n\nPostal address: Gofizo Pvt Ltd, No. 1, 3rd Floor, Acharaya College Road, Ganapathi Nagar, Chikkabanavara, Bengaluru, Karnataka 560090, India."
   }
  ]
 }

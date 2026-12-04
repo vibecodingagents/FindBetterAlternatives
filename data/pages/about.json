@@ -55,6 +55,15 @@
   {
    "type": "heading",
    "level": 2,
+   "text": "Who runs the site"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "FindBetterAlternatives.com is run by Gofizo Pvt Ltd, a company based in Bengaluru, India. You can reach us at hello@findbetteralternatives.com or through our [contact page](/contact/)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
    "text": "More information"
   },
   {

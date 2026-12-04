@@ -7,7 +7,7 @@
  "body_blocks": [
   {
    "type": "rich_text",
-   "markdown": "**Last updated: 3 December 2026**\n\nThese terms apply to your use of FindBetterAlternatives.com (\"the site\", \"we\", \"us\"). By using the site you agree to them. If you do not agree, please do not use the site. Our [privacy policy](/privacy/) explains how we handle personal information."
+   "markdown": "**Last updated: 4 December 2026**\n\nFindBetterAlternatives.com (\"the site\") is operated by Gofizo Pvt Ltd (\"we\", \"us\"), a company registered in India. These terms apply to your use of the site. By using the site you agree to them. If you do not agree, please do not use the site. Our [privacy policy](/privacy/) explains how we handle personal information."
   },
   {
    "type": "heading",
@@ -43,7 +43,7 @@
   },
   {
    "type": "rich_text",
-   "markdown": "Some pages may show ads from Google. Ads are provided by third parties, and showing an ad does not mean we recommend the advertiser or its products. We request non-personalized ads only, and ads load only if you accept advertising cookies."
+   "markdown": "Some pages may show ads from Google. Ads are provided by third parties, and showing an ad does not mean we recommend the advertiser or its products. Our [privacy policy](/privacy/) explains when ads use cookies and when they can be personalized."
   },
   {
    "type": "heading",
@@ -93,11 +93,20 @@
   {
    "type": "heading",
    "level": 2,
+   "text": "Governing law"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "These terms are governed by the laws of India, and the courts in Bengaluru, Karnataka have jurisdiction over any dispute about them. If you are a consumer, this does not take away any protection given to you by the law of the country where you live that cannot be excluded by agreement."
+  },
+  {
+   "type": "heading",
+   "level": 2,
    "text": "Contact"
   },
   {
    "type": "rich_text",
-   "markdown": "Questions about these terms can be sent through our [contact form](/contact/)."
+   "markdown": "Questions about these terms can be sent to hello@findbetteralternatives.com or through our [contact form](/contact/).\n\nPostal address: Gofizo Pvt Ltd, No. 1, 3rd Floor, Acharaya College Road, Ganapathi Nagar, Chikkabanavara, Bengaluru, Karnataka 560090, India."
   }
  ]
 }

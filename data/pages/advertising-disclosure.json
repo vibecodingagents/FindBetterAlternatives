@@ -35,7 +35,7 @@
     },
     {
       "type": "rich_text",
-      "markdown": "Some pages may show ads provided by Google AdSense. Ads are labeled \"Advertisement\" and are chosen by Google, not by us, so an ad does not mean we recommend the advertiser or its products.\n\n- Ads load only if you accept advertising cookies in our cookie banner. You can change your choice at any time in [cookie settings](/consent/).\n- We request non-personalized ads only: they are not targeted at you based on your browsing history.\n- Ads are never shown in our admin area, on search results or on sponsored pages."
+      "markdown": "Some pages may show ads provided by Google AdSense. Ads are labeled \"Advertisement\" and are chosen by Google, not by us, so an ad does not mean we recommend the advertiser or its products.\n\n- Outside the European Economic Area, the UK and Switzerland, ads load only if you accept advertising cookies in our cookie banner, and we request non-personalized ads only: they are not targeted at you based on your browsing history.\n- In the EEA, the UK and Switzerland, Google's consent message asks for your choices about advertising cookies and personalized ads.\n- You can change your choice at any time in [cookie settings](/consent/).\n- Ads are never shown in our admin area, on search results or on sponsored pages."
     },
     {
       "type": "heading",

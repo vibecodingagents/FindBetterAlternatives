@@ -35,6 +35,15 @@
   {
    "type": "rich_text",
    "markdown": "We are an independent directory, not the maker of the software we list, so we cannot help with accounts, billing or technical problems for a product. For those, please contact the vendor through its official website: you will find a link on each profile.\n\nTo learn more about how we work, read [about us](/about/)."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Company details"
+  },
+  {
+   "type": "rich_text",
+   "markdown": "FindBetterAlternatives.com is operated by **Gofizo Pvt Ltd**.\n\n- **Email:** hello@findbetteralternatives.com\n- **Address:** No. 1, 3rd Floor, Acharaya College Road, Ganapathi Nagar, Chikkabanavara, Bengaluru, Karnataka 560090, India"
   }
  ]
 }
