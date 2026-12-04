@@ -36,11 +36,11 @@ const summary = shortSummary(category.description, 160);
 const guide = page === 1 && intro.blocks.length > 0;
 const count = listing.rows.length;
 // Cards fill whole rows where possible: no single card left alone on the last row beside the tips box.
-// Tablets (no sidebar) can fit 3; small laptops have the sidebar beside the list, so 2; wide screens 3 or 2.
+// Tablets have no sidebar; from lg the tips box sits beside the list. Each width picks 2 or 3 columns to fill rows.
 const gridClass = [
   "sm:grid-cols-2",
   columnsClass("md", evenColumns(count, [2, 3])),
-  "lg:grid-cols-2",
+  columnsClass("lg", evenColumns(count, [2, 3])),
   columnsClass("xl", evenColumns(count, [3, 2])),
 ].join(" ");
 // Shared styling for the editor's "What to look for" blocks: smaller heading and text, tidy bullets.
@@ -112,7 +112,7 @@ const guideText =
       )}
     </form>
 
-    <div class="mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-8">
+    <div class="mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start lg:gap-6 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-8">
       <div class="min-w-0">
         <h2 class="mb-3 text-sm font-medium text-slate-600">
           {listing.total} product{listing.total === 1 ? "" : "s"} in {category.name}
