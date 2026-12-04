@@ -468,3 +468,35 @@ ${entries.map((e) => `  <url><loc>${esc(origin + e.path)}</loc><lastmod>${e.last
 </urlset>
 `;
 }
+
+export interface CategorySample {
+  slug: string;
+  name: string;
+  logo_key: string | null;
+}
+
+/**
+ * Up to `per` published products for each category, for the category directory's logo row. Products with a logo
+ * come first, then alphabetical order (the category page's own order); no popularity or ranking is implied.
+ */
+export async function categorySamples(db: D1Database, per = 4): Promise<Map<number, CategorySample[]>> {
+  const rows = (
+    await db
+      .prepare(
+        `SELECT sc.category_id, s.slug, s.name, lm.r2_key AS logo_key
+           FROM software_categories sc
+           JOIN software s ON s.id = sc.software_id
+           LEFT JOIN media lm ON lm.id = s.logo_media_id AND lm.deleted_at IS NULL
+          WHERE ${live("s", false)}
+          ORDER BY sc.category_id, (lm.r2_key IS NULL), s.name COLLATE NOCASE`,
+      )
+      .all<CategorySample & { category_id: number }>()
+  ).results;
+  const map = new Map<number, CategorySample[]>();
+  for (const { category_id, ...r } of rows) {
+    const list = map.get(category_id) ?? [];
+    if (list.length < per) list.push(r);
+    map.set(category_id, list);
+  }
+  return map;
+}
