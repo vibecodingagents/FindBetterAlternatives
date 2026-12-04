@@ -4,6 +4,7 @@ import AdminLayout from "~/components/admin/AdminLayout.astro";
 import Alert from "~/components/admin/Alert.astro";
 import PageForm from "~/components/admin/forms/PageForm.astro";
 import { parsePageForm } from "~/lib/content/forms";
+import { assertShareImage, shareImageOptions } from "~/lib/content/share-media";
 import { actorFrom } from "~/lib/admin/actor";
 import { deny } from "~/lib/admin/guard";
 import { handleCreatePost, type EditState } from "~/lib/admin/edit-page";
@@ -19,14 +20,18 @@ if (Astro.request.method === "POST") {
     "page",
     await Astro.request.formData(),
     await actorFrom(Astro.locals, Astro.request),
-    async (f) => parsePageForm(f),
+    async (f) => {
+      const values = parsePageForm(f);
+      await assertShareImage(env.DB, values["og_media_id"]);
+      return values;
+    },
     "/admin/pages/",
   );
   if (state.redirect) return Astro.redirect(state.redirect, 303);
   Astro.response.status = state.status;
 }
 const t = Astro.url.searchParams.get("template");
-const categories = await categoryOptions(env.DB);
+const [categories, shareImages] = await Promise.all([categoryOptions(env.DB), shareImageOptions(env.DB)]);
 ---
 
 <AdminLayout title="Create new page" crumbs={[["Pages & guides", "/admin/pages/"]]}>
@@ -44,6 +49,7 @@ const categories = await categoryOptions(env.DB);
     }
     errors={state?.errors ?? {}}
     categories={categories}
+    shareImages={shareImages}
     submitLabel="Create draft"
     isNew
   />

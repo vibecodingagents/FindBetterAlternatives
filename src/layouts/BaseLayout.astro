@@ -12,7 +12,13 @@ import { adsContext } from "~/lib/monetization/ads";
 import { analyticsSettings } from "~/lib/analytics";
 import { readConsent } from "~/lib/consent";
 import GoogleScripts from "~/components/public/GoogleScripts.astro";
-import { shareImage, SHARE_IMAGE_HEIGHT, SHARE_IMAGE_WIDTH, type ShareImageKind } from "~/lib/share-image";
+import {
+  shareImage,
+  SHARE_IMAGE_HEIGHT,
+  SHARE_IMAGE_WIDTH,
+  type CustomShareImage,
+  type ShareImageKind,
+} from "~/lib/share-image";
 
 export interface Crumb {
   label: string;
@@ -31,6 +37,8 @@ interface Props {
   preview?: { status: string; editHref: string } | null;
   /** Which social share card to show when the page is shared. */
   shareImage?: ShareImageKind;
+  /** An editor-chosen image from the media library; replaces the card when set. */
+  customShareImage?: CustomShareImage | null;
 }
 
 const {
@@ -42,12 +50,22 @@ const {
   jsonLd = [],
   preview = null,
   shareImage: shareKind = "default",
+  customShareImage = null,
 } = Astro.props;
 const siteUrl = Astro.site ?? new URL("https://findbetteralternatives.com");
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const desc = description || SITE.defaultDescription;
-const share = shareImage(shareKind, Astro.url.origin);
+const card = shareImage(shareKind, Astro.url.origin);
+const share = customShareImage
+  ? {
+      url: customShareImage.url,
+      alt: customShareImage.alt || card.alt,
+      type: customShareImage.mime,
+      width: customShareImage.width,
+      height: customShareImage.height,
+    }
+  : { ...card, type: "image/jpeg", width: SHARE_IMAGE_WIDTH, height: SHARE_IMAGE_HEIGHT };
 const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
 const settings = await getSettings(env.DB);
 const consent = readConsent(Astro.cookies);
@@ -79,9 +97,9 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={share.url} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content={String(SHARE_IMAGE_WIDTH)} />
-    <meta property="og:image:height" content={String(SHARE_IMAGE_HEIGHT)} />
+    <meta property="og:image:type" content={share.type} />
+    {share.width && <meta property="og:image:width" content={String(share.width)} />}
+    {share.height && <meta property="og:image:height" content={String(share.height)} />}
     <meta property="og:image:alt" content={share.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

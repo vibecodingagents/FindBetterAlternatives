@@ -313,21 +313,31 @@ export interface PublicPage {
   status: string;
   published_at: string | null;
   updated_at: string;
+  /** Editor-chosen share image (media library), null when the page uses the default card. */
+  og_key: string | null;
+  og_alt: string | null;
+  og_mime: string | null;
+  og_width: number | null;
+  og_height: number | null;
 }
 
 const PAGE_COLS = `p.id, p.template, p.slug, p.title, p.excerpt, p.body_blocks, p.author_name, p.seo_title, p.seo_description,
-  p.canonical_url, p.noindex, p.sponsor_disclosure, p.status, p.published_at, p.updated_at`;
+  p.canonical_url, p.noindex, p.sponsor_disclosure, p.status, p.published_at, p.updated_at,
+  om.r2_key AS og_key, om.alt_text AS og_alt, om.mime AS og_mime, om.width AS og_width, om.height AS og_height`;
+const OG_JOIN = "LEFT JOIN media om ON om.id = p.og_media_id AND om.deleted_at IS NULL";
 
 export async function getPage(db: D1Database, template: string, slug: string, preview = false) {
   return db
-    .prepare(`SELECT ${PAGE_COLS} FROM pages p WHERE p.template = ? AND p.slug = ? AND ${live("p", preview)}`)
+    .prepare(
+      `SELECT ${PAGE_COLS} FROM pages p ${OG_JOIN} WHERE p.template = ? AND p.slug = ? AND ${live("p", preview)}`,
+    )
     .bind(template, slug)
     .first<PublicPage>();
 }
 
 export async function getPageById(db: D1Database, id: number, preview = false) {
   return db
-    .prepare(`SELECT ${PAGE_COLS} FROM pages p WHERE p.id = ? AND ${live("p", preview)}`)
+    .prepare(`SELECT ${PAGE_COLS} FROM pages p ${OG_JOIN} WHERE p.id = ? AND ${live("p", preview)}`)
     .bind(id)
     .first<PublicPage>();
 }
@@ -336,7 +346,7 @@ export async function listPages(db: D1Database, template: string, limit = 50) {
   return (
     await db
       .prepare(
-        `SELECT ${PAGE_COLS} FROM pages p WHERE p.template = ? AND ${live("p", false)} ORDER BY p.published_at DESC LIMIT ?`,
+        `SELECT ${PAGE_COLS} FROM pages p ${OG_JOIN} WHERE p.template = ? AND ${live("p", false)} ORDER BY p.published_at DESC LIMIT ?`,
       )
       .bind(template, limit)
       .all<PublicPage>()

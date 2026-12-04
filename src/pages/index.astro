@@ -5,6 +5,7 @@ import Blocks from "~/components/public/Blocks.astro";
 import { SITE } from "~/lib/site";
 import SponsoredModule from "~/components/public/SponsoredModule.astro";
 import { getPage, listCategories, listPages, resolveBlocks } from "~/lib/public/content";
+import { pageShareImage } from "~/lib/share-image";
 
 // Homepage content is a CMS page with template "home" (slug "home"); sections are editable blocks.
 const home = await getPage(env.DB, "home", "home");
@@ -20,6 +21,7 @@ const featured = categories.filter((c) => (c.software_count ?? 0) > 0).slice(0, 
   title={home?.seo_title || SITE.name}
   description={home?.seo_description || home?.excerpt}
   canonical="/"
+  customShareImage={home ? pageShareImage(home, Astro.url.origin) : null}
   jsonLd={[
     {
       "@context": "https://schema.org",

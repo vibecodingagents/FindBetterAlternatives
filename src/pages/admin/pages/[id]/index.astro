@@ -6,6 +6,7 @@ import PageForm from "~/components/admin/forms/PageForm.astro";
 import WorkflowPanel from "~/components/admin/WorkflowPanel.astro";
 import { getRecord } from "~/lib/content/store";
 import { parsePageForm } from "~/lib/content/forms";
+import { assertShareImage, shareImageOptions } from "~/lib/content/share-media";
 import { readinessProblems } from "~/lib/content/readiness";
 import { actorFrom } from "~/lib/admin/actor";
 import { idParam, notFound } from "~/lib/admin/guard";
@@ -27,6 +28,7 @@ if (Astro.request.method === "POST") {
     async (f, current) => {
       const values = parsePageForm(f, String(current["template"]));
       delete values["template"];
+      await assertShareImage(env.DB, values["og_media_id"]);
       return values;
     },
   );
@@ -35,7 +37,7 @@ if (Astro.request.method === "POST") {
 }
 const rec = await getRecord(env.DB, "page", id);
 if (!rec || rec["deleted_at"]) return notFound();
-const categories = await categoryOptions(env.DB);
+const [categories, shareImages] = await Promise.all([categoryOptions(env.DB), shareImageOptions(env.DB)]);
 const problems = await readinessProblems(env.DB, "page", rec, "publish");
 const canEdit = can(Astro.locals.user?.role, editPermissionFor(String(rec["status"])));
 ---
@@ -50,6 +52,7 @@ const canEdit = can(Astro.locals.user?.role, editPermissionFor(String(rec["statu
           rec={state?.echo ? { ...state.echo, template: rec["template"] ?? null } : rec}
           errors={state?.errors ?? {}}
           categories={categories}
+          shareImages={shareImages}
           submitLabel="Save changes"
           isNew={false}
         />

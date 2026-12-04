@@ -232,6 +232,7 @@ export function parsePageForm(form: FormData, fixedTemplate?: string): Row {
     author_name: author || null,
     canonical_url: canonical,
     sponsor_disclosure: disclosure || null,
+    og_media_id: int(form, "og_media_id"),
     ...seo(err, form),
   };
   err.throwIfAny();

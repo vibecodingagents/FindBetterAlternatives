@@ -207,18 +207,21 @@ export async function updateMedia(db: D1Database, id: number, alt: string, right
   if (!res[0]?.meta.changes) throw new NotFoundError("Image not found.");
 }
 
-/** Soft delete. Refused while the image is a software logo or a promotion creative, so nothing breaks silently. */
+/** Soft delete. Refused while the image is a logo, promotion creative or share image, so nothing breaks silently. */
 export async function deleteMedia(db: D1Database, id: number, actor: Actor) {
   assertCan(actor.role, "content.edit");
   const used = await db
     .prepare(
       `SELECT (SELECT COUNT(*) FROM software WHERE logo_media_id = ?1 AND deleted_at IS NULL)
-            + (SELECT COUNT(*) FROM promotion_campaigns WHERE creative_media_id = ?1 AND deleted_at IS NULL) AS n`,
+            + (SELECT COUNT(*) FROM promotion_campaigns WHERE creative_media_id = ?1 AND deleted_at IS NULL)
+            + (SELECT COUNT(*) FROM pages WHERE og_media_id = ?1 AND deleted_at IS NULL) AS n`,
     )
     .bind(id)
     .first<{ n: number }>();
   if ((used?.n ?? 0) > 0)
-    throw new WorkflowError("This image is in use as a logo or promotion creative. Replace it there first.");
+    throw new WorkflowError(
+      "This image is in use as a logo, promotion creative or page share image. Replace it there first.",
+    );
   const res = await db.batch([
     db.prepare("UPDATE media SET deleted_at = ? WHERE id = ? AND deleted_at IS NULL").bind(nowIso(), id),
     auditStatement(db, { actorId: actor.id, action: "media.delete", entityType: "media", entityId: id }),
