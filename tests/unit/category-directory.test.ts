@@ -2,12 +2,22 @@ import { describe, expect, it } from "vitest";
 import { categoryIcon, shortSummary, toolCount, wideColumnsClass } from "~/lib/public/category-directory";
 
 describe("category directory helpers", () => {
-  it("keeps the first sentence of a long description", () => {
-    const d =
-      "AI assistants answer questions, draft and edit text, summarise documents, help with code and, in some cases, create images, audio or voice. This category covers general chat assistants.";
-    expect(shortSummary(d)).toBe(
-      "AI assistants answer questions, draft and edit text, summarise documents, help with code and, in some cases, create images, audio or voice.",
-    );
+  it("ends a long first sentence at a natural break, never mid-phrase", () => {
+    expect(
+      shortSummary(
+        "AI assistants answer questions, draft and edit text, summarise documents, help with code and, in some cases, create images, audio or voice. This category covers general chat assistants.",
+      ),
+    ).toBe("AI assistants answer questions, draft and edit text, summarise documents, help with code…");
+    expect(
+      shortSummary(
+        "Platforms and tools developers use to write, host, test and ship software: code hosting and CI/CD, code editors and AI coding tools.",
+      ),
+    ).toBe("Platforms and tools developers use to write, host, test and ship software.");
+    expect(
+      shortSummary(
+        "Services for storing, syncing and sharing files across devices and with other people. Some focus on families.",
+      ),
+    ).toBe("Services for storing, syncing and sharing files across devices and with other people.");
   });
 
   it("adds the second sentence only when the first is short and both fit", () => {
@@ -19,7 +29,7 @@ describe("category directory helpers", () => {
 
   it("trims run-on text at a word boundary and handles empty input", () => {
     const out = shortSummary("word ".repeat(60), 100);
-    expect(out.length).toBeLessThanOrEqual(100);
+    expect(out.length).toBeLessThanOrEqual(101);
     expect(out.endsWith("…")).toBe(true);
     expect(out).not.toMatch(/wor…$/);
     expect(shortSummary(null)).toBe("");

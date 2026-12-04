@@ -1,19 +1,37 @@
 /** Helpers for the All categories page (/categories/). */
 
 /**
- * A short card summary: the first sentence, plus the second when the first is very short and both fit.
- * Never cuts a word; falls back to a word-boundary trim with an ellipsis for run-on text.
+ * A short card summary (about three card lines): the first sentence, plus the second when the first is very short
+ * and both fit. A first sentence that is too long ends at a natural break (colon, semicolon or dash, else a comma)
+ * rather than mid-phrase. Never cuts a word.
  */
-export function shortSummary(text: string | null | undefined, max = 150): string {
+export function shortSummary(text: string | null | undefined, max = 110): string {
   const t = (text ?? "").replace(/\s+/g, " ").trim();
   if (!t) return "";
-  const sentences = t.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((s) => s.trim()) ?? [t];
+  const sentences = t.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((x) => x.trim()) ?? [t];
   let out = sentences[0] ?? t;
   const second = sentences[1];
-  if (out.length < 70 && second && out.length + 1 + second.length <= max) out = `${out} ${second}`;
+  if (out.length < 60 && second && out.length + 1 + second.length <= max) out = `${out} ${second}`;
   if (out.length <= max) return out;
-  const cut = out.slice(0, max - 1);
-  return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 40)).replace(/[,;:\s]+$/, "")}…`;
+  const head = out.slice(0, max);
+  // A colon, semicolon or dash usually ends a complete thought: finish the sentence there.
+  const strong = Math.max(
+    head.lastIndexOf(":"),
+    head.lastIndexOf(";"),
+    head.lastIndexOf(" – "),
+    head.lastIndexOf(" — "),
+  );
+  if (strong >= 40) return `${head.slice(0, strong).trim()}.`;
+  // Otherwise stop at the last comma (or word) and drop a dangling "and"/"or".
+  let comma = head.lastIndexOf(",");
+  // Step back past a short trailing aside such as ", in some cases".
+  while (comma >= 40) {
+    const prev = head.lastIndexOf(",", comma - 1);
+    if (prev < 40 || comma - prev > 16) break;
+    comma = prev;
+  }
+  const cut = comma >= 40 ? head.slice(0, comma) : head.slice(0, Math.max(head.lastIndexOf(" "), 40));
+  return `${cut.replace(/\s+(and|or|with|to|for|of|the|a|an)$/i, "").replace(/[,;:\s]+$/, "")}…`;
 }
 
 /**

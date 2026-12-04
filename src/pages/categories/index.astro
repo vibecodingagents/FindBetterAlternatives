@@ -25,7 +25,8 @@ const cards = categories.map((c) => {
     samples: list,
     more,
     includes: names.length ? `Includes ${names.join(", ")}${more ? ` and ${more} more` : ""}` : "",
-    search: `${c.name} ${c.description ?? ""}`.toLowerCase(),
+    // Filter on what the card shows, so every match is visibly relevant.
+    search: `${c.name} ${shortSummary(c.description)}`.toLowerCase(),
   };
 });
 ---
@@ -149,7 +150,7 @@ const cards = categories.map((c) => {
                         {toolCount(c.count)}
                       </span>
                     </div>
-                    {c.summary && <p class="mt-1.5 line-clamp-2 text-sm text-slate-600">{c.summary}</p>}
+                    {c.summary && <p class="mt-1.5 line-clamp-3 text-sm text-slate-600">{c.summary}</p>}
                     {c.includes && <p class="mt-auto pt-3 text-xs text-slate-500">{c.includes}</p>}
                   </div>
                 </div>
