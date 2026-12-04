@@ -2,15 +2,13 @@
 import { parseJsonArray, type PublicSoftware } from "~/lib/public/content";
 import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
 
-/** A product's key facts: as tiles in a strip, or as a stacked list for a sidebar box. */
+/** A product's key facts as a strip of tiles that fills whole rows. */
 interface Props {
   sw: PublicSoftware;
   categories: { slug: string; name: string }[];
-  layout: "strip" | "list";
 }
-const { sw, categories, layout } = Astro.props;
+const { sw, categories } = Astro.props;
 const platforms = parseJsonArray(sw.platforms);
-const strip = layout === "strip";
 // Facts shown, so the strip can pick a column count that fills its rows (6 facts → 3 + 3, 8 → 4 + 4).
 const shown =
   4 +
@@ -20,22 +18,16 @@ const shown =
   (categories.length ? 1 : 0) -
   (sw.last_verified_at ? 0 : 1);
 const wide = shown % 4 === 0 || (shown % 3 !== 0 && shown % 4 !== 1) ? "lg:grid-cols-4" : "lg:grid-cols-3";
-// In the phone box the two long facts (platforms, categories) go last, so the short ones pair up in rows.
 const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
 ---
 
-<dl
-  class:list={[
-    "text-sm",
-    strip ? `grid grid-cols-2 gap-2 sm:grid-cols-3 ${wide}` : "grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1",
-  ]}
->
-  <div class:list={[strip && tile]}>
+<dl class={`grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 ${wide}`}>
+  <div class={tile}>
     <dt class="text-slate-500">Pricing model</dt>
     <dd class="font-medium">{PRICE_LABELS[sw.price_model] ?? sw.price_model}</dd>
   </div>
   {sw.price_text && (
-    <div class:list={[strip && tile]}>
+    <div class={tile}>
       <dt class="text-slate-500">Price</dt>
       <dd class="font-medium">
         {sw.price_text}
@@ -46,27 +38,27 @@ const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
     </div>
   )}
   {sw.license && (
-    <div class:list={[strip && tile]}>
+    <div class={tile}>
       <dt class="text-slate-500">License</dt>
       <dd class="font-medium">{sw.license}</dd>
     </div>
   )}
-  <div class:list={[strip && tile]}>
+  <div class={tile}>
     <dt class="text-slate-500">Open source</dt>
     <dd class="font-medium">{sw.is_open_source ? "Yes" : "No"}</dd>
   </div>
-  <div class:list={[strip && tile]}>
+  <div class={tile}>
     <dt class="text-slate-500">Self-hosting</dt>
     <dd class="font-medium">{sw.self_hosted ? "Available" : "Not offered"}</dd>
   </div>
   {platforms.length > 0 && (
-    <div class:list={[strip ? tile : "col-span-2 max-lg:order-1 lg:col-span-1"]}>
+    <div class={tile}>
       <dt class="text-slate-500">Platforms</dt>
       <dd class="font-medium">{platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ")}</dd>
     </div>
   )}
   {categories.length > 0 && (
-    <div class:list={[strip ? tile : "col-span-2 max-lg:order-1 lg:col-span-1"]}>
+    <div class={tile}>
       <dt class="text-slate-500">Categories</dt>
       <dd class="font-medium">
         {categories.map((c, i) => (
@@ -81,7 +73,7 @@ const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
     </div>
   )}
   {sw.last_verified_at && (
-    <div class:list={[strip && tile]}>
+    <div class={tile}>
       <dt class="text-slate-500">Last verified</dt>
       <dd class="font-medium">
         <time datetime={sw.last_verified_at}>{longDate(sw.last_verified_at)}</time>
