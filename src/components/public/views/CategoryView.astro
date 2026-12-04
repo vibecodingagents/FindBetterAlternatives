@@ -71,7 +71,9 @@ const guideText =
           {toolCount(totalTools)}
         </span>
       </div>
-      {phoneSummary && <p class="mt-2 line-clamp-2 text-base text-slate-700 sm:hidden">{phoneSummary}</p>}
+      {phoneSummary && (
+        <p class="mt-2 line-clamp-2 text-base text-slate-700 max-[359px]:text-[0.9375rem] sm:hidden">{phoneSummary}</p>
+      )}
       {summary && <p class="mt-2 hidden max-w-3xl text-lg text-slate-700 sm:block">{summary}</p>}
     </header>
 
