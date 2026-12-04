@@ -1,10 +1,13 @@
 ---
+import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
 import Sources from "../Sources.astro";
+import KeyFacts from "../KeyFacts.astro";
 import { parseJsonArray } from "~/lib/public/content";
-import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { PLATFORM_LABELS } from "~/lib/public/labels";
+import { columnsClass, evenColumns } from "~/lib/public/category-directory";
 import { renderMarkdown, markdownToText } from "~/lib/markdown";
 import { safeHttpUrl } from "~/lib/validation";
 import type { SoftwareView } from "~/lib/public/views";
@@ -41,6 +44,16 @@ const jsonLd: Record<string, unknown>[] = [
   },
 ];
 const topAlternatives = alternatives.slice(0, 6);
+// Two designs under review. Outside production, ?layout=b shows the key facts sidebar; production shows A.
+const variant = env.APP_ENV !== "production" && Astro.url.searchParams.get("layout") === "b" ? "b" : "a";
+const initial = (sw.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
+// Alternatives fill whole rows where possible (A: across the page; B: inside the main column).
+const altGrid =
+  variant === "a"
+    ? `sm:grid-cols-2 ${columnsClass("lg", evenColumns(topAlternatives.length, [3, 2]))}`
+    : `sm:grid-cols-2 ${columnsClass("xl", evenColumns(topAlternatives.length, [2, 3]))}`;
+// Smaller, tidier headings for the editor's content blocks ("What … is used for", "Key features").
+const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-lg [&_.md]:leading-relaxed";
 ---
 
 <BaseLayout
@@ -55,26 +68,43 @@ const topAlternatives = alternatives.slice(0, 6);
   customShareImage={recordShareImage(sw, Astro.url.origin)}
 >
   <article class="mx-auto max-w-6xl px-4 py-8">
-    <header class="border-b border-slate-200 pb-6">
+    <header>
       <div class="flex items-center gap-4">
-        {sw.logo_key && (
+        {sw.logo_key ? (
           <img
             src={mediaUrl(sw.logo_key)}
             alt={sw.logo_alt ?? `${sw.name} logo`}
             width="64"
             height="64"
-            class="h-16 w-16 rounded border border-slate-200 bg-white object-contain p-1"
+            class="h-14 w-14 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1.5 sm:h-16 sm:w-16"
           />
+        ) : (
+          <span
+            aria-hidden="true"
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-2xl font-semibold text-slate-500 sm:h-16 sm:w-16"
+          >
+            {initial}
+          </span>
         )}
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{sw.name}</h1>
+        <div class="min-w-0">
+          <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{sw.name}</h1>
+          {primary && (
+            <a
+              href={`/categories/${primary.slug}/`}
+              class="mt-1 inline-block text-sm font-medium text-brand-700 hover:underline"
+            >
+              {primary.name}
+            </a>
+          )}
+        </div>
       </div>
-      {sw.tagline && <p class="mt-2 text-lg text-slate-700">{sw.tagline}</p>}
+      {sw.tagline && <p class="mt-3 max-w-3xl text-lg text-slate-700">{sw.tagline}</p>}
       <div class="mt-4 flex flex-wrap items-center gap-3">
         {(official || affiliate) && (
           <a
             href={`/go/${sw.slug}/?from=profile`}
             rel={affiliate ? "sponsored noopener noreferrer" : "noopener"}
-            class="rounded bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900"
+            class="rounded-lg bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900"
           >
             {affiliate?.button_label || "Visit official website"}
           </a>
@@ -82,50 +112,106 @@ const topAlternatives = alternatives.slice(0, 6);
         {alternatives.length > 0 && (
           <a
             href={`/alternatives/${sw.slug}/`}
-            class="rounded border border-brand-700 px-4 py-2 font-medium text-brand-700"
+            class="rounded-lg border border-brand-700 px-4 py-2 font-medium text-brand-700 hover:bg-brand-50"
           >
             See {alternatives.length} alternative{alternatives.length === 1 ? "" : "s"}
           </a>
         )}
       </div>
       {affiliate && (
-        <p class="mt-3 text-sm text-slate-600" role="note">
+        <p class="mt-3 max-w-3xl text-sm text-slate-600" role="note">
           {affiliate.disclosure}
         </p>
       )}
     </header>
 
-    <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_18rem]">
-      <div class="space-y-8">
-        {sw.summary && (
-          <section aria-labelledby="overview">
-            <h2 id="overview" class="mb-3 text-2xl font-bold">
-              Overview
-            </h2>
-            <div class="md space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(sw.summary)} />
-          </section>
-        )}
-        {body.blocks.length > 0 && <Blocks {...body} />}
+    {variant === "a" && (
+      <section aria-label="Key facts" class="mt-6">
+        <h2 class="sr-only">Key facts</h2>
+        <KeyFacts sw={sw} categories={categories} layout="strip" />
+      </section>
+    )}
+
+    <div
+      class:list={[
+        "mt-8",
+        variant === "b" && "flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-10",
+      ]}
+    >
+      {variant === "b" && (
+        <aside
+          aria-label="Key facts"
+          class="-mt-2 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:sticky lg:top-6 lg:order-last lg:mt-0 lg:p-5"
+        >
+          <h2 class="mb-3 text-sm font-semibold">Key facts</h2>
+          <KeyFacts sw={sw} categories={categories} layout="list" />
+          <AdSlot placement="software_sidebar" preview={!!preview} />
+        </aside>
+      )}
+
+      <div class="min-w-0 space-y-10">
+        <div class:list={["space-y-10", variant === "a" && "max-w-3xl"]}>
+          {sw.summary && (
+            <section aria-labelledby="overview">
+              <h2 id="overview" class="mb-3 text-xl font-semibold">
+                Overview
+              </h2>
+              <div class="md space-y-3 leading-relaxed text-slate-800" set:html={renderMarkdown(sw.summary)} />
+            </section>
+          )}
+          {body.blocks.length > 0 && (
+            <div class={blockText}>
+              <Blocks {...body} />
+            </div>
+          )}
+        </div>
 
         {topAlternatives.length > 0 && (
           <section aria-labelledby="alternatives">
-            <h2 id="alternatives" class="mb-3 text-2xl font-bold">
+            <h2 id="alternatives" class="mb-4 text-xl font-semibold">
               Alternatives to {sw.name}
             </h2>
-            <ol class="space-y-3">
+            <ol class={`grid gap-4 ${altGrid}`}>
               {topAlternatives.map((a) => (
-                <li class="rounded border border-slate-200 bg-white p-4">
-                  <a href={`/software/${a.slug}/`} class="font-semibold text-brand-700 underline">
-                    {a.name}
-                  </a>
-                  {a.best_for && <span class="text-slate-600"> — best for {a.best_for}</span>}
-                  <p class="mt-1 text-sm text-slate-700">{a.rationale}</p>
+                <li class="relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition focus-within:ring-2 focus-within:ring-brand-600 hover:border-brand-600">
+                  <div class="flex items-center gap-3">
+                    {a.logo_key ? (
+                      <img
+                        src={mediaUrl(a.logo_key)}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        class="h-9 w-9 shrink-0 object-contain"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 font-semibold text-slate-500"
+                      >
+                        {(a.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase()}
+                      </span>
+                    )}
+                    <a
+                      href={`/software/${a.slug}/`}
+                      class="text-lg font-semibold after:absolute after:inset-0 after:rounded-xl hover:text-brand-700 focus:outline-none"
+                    >
+                      {a.name}
+                    </a>
+                  </div>
+                  {a.best_for && (
+                    <p class="mt-3 text-sm">
+                      <span class="font-medium text-slate-500">Best for</span>{" "}
+                      <span class="text-slate-900">{a.best_for}</span>
+                    </p>
+                  )}
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-700">{a.rationale}</p>
                 </li>
               ))}
             </ol>
             {alternatives.length > topAlternatives.length && (
-              <p class="mt-3">
-                <a href={`/alternatives/${sw.slug}/`} class="text-brand-700 underline">
+              <p class="mt-4">
+                <a href={`/alternatives/${sw.slug}/`} class="font-medium text-brand-700 underline">
                   All {alternatives.length} alternatives to {sw.name}
                 </a>
               </p>
@@ -134,8 +220,8 @@ const topAlternatives = alternatives.slice(0, 6);
         )}
 
         {comparisons.length > 0 && (
-          <section aria-labelledby="comparisons">
-            <h2 id="comparisons" class="mb-3 text-2xl font-bold">
+          <section aria-labelledby="comparisons" class="max-w-3xl">
+            <h2 id="comparisons" class="mb-3 text-xl font-semibold">
               Comparisons
             </h2>
             <ul class="list-disc space-y-1 pl-5">
@@ -149,74 +235,30 @@ const topAlternatives = alternatives.slice(0, 6);
             </ul>
           </section>
         )}
-        <Sources urls={sources} verifiedAt={sw.last_verified_at} />
-        <SponsoredModule placement="banner" preview={!!preview} />
-      </div>
 
-      <aside aria-label="Key facts" class="h-fit rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-        <h2 class="mb-3 font-semibold">Key facts</h2>
-        <dl class="space-y-2">
-          <div>
-            <dt class="text-slate-500">Pricing model</dt>
-            <dd>{PRICE_LABELS[sw.price_model] ?? sw.price_model}</dd>
-          </div>
-          {sw.price_text && (
-            <div>
-              <dt class="text-slate-500">Price</dt>
-              <dd>
-                {sw.price_text}
-                <span class="block text-xs text-slate-500">
-                  Checked {longDate(sw.price_verified_at)}; confirm on the vendor site.
-                </span>
-              </dd>
-            </div>
-          )}
-          {sw.license && (
-            <div>
-              <dt class="text-slate-500">License</dt>
-              <dd>{sw.license}</dd>
-            </div>
-          )}
-          <div>
-            <dt class="text-slate-500">Open source</dt>
-            <dd>{sw.is_open_source ? "Yes" : "No"}</dd>
-          </div>
-          <div>
-            <dt class="text-slate-500">Self-hosting</dt>
-            <dd>{sw.self_hosted ? "Available" : "Not offered"}</dd>
-          </div>
-          {platforms.length > 0 && (
-            <div>
-              <dt class="text-slate-500">Platforms</dt>
-              <dd>{platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ")}</dd>
-            </div>
-          )}
-          {categories.length > 0 && (
-            <div>
-              <dt class="text-slate-500">Categories</dt>
-              <dd>
-                {categories.map((c, i) => (
-                  <>
-                    {i > 0 && ", "}
-                    <a href={`/categories/${c.slug}/`} class="text-brand-700 underline">
-                      {c.name}
-                    </a>
-                  </>
-                ))}
-              </dd>
-            </div>
-          )}
-          {sw.last_verified_at && (
-            <div>
-              <dt class="text-slate-500">Last verified</dt>
-              <dd>
-                <time datetime={sw.last_verified_at}>{longDate(sw.last_verified_at)}</time>
-              </dd>
-            </div>
-          )}
-        </dl>
-        <AdSlot placement="software_sidebar" preview={!!preview} />
-      </aside>
+        {variant === "a" && <AdSlot placement="software_sidebar" preview={!!preview} />}
+        <div class="max-w-3xl">
+          <Sources urls={sources} verifiedAt={sw.last_verified_at} />
+        </div>
+        <SponsoredModule placement="banner" preview={!!preview} />
+
+        <nav aria-label="Browse" class="border-t border-slate-200 pt-6 text-sm">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {primary && (
+              <li>
+                <a href={`/categories/${primary.slug}/`} class="font-medium text-brand-700 underline">
+                  <span aria-hidden="true">←</span> {primary.name}
+                </a>
+              </li>
+            )}
+            <li>
+              <a href="/categories/" class="font-medium text-brand-700 underline">
+                All categories
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </article>
 </BaseLayout>
