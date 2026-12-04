@@ -1,0 +1,29 @@
+{
+  "note": "Category merge approved by the owner on 2026-12-04. Applied with scripts/apply-category-merge.ts. Category texts come from data/launch-categories.json (by new slug).",
+  "categories": [
+    { "from": "productivity-and-collaboration", "name": "Project & task management", "slug": "project-and-task-management" },
+    { "from": "collaboration", "name": "Communication & meetings", "slug": "communication-and-meetings" },
+    { "from": "development", "name": "Developer tools", "slug": "developer-tools" },
+    { "from": "website-builders", "name": "Website builders & CMS", "slug": "website-builders-and-cms" },
+    { "name": "Docs, notes & whiteboards", "slug": "docs-notes-and-whiteboards" },
+    { "name": "Hosting & deployment", "slug": "hosting-and-deployment" },
+    { "name": "Databases & backend", "slug": "databases-and-backend" }
+  ],
+  "move": {
+    "project-and-task-management": ["airtable", "asana", "basecamp", "clickup", "linear", "monday-com", "smartsheet", "todoist", "trello", "wrike"],
+    "docs-notes-and-whiteboards": ["coda", "evernote", "google-workspace", "miro", "notion", "obsidian"],
+    "communication-and-meetings": ["calendly", "discord", "loom", "microsoft-teams", "slack", "zoom"],
+    "hosting-and-deployment": ["cloudflare", "netlify", "railway", "render", "vercel"],
+    "databases-and-backend": ["firebase", "mongodb-atlas", "neon", "planetscale", "prisma", "supabase"],
+    "developer-tools": ["cursor", "datadog", "docker", "github", "gitlab", "jetbrains-intellij-idea", "postman", "replit", "sentry", "visual-studio-code"],
+    "website-builders-and-cms": ["contentful", "ghost", "sanity", "squarespace", "strapi", "wix", "wordpress"]
+  },
+  "add": {
+    "website-builders-and-cms": ["framer", "webflow"]
+  },
+  "retire": [
+    { "slug": "productivity", "redirect_to": "project-and-task-management" },
+    { "slug": "developer-and-website-building", "redirect_to": "developer-tools" },
+    { "slug": "publishing", "redirect_to": "website-builders-and-cms" }
+  ]
+}

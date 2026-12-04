@@ -55,6 +55,14 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
 
 - **Software, categories, comparisons**: draft → in review → approved → published, with preview, revision history,
   rollback, soft delete/restore and automatic 301s when a published slug changes.
+- **Moving products between categories**: on the Software list, select products and choose "Move to category"
+  (changes the primary category) or "Also add to category". Each product is saved through the normal edit path
+  (revision and audit entry). A live product can only move into a published category, and a category can't be
+  deleted while products still use it. After deleting a published category, add a 301 for its old URL under
+  Redirects; renaming a published category's slug adds that redirect automatically.
+  `scripts/apply-category-merge.ts` applies a whole reorganisation from a plan file
+  (`data/category-merge-2026-12.json`, the merge approved on 2026-12-04) through these admin screens:
+  `FBA_EMAIL=… FBA_PASSWORD_FILE=… npx tsx scripts/apply-category-merge.ts --base <url> [--dry-run]`
 - **Pages** (Add New Page): general pages at `/{slug}/`, guides at `/guides/{slug}/`, collections, sponsored pages
   (always labeled) and the homepage sections, built from validated content blocks.
 - **Bulk import** (`/admin/import/`): CSV upload → dry-run preview (new / duplicate / conflict / invalid) →

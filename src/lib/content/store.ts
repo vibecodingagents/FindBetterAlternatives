@@ -304,6 +304,59 @@ export async function transitionRecord(
   return plan.to;
 }
 
+export type CategoryMoveMode = "move" | "add";
+
+/**
+ * Changes a product's categories (the admin bulk "Move to category" / "Also add to category" actions).
+ * "move" makes the target the primary category and drops the old primary from its category list;
+ * "add" keeps the primary and adds the target as an extra category. Goes through updateRecord, so it is
+ * versioned, audited and permission-checked like a manual edit. A live product can only go into a live category.
+ */
+export async function setSoftwareCategory(
+  db: D1Database,
+  id: number,
+  expectedVersion: number,
+  categoryId: number,
+  mode: CategoryMoveMode,
+  actor: Actor,
+): Promise<"moved" | "added" | "unchanged"> {
+  const rec = await getLive(db, "software", id);
+  const cat = await db
+    .prepare("SELECT status FROM categories WHERE id = ? AND deleted_at IS NULL")
+    .bind(categoryId)
+    .first<{ status: string }>();
+  if (!cat) throw new NotFoundError("That category no longer exists.");
+  if (isPublicStatus(String(rec["status"])) && !isPublicStatus(cat.status))
+    throw new WorkflowError("Publish the category first: this product is live.");
+  const current = (
+    await db.prepare("SELECT category_id FROM software_categories WHERE software_id = ?").bind(id).all<{
+      category_id: number;
+    }>()
+  ).results.map((r) => r.category_id);
+  const primary = rec["primary_category_id"] as number | null;
+  if (mode === "move") {
+    if (primary === categoryId) return "unchanged";
+    const ids = [...current.filter((c) => c !== primary && c !== categoryId), categoryId];
+    await updateRecord(
+      db,
+      "software",
+      id,
+      expectedVersion,
+      { primary_category_id: categoryId },
+      actor,
+      {
+        categoryIds: ids,
+      },
+      "category_move",
+    );
+    return "moved";
+  }
+  if (primary === categoryId || current.includes(categoryId)) return "unchanged";
+  const ids = [...current, ...(primary && !current.includes(primary) ? [primary] : []), categoryId];
+  await updateRecord(db, "software", id, expectedVersion, {}, actor, { categoryIds: ids }, "category_add");
+  return "added";
+}
+
 /** Soft delete: hidden everywhere, recoverable from Trash by an administrator. */
 export async function softDeleteRecord(
   db: D1Database,
@@ -314,6 +367,25 @@ export async function softDeleteRecord(
 ) {
   const rec = await getLive(db, type, id);
   assertCan(actor.role, editPermissionFor(String(rec["status"])));
+  if (type === "category") {
+    // Deleting a category that products still use would leave their pages pointing at a missing category.
+    const used = await db
+      .prepare(
+        `SELECT COUNT(*) AS n FROM software s WHERE s.deleted_at IS NULL AND (s.primary_category_id = ?1
+           OR EXISTS (SELECT 1 FROM software_categories sc WHERE sc.software_id = s.id AND sc.category_id = ?1))`,
+      )
+      .bind(id)
+      .first<{ n: number }>();
+    if (used?.n)
+      throw new WorkflowError(
+        `${used.n} product(s) are still in this category. Move them first (Software → select → Move to category).`,
+      );
+    const children = await db
+      .prepare("SELECT COUNT(*) AS n FROM categories WHERE parent_id = ? AND deleted_at IS NULL")
+      .bind(id)
+      .first<{ n: number }>();
+    if (children?.n) throw new WorkflowError("Other categories use this one as their parent. Change them first.");
+  }
   const now = nowIso();
   const ref: IdRef = { sql: "?", binds: [id] };
   await runBatch(db, [

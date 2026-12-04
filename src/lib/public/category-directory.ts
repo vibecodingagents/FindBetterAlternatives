@@ -74,7 +74,7 @@ export function categoryIcon(slug: string, name: string): CategoryIconKey {
     [/email|newsletter/, "email"],
     [/crm|sales/, "sales"],
     [/marketing|seo|social|advertis/, "marketing"],
-    [/publish|blog|writing/, "publishing"],
+    [/publish|blog|writing|\bdocs?\b|wiki|whiteboard/, "publishing"],
     [/security|password|privacy/, "security"],
     [/productiv|task|project|notes?\b/, "tasks"],
     [/collaborat|chat|meeting|communicat/, "chat"],

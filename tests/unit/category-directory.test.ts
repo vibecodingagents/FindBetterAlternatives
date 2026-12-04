@@ -50,6 +50,10 @@ describe("category directory helpers", () => {
     expect(categoryIcon("productivity-and-collaboration", "Productivity & collaboration")).toBe("tasks");
     expect(categoryIcon("collaboration", "Collaboration")).toBe("chat");
     expect(categoryIcon("sales-and-crm", "Sales and CRM")).toBe("sales");
+    expect(categoryIcon("docs-notes-and-whiteboards", "Docs, notes & whiteboards")).toBe("publishing");
+    expect(categoryIcon("project-and-task-management", "Project & task management")).toBe("tasks");
+    expect(categoryIcon("communication-and-meetings", "Communication & meetings")).toBe("chat");
+    expect(categoryIcon("website-builders-and-cms", "Website builders & CMS")).toBe("website");
     expect(categoryIcon("gardening", "Gardening")).toBe("grid");
   });
 

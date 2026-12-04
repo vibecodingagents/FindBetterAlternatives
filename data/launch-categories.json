@@ -13,19 +13,6 @@
     "seo_description": "Compare AI assistants for writing, research, coding and voice. What each is best for, how they differ, and the alternatives worth considering."
   },
   {
-    "slug": "productivity-and-collaboration",
-    "description": "All-in-one workspaces, project management tools, team chat and office suites that help teams plan work, share knowledge and communicate. Tools here often overlap: some start from documents, others from tasks or conversations. The right choice depends on whether your team mainly needs a shared knowledge base, structured project tracking, real-time messaging or a full suite with email and files.",
-    "look_for": [
-      "The core job: docs and wikis, project tracking, chat or a full office suite",
-      "Views your team needs, such as lists, boards, timelines or calendars",
-      "Permissions, guest access and admin controls",
-      "Integrations with the tools you already use",
-      "How easily people outside the core team can adopt it"
-    ],
-    "seo_title": "Productivity and Collaboration Software Compared",
-    "seo_description": "Compare workspaces, project management, team chat and office suites. Find the right productivity and collaboration tool and its best alternatives."
-  },
-  {
     "slug": "design-and-creative",
     "description": "Tools for creating graphics, interfaces, photos, illustrations, video and websites. They range from template-based editors for non-designers to professional applications for photo editing, vector art, colour grading and interface design. Pick by the output you make most often and the skill level of the people using it, then check file compatibility with your clients and collaborators.",
     "look_for": [
@@ -39,19 +26,6 @@
     "seo_description": "Compare design, photo, video and website creation tools, from template editors to professional apps, with the alternatives to consider."
   },
   {
-    "slug": "developer-and-website-building",
-    "description": "Platforms and tools developers use to write, host, test and ship software: code hosting and CI/CD, code editors and AI coding tools, cloud and edge hosting, backend services and API tooling. Most teams combine several of these. Compare them on how they fit your stack and workflow, how they scale, and whether you can self-host or move away later.",
-    "look_for": [
-      "Fit with your languages, frameworks and existing workflow",
-      "Hosted versus self-hosted options and data location",
-      "Scaling behaviour, limits and how usage is billed",
-      "Security features, access control and audit logs",
-      "Open-source licensing and how easy it is to migrate away"
-    ],
-    "seo_title": "Developer Tools and Platforms: Compare Alternatives",
-    "seo_description": "Compare code hosting, editors, AI coding tools, cloud hosting, backends and API tools. See what each is best for and the alternatives."
-  },
-  {
     "slug": "marketing-and-business",
     "description": "Software for attracting, converting and serving customers: CRM platforms, SEO and search research, email and SMS marketing, social media management, workflow automation and e-commerce. Many products bundle several of these jobs. Start from the job that matters most to your business, then check how well each option connects to your store, website and customer data.",
     "look_for": [
@@ -63,32 +37,6 @@
     ],
     "seo_title": "Marketing and Business Software: Compare Alternatives",
     "seo_description": "Compare CRM, SEO, email marketing, social media, automation and e-commerce platforms, with what each is best for and the alternatives."
-  },
-  {
-    "slug": "productivity",
-    "description": "Focused tools for getting individual and team work done: task managers, issue trackers, note apps, project and portfolio planners, and scheduling tools. Unlike all-in-one workspaces, many of these do one job very well. Choose by how you plan work, how much structure you need, and whether the tool is for one person or a whole team.",
-    "look_for": [
-      "Personal task management versus team project tracking",
-      "Speed of capturing tasks and notes",
-      "Recurring tasks, reminders and calendar connections",
-      "Reporting and workload views for managers",
-      "Mobile and offline use"
-    ],
-    "seo_title": "Productivity Tools: Task, Project and Note Apps Compared",
-    "seo_description": "Compare task managers, issue trackers, note apps, project planners and scheduling tools, and find the alternative that fits how you work."
-  },
-  {
-    "slug": "collaboration",
-    "description": "Tools that help people work together in real time or asynchronously: online whiteboards, video messaging, community chat and video meetings. They complement project and document tools by covering conversation, workshops and presentations. Compare them on meeting quality, how well they support remote and hybrid work, and the controls you need for guests and recordings.",
-    "look_for": [
-      "Live versus asynchronous collaboration",
-      "Meeting and recording quality and limits",
-      "Guest access and controls for external participants",
-      "Whiteboard and workshop templates",
-      "Security, retention and admin settings"
-    ],
-    "seo_title": "Collaboration Tools: Whiteboards, Video and Chat Compared",
-    "seo_description": "Compare whiteboards, video messaging, meetings and community chat tools for remote and hybrid teams, with the best alternatives."
   },
   {
     "slug": "cloud-storage",
@@ -115,45 +63,6 @@
     ],
     "seo_title": "Security Software: Password Managers and Encrypted Email",
     "seo_description": "Compare password managers and encrypted email services on security model, audits, recovery and sharing, with alternatives to consider."
-  },
-  {
-    "slug": "website-builders",
-    "description": "Platforms for creating and running a website without building it from scratch. Hosted builders handle hosting and updates for you, while open-source systems give more control but need more maintenance. Choose based on how much design freedom you want, whether you need a blog, store or bookings, and who will keep the site up to date.",
-    "look_for": [
-      "Hosted builder versus self-managed open-source software",
-      "Templates and design flexibility",
-      "Built-in blogging, e-commerce and booking features",
-      "SEO controls and site speed",
-      "How easily you can move your content elsewhere"
-    ],
-    "seo_title": "Website Builders Compared: Hosted and Open Source",
-    "seo_description": "Compare website builders and content management systems on design freedom, features, SEO and maintenance, with the best alternatives."
-  },
-  {
-    "slug": "publishing",
-    "description": "Platforms for writers and publishers to run a blog, newsletter or membership publication. They combine writing tools with email delivery and, often, paid subscriptions. Compare them on the writing experience, newsletter features, how payments and memberships work, and whether you own your audience and content.",
-    "look_for": [
-      "Writing and editing experience",
-      "Newsletter delivery and audience management",
-      "Paid memberships and how revenue is handled",
-      "Hosted versus self-hosted options",
-      "Exporting your content and subscriber list"
-    ],
-    "seo_title": "Publishing Platforms for Blogs and Newsletters",
-    "seo_description": "Compare publishing platforms for blogs, newsletters and paid memberships on writing tools, email delivery and audience ownership."
-  },
-  {
-    "slug": "development",
-    "description": "Infrastructure and tools for building and running applications: headless content management systems, application hosting, containers, IDEs, error tracking, monitoring, managed databases and ORMs. These usually slot into a larger stack, so the best choice depends on your language, framework and hosting setup. Compare them on developer experience, reliability, scaling and how locked in you become.",
-    "look_for": [
-      "Compatibility with your language, framework and hosting",
-      "Developer experience: docs, CLI and local development",
-      "Reliability, scaling and observability",
-      "Open-source or self-hosting options",
-      "How data and configuration can be exported"
-    ],
-    "seo_title": "Development Tools: CMS, Hosting, Databases and Monitoring",
-    "seo_description": "Compare headless CMSs, app hosting, containers, IDEs, monitoring and managed databases, with what each is best for and the alternatives."
   },
   {
     "slug": "automation",
@@ -206,5 +115,96 @@
     ],
     "seo_title": "Email Marketing Software Compared: Alternatives",
     "seo_description": "Compare email marketing tools for newsletters, campaigns and automation on segmentation, templates and deliverability, with alternatives."
+  },
+  {
+    "slug": "project-and-task-management",
+    "description": "Tools for planning work and seeing it through: team project management, task managers, issue trackers and spreadsheet-style work planners. Some suit one person's to-do list, others run projects across whole departments. Choose by how much structure your work needs, the views your team plans in, and how much reporting managers expect.",
+    "look_for": [
+      "Personal task management versus team project tracking",
+      "Views your team needs, such as lists, boards, timelines, calendars or Gantt charts",
+      "Recurring tasks, dependencies, reminders and calendar connections",
+      "Workload and progress reporting for managers",
+      "Guest access, permissions and integrations with the tools you already use"
+    ],
+    "seo_title": "Project and Task Management Software Compared",
+    "seo_description": "Compare project management tools, task managers and issue trackers on views, structure and reporting, and find the best alternatives."
+  },
+  {
+    "slug": "docs-notes-and-whiteboards",
+    "description": "Tools for writing things down and thinking together: shared documents and wikis, personal note apps, office suites and online whiteboards. They hold a team's knowledge, plans and ideas. Compare them on how you like to write and organise, whether you work alone or with others, and how easily you can find and export your content later.",
+    "look_for": [
+      "Documents and wikis, personal notes, a full office suite or a visual whiteboard",
+      "Search, linking and ways to organise pages",
+      "Real-time editing, comments and sharing controls",
+      "Offline use and where your files are stored",
+      "Exporting your content in open formats"
+    ],
+    "seo_title": "Docs, Notes and Whiteboard Apps Compared",
+    "seo_description": "Compare document and wiki tools, note apps, office suites and online whiteboards, with what each is best for and the alternatives."
+  },
+  {
+    "slug": "communication-and-meetings",
+    "description": "Tools for talking to colleagues, customers and communities: team chat, video meetings, recorded video messages and meeting scheduling. They cover the conversations that project and document tools do not. Compare them on whether you mostly talk live or asynchronously, how well they handle people outside your organisation, and the controls you need for recordings and data.",
+    "look_for": [
+      "Live meetings, ongoing chat or recorded messages",
+      "Meeting quality, participant limits and recording options",
+      "Guest access and controls for external participants",
+      "Calendar connections and scheduling features",
+      "Security, message retention and admin settings"
+    ],
+    "seo_title": "Team Chat, Video Meeting and Scheduling Tools Compared",
+    "seo_description": "Compare team chat, video meetings, video messaging and scheduling tools for remote and hybrid work, with the best alternatives."
+  },
+  {
+    "slug": "hosting-and-deployment",
+    "description": "Platforms that put websites and applications online: static and serverless hosting, application platforms that deploy from Git, and edge networks that speed sites up and protect them. Compare them on what you can run, how deployments work, how they scale and how usage is billed.",
+    "look_for": [
+      "What you can run: static sites, serverless functions, containers or long-running services",
+      "Deploys from Git, preview environments and rollbacks",
+      "Scaling behaviour, regions and limits",
+      "How usage is billed and what happens when you exceed a plan",
+      "Custom domains, security features and how easily you can move away"
+    ],
+    "seo_title": "Hosting and Deployment Platforms Compared",
+    "seo_description": "Compare web and app hosting, Git-based deployment platforms and edge networks on what they run, scaling and billing, with alternatives."
+  },
+  {
+    "slug": "databases-and-backend",
+    "description": "Managed databases and backend services that store an application's data and handle sign-in, files and APIs, plus the libraries developers use to work with them. Compare them on the data model you need, how they scale, where your data lives and how hard it would be to move to another provider.",
+    "look_for": [
+      "Data model: relational, document or a full backend service",
+      "Authentication, storage and APIs included",
+      "Scaling, backups and point-in-time recovery",
+      "Data location and compliance options",
+      "Open-source or self-hosting options and how to export your data"
+    ],
+    "seo_title": "Managed Databases and Backend Services Compared",
+    "seo_description": "Compare managed databases, backend-as-a-service platforms and database tools on data model, scaling and portability, with alternatives."
+  },
+  {
+    "slug": "developer-tools",
+    "description": "Tools developers use every day to write, review, test and run software: code editors and IDEs, AI coding tools, code hosting and CI/CD, API tools, containers, and error tracking and monitoring. Most teams combine several. Compare them on how they fit your languages and workflow, team features and how locked in you become.",
+    "look_for": [
+      "Fit with your languages, frameworks and existing workflow",
+      "Local versus browser-based use",
+      "Team features: reviews, permissions and audit logs",
+      "Integrations with your code hosting, CI and cloud",
+      "Open-source licensing and how easy it is to switch"
+    ],
+    "seo_title": "Developer Tools Compared: Editors, Git, APIs and Monitoring",
+    "seo_description": "Compare code editors, AI coding tools, code hosting, API tools, containers and monitoring, with what each is best for and the alternatives."
+  },
+  {
+    "slug": "website-builders-and-cms",
+    "description": "Platforms for building and running websites and managing their content: hosted website builders, open-source content management systems, headless CMSs for developers and publishing platforms for blogs and newsletters. Hosted tools handle updates for you, while open-source and headless options give more control but need more setup. Choose by who will build and edit the site and what it needs to do.",
+    "look_for": [
+      "Hosted builder, self-managed open-source CMS or headless CMS",
+      "Templates, design freedom and an editor non-developers can use",
+      "Built-in blogging, newsletters, memberships, e-commerce or bookings",
+      "SEO controls and site speed",
+      "How easily you can move your content elsewhere"
+    ],
+    "seo_title": "Website Builders and CMS Platforms Compared",
+    "seo_description": "Compare website builders, open-source and headless CMSs and publishing platforms on design freedom, features and maintenance, with alternatives."
   }
 ]

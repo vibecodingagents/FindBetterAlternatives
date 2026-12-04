@@ -142,7 +142,7 @@
   {
     "name": "Notion",
     "slug": "notion",
-    "category": "Productivity & collaboration",
+    "category": "Docs, notes & whiteboards",
     "official_url": "https://www.notion.so",
     "editorial_status": "needs-review",
     "publish": false,
@@ -156,7 +156,7 @@
   {
     "name": "ClickUp",
     "slug": "clickup",
-    "category": "Productivity & collaboration",
+    "category": "Project & task management",
     "official_url": "https://clickup.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -170,7 +170,7 @@
   {
     "name": "Asana",
     "slug": "asana",
-    "category": "Productivity & collaboration",
+    "category": "Project & task management",
     "official_url": "https://asana.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -184,7 +184,7 @@
   {
     "name": "monday.com",
     "slug": "monday-com",
-    "category": "Productivity & collaboration",
+    "category": "Project & task management",
     "official_url": "https://monday.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -198,7 +198,7 @@
   {
     "name": "Trello",
     "slug": "trello",
-    "category": "Productivity & collaboration",
+    "category": "Project & task management",
     "official_url": "https://trello.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -212,7 +212,7 @@
   {
     "name": "Airtable",
     "slug": "airtable",
-    "category": "Productivity & collaboration",
+    "category": "Project & task management",
     "official_url": "https://airtable.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -226,7 +226,7 @@
   {
     "name": "Slack",
     "slug": "slack",
-    "category": "Productivity & collaboration",
+    "category": "Communication & meetings",
     "official_url": "https://slack.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -240,7 +240,7 @@
   {
     "name": "Microsoft Teams",
     "slug": "microsoft-teams",
-    "category": "Productivity & collaboration",
+    "category": "Communication & meetings",
     "official_url": "https://www.microsoft.com/microsoft-teams",
     "editorial_status": "needs-review",
     "publish": false,
@@ -254,7 +254,7 @@
   {
     "name": "Google Workspace",
     "slug": "google-workspace",
-    "category": "Productivity & collaboration",
+    "category": "Docs, notes & whiteboards",
     "official_url": "https://workspace.google.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -268,7 +268,7 @@
   {
     "name": "Obsidian",
     "slug": "obsidian",
-    "category": "Productivity & collaboration",
+    "category": "Docs, notes & whiteboards",
     "official_url": "https://obsidian.md",
     "editorial_status": "needs-review",
     "publish": false,
@@ -422,7 +422,7 @@
   {
     "name": "GitHub",
     "slug": "github",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://github.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -436,7 +436,7 @@
   {
     "name": "GitLab",
     "slug": "gitlab",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://gitlab.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -450,7 +450,7 @@
   {
     "name": "Visual Studio Code",
     "slug": "visual-studio-code",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://code.visualstudio.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -464,7 +464,7 @@
   {
     "name": "Cursor",
     "slug": "cursor",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://cursor.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -478,7 +478,7 @@
   {
     "name": "Replit",
     "slug": "replit",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://replit.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -492,7 +492,7 @@
   {
     "name": "Vercel",
     "slug": "vercel",
-    "category": "Developer & website building",
+    "category": "Hosting & deployment",
     "official_url": "https://vercel.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -506,7 +506,7 @@
   {
     "name": "Cloudflare",
     "slug": "cloudflare",
-    "category": "Developer & website building",
+    "category": "Hosting & deployment",
     "official_url": "https://www.cloudflare.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -520,7 +520,7 @@
   {
     "name": "Supabase",
     "slug": "supabase",
-    "category": "Developer & website building",
+    "category": "Databases & backend",
     "official_url": "https://supabase.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -534,7 +534,7 @@
   {
     "name": "Firebase",
     "slug": "firebase",
-    "category": "Developer & website building",
+    "category": "Databases & backend",
     "official_url": "https://firebase.google.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -548,7 +548,7 @@
   {
     "name": "Postman",
     "slug": "postman",
-    "category": "Developer & website building",
+    "category": "Developer tools",
     "official_url": "https://www.postman.com",
     "editorial_status": "needs-review",
     "publish": false,
@@ -702,7 +702,7 @@
   {
     "name": "Linear",
     "slug": "linear",
-    "category": "Productivity",
+    "category": "Project & task management",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -716,7 +716,7 @@
   {
     "name": "Todoist",
     "slug": "todoist",
-    "category": "Productivity",
+    "category": "Project & task management",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -730,7 +730,7 @@
   {
     "name": "Evernote",
     "slug": "evernote",
-    "category": "Productivity",
+    "category": "Docs, notes & whiteboards",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -744,7 +744,7 @@
   {
     "name": "Coda",
     "slug": "coda",
-    "category": "Productivity",
+    "category": "Docs, notes & whiteboards",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -758,7 +758,7 @@
   {
     "name": "Basecamp",
     "slug": "basecamp",
-    "category": "Productivity",
+    "category": "Project & task management",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -772,7 +772,7 @@
   {
     "name": "Wrike",
     "slug": "wrike",
-    "category": "Productivity",
+    "category": "Project & task management",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -786,7 +786,7 @@
   {
     "name": "Smartsheet",
     "slug": "smartsheet",
-    "category": "Productivity",
+    "category": "Project & task management",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -800,7 +800,7 @@
   {
     "name": "Miro",
     "slug": "miro",
-    "category": "Collaboration",
+    "category": "Docs, notes & whiteboards",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -814,7 +814,7 @@
   {
     "name": "Loom",
     "slug": "loom",
-    "category": "Collaboration",
+    "category": "Communication & meetings",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -828,7 +828,7 @@
   {
     "name": "Discord",
     "slug": "discord",
-    "category": "Collaboration",
+    "category": "Communication & meetings",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -842,7 +842,7 @@
   {
     "name": "Zoom",
     "slug": "zoom",
-    "category": "Collaboration",
+    "category": "Communication & meetings",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -856,7 +856,7 @@
   {
     "name": "Calendly",
     "slug": "calendly",
-    "category": "Productivity",
+    "category": "Communication & meetings",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -982,7 +982,7 @@
   {
     "name": "WordPress",
     "slug": "wordpress",
-    "category": "Website builders",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -996,7 +996,7 @@
   {
     "name": "Wix",
     "slug": "wix",
-    "category": "Website builders",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1010,7 +1010,7 @@
   {
     "name": "Squarespace",
     "slug": "squarespace",
-    "category": "Website builders",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1024,7 +1024,7 @@
   {
     "name": "Ghost",
     "slug": "ghost",
-    "category": "Publishing",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1038,7 +1038,7 @@
   {
     "name": "Strapi",
     "slug": "strapi",
-    "category": "Development",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1052,7 +1052,7 @@
   {
     "name": "Contentful",
     "slug": "contentful",
-    "category": "Development",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1066,7 +1066,7 @@
   {
     "name": "Sanity",
     "slug": "sanity",
-    "category": "Development",
+    "category": "Website builders & CMS",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1080,7 +1080,7 @@
   {
     "name": "Netlify",
     "slug": "netlify",
-    "category": "Development",
+    "category": "Hosting & deployment",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1094,7 +1094,7 @@
   {
     "name": "Render",
     "slug": "render",
-    "category": "Development",
+    "category": "Hosting & deployment",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1108,7 +1108,7 @@
   {
     "name": "Railway",
     "slug": "railway",
-    "category": "Development",
+    "category": "Hosting & deployment",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1122,7 +1122,7 @@
   {
     "name": "Docker",
     "slug": "docker",
-    "category": "Development",
+    "category": "Developer tools",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1136,7 +1136,7 @@
   {
     "name": "JetBrains IntelliJ IDEA",
     "slug": "jetbrains-intellij-idea",
-    "category": "Development",
+    "category": "Developer tools",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1150,7 +1150,7 @@
   {
     "name": "Sentry",
     "slug": "sentry",
-    "category": "Development",
+    "category": "Developer tools",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1164,7 +1164,7 @@
   {
     "name": "Datadog",
     "slug": "datadog",
-    "category": "Development",
+    "category": "Developer tools",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1178,7 +1178,7 @@
   {
     "name": "MongoDB Atlas",
     "slug": "mongodb-atlas",
-    "category": "Development",
+    "category": "Databases & backend",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1192,7 +1192,7 @@
   {
     "name": "Neon",
     "slug": "neon",
-    "category": "Development",
+    "category": "Databases & backend",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1206,7 +1206,7 @@
   {
     "name": "PlanetScale",
     "slug": "planetscale",
-    "category": "Development",
+    "category": "Databases & backend",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
@@ -1220,7 +1220,7 @@
   {
     "name": "Prisma",
     "slug": "prisma",
-    "category": "Development",
+    "category": "Databases & backend",
     "official_url": "",
     "editorial_status": "needs-review",
     "publish": false,
