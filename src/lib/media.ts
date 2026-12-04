@@ -214,13 +214,16 @@ export async function deleteMedia(db: D1Database, id: number, actor: Actor) {
     .prepare(
       `SELECT (SELECT COUNT(*) FROM software WHERE logo_media_id = ?1 AND deleted_at IS NULL)
             + (SELECT COUNT(*) FROM promotion_campaigns WHERE creative_media_id = ?1 AND deleted_at IS NULL)
-            + (SELECT COUNT(*) FROM pages WHERE og_media_id = ?1 AND deleted_at IS NULL) AS n`,
+            + (SELECT COUNT(*) FROM pages WHERE og_media_id = ?1 AND deleted_at IS NULL)
+            + (SELECT COUNT(*) FROM software WHERE og_media_id = ?1 AND deleted_at IS NULL)
+            + (SELECT COUNT(*) FROM categories WHERE og_media_id = ?1 AND deleted_at IS NULL)
+            + (SELECT COUNT(*) FROM comparisons WHERE og_media_id = ?1 AND deleted_at IS NULL) AS n`,
     )
     .bind(id)
     .first<{ n: number }>();
   if ((used?.n ?? 0) > 0)
     throw new WorkflowError(
-      "This image is in use as a logo, promotion creative or page share image. Replace it there first.",
+      "This image is in use as a logo, promotion creative or share image. Replace it there first.",
     );
   const res = await db.batch([
     db.prepare("UPDATE media SET deleted_at = ? WHERE id = ? AND deleted_at IS NULL").bind(nowIso(), id),

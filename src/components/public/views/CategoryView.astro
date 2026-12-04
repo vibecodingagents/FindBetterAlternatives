@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
 import SoftwareCard from "../SoftwareCard.astro";
 import { isFiltered, type CategoryView } from "~/lib/public/views";
@@ -42,6 +43,7 @@ const qs = (p: number) => {
     { label: category.name, href: base },
   ]}
   preview={preview}
+  customShareImage={recordShareImage(category, Astro.url.origin)}
 >
   <div class="mx-auto max-w-6xl px-4 py-8">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{category.name}</h1>

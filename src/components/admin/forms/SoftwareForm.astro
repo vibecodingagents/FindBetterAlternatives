@@ -1,5 +1,7 @@
 ---
 import Field from "../Field.astro";
+import ShareImageField from "./ShareImageField.astro";
+import type { ShareImageOption } from "~/lib/content/share-media";
 import BlockEditor from "../BlockEditor.astro";
 import Csrf from "../Csrf.astro";
 import { PRICE_MODELS, PLATFORMS } from "~/lib/content/forms";
@@ -13,10 +15,12 @@ interface Props {
   categoryIds: number[];
   categories: { id: number; name: string; status: string }[];
   media?: { id: number; filename: string; alt_text: string }[];
+  /** Media library images that meet the share image rules. */
+  shareImages?: ShareImageOption[];
   errors: Record<string, string>;
   submitLabel: string;
 }
-const { rec, categoryIds, categories, media = [], errors, submitLabel } = Astro.props;
+const { rec, categoryIds, categories, media = [], shareImages = [], errors, submitLabel } = Astro.props;
 const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
 const platforms = jsonList(rec["platforms"]);
 const checklist = parseChecklist(rec["review_checklist"]);
@@ -276,5 +280,11 @@ const priceLabels: Record<string, string> = {
     </label>
   </fieldset>
 
+  <ShareImageField
+    rec={rec}
+    options={shareImages}
+    error={errors["og_media_id"]}
+    usedOn="this product's profile or alternatives page"
+  />
   <button class="rounded bg-brand-700 px-5 py-2 font-medium text-white hover:bg-brand-900">{submitLabel}</button>
 </form>

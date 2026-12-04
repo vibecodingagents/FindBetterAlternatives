@@ -1,5 +1,7 @@
 ---
 import Field from "../Field.astro";
+import ShareImageField from "./ShareImageField.astro";
+import type { ShareImageOption } from "~/lib/content/share-media";
 import BlockEditor from "../BlockEditor.astro";
 import Csrf from "../Csrf.astro";
 import SeoFields from "./SeoFields.astro";
@@ -8,9 +10,11 @@ interface Props {
   rec: Row;
   errors: Record<string, string>;
   categories: { id: number; name: string }[];
+  /** Media library images that meet the share image rules. */
+  shareImages?: ShareImageOption[];
   submitLabel: string;
 }
-const { rec, errors, categories, submitLabel } = Astro.props;
+const { rec, errors, categories, shareImages = [], submitLabel } = Astro.props;
 const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(rec[k]));
 ---
 
@@ -69,5 +73,6 @@ const s = (k: string) => (rec[k] === null || rec[k] === undefined ? "" : String(
     />
   </fieldset>
   <SeoFields rec={rec} errors={errors} />
+  <ShareImageField rec={rec} options={shareImages} error={errors["og_media_id"]} usedOn="this category's page" />
   <button class="rounded bg-brand-700 px-5 py-2 font-medium text-white">{submitLabel}</button>
 </form>

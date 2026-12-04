@@ -68,19 +68,22 @@ export function customShareImage(m: { path: string; alt: string } & ShareMediaIn
   return { url: new URL(m.path, origin).href, alt: m.alt, mime: m.mime, width: m.width, height: m.height };
 }
 
-/** The editor-chosen share image of a CMS page, if it still meets the rules; null means "use the default card". */
-export function pageShareImage(
-  page: {
-    og_key: string | null;
-    og_alt: string | null;
-    og_mime: string | null;
-    og_width: number | null;
-    og_height: number | null;
+/**
+ * The editor-chosen share image of a page, product, category or comparison, if it still meets the rules;
+ * null means "use the default card".
+ */
+export function recordShareImage(
+  rec: {
+    og_key?: string | null;
+    og_alt?: string | null;
+    og_mime?: string | null;
+    og_width?: number | null;
+    og_height?: number | null;
   },
   origin: string,
 ): CustomShareImage | null {
-  if (!page.og_key || !page.og_mime) return null;
-  const info = { mime: page.og_mime, width: page.og_width, height: page.og_height };
+  if (!rec.og_key || !rec.og_mime) return null;
+  const info = { mime: rec.og_mime, width: rec.og_width ?? null, height: rec.og_height ?? null };
   if (shareImageProblem(info)) return null;
-  return customShareImage({ path: `/media/${page.og_key}`, alt: page.og_alt ?? "", ...info }, origin);
+  return customShareImage({ path: `/media/${rec.og_key}`, alt: rec.og_alt ?? "", ...info }, origin);
 }

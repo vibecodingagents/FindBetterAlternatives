@@ -7,6 +7,7 @@ import { createRecord } from "~/lib/content/store";
 import { parseSoftwareForm, softwareFormEcho } from "~/lib/content/forms";
 import { mediaOptions } from "~/lib/media";
 import { categoryOptions } from "~/lib/admin/lookups";
+import { shareImageOptions } from "~/lib/content/share-media";
 import { actorFrom } from "~/lib/admin/actor";
 import { deny } from "~/lib/admin/guard";
 import { toFailure } from "~/lib/admin/result";
@@ -34,7 +35,11 @@ if (Astro.request.method === "POST") {
     ({ rec, categoryIds } = softwareFormEcho(form));
   }
 }
-const [categories, media] = await Promise.all([categoryOptions(env.DB), mediaOptions(env.DB)]);
+const [categories, media, shareImages] = await Promise.all([
+  categoryOptions(env.DB),
+  mediaOptions(env.DB),
+  shareImageOptions(env.DB),
+]);
 ---
 
 <AdminLayout title="Add software" crumbs={[["Software", "/admin/software/"]]}>
@@ -48,6 +53,7 @@ const [categories, media] = await Promise.all([categoryOptions(env.DB), mediaOpt
     categoryIds={categoryIds}
     categories={categories}
     media={media}
+    shareImages={shareImages}
     errors={errors}
     submitLabel="Create draft"
   />

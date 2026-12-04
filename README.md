@@ -74,8 +74,9 @@ Everything public is stored in D1 and edited in `/admin/`; no page needs a code 
   rights note; used for logos, image blocks and promotion creatives.
 - **Social share images** (`public/og/*.jpg`): 1200×630 cards shown when a page is shared (Open Graph and X).
   Product profiles and alternatives pages use the "alternatives" card, comparisons "compare", category pages
-  "categories", everything else "default". They show only the site's own branding. Any CMS page (including the
-  homepage) can use its own image instead: pick it under "Share image" in the page form. Only JPEG or PNG images of
+  "categories", everything else "default". They show only the site's own branding. Any page (including the
+  homepage), software profile, category or comparison can use its own image instead: pick it under "Share image"
+  in its admin form (a product's image is used on its profile and its alternatives page). Only JPEG or PNG images of
   at least 600×315px in a wide ratio are listed and accepted, and an image in use can't be deleted. Change the copy in
   `scripts/share-images/render.cjs`, run `node scripts/share-images/render.cjs` (needs Playwright) and commit the
   images; bump the version in both that script and `src/lib/share-image.ts` so platforms refresh cached copies.

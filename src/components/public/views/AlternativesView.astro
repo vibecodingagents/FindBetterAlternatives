@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import { recordShareImage } from "~/lib/share-image";
 import { safeHttpUrl } from "~/lib/validation";
 import { longDate } from "~/lib/public/labels";
 import { PRICE_LABELS } from "~/lib/public/labels";
@@ -48,6 +49,7 @@ const jsonLd = [
   breadcrumbs={crumbs}
   jsonLd={jsonLd}
   preview={preview}
+  customShareImage={recordShareImage(sw, Astro.url.origin)}
 >
   <div class="mx-auto max-w-4xl px-4 py-8">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Alternatives to {sw.name}</h1>

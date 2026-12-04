@@ -10,14 +10,26 @@ import { ROOT_COLLECTIONS } from "../content/entities";
 const live = (alias: string, preview: boolean) =>
   preview ? `${alias}.deleted_at IS NULL` : `${alias}.status IN ${PUBLIC_STATUS_SQL} AND ${alias}.deleted_at IS NULL`;
 
+/** Editor-chosen share image (media library) columns; all null when the record uses the default card. */
+export interface ShareImageCols {
+  og_key: string | null;
+  og_alt: string | null;
+  og_mime: string | null;
+  og_width: number | null;
+  og_height: number | null;
+}
+const SHARE_COLS =
+  "om.r2_key AS og_key, om.alt_text AS og_alt, om.mime AS og_mime, om.width AS og_width, om.height AS og_height";
+const shareJoin = (alias: string) => `LEFT JOIN media om ON om.id = ${alias}.og_media_id AND om.deleted_at IS NULL`;
+
 const SOFTWARE_COLS = `s.id, s.slug, s.name, s.tagline, s.summary, s.body_blocks, s.official_url, s.primary_category_id,
   s.price_model, CASE WHEN s.price_verified_at IS NOT NULL THEN s.price_text END AS price_text, s.price_verified_at,
   s.license, s.is_open_source, s.self_hosted, s.platforms, s.source_urls, s.last_verified_at, s.seo_title,
   s.seo_description, s.noindex, s.status, s.published_at, s.updated_at,
-  lm.r2_key AS logo_key, lm.alt_text AS logo_alt`;
-const LOGO_JOIN = "LEFT JOIN media lm ON lm.id = s.logo_media_id AND lm.deleted_at IS NULL";
+  lm.r2_key AS logo_key, lm.alt_text AS logo_alt, ${SHARE_COLS}`;
+const LOGO_JOIN = `LEFT JOIN media lm ON lm.id = s.logo_media_id AND lm.deleted_at IS NULL ${shareJoin("s")}`;
 
-export interface PublicSoftware {
+export interface PublicSoftware extends ShareImageCols {
   id: number;
   slug: string;
   name: string;
@@ -45,7 +57,7 @@ export interface PublicSoftware {
   logo_alt: string | null;
 }
 
-export interface PublicCategory {
+export interface PublicCategory extends Partial<ShareImageCols> {
   id: number;
   slug: string;
   name: string;
@@ -154,8 +166,9 @@ export async function comparisonsFor(db: D1Database, softwareId: number) {
 export async function getCategoryBySlug(db: D1Database, slug: string, preview = false) {
   return db
     .prepare(
-      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at
-       FROM categories c WHERE c.slug = ? AND ${live("c", preview)}`,
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
+              ${SHARE_COLS}
+       FROM categories c ${shareJoin("c")} WHERE c.slug = ? AND ${live("c", preview)}`,
     )
     .bind(slug)
     .first<PublicCategory>();
@@ -164,8 +177,9 @@ export async function getCategoryBySlug(db: D1Database, slug: string, preview = 
 export async function getCategoryById(db: D1Database, id: number, preview = false) {
   return db
     .prepare(
-      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at
-       FROM categories c WHERE c.id = ? AND ${live("c", preview)}`,
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
+              ${SHARE_COLS}
+       FROM categories c ${shareJoin("c")} WHERE c.id = ? AND ${live("c", preview)}`,
     )
     .bind(id)
     .first<PublicCategory>();
@@ -257,7 +271,7 @@ export async function resolveBlocks(db: D1Database, json: string | null | undefi
   return { blocks, cards, media };
 }
 
-export interface PublicComparison {
+export interface PublicComparison extends ShareImageCols {
   id: number;
   slug: string;
   title: string;
@@ -279,8 +293,8 @@ export async function getComparisonBySlug(db: D1Database, slug: string, preview 
   return db
     .prepare(
       `SELECT c.id, c.slug, c.title, c.summary, c.verdict, c.body_blocks, c.source_urls, c.last_verified_at, c.seo_title,
-              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at
-       FROM comparisons c WHERE c.slug = ? AND ${live("c", preview)}`,
+              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at, ${SHARE_COLS}
+       FROM comparisons c ${shareJoin("c")} WHERE c.slug = ? AND ${live("c", preview)}`,
     )
     .bind(slug)
     .first<PublicComparison>();
@@ -290,14 +304,14 @@ export async function getComparisonById(db: D1Database, id: number, preview = fa
   return db
     .prepare(
       `SELECT c.id, c.slug, c.title, c.summary, c.verdict, c.body_blocks, c.source_urls, c.last_verified_at, c.seo_title,
-              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at
-       FROM comparisons c WHERE c.id = ? AND ${live("c", preview)}`,
+              c.seo_description, c.noindex, c.software_a_id, c.software_b_id, c.status, c.updated_at, ${SHARE_COLS}
+       FROM comparisons c ${shareJoin("c")} WHERE c.id = ? AND ${live("c", preview)}`,
     )
     .bind(id)
     .first<PublicComparison>();
 }
 
-export interface PublicPage {
+export interface PublicPage extends ShareImageCols {
   id: number;
   template: string;
   slug: string;
@@ -313,18 +327,11 @@ export interface PublicPage {
   status: string;
   published_at: string | null;
   updated_at: string;
-  /** Editor-chosen share image (media library), null when the page uses the default card. */
-  og_key: string | null;
-  og_alt: string | null;
-  og_mime: string | null;
-  og_width: number | null;
-  og_height: number | null;
 }
 
 const PAGE_COLS = `p.id, p.template, p.slug, p.title, p.excerpt, p.body_blocks, p.author_name, p.seo_title, p.seo_description,
-  p.canonical_url, p.noindex, p.sponsor_disclosure, p.status, p.published_at, p.updated_at,
-  om.r2_key AS og_key, om.alt_text AS og_alt, om.mime AS og_mime, om.width AS og_width, om.height AS og_height`;
-const OG_JOIN = "LEFT JOIN media om ON om.id = p.og_media_id AND om.deleted_at IS NULL";
+  p.canonical_url, p.noindex, p.sponsor_disclosure, p.status, p.published_at, p.updated_at, ${SHARE_COLS}`;
+const OG_JOIN = shareJoin("p");
 
 export async function getPage(db: D1Database, template: string, slug: string, preview = false) {
   return db

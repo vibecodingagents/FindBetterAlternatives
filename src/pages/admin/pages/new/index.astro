@@ -4,7 +4,7 @@ import AdminLayout from "~/components/admin/AdminLayout.astro";
 import Alert from "~/components/admin/Alert.astro";
 import PageForm from "~/components/admin/forms/PageForm.astro";
 import { parsePageForm } from "~/lib/content/forms";
-import { assertShareImage, shareImageOptions } from "~/lib/content/share-media";
+import { shareImageOptions } from "~/lib/content/share-media";
 import { actorFrom } from "~/lib/admin/actor";
 import { deny } from "~/lib/admin/guard";
 import { handleCreatePost, type EditState } from "~/lib/admin/edit-page";
@@ -20,11 +20,7 @@ if (Astro.request.method === "POST") {
     "page",
     await Astro.request.formData(),
     await actorFrom(Astro.locals, Astro.request),
-    async (f) => {
-      const values = parsePageForm(f);
-      await assertShareImage(env.DB, values["og_media_id"]);
-      return values;
-    },
+    async (f) => parsePageForm(f),
     "/admin/pages/",
   );
   if (state.redirect) return Astro.redirect(state.redirect, 303);

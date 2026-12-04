@@ -138,6 +138,7 @@ export function parseSoftwareForm(form: FormData): { values: Row; categoryIds: n
     needs_verification: bool(form, "needs_verification") ? 1 : 0,
     editorial_notes: editorialNotes || null,
     review_checklist: JSON.stringify(checklist),
+    og_media_id: int(form, "og_media_id"),
     ...seo(err, form),
   };
   err.throwIfAny();
@@ -160,6 +161,7 @@ export function parseCategoryForm(form: FormData): Row {
     intro_blocks: blocksField(err, form, "intro_blocks"),
     parent_id: int(form, "parent_id"),
     sort_order: int(form, "sort_order") ?? 0,
+    og_media_id: int(form, "og_media_id"),
     ...seo(err, form),
   };
   err.throwIfAny();
@@ -189,6 +191,7 @@ export function parseComparisonForm(form: FormData): Row {
     body_blocks: blocksField(err, form, "body_blocks"),
     source_urls: urlList(err, "source_urls", lines(form, "source_urls")),
     last_verified_at: dateField(err, form, "last_verified_at"),
+    og_media_id: int(form, "og_media_id"),
     ...seo(err, form),
   };
   err.throwIfAny();
@@ -262,6 +265,7 @@ export function softwareFormEcho(form: FormData, base: Row = {}): { rec: Row; ca
   ])
     rec[k] = str(form, k);
   rec["primary_category_id"] = int(form, "primary_category_id");
+  rec["og_media_id"] = int(form, "og_media_id");
   for (const k of ["is_open_source", "self_hosted", "needs_verification", "noindex"]) rec[k] = bool(form, k) ? 1 : 0;
   rec["platforms"] = JSON.stringify(strs(form, "platforms"));
   rec["source_urls"] = JSON.stringify(lines(form, "source_urls"));

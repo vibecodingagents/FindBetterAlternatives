@@ -12,6 +12,7 @@ import { actorFrom } from "~/lib/admin/actor";
 import { idParam, notFound } from "~/lib/admin/guard";
 import { handleEditPost, type EditState } from "~/lib/admin/edit-page";
 import { softwareOptions } from "~/lib/admin/lookups";
+import { shareImageOptions } from "~/lib/content/share-media";
 import { can } from "~/lib/auth/permissions";
 import { editPermissionFor } from "~/lib/workflow";
 
@@ -32,7 +33,7 @@ if (Astro.request.method === "POST") {
 }
 const rec = await getRecord(env.DB, "comparison", id);
 if (!rec || rec["deleted_at"]) return notFound();
-const software = await softwareOptions(env.DB);
+const [software, shareImages] = await Promise.all([softwareOptions(env.DB), shareImageOptions(env.DB)]);
 const problems = await readinessProblems(env.DB, "comparison", rec, "publish");
 const canEdit = can(Astro.locals.user?.role, editPermissionFor(String(rec["status"])));
 ---
@@ -47,6 +48,7 @@ const canEdit = can(Astro.locals.user?.role, editPermissionFor(String(rec["statu
           rec={state?.echo ?? rec}
           errors={state?.errors ?? {}}
           software={software}
+          shareImages={shareImages}
           submitLabel="Save changes"
         />
       ) : (

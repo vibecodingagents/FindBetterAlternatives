@@ -1,0 +1,68 @@
+---
+import type { ShareImageOption } from "~/lib/content/share-media";
+import type { Row } from "~/lib/content/entities";
+import { mediaUrl } from "~/lib/media";
+/** Picker for a record's social share image (og_media_id); lists only media that meet the share image rules. */
+interface Props {
+  rec: Row;
+  options: ShareImageOption[];
+  error?: string | undefined;
+  /** Where the image is used, e.g. "this page" or "this product's profile and alternatives pages". */
+  usedOn?: string;
+}
+const { rec, options, error, usedOn = "this page" } = Astro.props;
+const raw = rec["og_media_id"];
+const shareId = typeof raw === "number" ? raw : Number(raw) || null;
+const selected = options.find((m) => m.id === shareId) ?? null;
+---
+
+<fieldset class="rounded-lg bg-white p-6 shadow">
+  <legend class="px-1 text-lg font-semibold">Share image</legend>
+  <p id="f-og_media_id-hint" class="text-sm text-slate-600">
+    Shown when {usedOn} is shared on social media or in chat apps. Leave on the default to use the site's branded card.
+    To use your own, upload a JPEG or PNG of about 1200×630px to the{" "}
+    <a href="/admin/media/" class="text-brand-700 underline">
+      Media library
+    </a>{" "}
+    first; only images that fit are listed.
+  </p>
+  <label for="f-og_media_id" class="mt-3 block text-sm font-medium">
+    Image
+  </label>
+  <select
+    id="f-og_media_id"
+    name="og_media_id"
+    aria-describedby={["f-og_media_id-hint", error ? "f-og_media_id-err" : ""].filter(Boolean).join(" ")}
+    aria-invalid={error ? "true" : undefined}
+    class={`mt-1 block w-full rounded border bg-white px-3 py-2 text-sm ${error ? "border-red-500" : "border-slate-300"}`}
+  >
+    <option value="">Default card for this page type</option>
+    {shareId && !selected && (
+      <option value={shareId} selected>
+        #{shareId} (no longer meets the rules: choose another)
+      </option>
+    )}
+    {options.map((m) => (
+      <option value={m.id} selected={m.id === shareId}>
+        #{m.id} · {m.filename} ({m.width}×{m.height}) · {m.alt_text.slice(0, 60)}
+      </option>
+    ))}
+  </select>
+  {error && (
+    <p id="f-og_media_id-err" class="mt-1 text-sm text-red-700">
+      {error}
+    </p>
+  )}
+  {selected && (
+    <figure class="mt-4">
+      <img
+        src={mediaUrl(selected.r2_key)}
+        alt=""
+        width="300"
+        height="158"
+        class="h-auto w-full max-w-xs rounded border border-slate-200 object-cover"
+      />
+      <figcaption class="mt-1 text-xs text-slate-600">Current share image (saved)</figcaption>
+    </figure>
+  )}
+</fieldset>

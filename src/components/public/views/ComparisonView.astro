@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
 import Sources from "../Sources.astro";
 import { parseJsonArray } from "~/lib/public/content";
@@ -44,6 +45,7 @@ const description =
   noindex={cmp.noindex === 1}
   breadcrumbs={[{ label: cmp.title, href: path }]}
   preview={preview}
+  customShareImage={recordShareImage(cmp, Astro.url.origin)}
 >
   <article class="mx-auto max-w-5xl px-4 py-8">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{cmp.title}</h1>

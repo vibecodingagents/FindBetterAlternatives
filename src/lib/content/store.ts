@@ -5,6 +5,7 @@ import { nowIso } from "../time";
 import { editPermissionFor, isPublicStatus, planTransition, type Status, type WorkflowAction } from "../workflow";
 import { editableColumns, ENTITIES, publicPaths, type EntityType, type Row, type SqlValue } from "./entities";
 import { readinessProblems } from "./readiness";
+import { assertShareImage } from "./share-media";
 
 export interface Actor {
   id: number;
@@ -193,6 +194,8 @@ export async function createRecord(
   rel?: Relations,
   extra: { importJobId?: number } = {},
 ): Promise<number> {
+  // Every save path (admin forms, import, scripts) gets the same share image check.
+  await assertShareImage(db, values["og_media_id"]);
   const { stmts, ref } = createStatements(db, type, values, actor, rel, extra);
   await runBatch(db, stmts);
   const created = await db
@@ -218,6 +221,7 @@ export async function updateRecord(
   assertCan(actor.role, editPermissionFor(String(rec["status"])));
   if (Number(rec["version"]) !== expectedVersion) throw new ConflictError();
   assertEditable(type, values);
+  await assertShareImage(db, values["og_media_id"]);
   const now = nowIso();
   const ref: IdRef = { sql: "?", binds: [id] };
   const sets = Object.keys(values);

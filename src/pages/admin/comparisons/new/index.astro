@@ -9,6 +9,7 @@ import { actorFrom } from "~/lib/admin/actor";
 import { deny } from "~/lib/admin/guard";
 import { handleCreatePost, type EditState } from "~/lib/admin/edit-page";
 import { softwareOptions } from "~/lib/admin/lookups";
+import { shareImageOptions } from "~/lib/content/share-media";
 
 const d = deny(Astro.locals.user?.role, "content.edit");
 if (d) return d;
@@ -25,7 +26,7 @@ if (Astro.request.method === "POST") {
   if (state.redirect) return Astro.redirect(state.redirect, 303);
   Astro.response.status = state.status;
 }
-const software = await softwareOptions(env.DB);
+const [software, shareImages] = await Promise.all([softwareOptions(env.DB), shareImageOptions(env.DB)]);
 ---
 
 <AdminLayout title="Add comparison" crumbs={[["Comparisons", "/admin/comparisons/"]]}>
@@ -34,6 +35,7 @@ const software = await softwareOptions(env.DB);
     rec={state?.echo ?? { body_blocks: "[]", source_urls: "[]" }}
     errors={state?.errors ?? {}}
     software={software}
+    shareImages={shareImages}
     submitLabel="Create draft"
   />
 </AdminLayout>

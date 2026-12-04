@@ -8,6 +8,7 @@ import { actorFrom } from "~/lib/admin/actor";
 import { deny } from "~/lib/admin/guard";
 import { handleCreatePost, type EditState } from "~/lib/admin/edit-page";
 import { categoryOptions } from "~/lib/admin/lookups";
+import { shareImageOptions } from "~/lib/content/share-media";
 
 const d = deny(Astro.locals.user?.role, "content.edit");
 if (d) return d;
@@ -24,7 +25,7 @@ if (Astro.request.method === "POST") {
   if (state.redirect) return Astro.redirect(state.redirect, 303);
   Astro.response.status = state.status;
 }
-const categories = await categoryOptions(env.DB);
+const [categories, shareImages] = await Promise.all([categoryOptions(env.DB), shareImageOptions(env.DB)]);
 ---
 
 <AdminLayout title="Add category" crumbs={[["Categories", "/admin/categories/"]]}>
@@ -33,6 +34,7 @@ const categories = await categoryOptions(env.DB);
     rec={state?.echo ?? { intro_blocks: "[]" }}
     errors={state?.errors ?? {}}
     categories={categories}
+    shareImages={shareImages}
     submitLabel="Create draft"
   />
 </AdminLayout>

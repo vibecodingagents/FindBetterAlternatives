@@ -8,7 +8,7 @@ import { getSettings } from "~/lib/settings";
 import { longDate } from "~/lib/public/labels";
 import { pagePath, type PageView } from "~/lib/public/views";
 import { safeHttpUrl } from "~/lib/validation";
-import { pageShareImage } from "~/lib/share-image";
+import { recordShareImage } from "~/lib/share-image";
 
 interface Props {
   view: PageView;
@@ -50,7 +50,7 @@ const jsonLd: Record<string, unknown>[] = isArticle
   breadcrumbs={crumbs}
   jsonLd={jsonLd}
   preview={preview}
-  customShareImage={pageShareImage(page, Astro.url.origin)}
+  customShareImage={recordShareImage(page, Astro.url.origin)}
 >
   <article class="mx-auto max-w-4xl px-4 py-8">
     {sponsored && (
