@@ -1,6 +1,6 @@
 import { ForbiddenError } from "../auth/permissions";
 import { sniffImage } from "../media";
-import { safeHttpUrl } from "../validation";
+import { isSharedCompanyUrl, safeHttpUrl } from "../validation";
 import { uploadSoftwareLogo } from "./logo";
 import type { Actor } from "./store";
 
@@ -13,11 +13,13 @@ import type { Actor } from "./store";
  * recorded in the media rights note so editors can check where each logo came from.
  */
 export const LOGO_BATCH = 3;
-export const MIN_LOGO_PX = 64;
+/** Logos are shown at up to 64 CSS px; 64px+ is preferred, 48px is accepted when nothing larger exists. */
+export const MIN_LOGO_PX = 48;
+const GOOD_LOGO_PX = 64;
 const MAX_PAGE_BYTES = 512 * 1024;
 const MAX_MANIFEST_BYTES = 128 * 1024;
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
-const MAX_IMAGES_TRIED = 5;
+const MAX_IMAGES_TRIED = 6;
 const TIMEOUT_MS = 8000;
 const USER_AGENT =
   "Mozilla/5.0 (compatible; FindBetterAlternativesLogoFetcher/1.0; +https://findbetteralternatives.com)";
@@ -116,6 +118,7 @@ export function rankCandidates(found: IconCandidate[], origin: string): IconCand
   const all = [
     ...found,
     { url: `${origin}/apple-touch-icon.png`, size: 180, source: "apple-touch-icon (default path)" },
+    { url: `${origin}/favicon.png`, size: 2, source: "favicon.png" },
     { url: `${origin}/favicon.ico`, size: 1, source: "favicon.ico" },
   ];
   const seen = new Set<string>();
@@ -206,6 +209,11 @@ export interface FoundLogo {
 export async function findLogo(officialUrl: string, fetcher: Fetcher): Promise<FoundLogo | { error: string }> {
   const start = isFetchableUrl(officialUrl);
   if (!start) return { error: "The official website address cannot be fetched." };
+  if (isSharedCompanyUrl(start))
+    return {
+      error:
+        "This product lives on a shared company website, whose icon is usually the company's logo rather than the product's. Upload this logo by hand.",
+    };
   const page = await get(fetcher, start, "text/html,application/xhtml+xml");
   const found: IconCandidate[] = [];
   let pageUrl = start;
@@ -230,6 +238,7 @@ export async function findLogo(officialUrl: string, fetcher: Fetcher): Promise<F
     }
   }
   let smallest: number | null = null;
+  let fallback: FoundLogo | null = null;
   for (const c of rankCandidates(found, new URL(pageUrl).origin).slice(0, MAX_IMAGES_TRIED)) {
     const res = await get(fetcher, c.url, "image/avif,image/webp,image/png,image/*");
     const raw = res ? await readCapped(res, MAX_IMAGE_BYTES).catch(() => null) : null;
@@ -238,9 +247,11 @@ export async function findLogo(officialUrl: string, fetcher: Fetcher): Promise<F
     const s = sniffImage(bytes);
     if (!s) continue;
     const px = Math.min(s.width ?? 0, s.height ?? 0) || (s.mime === "image/avif" ? MIN_LOGO_PX : 0);
-    if (px >= MIN_LOGO_PX) return { bytes, ext: s.ext, src: c.url, px };
+    if (px >= GOOD_LOGO_PX) return { bytes, ext: s.ext, src: c.url, px };
+    if (px >= MIN_LOGO_PX && (!fallback || px > fallback.px)) fallback = { bytes, ext: s.ext, src: c.url, px };
     smallest = Math.max(smallest ?? 0, px);
   }
+  if (fallback) return fallback;
   if (!page) return { error: "The official website did not respond (or blocked the request)." };
   if (smallest !== null)
     return { error: `Only a small icon was found (${smallest}px; at least ${MIN_LOGO_PX}px needed).` };

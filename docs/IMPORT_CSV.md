@@ -48,12 +48,16 @@ warning. `trend_evidence` is stored only as a private editor note, marked unveri
 
 **Admin → Bulk import → fetch logos** (`/admin/import/logos/`) downloads each product's own icon from its official
 website for products that have a website but no logo (drafts only by default). For each product the site reads the
-page's icon links and web app manifest, then tries `/apple-touch-icon.png` and `/favicon.ico` (a PNG inside an ICO is
-extracted). It keeps the largest PNG, JPEG, WebP or AVIF image of at least 64 px; SVG-only icons are skipped because
-the media library refuses SVG. Each logo is stored in the media library with a rights note naming the exact source
-URL and date, and attached with a normal audited edit. Products are processed three per request; the page reports
-every product it could not handle so an editor can upload those logos by hand. Only public `http(s)` hosts are
-fetched, responses are size-capped and the image type is decided from the bytes.
+page's icon links and web app manifest, then tries `/apple-touch-icon.png`, `/favicon.png` and `/favicon.ico` (a PNG
+inside an ICO is extracted). It keeps the largest PNG, JPEG, WebP or AVIF image, preferring 64 px or more and
+accepting 48 px when nothing larger exists; SVG-only icons are skipped because the media library refuses SVG.
+Products on a shared company website (for example `adobe.com/products/…`, `developer.apple.com`,
+`visualstudio.microsoft.com`) are skipped, because those pages carry the company's icon rather than the product's.
+Each logo is stored in the media library with a rights note naming the exact source URL and date, and attached with a
+normal audited edit. Products are processed three per request; the page reports every product it could not handle so
+an editor can upload those logos by hand. Only public `http(s)` hosts are fetched, responses are size-capped and the
+image type is decided from the bytes. Check each logo when reviewing the draft: a few icons are white on a
+transparent background and look empty on the white tile.
 
 ## Shared domains
 

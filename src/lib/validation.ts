@@ -78,6 +78,18 @@ const MULTI_PRODUCT_HOSTS = new Set([
   "freshworks.com",
 ]);
 
+/**
+ * True when the URL points at one product on a shared company website (adobe.com/products/…, a subdomain such as
+ * developer.apple.com): such pages usually carry the company's icon, not the product's.
+ */
+export function isSharedCompanyUrl(url: string | null | undefined): boolean {
+  const safe = safeHttpUrl(url);
+  if (!safe) return false;
+  const host = new URL(safe).hostname.toLowerCase().replace(/^www\./, "");
+  if (MULTI_PRODUCT_HOSTS.has(host)) return (normalizeDomain(safe) ?? host).includes("/");
+  return [...MULTI_PRODUCT_HOSTS].some((h) => host.endsWith(`.${h}`));
+}
+
 export function normalizeDomain(url: string | null | undefined): string | null {
   const safe = safeHttpUrl(url);
   if (!safe) return null;

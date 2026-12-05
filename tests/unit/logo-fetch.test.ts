@@ -8,7 +8,7 @@ import {
   rankCandidates,
   type Fetcher,
 } from "~/lib/content/logo-fetch";
-import { normalizeDomain } from "~/lib/validation";
+import { isSharedCompanyUrl, normalizeDomain } from "~/lib/validation";
 import { pngOf } from "../helpers/images";
 
 function icoWith(png: Uint8Array, px: number): Uint8Array {
@@ -92,6 +92,7 @@ describe("logo fetch: parsing", () => {
       "https://example.com/b.png",
       "https://example.com/apple-touch-icon.png",
       "https://example.com/a.png",
+      "https://example.com/favicon.png",
       "https://example.com/favicon.ico",
     ]);
   });
@@ -148,6 +149,29 @@ describe("logo fetch: findLogo", () => {
     expect(await findLogo("http://127.0.0.1/", site({}))).toEqual({
       error: expect.stringContaining("cannot be fetched"),
     });
+  });
+
+  it("accepts a 48px icon only when nothing of 64px or more exists", async () => {
+    const r = await findLogo(
+      "https://mid.test/",
+      site({
+        "https://mid.test/": { body: '<head><link rel="icon" href="/a.png" sizes="48x48"></head>' },
+        "https://mid.test/a.png": { body: pngOf(48) },
+      }),
+    );
+    expect(r).toMatchObject({ src: "https://mid.test/a.png", px: 48 });
+  });
+
+  it("leaves products on shared company websites for a manual upload", async () => {
+    for (const url of [
+      "https://www.adobe.com/products/premiere.html",
+      "https://developer.apple.com/xcode/",
+      "https://www.atlassian.com/software/jira",
+      "https://visualstudio.microsoft.com/",
+    ])
+      expect(await findLogo(url, site({}))).toEqual({ error: expect.stringContaining("shared company website") });
+    expect(isSharedCompanyUrl("https://aws.amazon.com/")).toBe(false);
+    expect(isSharedCompanyUrl("https://www.blender.org/")).toBe(false);
   });
 
   it("does not follow a redirect to a private address", async () => {
