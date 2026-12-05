@@ -1,0 +1,44 @@
+# Read-only checks against the live site, run when diagnostics/REQUEST changes. Never deploys or writes data.
+name: Diagnose production (read-only)
+
+on:
+  push:
+    branches: [claude/brave-clarke-jwgghd]
+    paths: ["diagnostics/REQUEST"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://findbetteralternatives.com
+      UA: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+    steps:
+      - name: Homepage without consent
+        run: |
+          curl -s -D h1.txt -o home1.html -A "$UA" "$SITE/"
+          grep -iE "^HTTP|^cache-control|^cf-cache-status|^content-security-policy|^set-cookie|^age:" h1.txt || true
+          echo "banner: $(grep -c 'aria-label="Cookie consent"' home1.html)"
+          grep -o '<form method="post" action="/consent/"[^>]*>' home1.html | head -2
+          grep -o 'name="next" value="[^"]*"' home1.html | head -2
+          echo "gtag: $(grep -c 'googletagmanager.com/gtag' home1.html)"
+      - name: Accept, as a browser form post
+        run: |
+          curl -s -D h2.txt -o /dev/null -A "$UA" -X POST "$SITE/consent/" \
+            -H "Origin: $SITE" -H "Referer: $SITE/" -H "Sec-Fetch-Site: same-origin" -H "Sec-Fetch-Mode: navigate" \
+            -H "Content-Type: application/x-www-form-urlencoded" --data "next=%2F&choice=all"
+          grep -iE "^HTTP|^location|^set-cookie|^content-type" h2.txt || true
+      - name: Homepage after accepting
+        run: |
+          curl -s -D h3.txt -o home3.html -A "$UA" -H "Cookie: fba_analytics=granted" "$SITE/"
+          grep -iE "^HTTP|^content-security-policy" h3.txt || true
+          echo "banner: $(grep -c 'aria-label="Cookie consent"' home3.html)"
+          echo "gtag: $(grep -c 'googletagmanager.com/gtag' home3.html)  analytics-init: $(grep -c 'analytics-init.js' home3.html)"
+      - name: Cookie settings page
+        run: |
+          curl -s -o consent.html -w "%{http_code}\n" -A "$UA" "$SITE/consent/"
+          grep -o '<input[^>]*name="analytics"[^>]*>' consent.html | head -3
