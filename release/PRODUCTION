@@ -4,3 +4,4 @@ production-v1 2026-12-04 first launch: content copied from staging, findbetteral
 production-v2 2026-12-04 attach findbetteralternatives.com and www (www redirects to the apex)
 production-v3 2026-12-04 re-verify the www redirect once its DNS record resolves (same code as v2)
 production-v4 2026-12-04 switch off the workers.dev address (site only on findbetteralternatives.com)
+production-v5 2026-12-05 admin Fetch logos button; github.com, figma.com, proton.me, freshworks.com as multi-product hosts
