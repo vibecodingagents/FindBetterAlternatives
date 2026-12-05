@@ -1,0 +1,19 @@
+# Official pages to read for fact-checking draft profiles (batch 1: AI assistants). slug url [url...]
+deepseek https://www.deepseek.com/en https://api-docs.deepseek.com/
+grok https://grok.com/ https://x.ai/grok
+meta-ai https://www.meta.ai/ https://ai.meta.com/meta-ai/
+character-ai https://character.ai/ https://character.ai/about
+notebooklm https://notebooklm.google/
+you-com https://you.com/ https://you.com/about
+qwen-chat https://chat.qwen.ai/ https://qwen.ai/
+kimi https://www.kimi.com/
+copy-ai https://www.copy.ai/
+writesonic https://writesonic.com/
+quillbot https://quillbot.com/ https://quillbot.com/apps
+wordtune https://www.wordtune.com/
+otter-ai https://otter.ai/ https://otter.ai/apps
+fireflies-ai https://fireflies.ai/ https://fireflies.ai/integrations
+speechify https://speechify.com/
+suno https://suno.com/about
+heygen https://www.heygen.com/
+synthesia https://www.synthesia.io/
