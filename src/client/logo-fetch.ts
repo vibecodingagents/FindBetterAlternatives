@@ -72,3 +72,5 @@ if (form && progress) {
     })();
   });
 }
+
+export {};
