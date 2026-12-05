@@ -72,6 +72,10 @@ const MULTI_PRODUCT_HOSTS = new Set([
   "salesforce.com",
   "oracle.com",
   "ibm.com",
+  "github.com",
+  "figma.com",
+  "proton.me",
+  "freshworks.com",
 ]);
 
 export function normalizeDomain(url: string | null | undefined): string | null {

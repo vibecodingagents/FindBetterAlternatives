@@ -43,3 +43,21 @@ warning. `trend_evidence` is stored only as a private editor note, marked unveri
    creating duplicates. Rows that match a record created after the preview are reclassified, not imported.
 4. Every imported product is a **draft** flagged "needs verification", with revision 1 and an audit entry. Existing
    records, prices, affiliate links and promotions are never changed by an import.
+
+## Logos after an import
+
+**Admin → Bulk import → fetch logos** (`/admin/import/logos/`) downloads each product's own icon from its official
+website for products that have a website but no logo (drafts only by default). For each product the site reads the
+page's icon links and web app manifest, then tries `/apple-touch-icon.png` and `/favicon.ico` (a PNG inside an ICO is
+extracted). It keeps the largest PNG, JPEG, WebP or AVIF image of at least 64 px; SVG-only icons are skipped because
+the media library refuses SVG. Each logo is stored in the media library with a rights note naming the exact source
+URL and date, and attached with a normal audited edit. Products are processed three per request; the page reports
+every product it could not handle so an editor can upload those logos by hand. Only public `http(s)` hosts are
+fetched, responses are size-capped and the image type is decided from the bytes.
+
+## Shared domains
+
+Some companies host several products on one domain. For `adobe.com`, `microsoft.com`, `google.com`, `apple.com`,
+`atlassian.com`, `zoho.com`, `jetbrains.com`, `aws.amazon.com`, `github.com`, `figma.com`, `proton.me`,
+`freshworks.com` and a few others, the first path segments are part of the website identity, so `proton.me/mail` and
+`proton.me/pass` are different products rather than a conflict.

@@ -1,0 +1,104 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { countMissingLogos, fetchLogoBatch, MIN_LOGO_PX, type LogoResult } from "~/lib/content/logo-fetch";
+
+const d = deny(Astro.locals.user?.role, "content.edit");
+if (d) return d;
+
+let error: string | null = null;
+let results: LogoResult[] = [];
+let nextAfter: number | null = null;
+let draftsOnly = true;
+// Without JavaScript the form posts here and one batch is processed per click.
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  draftsOnly = form.get("drafts") !== "0";
+  const after = Number(form.get("after") ?? 0);
+  try {
+    const r = await fetchLogoBatch(env.DB, env.MEDIA, await actorFrom(Astro.locals, Astro.request), {
+      afterId: Number.isSafeInteger(after) && after > 0 ? after : 0,
+      draftsOnly,
+      fetcher: (u, i) => fetch(u, i),
+    });
+    results = r.results;
+    nextAfter = r.done ? null : r.lastId;
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    Astro.response.status = f.status;
+  }
+}
+const missingDrafts = await countMissingLogos(env.DB, true);
+const missingAll = await countMissingLogos(env.DB, false);
+---
+
+<AdminLayout title="Fetch logos">
+  <p class="mb-4 text-sm">
+    <a href="/admin/import/" class="text-brand-700 underline">
+      ← Bulk import
+    </a>
+  </p>
+  <Alert tone="error" message={error} />
+  <section class="mb-6 rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-2 text-lg font-semibold">Fetch logos from official websites</h2>
+    <p class="mb-2 text-sm text-slate-600">
+      For each product that has a website but no logo, the site downloads the product's own icon from that website (page
+      icons, app manifest icons, then the usual default locations), keeps the largest PNG, JPEG, WebP or AVIF image of
+      at least {MIN_LOGO_PX}px, and attaches it. SVG-only icons are skipped. The source address is saved in each logo's
+      rights note in the{" "}
+      <a href="/admin/media/" class="text-brand-700 underline">
+        Media library
+      </a>
+      . Check the logos when you review each draft; replace any that look wrong.
+    </p>
+    <p class="mb-4 text-sm">
+      Without a logo: <strong>{missingDrafts}</strong> drafts, <strong>{missingAll}</strong> products in total.
+    </p>
+    <form method="post" id="logo-form" class="flex flex-wrap items-center gap-4">
+      <Csrf />
+      <input type="hidden" name="after" value={String(nextAfter ?? 0)} />
+      <label class="text-sm">
+        <span class="mr-2 font-medium">Products</span>
+        <select name="drafts" class="rounded border px-2 py-1">
+          <option value="1" selected={draftsOnly}>
+            Drafts only
+          </option>
+          <option value="0" selected={!draftsOnly}>
+            All statuses (live products need publish rights)
+          </option>
+        </select>
+      </label>
+      <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+        {nextAfter ? "Continue with the next products" : "Fetch missing logos"}
+      </button>
+    </form>
+    <p id="logo-progress" class="mt-3 text-sm text-slate-700" aria-live="polite"></p>
+  </section>
+  <section class="rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-2 font-semibold">Results</h2>
+    <ul id="logo-results" class="space-y-1 text-sm">
+      {results.map((r) => (
+        <li class={r.ok ? "text-green-800" : "text-amber-800"}>
+          <a href={`/admin/software/${r.id}/`} class="underline">
+            {r.name}
+          </a>
+          : {r.message}
+        </li>
+      ))}
+    </ul>
+    {results.length === 0 && (
+      <p id="logo-empty" class="text-sm text-slate-500">
+        Nothing fetched yet in this session.
+      </p>
+    )}
+  </section>
+  <script>
+    import "../../../../client/logo-fetch";
+  </script>
+</AdminLayout>
