@@ -5,3 +5,4 @@ production-v2 2026-12-04 attach findbetteralternatives.com and www (www redirect
 production-v3 2026-12-04 re-verify the www redirect once its DNS record resolves (same code as v2)
 production-v4 2026-12-04 switch off the workers.dev address (site only on findbetteralternatives.com)
 production-v5 2026-12-05 admin Fetch logos button; github.com, figma.com, proton.me, freshworks.com as multi-product hosts
+production-v6 2026-12-05 Google Consent Mode for GA4 on every public page; Cloudflare Web Analytics allowed; consent Accept no longer refused when privacy tools strip the Origin header
