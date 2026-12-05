@@ -1,7 +1,7 @@
 ---
 import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import { isSameOriginRequest } from "~/lib/auth/csrf";
+import { isNotCrossSiteRequest } from "~/lib/auth/csrf";
 import { analyticsSettings } from "~/lib/analytics";
 import { clearAnalyticsCookies, readConsent, safeNext, writeConsent, type Purpose } from "~/lib/consent";
 import { adsContext } from "~/lib/monetization/ads";
@@ -22,8 +22,9 @@ const purposes: Purpose[] = [
 const googleAds = ads.configured && ads.cmp === "google";
 
 if (Astro.request.method === "POST") {
-  if (!isSameOriginRequest(Astro.request, Astro.url))
-    return new Response("Cross-origin request blocked.", { status: 403 });
+  // A forged cross-site post must not change the visitor's choice; send them to this page to choose themselves.
+  if (!isNotCrossSiteRequest(Astro.request, Astro.url))
+    return new Response(null, { status: 303, headers: { Location: "/consent/" } });
   const form = await Astro.request.formData();
   // "granted"/"denied" are the values older banners posted.
   const choice = String(form.get("choice") ?? "");
@@ -45,7 +46,7 @@ const next = safeNext(Astro.url.searchParams.get("next") ?? "/");
 const LABELS: Record<Purpose, { title: string; text: string }> = {
   analytics: {
     title: "Analytics",
-    text: "Google Analytics (and Google Tag Manager, if used) counts visits and pages viewed so we can improve the site. Google receives your IP address and sets cookies such as _ga.",
+    text: "Google Analytics (and Google Tag Manager, if used) counts visits and pages viewed so we can improve the site. If you allow it, Google sets cookies such as _ga. Until you choose, Google Analytics counts visits without cookies (Google Consent Mode); if you turn this off, it does not load at all.",
   },
   ads: {
     title: "Advertising",

@@ -23,8 +23,9 @@ const what =
 >
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm">
     <p class="max-w-3xl text-slate-800">
-      With your permission we use {what}, which {ads && analytics ? "set" : "sets"} cookies. You can decline and the
-      site works the same, and change your mind any time under "Cookie settings" in the footer. See our{" "}
+      With your permission we use {what}, which {ads && analytics ? "set" : "sets"} cookies.
+      {analytics && " Until you choose, Google Analytics counts visits without cookies."} You can decline and the site
+      works the same, and change your mind any time under "Cookie settings" in the footer. See our{" "}
       <a href="/privacy/" class="text-brand-700 underline">
         privacy policy
       </a>

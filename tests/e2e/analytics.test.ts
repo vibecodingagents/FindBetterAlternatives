@@ -1,8 +1,11 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { Client } from "./client";
+import { BASE, Client } from "./client";
 import { admin, versionOf } from "./flows";
 
-/** GA4 / Tag Manager and the AdSense loader: configured in admin, loaded only after the matching consent. */
+/**
+ * GA4 (Consent Mode: cookieless before a choice, full after Accept, absent after Decline), Tag Manager (only after
+ * Accept) and the AdSense loader (only after advertising consent), all configured in admin.
+ */
 async function saveAnalytics(c: Client, form: Record<string, string>) {
   const page = await c.req("/admin/settings/analytics/");
   const r = await c.req("/admin/settings/analytics/", {
@@ -32,7 +35,7 @@ afterAll(async () => {
 });
 
 describe("analytics and ads loading over HTTP", () => {
-  it("loads GA4 and Tag Manager only after analytics consent, and never in admin", async () => {
+  it("loads GA4 in Consent Mode before a choice, Tag Manager only after Accept, nothing after Decline or in admin", async () => {
     root = await admin();
     // Test IDs only (local database); real IDs are entered by the owner in admin.
     await saveAnalytics(root, { ga4_id: "G-TEST123456", gtm_id: "GTM-TEST12", enabled: "1" });
@@ -41,17 +44,39 @@ describe("analytics and ads loading over HTTP", () => {
     const before = await anon.req("/");
     expect(before.text).toContain('aria-label="Cookie consent"');
     expect(before.text).toContain("Google Analytics");
-    expect(before.text).not.toContain("analytics-init.js");
-    expect(before.text).not.toContain("googletagmanager.com/gtag");
-    expect(csp(before.res)).not.toContain("googletagmanager");
+    // No choice yet: GA4 loads with storage denied (no cookies); Tag Manager does not load.
+    expect(before.text).toMatch(/<script src="\/analytics-init\.js" data-ga4="G-TEST123456" data-consent="denied"/);
+    expect(before.text).not.toContain("GTM-TEST12");
+    expect(before.text).toContain('src="https://www.googletagmanager.com/gtag/js?id=G-TEST123456"');
+    expect(csp(before.res)).toContain("https://*.googletagmanager.com");
+    expect(before.res.headers.getSetCookie().some((c) => c.startsWith("_ga"))).toBe(false);
     expect(before.text).toContain('href="/consent/"'); // footer "Cookie settings"
 
+    // A forged post from another site cannot record a choice (Astro's origin check rejects it first).
+    const forged = await anon.req("/consent/", {
+      method: "POST",
+      form: { choice: "all", next: "/categories/" },
+      crossOrigin: true,
+    });
+    expect(forged.res.status).toBe(403);
+    expect(anon.cookies.get("fba_analytics")).toBeUndefined();
+
     const accept = await anon.req("/consent/", { method: "POST", form: { choice: "all", next: "/categories/" } });
+    // ...but the visitor's own click is never refused, even when a privacy tool strips the Origin header.
+    const stripped = await fetch(`${BASE}/consent/`, {
+      method: "POST",
+      body: new URLSearchParams({ choice: "all", next: "/" }),
+      redirect: "manual",
+    });
+    expect(stripped.status).toBe(303);
+    expect(stripped.headers.getSetCookie().some((c) => c.startsWith("fba_analytics=granted"))).toBe(true);
     expect(accept.res.status).toBe(303);
     expect(anon.cookies.get("fba_analytics")).toBe("granted");
 
     const after = await anon.req("/categories/");
-    expect(after.text).toMatch(/<script src="\/analytics-init\.js" data-ga4="G-TEST123456" data-gtm="GTM-TEST12"/);
+    expect(after.text).toMatch(
+      /<script src="\/analytics-init\.js" data-ga4="G-TEST123456" data-gtm="GTM-TEST12" data-consent="granted"/,
+    );
     expect(after.text).toContain('src="https://www.googletagmanager.com/gtag/js?id=G-TEST123456"');
     expect(after.text).not.toContain('aria-label="Cookie consent"');
     expect(csp(after.res)).toContain("https://*.googletagmanager.com");
@@ -75,6 +100,8 @@ describe("analytics and ads loading over HTTP", () => {
     expect(anon.cookies.get("fba_analytics")).toBe("denied");
     const off = await anon.req("/");
     expect(off.text).not.toContain("analytics-init.js");
+    expect(off.text).not.toContain("googletagmanager.com/gtag");
+    expect(csp(off.res)).not.toContain("googletagmanager");
     expect(off.text).not.toContain('aria-label="Cookie consent"');
   });
 

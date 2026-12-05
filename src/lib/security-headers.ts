@@ -2,6 +2,7 @@
  * Baseline security headers applied to every response by middleware.
  * The CSP is strict by default. Google origins are added per response, only on public pages where the visitor accepted
  * that purpose and it is configured: AdSense (advertising) and GA4 / Tag Manager (analytics).
+ * Cloudflare Web Analytics (cookieless, injected by Cloudflare at the edge) is allowed on every page.
  */
 export interface CspOptions {
   allowAdsense?: boolean;
@@ -31,13 +32,16 @@ export function buildCsp({
   const analyticsConnect = allowAnalytics
     ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
     : "";
+  // Cloudflare Web Analytics beacon: script from static.cloudflareinsights.com, reports to cloudflareinsights.com.
+  const cfScript = " https://static.cloudflareinsights.com";
+  const cfConnect = " https://cloudflareinsights.com";
   return [
     "default-src 'self'",
-    `script-src 'self'${adsenseScript}${analyticsScript}`,
+    `script-src 'self'${cfScript}${adsenseScript}${analyticsScript}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     `font-src 'self'${fc ? " https://fonts.gstatic.com" : ""}`,
-    `connect-src 'self'${adsenseConnect}${analyticsConnect}`,
+    `connect-src 'self'${cfConnect}${adsenseConnect}${analyticsConnect}`,
     `frame-src${adsenseFrame || " 'none'"}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",

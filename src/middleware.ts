@@ -67,13 +67,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   // Responses (e.g. redirects) may have immutable headers; copy before decorating.
   const res = new Response(response.body, response);
-  // Google origins are allowed only on public pages where they can actually load (configured + consent given, or
-  // Google's certified consent message handling consent for EEA/UK/Swiss visitors).
+  // Google origins are allowed only on public pages where they can actually load: AdSense when configured + consent
+  // given (or Google's certified consent message handling consent for EEA/UK/Swiss visitors); GA4 when configured and
+  // not declined (Consent Mode keeps storage off until the visitor accepts).
   const consent = readConsent(context.cookies);
   const ads = isPrivate ? null : await adsContext(locals, env.DB, consent.ads);
   const allowAdsense = !!ads?.active;
   const allowAnalytics =
-    !isPrivate && consent.analytics === "granted" && (await analyticsSettings(locals, env.DB, env)).enabled;
+    !isPrivate && consent.analytics !== "denied" && (await analyticsSettings(locals, env.DB, env)).enabled;
   applySecurityHeaders(res.headers, { allowAdsense, allowAnalytics, allowConsentMessages: ads?.cmp === "google" });
   if (isPrivate || !isIndexable(env.APP_ENV)) res.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (isPrivate) res.headers.set("Cache-Control", "private, no-store");

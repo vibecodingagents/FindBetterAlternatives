@@ -14,6 +14,18 @@ export function isSameOriginRequest(request: Request, url: URL): boolean {
   return request.headers.get("sec-fetch-site") === "same-origin";
 }
 
+/**
+ * Lenient check for low-risk public forms (cookie consent): rejects only requests a modern browser marks as coming
+ * from another site. Allows requests whose Origin / Sec-Fetch-Site headers were stripped by a privacy extension or an
+ * older browser, so the visitor's own click is never refused. Admin requests keep the strict check above.
+ */
+export function isNotCrossSiteRequest(request: Request, url: URL): boolean {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== "null" && origin !== url.origin) return false;
+  const site = request.headers.get("sec-fetch-site");
+  return site !== "cross-site" && site !== "same-site";
+}
+
 /** Synchronizer-token check: form field `_csrf` or header `X-CSRF-Token`. */
 export async function hasValidCsrfToken(request: Request, expected: string): Promise<boolean> {
   const header = request.headers.get("x-csrf-token");
