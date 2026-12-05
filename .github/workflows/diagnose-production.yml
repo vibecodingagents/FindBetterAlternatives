@@ -42,3 +42,12 @@ jobs:
         run: |
           curl -s -o consent.html -w "%{http_code}\n" -A "$UA" "$SITE/consent/"
           grep -o '<input[^>]*name="analytics"[^>]*>' consent.html | head -3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Real browser - click Accept on the live homepage
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node scripts/diagnose-consent.mjs "$SITE"
