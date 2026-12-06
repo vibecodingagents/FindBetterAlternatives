@@ -1,26 +1,33 @@
-# Official pages to read for fact-checking draft profiles (batch 2: docs/notes/whiteboards + project management). slug url [url...]
-lucidchart https://www.lucidchart.com/pages https://www.lucidchart.com/pages/integrations
-draw-io https://www.drawio.com/ https://www.drawio.com/features
-excalidraw https://excalidraw.com/ https://plus.excalidraw.com/
-whimsical https://whimsical.com/
-mural https://www.mural.co/
-microsoft-onenote https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app
-google-keep https://workspace.google.com/products/keep/
-bear https://bear.app/
-joplin https://joplinapp.org/ https://joplinapp.org/download/
-logseq https://logseq.com/ https://docs.logseq.com/
-craft https://www.craft.do/
-goodnotes https://www.goodnotes.com/
-notability https://notability.com/
-confluence https://www.atlassian.com/software/confluence
-microsoft-loop https://www.microsoft.com/en-us/microsoft-loop
-gitbook https://www.gitbook.com/
-figjam https://www.figma.com/figjam/
-jira https://www.atlassian.com/software/jira
-microsoft-planner https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner
-microsoft-project https://www.microsoft.com/en-us/microsoft-365/project/project-management-software
-teamwork-com https://www.teamwork.com/
-zoho-projects https://www.zoho.com/projects/
-shortcut https://www.shortcut.com/
-ticktick https://ticktick.com/ https://ticktick.com/download
-any-do https://www.any.do/
+# Official pages to read for fact-checking draft profiles (batch 3: tasks, time tracking, communication, meetings, email). slug url [url...]
+microsoft-to-do https://www.microsoft.com/en-us/microsoft-365/microsoft-to-do-list-app
+things-3 https://culturedcode.com/things/
+motion https://www.usemotion.com/
+reclaim-ai https://reclaim.ai/
+toggl-track https://toggl.com/track/
+clockify https://clockify.me/
+harvest https://www.getharvest.com/
+hubstaff https://hubstaff.com/
+google-meet https://workspace.google.com/products/meet/
+webex https://www.webex.com/
+goto-meeting https://www.goto.com/meeting
+whatsapp https://www.whatsapp.com/ https://www.whatsapp.com/download
+telegram https://telegram.org/ https://telegram.org/apps
+signal https://signal.org/ https://signal.org/download/
+microsoft-outlook https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
+gmail https://workspace.google.com/products/gmail/
+mattermost https://mattermost.com/
+rocket-chat https://www.rocket.chat/
+zoho-cliq https://www.zoho.com/cliq/
+ringcentral https://www.ringcentral.com/
+dialpad https://www.dialpad.com/
+whereby https://whereby.com/
+jitsi-meet https://jitsi.org/jitsi-meet/ https://meet.jit.si/
+livestorm https://livestorm.co/
+cal-com https://cal.com/
+doodle https://doodle.com/
+superhuman https://superhuman.com/
+spark-mail https://sparkmailapp.com/
+thunderbird https://www.thunderbird.net/
+zoho-mail https://www.zoho.com/mail/
+fastmail https://www.fastmail.com/
+tuta https://tuta.com/
