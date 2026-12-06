@@ -1,3 +1,31 @@
-# Official pages to read for fact-checking draft profiles (batch 3 follow-up: desktop platforms). slug url [url...]
-thunderbird https://www.thunderbird.net/en-US/download/ https://www.thunderbird.net/en-US/about/
-zoho-mail https://www.zoho.com/mail/mobile/
+# Official pages to read for fact-checking draft profiles (batch 4: VPNs, antivirus, password managers, identity, automation). slug url [url...]
+nordvpn https://nordvpn.com/ https://nordvpn.com/download/
+expressvpn https://www.expressvpn.com/ https://www.expressvpn.com/vpn-software
+surfshark https://surfshark.com/ https://surfshark.com/download
+proton-vpn https://protonvpn.com/ https://protonvpn.com/download
+mullvad-vpn https://mullvad.net/en https://mullvad.net/en/download/vpn
+private-internet-access https://www.privateinternetaccess.com/ https://www.privateinternetaccess.com/download
+cyberghost https://www.cyberghostvpn.com/ https://www.cyberghostvpn.com/download
+malwarebytes https://www.malwarebytes.com/
+norton-360 https://us.norton.com/products/norton-360
+bitdefender https://www.bitdefender.com/
+kaspersky https://www.kaspersky.com/
+avast https://www.avast.com/
+mcafee https://www.mcafee.com/
+eset https://www.eset.com/
+keeper https://www.keepersecurity.com/ https://www.keepersecurity.com/download.html
+lastpass https://www.lastpass.com/
+roboform https://www.roboform.com/ https://www.roboform.com/download
+keepassxc https://keepassxc.org/ https://keepassxc.org/download/
+authy https://www.authy.com/
+okta https://www.okta.com/
+auth0 https://auth0.com/
+tailscale https://tailscale.com/ https://tailscale.com/download
+proton-pass https://proton.me/pass https://proton.me/pass/download
+microsoft-power-automate https://www.microsoft.com/power-platform/products/power-automate
+pipedream https://pipedream.com/
+workato https://www.workato.com/
+pabbly-connect https://www.pabbly.com/connect/
+uipath https://www.uipath.com/
+automation-anywhere https://www.automationanywhere.com/
+bardeen https://www.bardeen.ai/
