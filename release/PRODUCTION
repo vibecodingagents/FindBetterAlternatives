@@ -7,3 +7,4 @@ production-v4 2026-12-04 switch off the workers.dev address (site only on findbe
 production-v5 2026-12-05 admin Fetch logos button; github.com, figma.com, proton.me, freshworks.com as multi-product hosts
 production-v6 2026-12-05 Google Consent Mode for GA4 on every public page; Cloudflare Web Analytics allowed; consent Accept no longer refused when privacy tools strip the Origin header
 production-v7 2026-12-07 SEO: full titles fit 60 characters, keyword-led automatic titles and meta descriptions from verified data, "alternatives" kept off software page titles
+production-v8 2026-12-07 collection pages: missing space in the product count fixed; Self-hosted badge no longer repeated on cards
