@@ -18,6 +18,14 @@ jobs:
       SITE: https://findbetteralternatives.com
       UA: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
     steps:
+      - name: DNS records (TXT, NS) from public resolvers
+        run: |
+          for r in 8.8.8.8 1.1.1.1; do
+            for n in findbetteralternatives.com www.findbetteralternatives.com; do
+              echo "== TXT $n @$r"; dig +short TXT "$n" "@$r"
+            done
+          done
+          echo "== NS"; dig +short NS findbetteralternatives.com @8.8.8.8
       - name: Homepage without consent
         run: |
           curl -s -D h1.txt -o home1.html -A "$UA" "$SITE/"
