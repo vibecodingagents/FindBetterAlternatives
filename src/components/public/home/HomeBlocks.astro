@@ -1,4 +1,6 @@
 ---
+import { NEW_TAB_TEXT, linkAttrs, opensInNewTab } from "~/lib/links";
+import NewTabHint from "../NewTabHint.astro";
 import type { Block } from "~/lib/blocks";
 import type { SoftwareCard as Card } from "~/lib/public/content";
 import type { MediaRow } from "~/lib/media";
@@ -89,11 +91,13 @@ const shelfGrid = (n: number) => `lg:grid lg:gap-4 ${columnsClass("lg", evenColu
                 {s.more && (
                   <a
                     href={s.more}
+                    {...linkAttrs(s.more)}
                     class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-sm font-medium text-brand-700 hover:border-brand-600 hover:bg-brand-50"
                   >
                     See more
                     {s.block.title && <span class="sr-only"> {s.block.title}</span>}
                     <span aria-hidden="true">→</span>
+                    {opensInNewTab(s.more) && <span class="sr-only"> {NEW_TAB_TEXT}</span>}
                   </a>
                 )}
               </div>
@@ -132,8 +136,9 @@ const shelfGrid = (n: number) => `lg:grid lg:gap-4 ${columnsClass("lg", evenColu
                 {s.ctas.map((c) => {
                   const href = safeHref(c.href);
                   return href ? (
-                    <a href={href} rel={href.startsWith("http") ? "noopener" : undefined} class={ctaClass(c)}>
+                    <a href={href} {...linkAttrs(href)} class={ctaClass(c)}>
                       {c.label}
+                      {opensInNewTab(href) && <NewTabHint />}
                     </a>
                   ) : null;
                 })}
@@ -170,8 +175,9 @@ const shelfGrid = (n: number) => `lg:grid lg:gap-4 ${columnsClass("lg", evenColu
                 {s.ctas.map((c) => {
                   const href = safeHref(c.href);
                   return href ? (
-                    <a href={href} rel={href.startsWith("http") ? "noopener" : undefined} class={ctaClass(c)}>
+                    <a href={href} {...linkAttrs(href)} class={ctaClass(c)}>
                       {c.label}
+                      {opensInNewTab(href) && <NewTabHint />}
                     </a>
                   ) : null;
                 })}

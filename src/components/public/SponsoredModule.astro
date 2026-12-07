@@ -1,4 +1,6 @@
 ---
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "~/components/public/NewTabHint.astro";
 import { env } from "cloudflare:workers";
 import { livePromotions, recordImpressions } from "~/lib/monetization/promotions";
 import { isBot } from "~/lib/monetization/common";
@@ -58,10 +60,11 @@ const from =
           <p class="mt-1 font-semibold">
             <a
               href={`/go/promo/${p.id}/?from=${from}`}
-              rel="sponsored noopener noreferrer"
+              {...linkAttrs("/go/", "sponsored noopener noreferrer")}
               class="text-brand-700 underline"
             >
               {p.headline}
+              <NewTabHint />
             </a>
           </p>
           {p.body && <p class="mt-1 text-sm text-slate-700">{p.body}</p>}

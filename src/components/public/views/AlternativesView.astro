@@ -1,4 +1,6 @@
 ---
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import { safeHttpUrl } from "~/lib/validation";
@@ -211,10 +213,11 @@ const jsonLd = [
                   const visit = (official || a.has_affiliate === 1) && (
                     <a
                       href={`/go/${a.slug}/?from=alternatives`}
-                      rel={a.has_affiliate ? "sponsored noopener noreferrer" : "noopener"}
+                      {...linkAttrs("/go/", a.has_affiliate ? "sponsored noopener noreferrer" : "noopener")}
                       class="inline-flex items-center justify-center rounded-lg border border-brand-700 px-3 py-1.5 font-medium text-brand-700 hover:bg-brand-50"
                     >
                       Official website{a.has_affiliate ? " (affiliate link)" : ""}
+                      <NewTabHint />
                     </a>
                   );
                   return (

@@ -1,4 +1,6 @@
 ---
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
@@ -91,10 +93,11 @@ const description =
                   {u || aff ? (
                     <a
                       href={`/go/${s.slug}/?from=comparison`}
-                      rel={aff ? "sponsored noopener noreferrer" : "noopener"}
+                      {...linkAttrs("/go/", aff ? "sponsored noopener noreferrer" : "noopener")}
                       class="text-brand-700 underline"
                     >
                       {aff ? "Official site (affiliate link)" : "Official site"}
+                      <NewTabHint />
                     </a>
                   ) : (
                     "—"

@@ -3,6 +3,7 @@ import { availableActions, editPermissionFor, planTransition } from "~/lib/workf
 import { normalizeDomain, normalizeName, safeHref, safeHttpUrl, slugify } from "~/lib/validation";
 import { wwwRedirect } from "~/lib/site";
 import { renderMarkdown, markdownToText } from "~/lib/markdown";
+import { linkAttrs, opensInNewTab } from "~/lib/links";
 import { parseBlocks } from "~/lib/blocks";
 
 describe("workflow state machine", () => {
@@ -79,6 +80,14 @@ describe("restricted markdown", () => {
     expect(renderMarkdown("[Guide](/guides/x/)")).toContain('<a href="/guides/x/">Guide</a>');
     expect(renderMarkdown("[Site](https://a.example)")).toContain('rel="noopener"');
   });
+  it("opens links off the site in a new tab, with a screen-reader warning", () => {
+    const ext = renderMarkdown("[Site](https://a.example)");
+    expect(ext).toContain('target="_blank"');
+    expect(ext).toContain("(opens in a new tab)");
+    expect(renderMarkdown("[Visit](/go/jenkins/)")).toContain('target="_blank"');
+    expect(renderMarkdown("[Guide](/guides/x/)")).not.toContain("target=");
+    expect(renderMarkdown("[Home](https://findbetteralternatives.com/about/)")).not.toContain("target=");
+  });
   it("renders lists, emphasis and paragraphs", () => {
     expect(renderMarkdown("- a\n- **b**")).toBe("<ul><li>a</li><li><strong>b</strong></li></ul>");
     expect(renderMarkdown("one\n\ntwo *x*")).toBe("<p>one</p>\n<p>two <em>x</em></p>");
@@ -125,5 +134,24 @@ describe("www redirect", () => {
     expect(wwwRedirect(new URL("https://findbetteralternatives.raghavendramarena.workers.dev/"), site)).toBeNull();
     expect(wwwRedirect(new URL("https://www.example.com/"), site)).toBeNull();
     expect(wwwRedirect(new URL("https://www.findbetteralternatives.com/"), undefined)).toBeNull();
+  });
+});
+
+describe("new-tab links", () => {
+  it("opens outbound redirects and other hosts in a new tab, keeps site links in place", () => {
+    expect(opensInNewTab("/go/jenkins/?from=alternatives")).toBe(true);
+    expect(opensInNewTab("/go/promo/3/")).toBe(true);
+    expect(opensInNewTab("https://www.jenkins.io/")).toBe(true);
+    expect(opensInNewTab("/alternatives/jenkins/")).toBe(false);
+    expect(opensInNewTab("https://findbetteralternatives.com/x/")).toBe(false);
+    expect(opensInNewTab("https://WWW.findbetteralternatives.com/x/")).toBe(false);
+  });
+  it("keeps rel extras such as sponsored", () => {
+    expect(linkAttrs("/go/x/", "sponsored noopener noreferrer")).toEqual({
+      target: "_blank",
+      rel: "sponsored noopener noreferrer",
+    });
+    expect(linkAttrs("https://a.example")).toEqual({ target: "_blank", rel: "noopener" });
+    expect(linkAttrs("/categories/x/")).toEqual({});
   });
 });

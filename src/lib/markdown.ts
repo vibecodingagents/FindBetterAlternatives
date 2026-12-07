@@ -1,4 +1,5 @@
 import { safeHref } from "./validation";
+import { NEW_TAB_TEXT, opensInNewTab } from "./links";
 
 /**
  * Restricted Markdown → HTML (ADR-004). Escape-first: the input is HTML-escaped before any formatting
@@ -19,8 +20,11 @@ function inline(escaped: string): string {
   let out = escaped.replace(/\[([^\]]{1,200})\]\(([^)\s]{1,500})\)/g, (_m, text: string, rawUrl: string) => {
     const href = safeHref(rawUrl.replace(/&amp;/g, "&"));
     if (!href) return text;
-    const external = /^https?:/.test(href);
-    return `<a href="${escapeHtml(href)}"${external ? ' rel="noopener"' : ""}>${text}</a>`;
+    // Links off the site open in a new tab, marked visibly (↗) and for screen readers (see lib/links.ts).
+    if (opensInNewTab(href)) {
+      return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}<span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> ${NEW_TAB_TEXT}</span></a>`;
+    }
+    return `<a href="${escapeHtml(href)}">${text}</a>`;
   });
   out = out.replace(/`([^`]{1,200})`/g, "<code>$1</code>");
   out = out.replace(/\*\*([^*]{1,500})\*\*/g, "<strong>$1</strong>");

@@ -1,4 +1,6 @@
 ---
+import { linkAttrs, opensInNewTab } from "~/lib/links";
+import NewTabHint from "./NewTabHint.astro";
 import type { Block } from "~/lib/blocks";
 import type { SoftwareCard as Card } from "~/lib/public/content";
 import { renderMarkdown } from "~/lib/markdown";
@@ -99,7 +101,7 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
           <p>
             <a
               href={href}
-              rel={href.startsWith("http") ? "noopener" : undefined}
+              {...linkAttrs(href)}
               class:list={[
                 "inline-block rounded px-5 py-2 font-medium",
                 b.style === "primary"
@@ -108,6 +110,7 @@ const { blocks, cards, media = new Map<number, MediaRow>() } = Astro.props;
               ]}
             >
               {b.label}
+              {opensInNewTab(href) && <NewTabHint />}
             </a>
           </p>
         ) : null;

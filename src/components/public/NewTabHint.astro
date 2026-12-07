@@ -1,0 +1,9 @@
+---
+/** Marker for links that open in a new tab: a visible ↗ and the same warning for screen readers. */
+import { NEW_TAB_TEXT } from "~/lib/links";
+---
+
+<span aria-hidden="true" class="ml-0.5 inline-block">
+  ↗
+</span>
+<span class="sr-only"> {NEW_TAB_TEXT}</span>

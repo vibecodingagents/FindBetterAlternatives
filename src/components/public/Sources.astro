@@ -1,4 +1,6 @@
 ---
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "~/components/public/NewTabHint.astro";
 import { safeHttpUrl } from "~/lib/validation";
 import { longDate } from "~/lib/public/labels";
 interface Props {
@@ -18,8 +20,9 @@ const safe = urls.map((u) => safeHttpUrl(u)).filter((u): u is string => !!u);
       <ul class="list-disc space-y-1 pl-5 break-all">
         {safe.map((u) => (
           <li>
-            <a href={u} rel="noopener nofollow" class="text-brand-700 underline">
+            <a href={u} {...linkAttrs(u, "noopener nofollow")} class="text-brand-700 underline">
               {u}
+              <NewTabHint />
             </a>
           </li>
         ))}

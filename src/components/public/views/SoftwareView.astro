@@ -1,4 +1,6 @@
 ---
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { recordShareImage } from "~/lib/share-image";
 import Blocks from "../Blocks.astro";
@@ -109,10 +111,11 @@ const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold 
         {(official || affiliate) && (
           <a
             href={`/go/${sw.slug}/?from=profile`}
-            rel={affiliate ? "sponsored noopener noreferrer" : "noopener"}
+            {...linkAttrs("/go/", affiliate ? "sponsored noopener noreferrer" : "noopener")}
             class="rounded-lg bg-brand-700 px-4 py-2 font-medium text-white hover:bg-brand-900"
           >
             {affiliate?.button_label || "Visit official website"}
+            <NewTabHint />
           </a>
         )}
         {alternatives.length > 0 && (
