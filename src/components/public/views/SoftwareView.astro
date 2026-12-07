@@ -6,6 +6,7 @@ import Sources from "../Sources.astro";
 import KeyFacts from "../KeyFacts.astro";
 import { parseJsonArray } from "~/lib/public/content";
 import { PLATFORM_LABELS } from "~/lib/public/labels";
+import { softwareAutoTitle } from "~/lib/public/titles";
 import { columnsClass, evenColumns } from "~/lib/public/category-directory";
 import { renderMarkdown, markdownToText } from "~/lib/markdown";
 import { safeHttpUrl } from "~/lib/validation";
@@ -52,7 +53,7 @@ const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold 
 
 <BaseLayout
   shareImage="alternatives"
-  title={sw.seo_title || `${sw.name}: features, pricing model and alternatives`}
+  title={sw.seo_title || softwareAutoTitle(sw.name)}
   description={description}
   canonical={path}
   noindex={sw.noindex === 1}
