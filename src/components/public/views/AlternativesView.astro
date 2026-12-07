@@ -5,6 +5,7 @@ import { safeHttpUrl } from "~/lib/validation";
 import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
 import { parseJsonArray } from "~/lib/public/content";
 import { mediaUrl } from "~/lib/media";
+import { alternativesDescription, alternativesTitle } from "~/lib/public/seo-meta";
 import type { SoftwareView } from "~/lib/public/views";
 import { env } from "cloudflare:workers";
 import { getSettings } from "~/lib/settings";
@@ -37,7 +38,11 @@ const groups = [alternatives.slice(0, adAfter), alternatives.slice(adAfter)];
 const countLabel = `${alternatives.length} alternative${alternatives.length === 1 ? "" : "s"}`;
 const path = `/alternatives/${sw.slug}/`;
 const year = new Date().getUTCFullYear();
-const description = `${alternatives.length} editorially reviewed alternatives to ${sw.name}, with what each is best for and the trade-offs to consider.`;
+const description = alternativesDescription(
+  sw.name,
+  alternatives.map((a) => a.name),
+  year,
+);
 const crumbs = [
   ...(primary ? [{ label: primary.name, href: `/categories/${primary.slug}/` }] : []),
   { label: sw.name, href: `/software/${sw.slug}/` },
@@ -61,7 +66,7 @@ const jsonLd = [
 
 <BaseLayout
   shareImage="alternatives"
-  title={`Best ${sw.name} alternatives (${year})`}
+  title={alternativesTitle(sw.name, year)}
   description={description}
   canonical={path}
   noindex={sw.noindex === 1}

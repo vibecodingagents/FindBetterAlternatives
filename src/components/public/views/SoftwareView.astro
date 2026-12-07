@@ -6,7 +6,7 @@ import Sources from "../Sources.astro";
 import KeyFacts from "../KeyFacts.astro";
 import { parseJsonArray } from "~/lib/public/content";
 import { PLATFORM_LABELS } from "~/lib/public/labels";
-import { softwareAutoTitle } from "~/lib/public/titles";
+import { softwareAutoDescription, softwareAutoTitle } from "~/lib/public/seo-meta";
 import { columnsClass, evenColumns } from "~/lib/public/category-directory";
 import { renderMarkdown, markdownToText } from "~/lib/markdown";
 import { safeHttpUrl } from "~/lib/validation";
@@ -25,7 +25,18 @@ const platforms = parseJsonArray(sw.platforms);
 const sources = parseJsonArray(sw.source_urls);
 const official = safeHttpUrl(sw.official_url ?? "");
 const path = `/software/${sw.slug}/`;
-const description = sw.seo_description || sw.tagline || markdownToText(sw.summary ?? "");
+// Structured data keeps the plain product description; the meta description adds pricing, platforms and named
+// alternatives so it reads well in search results (only when the editor has not written one).
+const ldDescription = sw.seo_description || sw.tagline || markdownToText(sw.summary ?? "");
+const description =
+  sw.seo_description ||
+  softwareAutoDescription({
+    name: sw.name,
+    tagline: sw.tagline || markdownToText(sw.summary ?? ""),
+    priceModel: sw.price_model,
+    platforms: platforms.map((p) => PLATFORM_LABELS[p] ?? p),
+    alternatives: alternatives.map((a) => a.name),
+  });
 const crumbs = [
   { label: "Categories", href: "/categories/" },
   ...(primary ? [{ label: primary.name, href: `/categories/${primary.slug}/` }] : []),
@@ -37,7 +48,7 @@ const jsonLd: Record<string, unknown>[] = [
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: sw.name,
-    ...(description ? { description } : {}),
+    ...(ldDescription ? { description: ldDescription } : {}),
     ...(official ? { url: official } : {}),
     ...(primary ? { applicationCategory: primary.name } : {}),
     ...(platforms.length ? { operatingSystem: platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ") } : {}),
