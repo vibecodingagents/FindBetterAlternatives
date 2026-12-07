@@ -9,7 +9,8 @@ interface Props {
 }
 const { card, headingLevel = 3 } = Astro.props;
 const H = headingLevel === 2 ? "h2" : "h3";
-const platforms = parseJsonArray(card.platforms);
+// "Self-hosted" already has its own badge when the self-hosting flag is set; don't repeat it as a platform.
+const platforms = parseJsonArray(card.platforms).filter((p) => !(card.self_hosted === 1 && p === "self_hosted"));
 // Products without a logo get a neutral letter tile so every card in a grid lines up.
 const initial = (card.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
 ---

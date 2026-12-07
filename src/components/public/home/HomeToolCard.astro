@@ -9,7 +9,8 @@ interface Props {
   card: SoftwareCard;
 }
 const { card } = Astro.props;
-const platforms = parseJsonArray(card.platforms);
+// "Self-hosted" already has its own badge when the self-hosting flag is set; don't repeat it as a platform.
+const platforms = parseJsonArray(card.platforms).filter((p) => !(card.self_hosted === 1 && p === "self_hosted"));
 const initial = (card.name.match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase();
 ---
 
