@@ -1,32 +1,5 @@
-# Licence check for 31 open-source profiles (official licence pages or the project's own source repository). slug url [url...]
-blender https://www.blender.org/about/license/
-gimp https://www.gimp.org/about/ https://www.gimp.org/about/COPYING
-inkscape https://inkscape.org/about/license/
-krita https://krita.org/en/ https://invent.kde.org/graphics/krita
-audacity https://github.com/audacity/audacity
-obs-studio https://github.com/obsproject/obs-studio
-excalidraw https://github.com/excalidraw/excalidraw
-joplin https://github.com/laurent22/joplin
-logseq https://github.com/logseq/logseq
-thunderbird https://www.mozilla.org/en-US/foundation/licensing/ https://www.thunderbird.org/en-US/about/
-jitsi-meet https://github.com/jitsi/jitsi-meet
-nextcloud https://github.com/nextcloud/server
-keepassxc https://github.com/keepassxreboot/keepassxc
-proton-pass https://proton.me/community/open-source https://github.com/protonpass/android-pass
-drupal https://www.drupal.org/about/licensing
-joomla https://github.com/joomla/joomla-cms
-woocommerce https://github.com/woocommerce/woocommerce
-payload-cms https://github.com/payloadcms/payload
-ansible https://github.com/ansible/ansible
-appwrite https://github.com/appwrite/appwrite
-deno https://github.com/denoland/deno
-jenkins https://github.com/jenkinsci/jenkins
-jupyter https://github.com/jupyterlab/jupyterlab https://github.com/jupyter/notebook
-kubernetes https://github.com/kubernetes/kubernetes
-zed https://github.com/zed-industries/zed
-postgresql https://www.postgresql.org/about/licence/
-mysql https://github.com/mysql/mysql-server
-mariadb https://github.com/MariaDB/server
-elasticsearch https://github.com/elastic/elasticsearch
-metabase https://github.com/metabase/metabase
-plausible-analytics https://github.com/plausible/analytics
+# Licence check, round 2: licence files for the four projects whose pages did not show the licence. slug url [url...]
+blender https://projects.blender.org/blender/blender https://docs.blender.org/manual/en/latest/getting_started/about/license.html
+joplin https://github.com/laurent22/joplin/blob/dev/LICENSE https://joplinapp.org/help/about/license
+drupal https://github.com/drupal/drupal https://git.drupalcode.org/project/drupal/-/raw/11.x/core/LICENSE.txt
+mysql https://github.com/mysql/mysql-server/blob/trunk/LICENSE https://www.mysql.com/about/legal/licensing/foss-exception/
