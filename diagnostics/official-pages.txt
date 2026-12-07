@@ -1,36 +1,6 @@
-# Official pages to read for fact-checking draft profiles (retry for held drafts: vendors' docs, help, about and investor pages). slug url [url...]
-leonardo-ai https://docs.leonardo.ai/ https://intercom.help/leonardo-ai/en/
-midjourney https://docs.midjourney.com/ https://updates.midjourney.com/
-adobe-firefly https://helpx.adobe.com/firefly.html https://firefly.adobe.com/
-adobe-premiere-pro https://helpx.adobe.com/premiere-pro.html https://helpx.adobe.com/premiere.html
-adobe-after-effects https://helpx.adobe.com/after-effects.html
-adobe-lightroom https://helpx.adobe.com/lightroom-cc.html https://helpx.adobe.com/lightroom-classic.html
-adobe-indesign https://helpx.adobe.com/indesign.html
-blender https://www.blender.org/about/ https://docs.blender.org/manual/en/latest/ https://projects.blender.org/blender/blender
-shutterstock https://investor.shutterstock.com/ https://support.shutterstock.com/s/
-freepik https://support.freepik.com/s/?language=en_US https://www.freepikcompany.com/
-envato https://www.envato.com/about/ https://help.elements.envato.com/hc/en-us
-windsurf https://windsurf.com/editor https://docs.windsurf.com/
-tabnine https://docs.tabnine.com/ https://www.tabnine.com/about/
-lovable https://docs.lovable.dev/ https://lovable.dev/about
-vultr https://docs.vultr.com/ https://www.vultr.com/company/about-us/
-siteground https://world.siteground.com/ https://www.siteground.com/kb/
-godaddy https://aboutus.godaddy.net/ https://investors.godaddy.net/
-namecheap https://www.namecheap.com/about/ https://www.namecheap.com/support/knowledgebase/
-drupal https://new.drupal.org/ https://api.drupal.org/ https://git.drupalcode.org/project/drupal
-medium https://help.medium.com/hc/en-us https://policy.medium.com/
-webex https://help.webex.com/en-us https://developer.webex.com/
-mcafee https://www.mcafee.com/support/ https://www.mcafee.com/en-us/consumer-corporate/about.html
-pipedream https://pipedream.com/docs https://pipedream.com/about
-pabbly-connect https://www.pabbly.com/connect/integrations/ https://www.pabbly.com/about-us/
-automation-anywhere https://www.automationanywhere.com/company/about-us https://docs.automationanywhere.com/
-hiver https://hiverhq.com/features https://hiverhq.com/about
-constant-contact https://www.constantcontact.com/about-constant-contact https://knowledgebase.constantcontact.com/
-drip https://www.drip.com/about https://help.drip.com/hc/en-us
-campaign-monitor https://www.campaignmonitor.com/company/ https://help.campaignmonitor.com/s/
-screaming-frog-seo-spider https://www.screamingfrog.co.uk/seo-spider/user-guide/ https://www.screamingfrog.co.uk/seo-spider/user-guide/general/
-unbounce https://documentation.unbounce.com/hc/en-us https://unbounce.com/product/
-paypal https://about.pypl.com/ https://developer.paypal.com/home
-quickbooks https://www.intuit.com/products/quickbooks/ https://quickbooks.intuit.com/learn-support/en-us
-pandadoc https://support.pandadoc.com/en/ https://developers.pandadoc.com/
-tableau https://help.tableau.com/current/pro/desktop/en-us/default.htm https://www.tableau.com/products/desktop
+# Official pages to read for fact-checking the 5 in-review profiles (Perplexity, Poe, Airtable, GitHub, NordPass). slug url [url...]
+perplexity https://www.perplexity.ai/ https://www.perplexity.ai/hub/faq https://www.perplexity.ai/comet https://docs.perplexity.ai/
+poe https://poe.com/about https://poe.com/ https://help.poe.com/
+airtable https://www.airtable.com/ https://www.airtable.com/platform https://support.airtable.com/
+github https://github.com/features https://github.com/features/actions https://docs.github.com/en/get-started/start-your-journey/about-github-and-git https://desktop.github.com/ https://github.com/mobile
+nordpass https://nordpass.com/ https://nordpass.com/features/ https://nordpass.com/download/ https://support.nordpass.com/hc/en-us
