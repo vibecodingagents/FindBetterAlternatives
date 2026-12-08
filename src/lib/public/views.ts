@@ -4,6 +4,7 @@ import {
   comparisonsFor,
   getSoftwareById,
   listSoftwareCards,
+  listAiCategoryLinks,
   relatedAiCategories,
   relatedCategories,
   resolveBlocks,
@@ -63,7 +64,8 @@ export async function loadCategoryView(
   preview: boolean,
   filter: ListingFilter = {},
 ) {
-  const [listing, intro, related] = await Promise.all([
+  const ai = isAiSubcategory(category);
+  const [listing, intro, related, aiNav] = await Promise.all([
     listSoftwareCards(db, {
       ...filter,
       categoryId: category.id,
@@ -72,7 +74,8 @@ export async function loadCategoryView(
       preview,
     }),
     resolveBlocks(db, category.intro_blocks, preview),
-    isAiSubcategory(category) ? relatedAiCategories(db, category, preview) : relatedCategories(db, category.id),
+    ai ? relatedAiCategories(db, category, preview) : relatedCategories(db, category.id),
+    ai ? listAiCategoryLinks(db, preview) : Promise.resolve([]),
   ]);
   // The header badge always shows the category's full size, even while a filter narrows the list.
   const totalTools = isFiltered(filter)
@@ -81,6 +84,8 @@ export async function loadCategoryView(
   return {
     category,
     related,
+    /** AI Tools subcategories for the chip navigation (AI categories only). */
+    aiNav,
     totalTools,
     page,
     listing,

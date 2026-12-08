@@ -9,6 +9,7 @@ import { PLATFORM_LABELS } from "~/lib/public/labels";
 import { columnsClass, evenColumns, shortSummary, toolCount } from "~/lib/public/category-directory";
 import AdSlot from "../AdSlot.astro";
 import SponsoredModule from "../SponsoredModule.astro";
+import AiCategoryChips from "../AiCategoryChips.astro";
 import { categoryPath, isAiSubcategory } from "~/lib/ai-tools/paths";
 import { aiCategoryDescription, aiCategoryTitle } from "~/lib/public/seo-meta";
 
@@ -17,7 +18,7 @@ interface Props {
   preview?: { status: string; editHref: string } | null;
 }
 const { view, preview = null } = Astro.props;
-const { category, listing, intro, page, pages, filter, related, totalTools } = view;
+const { category, listing, intro, page, pages, filter, related, totalTools, aiNav } = view;
 // AI Tools subcategories use this same template at /ai-tools/{slug}/, inside the AI Tools section.
 const ai = isAiSubcategory(category);
 const base = categoryPath(category);
@@ -95,6 +96,16 @@ const guideText =
       )}
       {summary && <p class="mt-2 hidden max-w-3xl text-lg text-slate-700 sm:block">{summary}</p>}
     </header>
+
+    {ai && (
+      <AiCategoryChips
+        categories={aiNav}
+        current={category.slug}
+        heading="AI tool categories"
+        headingLevel={2}
+        class="mt-5"
+      />
+    )}
 
     <form
       method="get"

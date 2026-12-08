@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORKBOOK } from "~/lib/ai-tools/import";
+import { aiCategoryIcon, aiChipLabel } from "~/lib/ai-tools/icons";
 import { AI_RESERVED_SLUGS, categoryPath, isAiRoot, isAiSubcategory, withAiToolsLink } from "~/lib/ai-tools/paths";
 import { normalizeDomain, RESERVED_ROOT_SLUGS } from "~/lib/validation";
 import { aiCategoryDescription, aiCategoryTitle, aiIndexDescription, aiIndexTitle } from "~/lib/public/seo-meta";
@@ -106,5 +107,19 @@ describe("AI Tools URLs and menu", () => {
     expect(d.length).toBeLessThanOrEqual(160);
     expect(aiIndexTitle(64)).toBe("AI Tools Directory: 64 Categories");
     expect(aiIndexDescription(WORKBOOK.categories.map((c) => c.name)).length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe("AI category chips", () => {
+  it("gives every workbook category its own mapped icon and a short label", () => {
+    for (const c of WORKBOOK.categories) {
+      expect(aiCategoryIcon(c.slug)).toBeTruthy();
+      expect(aiChipLabel(c.name)).not.toMatch(/^AI /);
+    }
+    const mapped = WORKBOOK.categories.filter(
+      (c) => c.slug !== "chatbots-assistants" && aiCategoryIcon(c.slug) === "ai",
+    );
+    expect(mapped).toEqual([]);
+    expect(aiChipLabel("AI Voice Agents & Receptionists")).toBe("Voice Agents & Receptionists");
   });
 });

@@ -9,6 +9,7 @@ import {
   getAiCategory,
   getAiRoot,
   listAiCategories,
+  listAiCategoryLinks,
   listCategories,
   sitemapEntries,
 } from "~/lib/public/content";
@@ -148,6 +149,8 @@ describe("AI Tools visibility", () => {
     expect(await listAiCategories(t.db)).toEqual([]);
     expect(await getAiCategory(t.db, WORKBOOK.categories[0]?.slug ?? "")).toBeNull();
     expect((await listAiCategories(t.db, true)).length).toBe(64);
+    expect(await listAiCategoryLinks(t.db)).toEqual([]); // no homepage chips while drafts
+    expect((await listAiCategoryLinks(t.db, true)).map((c) => c.slug)).toEqual(WORKBOOK.categories.map((c) => c.slug));
     expect((await sitemapEntries(t.db)).some((e) => e.path.startsWith("/ai-tools/"))).toBe(false);
   });
 
@@ -170,6 +173,7 @@ describe("AI Tools visibility", () => {
     expect(page?.tools.map((x) => x.slug).sort()).toEqual([...cat.tools].sort());
     expect(await getAiRoot(t.db)).not.toBeNull();
     expect((await listAiCategories(t.db)).map((c) => c.slug)).toEqual([cat.slug]);
+    expect((await listAiCategoryLinks(t.db)).map((c) => c.slug)).toEqual([cat.slug]);
 
     // The page uses the ordinary category template data: listing of its tools and other visible AI categories.
     const view = await loadCategoryView(t.db, page as NonNullable<typeof page>, 1, false);

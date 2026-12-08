@@ -1,0 +1,126 @@
+---
+import CategoryIcon from "./CategoryIcon.astro";
+import { categoryPath } from "~/lib/ai-tools/paths";
+import { aiCategoryIcon, aiChipLabel } from "~/lib/ai-tools/icons";
+
+/**
+ * Quick links to the AI Tools subcategories as chips. Phones: two rows that scroll sideways. Wider screens: chips wrap,
+ * shown three rows at a time with a "Show all" button (added by the script only when they overflow, so without
+ * JavaScript every chip is visible). The current category is highlighted and scrolled into view.
+ */
+interface Props {
+  categories: { slug: string; name: string }[];
+  current?: string | null;
+  heading: string;
+  headingLevel?: 2 | 3;
+  /** Show the "All AI tool categories" link next to the heading. */
+  allLink?: boolean;
+  class?: string;
+}
+const { categories, current = null, heading, headingLevel = 2, allLink = true, class: cls = "" } = Astro.props;
+const H = headingLevel === 3 ? "h3" : "h2";
+const id = `ai-chips-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{categories.length > 0 && (
+  <nav aria-labelledby={id} class={cls} data-ai-chips>
+    <div class="mb-2.5 flex items-baseline justify-between gap-4">
+      <H id={id} class="text-base font-semibold text-slate-900 sm:text-lg">
+        {heading}
+      </H>
+      {allLink && (
+        <a href="/ai-tools/" class="shrink-0 text-sm font-medium text-brand-700 underline">
+          All {categories.length} categories
+        </a>
+      )}
+    </div>
+    <ul
+      class="relative -mx-4 grid auto-cols-max grid-flow-col grid-rows-2 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] sm:mx-0 sm:flex sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+      data-ai-chip-list
+    >
+      {categories.map((c) => {
+        const active = c.slug === current;
+        return (
+          <li>
+            <a
+              href={categoryPath({ slug: c.slug, parent_slug: "ai-tools" })}
+              aria-current={active ? "page" : undefined}
+              title={c.name}
+              class={
+                active
+                  ? "inline-flex items-center gap-1.5 rounded-full border border-brand-700 bg-brand-700 px-3 py-1.5 text-sm whitespace-nowrap text-white"
+                  : "inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm whitespace-nowrap text-slate-700 hover:border-brand-600 hover:text-brand-700"
+              }
+            >
+              <CategoryIcon icon={aiCategoryIcon(c.slug)} class={active ? "h-4 w-4" : "h-4 w-4 text-brand-700"} />
+              {aiChipLabel(c.name)}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <button
+      type="button"
+      hidden
+      aria-expanded="false"
+      class="mt-2.5 text-sm font-medium text-brand-700 underline"
+      data-ai-chip-toggle
+    >
+      Show all {categories.length}
+    </button>
+  </nav>
+)}
+
+<script>
+  // Wider screens: collapse to three rows when the chips overflow. On a category page the three visible rows are the
+  // ones around the current category (the list is scrolled inside its clipped box), so it is always in view.
+  const COLLAPSED = ["sm:max-h-[7.4rem]", "sm:overflow-hidden!"];
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-ai-chips]")) {
+    const list = nav.querySelector<HTMLElement>("[data-ai-chip-list]");
+    const toggle = nav.querySelector<HTMLButtonElement>("[data-ai-chip-toggle]");
+    if (!list || !toggle) continue;
+    const label = toggle.textContent?.trim() ?? "Show all";
+    const current = list.querySelector<HTMLElement>("[aria-current]");
+    // Phones: bring the current chip into view in the sideways strip, without moving the page.
+    if (current && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = Math.max(0, current.offsetLeft - list.clientWidth / 2 + current.offsetWidth / 2);
+    }
+    const item = (el: HTMLElement) => el.closest("li") ?? el;
+    const showCurrent = (clipped: number) => {
+      list.scrollTop = 0;
+      if (!current) return;
+      const li = item(current);
+      if (li.offsetTop + li.offsetHeight <= clipped) return;
+      // Put the current chip's row in the middle of the three visible rows.
+      list.scrollTop = Math.max(0, li.offsetTop - (clipped - li.offsetHeight) / 2);
+    };
+    const wide = window.matchMedia("(min-width: 640px)");
+    const setup = () => {
+      list.classList.remove(...COLLAPSED);
+      toggle.hidden = true;
+      if (!wide.matches) return;
+      const full = list.scrollHeight;
+      list.classList.add(...COLLAPSED);
+      const clipped = list.clientHeight;
+      if (full <= clipped + 4) {
+        list.classList.remove(...COLLAPSED);
+        return;
+      }
+      showCurrent(clipped);
+      toggle.hidden = false;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = label;
+    };
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      list.classList.toggle(COLLAPSED[0] ?? "", open);
+      list.classList.toggle(COLLAPSED[1] ?? "", open);
+      if (open) showCurrent(list.clientHeight);
+      else list.scrollTop = 0;
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.textContent = open ? label : "Show fewer";
+    });
+    wide.addEventListener("change", setup);
+    setup();
+  }
+</script>

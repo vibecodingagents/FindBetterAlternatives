@@ -4,18 +4,21 @@ import { env } from "cloudflare:workers";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import HomeBlocks from "~/components/public/home/HomeBlocks.astro";
 import CategoryIcon from "~/components/public/CategoryIcon.astro";
+import AiCategoryChips from "~/components/public/AiCategoryChips.astro";
 import { categoryIcon, columnsClass, evenColumns } from "~/lib/public/category-directory";
 import { SITE } from "~/lib/site";
 import SponsoredModule from "~/components/public/SponsoredModule.astro";
-import { getPage, listCategories, listPages, resolveBlocks } from "~/lib/public/content";
+import { getPage, listAiCategoryLinks, listCategories, listPages, resolveBlocks } from "~/lib/public/content";
 import { recordShareImage } from "~/lib/share-image";
 
 // Homepage content is a CMS page with template "home" (slug "home"); sections are editable blocks.
 const home = await getPage(env.DB, "home", "home");
-const [body, categories, guides] = await Promise.all([
+const [body, categories, guides, aiCategories] = await Promise.all([
   resolveBlocks(env.DB, home?.body_blocks),
   listCategories(env.DB),
   listPages(env.DB, "guide", 6),
+  // Only AI categories that are public (published with all their tools); none until editors publish them.
+  listAiCategoryLinks(env.DB),
 ]);
 const featured = categories.filter((c) => (c.software_count ?? 0) > 0);
 const withIcons = featured.map((c) => ({ ...c, icon: categoryIcon(c.slug, c.name) }));
@@ -90,6 +93,12 @@ const tileGrid = `grid gap-3 grid-cols-2 sm:grid-cols-3 ${columnsClass("lg", eve
       </div>
     </div>
   </section>
+
+  {aiCategories.length > 0 && (
+    <div class="mx-auto max-w-6xl px-4 pt-2 pb-4">
+      <AiCategoryChips categories={aiCategories} heading="Browse AI tools by task" />
+    </div>
+  )}
 
   <div class="mx-auto max-w-6xl px-4">
     <SponsoredModule placement="home_feature" />

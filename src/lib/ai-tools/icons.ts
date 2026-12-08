@@ -1,0 +1,78 @@
+import type { CategoryIconKey } from "../public/category-directory";
+
+/** Icon per AI Tools subcategory (by slug, so renaming a category in the admin keeps its icon). */
+const AI_ICONS: Record<string, CategoryIconKey> = {
+  "chatbots-assistants": "ai",
+  "agents-automation": "bot",
+  "search-engines": "search",
+  "research-tools": "book",
+  "writing-editing": "pen",
+  "content-detection-verification": "detect",
+  "translation-localization": "globe",
+  "image-generation-editing": "image",
+  "graphic-design-branding": "design",
+  "video-generation-editing": "video",
+  "animation-motion-graphics": "play",
+  "audio-editing-production": "wave",
+  "voice-speech-generation": "mic",
+  "music-generation-production": "music",
+  "avatars-digital-humans": "user",
+  "3d-modeling-rendering": "cube",
+  "presentation-tools": "presentation",
+  "transcription-meeting-assistants": "chat",
+  "productivity-task-management": "tasks",
+  "email-inbox-management": "email",
+  "scheduling-calendar-tools": "calendar",
+  "project-management": "tasks",
+  "document-pdf-tools": "publishing",
+  "knowledge-management": "library",
+  "spreadsheets-data-analysis": "table",
+  "business-intelligence-forecasting": "chart",
+  "forms-surveys": "form",
+  "marketing-automation": "automation",
+  "seo-search-visibility": "search",
+  "advertising-tools": "marketing",
+  "social-media-tools": "share",
+  "ai-email-marketing": "email",
+  "sales-prospecting": "sales",
+  "ai-customer-support": "support",
+  "voice-agents-receptionists": "phone",
+  "e-commerce-retail": "cart",
+  "market-customer-research": "chart",
+  "hr-recruiting": "users",
+  "career-job-search": "briefcase",
+  "finance-accounting": "dollar",
+  "investing-trading": "trend",
+  "legal-tools": "scale",
+  "compliance-risk-management": "security",
+  "coding-developer-tools": "code",
+  "website-app-builders": "website",
+  "software-testing-qa": "check",
+  cybersecurity: "lock",
+  "models-development-platforms": "cpu",
+  "data-preparation-labeling": "tag",
+  "robotics-physical-automation": "gear",
+  "education-tutoring": "graduation",
+  "language-learning": "language",
+  "healthcare-clinical-tools": "heart",
+  "wellness-mental-health": "leaf",
+  "fitness-nutrition": "dumbbell",
+  "fashion-beauty": "shirt",
+  "travel-planning": "plane",
+  "gaming-game-development": "gamepad",
+  "real-estate": "building",
+  "architecture-interior-design": "home",
+  "engineering-cad": "ruler",
+  "manufacturing-quality-control": "factory",
+  "logistics-supply-chain": "truck",
+  "agriculture-farming": "sprout",
+};
+
+export function aiCategoryIcon(slug: string): CategoryIconKey {
+  return AI_ICONS[slug] ?? "ai";
+}
+
+/** Chip label: the category name without the leading "AI " (the section heading already says AI Tools). */
+export function aiChipLabel(name: string): string {
+  return name.replace(/^AI\s+/, "");
+}

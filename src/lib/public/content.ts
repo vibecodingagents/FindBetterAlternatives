@@ -649,6 +649,24 @@ export async function listAiCategories(db: D1Database, preview = false): Promise
   return cats.map((c) => ({ ...c, tools: tools.get(c.id) ?? [] }));
 }
 
+export interface AiCategoryLink {
+  slug: string;
+  name: string;
+}
+
+/** AI subcategory names and slugs in workbook order, for the chip navigation (publicly only visible ones). */
+export async function listAiCategoryLinks(db: D1Database, preview = false): Promise<AiCategoryLink[]> {
+  return (
+    await db
+      .prepare(
+        `SELECT c.slug, c.name FROM categories c
+          WHERE ${isAiSubSql("c")} AND ${preview ? live("c", true) : categoryVisibleSql("c")}
+          ORDER BY c.sort_order, c.name`,
+      )
+      .all<AiCategoryLink>()
+  ).results;
+}
+
 /** One AI subcategory by slug, with its tools; publicly only while it is visible. */
 export async function getAiCategory(db: D1Database, slug: string, preview = false): Promise<AiCategory | null> {
   const c = await db
