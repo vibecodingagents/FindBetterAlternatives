@@ -36,28 +36,28 @@
    }
   ],
   "verify": [
-   "Monthly-billing Studio prices",
-   "API plan prices"
+   "API monthly-billing prices"
   ],
   "researched": {
    "checked_on": "2026-12-08",
    "sources": [
     "https://www.d-id.com/",
-    "https://www.d-id.com/pricing/studio/"
+    "https://www.d-id.com/pricing/studio/",
+    "https://www.d-id.com/pricing/api/"
    ],
    "pricing_url": "https://www.d-id.com/pricing/studio/",
    "price_model": "subscription",
-   "price_text": "Studio: 14-day free trial (3 min); Lite US$4.70/mo, Pro US$16/mo, Advanced US$108/mo, billed annually; Enterprise custom.",
+   "price_text": "Studio: 14-day free trial; Lite US$4.70, Pro US$16, Advanced US$108 a month billed annually (US$5.90/29/196 monthly). API plans from US$14.40/mo.",
    "pricing": [
     "**Trial:** US$0 for 14 days; 3 minutes for videos, agents, video translation and API; full-screen watermark; personal-use licence. This is a free trial, not a free plan.",
-    "**Lite:** US$4.70 per month billed annually (US$56 a year); 10 minutes a month; D-ID watermark.",
-    "**Pro:** US$16 per month billed annually (US$191 a year); 15 minutes a month; 1 voice clone; commercial-use licence.",
-    "**Advanced:** US$108 per month billed annually (US$1,293 a year); 100 minutes a month; 3 voice clones.",
-    "**Enterprise:** custom (contact sales). Monthly billing costs more (annual saves up to 45%). API pricing is on a separate page."
+    "**Lite:** US$4.70 per month billed annually (US$56 a year), or US$5.90 billed monthly; 10 minutes a month; D-ID watermark.",
+    "**Pro:** US$16 per month billed annually (US$191 a year), or US$29 billed monthly; 15 minutes a month; 1 voice clone; commercial-use licence.",
+    "**Advanced:** US$108 per month billed annually (US$1,293 a year), or US$196 billed monthly; 100 minutes a month; 3 voice clones.",
+    "**Enterprise:** custom (contact sales).",
+    "**API plans (separate pricing page):** 14-day trial (up to 3 minutes of video); Build US$14.40 per month billed annually (US$172.80 a year, up to 16 minutes of video); Launch US$35 per month billed annually (US$420 a year, up to 45 minutes, commercial licence); Scale US$138.60 per month billed annually (US$1,663.20 a year, up to 200 minutes); Enterprise custom."
    ],
    "unverified": [
-    "monthly-billing prices",
-    "API plan prices"
+    "API monthly-billing prices"
    ]
   }
  },
@@ -281,7 +281,7 @@
    }
   ],
   "verify": [
-   "Whether listed prices are monthly or annual billing"
+   "Annual vs monthly prices (the annual figures are the page's default view; monthly figures shown after switching the toggle)"
   ],
   "researched": {
    "checked_on": "2026-12-08",
@@ -291,17 +291,16 @@
    ],
    "pricing_url": "https://www.fathom.ai/pricing",
    "price_model": "freemium",
-   "price_text": "Free plan for individuals; Premium US$16, Team US$15, Business US$25, Enterprise US$35 per user/month.",
+   "price_text": "Free plan. Per user/month billed annually: Premium US$16, Team US$15, Business US$25, Enterprise US$35 (monthly: US$20, 19, 34).",
    "pricing": [
     "**Free (individuals):** US$0, free forever; unlimited recordings and transcription, instant AI summaries.",
-    "**Premium (individuals):** US$16 per user per month.",
-    "**Team:** US$15 per user per month, 2-user minimum. **Business:** US$25 per user per month, 2-user minimum, adds CRM field sync and coaching metrics.",
+    "**Premium (individuals):** US$16 per user per month billed annually, or US$20 billed monthly.",
+    "**Team:** US$15 per user per month billed annually, or US$19 billed monthly; 2-user minimum.",
+    "**Business:** US$25 per user per month billed annually, or US$34 billed monthly; 2-user minimum; adds CRM field sync and coaching metrics.",
     "**Enterprise:** US$35 per user per month, annual billing only.",
-    "The page has a monthly/annual toggle (annual saves 25%+); we could not confirm which billing period the listed prices show. Paid plans offer a free trial and a 90-day money-back guarantee."
+    "Paid plans offer a free trial and a 90-day money-back guarantee."
    ],
-   "unverified": [
-    "billing period of listed Premium, Team and Business prices"
-   ]
+   "unverified": []
   }
  },
  {
@@ -388,6 +387,7 @@
    "Integrations with Slack, Notion, Asana and HubSpot"
   ],
   "platforms": [
+   "web",
    "ios",
    "android",
    "macos",
@@ -410,31 +410,27 @@
    }
   ],
   "verify": [
-   "Billing period of listed prices",
-   "Individual plan prices",
-   "Free plan limits"
+   "Whether annual billing is offered"
   ],
   "researched": {
    "checked_on": "2026-12-08",
    "sources": [
     "https://www.shortwave.com/",
-    "https://www.shortwave.com/pricing/"
+    "https://www.shortwave.com/pricing/",
+    "https://www.shortwave.com/docs/guides/billing/"
    ],
    "pricing_url": "https://www.shortwave.com/pricing/",
-   "price_model": "subscription",
-   "price_text": "14-day free trial. Business tab: Business US$30, Premier US$45, Max US$120 per seat per month.",
+   "price_model": "freemium",
+   "price_text": "Free plan (limited AI). Per seat per month, billed monthly: Pro US$18, Business US$30, Premier US$45, Max US$120. 14-day free trial.",
    "pricing": [
-    "**Free trial:** 14 days. The homepage also says you can get started for free with no credit card; free-plan limits were not shown on the pricing page.",
+    "**Free plan:** US$0; limited AI usage, 90 days of search history and a \"Sent with Shortwave\" signature.",
+    "**Pro (individuals):** US$18 per seat per month; 3 years of AI search history, personalised AI writing.",
     "**Business:** US$30 per seat per month; 5 years of AI search history, 3 AI filters.",
     "**Premier:** US$45 per seat per month; 2x AI usage, unlimited AI search history, 10 AI filters.",
     "**Max:** US$120 per seat per month; 6x AI usage, 50 AI filters.",
-    "These are the Business-tab prices; the billing period (monthly or annual) was not stated in the text we read, and Individual-tab prices were not recorded."
+    "Shortwave's billing guide says new subscriptions are billed monthly, per seat, and one seat covers all of a person's email accounts. Paid plans start with a 14-day free trial."
    ],
-   "unverified": [
-    "billing period",
-    "Individual plan prices",
-    "free plan limits"
-   ]
+   "unverified": []
   }
  },
  {
@@ -474,9 +470,7 @@
     "tradeoffs": "It is a new email app to adopt; paid plans are per seat after a 14-day trial."
    }
   ],
-  "verify": [
-   "Monthly-billing prices"
-  ],
+  "verify": [],
   "researched": {
    "checked_on": "2026-12-08",
    "sources": [
@@ -485,17 +479,15 @@
    ],
    "pricing_url": "https://www.sanebox.com/pricing",
    "price_model": "subscription",
-   "price_text": "7-day free trial. Snack US$5.42/mo, Lunch US$9.08/mo, Dinner US$26.58/mo, paid annually.",
+   "price_text": "7-day free trial. Snack US$5.42, Lunch US$9.08, Dinner US$26.58 a month paid annually (US$9.49/15.99/42.99 paid monthly).",
    "pricing": [
     "**Free trial:** 7 days with all features for up to 4 email accounts, no credit card; there is no free plan.",
-    "**Snack:** US$5.42 per month paid annually; 1 email account, 2 features.",
-    "**Lunch:** US$9.08 per month paid annually; 2 email accounts, 6 features per account.",
-    "**Dinner:** US$26.58 per month paid annually; 4 email accounts, all features including the AI bundle, phone support.",
-    "Monthly billing is offered at different prices (not recorded). Education, non-profit and government users can get an extra 25% off."
+    "**Snack:** US$5.42 per month paid annually, or US$9.49 paid monthly; 1 email account, 2 features.",
+    "**Lunch:** US$9.08 per month paid annually, or US$15.99 paid monthly; 2 email accounts, 6 features per account.",
+    "**Dinner:** US$26.58 per month paid annually, or US$42.99 paid monthly; 4 email accounts, all features including the AI bundle, phone support.",
+    "Education, non-profit and government users can get an extra 25% off."
    ],
-   "unverified": [
-    "monthly-billing prices"
-   ]
+   "unverified": []
   }
  },
  {
@@ -581,13 +573,7 @@
     "slug": "chatpdf",
     "best_for": "Quick questions to a PDF with page citations",
     "rationale": "ChatPDF answers questions about uploaded PDFs with citations to the source pages, supports multi-file folders and works in any language.",
-    "tradeoffs": "Paid plan details were not shown on the public pages checked."
-   },
-   {
-    "slug": "adobe-acrobat",
-    "best_for": "Editing, signing and converting PDFs",
-    "rationale": "Adobe Acrobat edits, converts, signs and organises PDFs.",
-    "tradeoffs": "Check Adobe's plan page for which plans include AI features."
+    "tradeoffs": "Paid plan prices were not shown on the public pages we checked."
    }
   ],
   "verify": [],
@@ -737,8 +723,8 @@
    {
     "slug": "julius",
     "best_for": "Chat-based analysis of spreadsheets and databases",
-    "rationale": "Julius analyses Excel and CSV data or connected databases such as Postgres, Snowflake and SQL Server, and builds charts, reports and slides.",
-    "tradeoffs": "Its pricing page could not be read; check Julius' site."
+    "rationale": "Julius analyses spreadsheets and data files or connected databases such as Postgres, Snowflake and BigQuery, and creates charts, reports and presentations.",
+    "tradeoffs": "Usage is metered in monthly credits; paid plans start at US$20 a month."
    },
    {
     "slug": "ajelix",
@@ -747,9 +733,7 @@
     "tradeoffs": "Paid plans are priced per user per month."
    }
   ],
-  "verify": [
-   "Monthly-billing prices"
-  ],
+  "verify": [],
   "researched": {
    "checked_on": "2026-12-08",
    "sources": [
@@ -758,17 +742,15 @@
    ],
    "pricing_url": "https://www.quadratichq.com/pricing",
    "price_model": "freemium",
-   "price_text": "Free plan; Pro US$18 and Business US$36 per user/month billed annually; Enterprise custom.",
+   "price_text": "Free plan; Pro US$18 and Business US$36 per user/month billed annually (US$20 and US$40 monthly); Enterprise custom.",
    "pricing": [
     "**Personal (free):** US$0; limited AI usage, sharing, files and connections.",
-    "**Pro:** US$18 per user per month billed annually; includes US$20 of AI credits a month.",
-    "**Business:** US$36 per user per month billed annually; includes US$40 of AI credits a month, with extra credits on demand.",
+    "**Pro:** US$18 per user per month billed annually, or US$20 billed monthly; includes US$20 of AI credits a month.",
+    "**Business:** US$36 per user per month billed annually, or US$40 billed monthly; includes US$40 of AI credits a month, with extra credits on demand.",
     "**Enterprise:** custom (contact sales); SSO and a self-hosting option.",
     "Yearly billing saves 10% compared with monthly. An education plan is available."
    ],
-   "unverified": [
-    "monthly-billing prices"
-   ]
+   "unverified": []
   }
  },
  {
@@ -802,14 +784,13 @@
    {
     "slug": "julius",
     "best_for": "Chat-based analysis of spreadsheets and databases",
-    "rationale": "Julius analyses Excel and CSV data or connected databases such as Postgres, Snowflake and SQL Server, and builds charts, reports and slides.",
-    "tradeoffs": "Its pricing page could not be read; check Julius' site."
+    "rationale": "Julius analyses spreadsheets and data files or connected databases such as Postgres, Snowflake and BigQuery, and creates charts, reports and presentations.",
+    "tradeoffs": "Usage is metered in monthly credits; paid plans start at US$20 a month."
    }
   ],
   "verify": [
-   "Annual-billing prices",
    "Free plan limits",
-   "Enterprise price"
+   "Enterprise per-user figure (lower than Lite on the page)"
   ],
   "researched": {
    "checked_on": "2026-12-08",
@@ -819,18 +800,16 @@
    ],
    "pricing_url": "https://ajelix.com/pricing/",
    "price_model": "subscription",
-   "price_text": "Per user per month, billed monthly: Lite US$39, Pro US$99, Max US$199; Enterprise via sales.",
+   "price_text": "Per user/month billed monthly: Lite US$39, Pro US$99, Max US$199 (billed yearly: US$32, 82, 165). Enterprise via sales.",
    "pricing": [
-    "**Lite:** US$39 per user per month, billed monthly; 20 MB max file, 500 MB workspace.",
-    "**Pro:** US$99 per user per month, billed monthly; 100 MB max file, 2 GB workspace.",
-    "**Max:** US$199 per user per month, billed monthly; 500 MB max file, 10 GB workspace.",
-    "**Enterprise:** custom usage and dedicated compute (contact sales). The page also showed a per-user figure for Enterprise that we could not reconcile, so we have not listed it.",
-    "A yearly billing option exists (not recorded). The FAQ mentions a free plan, but its limits were not shown."
+    "**Lite:** US$39 per user per month billed monthly, or US$32 billed yearly; 20 MB max file, 500 MB workspace.",
+    "**Pro:** US$99 per user per month billed monthly, or US$82 billed yearly; 100 MB max file, 2 GB workspace.",
+    "**Max:** US$199 per user per month billed monthly, or US$165 billed yearly; 500 MB max file, 10 GB workspace.",
+    "**Enterprise:** shown as US$30 per user per month billed monthly (US$25 billed yearly) with custom usage, custom features and dedicated compute arranged through sales (contact us).",
+    "The FAQ mentions a free plan, but its limits were not shown on the pricing page."
    ],
    "unverified": [
-    "annual-billing prices",
-    "free plan limits",
-    "Enterprise price"
+    "free plan limits"
    ]
   }
  },
@@ -997,6 +976,286 @@
     "A free trial is offered from the pricing page."
    ],
    "unverified": []
+  }
+ },
+ {
+  "slug": "meshy",
+  "tagline": "An AI 3D platform that turns images and chat prompts into textured, rigged 3D models.",
+  "summary": "Meshy turns 2D images and chat prompts into 3D models, and covers the steps after generation: texturing, rigging, animation and export. The web app has modules for images, 3D models, 3D printing, animation, scenes and video, and the Meshy 3D Agent lets beginners go from idea to finished model in a chat. Plugins bring Meshy into Unity, Blender, Maya and other 3D tools, and an API, CLI and MCP server serve developers. It is used by game developers, 3D artists, makers and hobbyists.\n\n**Example:** an indie game developer turns concept art of a character into a rigged model and exports it as FBX for Unity.",
+  "use_cases": [
+   "Prototyping game characters and props",
+   "Making print-ready models for 3D printing",
+   "Adding 3D generation to an app through the API"
+  ],
+  "features": [
+   "Image-to-3D and chat-based 3D creation",
+   "Texturing, rigging and animation",
+   "Exports including GLB, FBX, OBJ, BLEND, STL, 3MF and USDZ",
+   "Plugins for Unity, Blender and Maya",
+   "REST API, CLI and MCP server"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Meshy: AI 3D Model Generator Features, Pricing and Alternatives",
+  "seo_description": "What Meshy does, what its official docs say about the free plan, and the AI 3D modeling tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "tripo",
+    "best_for": "Fast text- or image-to-3D models for games and printing",
+    "rationale": "Tripo generates textured 3D models from text or images, with auto-rigging and exports such as GLB, FBX, OBJ, USD, STL and 3MF.",
+    "tradeoffs": "Free-plan models are public and for non-commercial use."
+   },
+   {
+    "slug": "kaedim",
+    "best_for": "Production-ready 3D assets with review and revisions",
+    "rationale": "Kaedim turns sketches, references and product photos into production 3D assets, with a review, markup and revision loop for teams.",
+    "tradeoffs": "Pricing is not published; you start through Kaedim's sales and onboarding."
+   }
+  ],
+  "verify": [
+   "Pro, Premium and Ultra prices (meshy.ai/pricing returned 403 to the page reader)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://docs.meshy.ai/en",
+    "https://help.meshy.ai/en/"
+   ],
+   "price_model": "freemium",
+   "price_text": "Free plan with 100 credits a month (no credit card). Paid Pro, Premium and Ultra plans; prices not verified.",
+   "pricing": [
+    "**Free plan:** US$0; 100 credits a month and no credit card needed, according to Meshy's documentation FAQ.",
+    "**Paid plans:** Meshy's help centre names Pro, Premium and Ultra plans and a student and educator discount. We could not read the pricing page (it blocked our page reader), so their prices are not listed here."
+   ],
+   "unverified": [
+    "Pro, Premium and Ultra prices",
+    "credit cost per generation"
+   ]
+  }
+ },
+ {
+  "slug": "tripo",
+  "tagline": "An AI 3D generator that makes textured, riggable models from text or images.",
+  "summary": "Tripo creates 3D models from a text prompt or an image in its browser-based Tripo Studio. It offers high-detail models of up to 5 million polygons and clean quad meshes (Smart Mesh) of 500 to 25,000 polygons, PBR textures up to 8K on higher plans, automatic rigging and animation, and smart segmentation. Models export as GLB, FBX, OBJ or USD for engines such as Unity, Unreal, Godot and Roblox, or as STL and 3MF for 3D printing. Tripo can also be used from AI agents through MCP and from code through its API.\n\n**Example:** a Roblox creator generates a batch of props from reference images and exports them as FBX with auto-rigging.",
+  "use_cases": [
+   "Game-ready props and characters",
+   "Print-ready models for 3D printing",
+   "Batch 3D generation for studios"
+  ],
+  "features": [
+   "Text- and image-to-3D generation",
+   "High-detail models and Smart Mesh quad topology",
+   "Auto-rigging, animation and smart segmentation",
+   "Exports to GLB, FBX, OBJ, USD, STL and 3MF",
+   "MCP access and a developer API"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Tripo: AI 3D Model Generator Features, Pricing and Alternatives",
+  "seo_description": "What Tripo does, its Free, Pro, Max and Team plans and credit packs from the official pricing page, and AI 3D tools to compare.",
+  "alternatives": [
+   {
+    "slug": "meshy",
+    "best_for": "Image- and chat-to-3D with plugins for 3D tools",
+    "rationale": "Meshy turns images and chat prompts into 3D models with texturing, rigging and animation, and has plugins for Unity, Blender and Maya.",
+    "tradeoffs": "The free plan has 100 credits a month; paid plan prices could not be read."
+   },
+   {
+    "slug": "kaedim",
+    "best_for": "Production-ready 3D assets with review and revisions",
+    "rationale": "Kaedim turns sketches, references and product photos into production 3D assets, with a review, markup and revision loop for teams.",
+    "tradeoffs": "Pricing is not published; you start through Kaedim's sales and onboarding."
+   }
+  ],
+  "verify": [
+   "Monthly-billing prices",
+   "Team plan seat count and discount"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.tripo3d.ai/",
+    "https://www.tripo3d.ai/pricing"
+   ],
+   "pricing_url": "https://www.tripo3d.ai/pricing",
+   "price_model": "freemium",
+   "price_text": "Free (200 credits/mo, non-commercial). Pro US$20/mo and Max US$90/mo billed annually. Credit packs from US$10 per 1,000.",
+   "pricing": [
+    "**Free:** US$0; 200 credits a month (about 13 models); public models for non-commercial use.",
+    "**Pro:** US$20 per month billed annually (US$240 a year); 3,000 credits a month (about 200 models); private models with commercial use.",
+    "**Max:** US$90 per month billed annually (US$1,080 a year); 25,000 credits a month; 8K textures.",
+    "**Team:** listed at US$110 per seat per month, shown discounted by 50% to US$55 per seat billed annually when checked; 90,000 credits a month and a shared workspace.",
+    "**Credit packs (usage-based):** US$10 for 1,000 credits; larger packs (US$100, US$500, US$1,000) include bonus credits. The page also showed a \"50% off first month\" new-user coupon."
+   ],
+   "unverified": [
+    "monthly-billing prices",
+    "Team seat minimum"
+   ]
+  }
+ },
+ {
+  "slug": "kaedim",
+  "tagline": "An AI-assisted 3D production service that turns sketches and photos into production-ready assets.",
+  "summary": "Kaedim produces 3D assets for professional teams by combining its own 3D AI with review by expert artists. Teams send sketches, references or product photos, set their style guide and technical requirements (topology, UVs, materials, formats), and review and approve each stage on Kaedim's platform, asking for revisions where needed. Kaedim says it can agree delivery times per asset type and scale capacity up or down, and it works alongside existing 3D tools and pipelines. It serves game studios, product design and e-commerce teams.\n\n**Example:** a mobile game studio sends concept sketches for a batch of stylised props and receives engine-ready models that match its style guide.",
+  "use_cases": [
+   "Outsourcing game asset production",
+   "3D models of products for e-commerce",
+   "Scaling 3D output without hiring"
+  ],
+  "features": [
+   "AI 3D generation with artist quality review",
+   "Custom styles matched to your style guide and technical specs",
+   "Stage-by-stage review, markup and revisions",
+   "Agreed delivery times per asset type",
+   "Fits existing DCC tools and pipelines"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Kaedim: AI 3D Asset Production Features, Pricing and Alternatives",
+  "seo_description": "What Kaedim does for 3D asset production, how its custom pricing works according to its FAQ, and the AI 3D modeling tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "meshy",
+    "best_for": "Image- and chat-to-3D with plugins for 3D tools",
+    "rationale": "Meshy turns images and chat prompts into 3D models with texturing, rigging and animation, and has plugins for Unity, Blender and Maya.",
+    "tradeoffs": "The free plan has 100 credits a month; paid plan prices could not be read."
+   },
+   {
+    "slug": "tripo",
+    "best_for": "Fast text- or image-to-3D models for games and printing",
+    "rationale": "Tripo generates textured 3D models from text or images, with auto-rigging and exports such as GLB, FBX, OBJ, USD, STL and 3MF.",
+    "tradeoffs": "Free-plan models are public and for non-commercial use."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.kaedim3d.com/",
+    "https://www.kaedim3d.com/faq"
+   ],
+   "pricing_url": "https://www.kaedim3d.com/faq",
+   "price_model": "contact_sales",
+   "price_text": "Custom pricing agreed with Kaedim's team; no list prices published.",
+   "pricing": [
+    "**Custom pricing (contact sales):** Kaedim's FAQ says it works with each customer to set custom pricing and custom volumes that can scale with production needs. No list prices are published."
+   ],
+   "unverified": []
+  }
+ },
+ {
+  "slug": "chatpdf",
+  "tagline": "An AI tool for chatting with PDFs and other files, with answers that cite the source page.",
+  "summary": "ChatPDF lets you upload a PDF, or paste a link to a file, video or website, and ask questions about it. Answers include citations to the pages they came from, and you can summarise, compare and translate documents, put several files in a folder and chat with them together, and view the source side by side. It works in any language and also offers flashcards, slides, an AI writer and an AI detector, with desktop and mobile apps and a developer API. It is aimed at students, researchers and professionals.\n\n**Example:** a student uploads three journal articles into one folder and asks ChatPDF where their findings disagree, checking each cited page.",
+  "use_cases": [
+   "Studying research papers and textbooks",
+   "Reviewing contracts, reports and manuals",
+   "Chatting with several PDFs at once"
+  ],
+  "features": [
+   "Answers with citations to source pages",
+   "Multi-file folders",
+   "Summaries and translation in any language",
+   "Side-by-side document view",
+   "Developer API (PDFs up to 2,000 pages or 32 MB)"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "ChatPDF: Chat With PDF Features, Pricing and Alternatives",
+  "seo_description": "What ChatPDF does, what its official site says about free use, and the AI document and PDF tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "humata",
+    "best_for": "Cited answers across a team's document library",
+    "rationale": "Humata answers questions across uploaded documents with highlighted citations, and its Team plan adds OCR and folder permissions.",
+    "tradeoffs": "Plans meter pages; extra pages cost per page."
+   }
+  ],
+  "verify": [
+   "Plus plan price and free-use limits"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.chatpdf.com/",
+    "https://www.chatpdf.com/docs/api/backend"
+   ],
+   "price_model": "freemium",
+   "price_text": "Free to use without sign-up; a paid Plus option exists but its price was not shown on the public pages checked.",
+   "pricing": [
+    "**Free use:** the homepage says you can summarise, compare and ask questions of any PDF for free, without signing up.",
+    "**Plus:** a paid Plus option appears in the site menu, but no price was shown on the public pages we checked (chatpdf.com/pricing returned a 404)."
+   ],
+   "unverified": [
+    "Plus price",
+    "free-use limits"
+   ]
+  }
+ },
+ {
+  "slug": "julius",
+  "tagline": "An AI workspace for data analysis and research that also creates reports, slides and websites.",
+  "summary": "Julius analyses spreadsheets and data files you upload, or data in connected sources such as Google Drive, Postgres, Snowflake and BigQuery, and answers questions with charts and cited results. The same workspace turns research and analysis into presentations, reports, dashboards and websites, and can generate images and video; browser agents handle research and web tasks. Julius is SOC 2 Type 2 certified. It suits analysts, marketers, finance and RevOps teams, researchers and students.\n\n**Example:** a RevOps analyst uploads a pipeline export and asks Julius for win rates by segment, then turns the charts into a QBR deck.",
+  "use_cases": [
+   "Analysing spreadsheets and data files in plain language",
+   "Turning analysis into reports, decks and dashboards",
+   "Research with browser agents"
+  ],
+  "features": [
+   "Data analysis and charts from uploaded files",
+   "Data connectors including Google Drive, Postgres, Snowflake and BigQuery",
+   "Presentations, reports, dashboards and websites",
+   "Image and video generation",
+   "Browser and parallel agents for research"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Julius: AI Data Analysis Features, Pricing and Alternatives",
+  "seo_description": "What Julius does, its Free, Plus, Pro and Business plans and credits from the official pricing page, and AI spreadsheet tools to compare.",
+  "alternatives": [
+   {
+    "slug": "quadratic",
+    "best_for": "A code-capable AI spreadsheet with live data connections",
+    "rationale": "Quadratic is a spreadsheet with Python, SQL, JavaScript and formulas, AI agents and connections to Postgres, MySQL, Snowflake and QuickBooks.",
+    "tradeoffs": "Free plan limits AI usage, sharing, files and connections."
+   },
+   {
+    "slug": "ajelix",
+    "best_for": "EU-hosted AI chat for office files and reports",
+    "rationale": "Ajelix offers a private AI workspace that works with office files to produce documents, reports and analyses, hosted in the EU, private cloud or on-premises.",
+    "tradeoffs": "Paid plans are priced per user per month."
+   }
+  ],
+  "verify": [
+   "Whether listed prices are monthly or annual billing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://julius.ai/",
+    "https://julius.ai/pricing"
+   ],
+   "pricing_url": "https://julius.ai/pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan; Plus US$20, Pro US$45, Business US$450 a month (credits-based); Enterprise via sales.",
+   "pricing": [
+    "**Free:** US$0; free daily credits and Julius' lighter models.",
+    "**Plus:** US$20 a month; 2,000 credits a month plus 100 daily refresh credits; frontier AI models.",
+    "**Pro:** US$45 a month; 5,000 credits a month; unlimited parallel agents; priority email support.",
+    "**Business:** US$450 a month; 60,000 credits a month; up to 50 team members and data connectors such as Postgres, BigQuery and Snowflake.",
+    "**Enterprise:** contact sales. The page has an annual/monthly toggle (annual saves 20%); we could not confirm which billing period the listed prices show."
+   ],
+   "unverified": [
+    "billing period of listed prices"
+   ]
   }
  }
 ]
