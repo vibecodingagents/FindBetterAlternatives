@@ -1,5 +1,26 @@
-# Licence check, round 2: licence files for the four projects whose pages did not show the licence. slug url [url...]
-blender https://projects.blender.org/blender/blender https://docs.blender.org/manual/en/latest/getting_started/about/license.html
-joplin https://github.com/laurent22/joplin/blob/dev/LICENSE https://joplinapp.org/help/about/license
-drupal https://github.com/drupal/drupal https://git.drupalcode.org/project/drupal/-/raw/11.x/core/LICENSE.txt
-mysql https://github.com/mysql/mysql-server/blob/trunk/LICENSE https://www.mysql.com/about/legal/licensing/foss-exception/
+# AI Tools stage 2, batch 1 (AI categories 1-14): homepage + pricing page. slug url [url...]
+lindy https://www.lindy.ai/ https://www.lindy.ai/pricing
+you-com https://you.com/ https://you.com/pricing
+brave-search https://search.brave.com/ https://brave.com/search/ https://brave.com/search/api/
+elicit https://elicit.com/ https://elicit.com/pricing
+consensus https://consensus.app/ https://consensus.app/pricing/
+scispace https://scispace.com/ https://scispace.com/pricing
+gptzero https://gptzero.me/ https://gptzero.me/pricing
+originality-ai https://originality.ai/ https://originality.ai/pricing
+hive-moderation https://hivemoderation.com/ https://thehive.ai/pricing
+deepl https://www.deepl.com/en/translator https://www.deepl.com/en/pro
+smartling https://www.smartling.com/ https://www.smartling.com/pricing/
+phrase https://phrase.com/ https://phrase.com/pricing/
+ideogram https://ideogram.ai/ https://ideogram.ai/pricing
+looka https://looka.com/ https://looka.com/pricing/
+recraft https://www.recraft.ai/ https://www.recraft.ai/pricing
+krikey-ai https://www.krikey.ai/ https://www.krikey.ai/pricing
+deepmotion https://www.deepmotion.com/ https://www.deepmotion.com/pricing
+autodesk-flow-studio https://www.autodesk.com/products/flow-studio/overview https://www.autodesk.com/products/flow-studio/pricing
+adobe-podcast https://podcast.adobe.com/ https://podcast.adobe.com/en/pricing
+auphonic https://auphonic.com/ https://auphonic.com/pricing
+izotope https://www.izotope.com/ https://www.izotope.com/en/shop.html
+murf https://murf.ai/ https://murf.ai/pricing
+wellsaid https://wellsaid.io/ https://wellsaid.io/pricing/
+aiva https://www.aiva.ai/ https://www.aiva.ai/pricing
+soundraw https://soundraw.io/ https://soundraw.io/pricing

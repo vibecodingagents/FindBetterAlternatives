@@ -5,7 +5,7 @@
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const MAX_TEXT = 6000;
+const MAX_TEXT = 9000;
 const STORE =
   /apps\.apple\.com|play\.google\.com|chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoft\.com\/store|apps\.microsoft\.com|addons\.mozilla\.org|marketplace\.visualstudio\.com/;
 
@@ -46,6 +46,11 @@ for (const line of lines) {
       r.description = info.description;
       r.headings = info.headings;
       r.storeLinks = [...new Set(info.links.filter((h) => STORE.test(h)))].slice(0, 12);
+      // Pricing / plans / docs links on the page, to find the official pricing page and feature documentation.
+      r.pricingLinks = [...new Set(info.links.filter((h) => /pric|plans?\b|billing|subscribe/i.test(h)))].slice(0, 12);
+      r.docLinks = [
+        ...new Set(info.links.filter((h) => /docs?\.|\/docs?\b|help\.|support\.|\/features?\b|\/product/i.test(h))),
+      ].slice(0, 12);
       r.text = info.text.replace(/\n{2,}/g, "\n").slice(0, MAX_TEXT);
     } catch (e) {
       r.error = String(e?.message ?? e).split("\n")[0];
@@ -68,7 +73,8 @@ writeFileSync(
         (r.error
           ? `ERROR: ${r.error}\n`
           : `status ${r.status} · final ${r.finalUrl}\ntitle: ${r.title}\ndescription: ${r.description}\n` +
-            `store links: ${r.storeLinks.join(" ") || "none"}\nheadings: ${r.headings.join(" | ")}\n\n${r.text}\n`),
+            `store links: ${r.storeLinks.join(" ") || "none"}\npricing links: ${r.pricingLinks.join(" ") || "none"}\n` +
+            `doc links: ${r.docLinks.join(" ") || "none"}\nheadings: ${r.headings.join(" | ")}\n\n${r.text}\n`),
     )
     .join("\n\n"),
 );
