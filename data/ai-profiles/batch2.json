@@ -1,0 +1,1002 @@
+[
+ {
+  "slug": "d-id",
+  "tagline": "AI avatar videos, interactive avatar agents and video translation, with an API.",
+  "summary": "D-ID turns a script, slide deck or document into a video presented by an AI avatar, and runs interactive avatars that hold real-time conversations with visitors. Its Studio offers 100+ stock avatars, personal avatars made from your own photo or video, voice cloning on paid plans and translation of existing videos; the same capabilities are available to developers through an API. It serves marketing, sales, training and customer-experience teams.\n\n**Example:** a training team turns a policy document into a short avatar-led explainer, then translates it for staff in other countries.",
+  "use_cases": [
+   "Avatar-presented training and marketing videos",
+   "Interactive avatar agents for websites",
+   "Translating existing videos into other languages"
+  ],
+  "features": [
+   "100+ stock avatars plus personal photo and video avatars",
+   "Interactive, real-time avatar agents",
+   "Video translation",
+   "Voice cloning on paid plans",
+   "API access for developers"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "D-ID: AI Avatar Video Features, Pricing and Alternatives",
+  "seo_description": "What D-ID does, its Studio plans and video-minute limits from the official pricing page, and the AI avatar tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "heygen",
+    "best_for": "Avatar videos and lip-synced video translation",
+    "rationale": "HeyGen creates videos presented by AI avatars from a script and can translate existing videos into other languages with matched lip movements.",
+    "tradeoffs": "Its plans and minute limits were not reviewed for this page; check HeyGen's pricing page."
+   },
+   {
+    "slug": "synthesia",
+    "best_for": "Training and onboarding videos with AI presenters",
+    "rationale": "Synthesia turns scripts into videos with AI presenters in many languages, used for training, onboarding and internal communication without filming.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Synthesia's pricing page."
+   }
+  ],
+  "verify": [
+   "Monthly-billing Studio prices",
+   "API plan prices"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.d-id.com/",
+    "https://www.d-id.com/pricing/studio/"
+   ],
+   "pricing_url": "https://www.d-id.com/pricing/studio/",
+   "price_model": "subscription",
+   "price_text": "Studio: 14-day free trial (3 min); Lite US$4.70/mo, Pro US$16/mo, Advanced US$108/mo, billed annually; Enterprise custom.",
+   "pricing": [
+    "**Trial:** US$0 for 14 days; 3 minutes for videos, agents, video translation and API; full-screen watermark; personal-use licence. This is a free trial, not a free plan.",
+    "**Lite:** US$4.70 per month billed annually (US$56 a year); 10 minutes a month; D-ID watermark.",
+    "**Pro:** US$16 per month billed annually (US$191 a year); 15 minutes a month; 1 voice clone; commercial-use licence.",
+    "**Advanced:** US$108 per month billed annually (US$1,293 a year); 100 minutes a month; 3 voice clones.",
+    "**Enterprise:** custom (contact sales). Monthly billing costs more (annual saves up to 45%). API pricing is on a separate page."
+   ],
+   "unverified": [
+    "monthly-billing prices",
+    "API plan prices"
+   ]
+  }
+ },
+ {
+  "slug": "gamma",
+  "tagline": "An AI tool that creates presentations, documents, social visuals and simple websites from a prompt.",
+  "summary": "Gamma generates a first draft of a presentation, document, social post or one-page website from a prompt, notes or an uploaded file, then lets you edit it with an AI agent or by hand. It imports PowerPoint and PDF files, exports to PowerPoint, PDF and Google Slides, connects to 25+ apps and offers an API. It suits founders, marketers, educators and consultants who need polished material quickly.\n\n**Example:** a consultant pastes meeting notes into Gamma, gets a 10-slide client update and exports it to PowerPoint for final edits.",
+  "use_cases": [
+   "Drafting pitch and client decks from notes",
+   "Turning documents into shareable web pages",
+   "Creating social visuals from existing content"
+  ],
+  "features": [
+   "Presentations, documents, social visuals and websites from a prompt",
+   "AI agent for editing and restyling",
+   "PowerPoint and PDF import",
+   "Export to PowerPoint, PDF and Google Slides",
+   "25+ app connectors and an API"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Gamma: AI Presentation Maker Features, Pricing and Alternatives",
+  "seo_description": "What Gamma does, its Free, Plus, Pro and Ultra plans and credits from the official pricing page, and AI presentation tools to compare.",
+  "alternatives": [
+   {
+    "slug": "beautiful-ai",
+    "best_for": "Auto-formatting Smart Slides with brand control",
+    "rationale": "Beautiful.ai's 300+ Smart Slide layouts re-format as you add content, with AI generation, custom brand themes and team libraries.",
+    "tradeoffs": "No free plan; there is a 14-day free trial."
+   },
+   {
+    "slug": "plus-ai",
+    "best_for": "AI inside PowerPoint and Google Slides",
+    "rationale": "Plus AI works as an add-in for PowerPoint and Google Slides, creating and rewriting slides in the files you already use.",
+    "tradeoffs": "Paid plans only after a 7-day trial; usage is metered in credits."
+   }
+  ],
+  "verify": [
+   "Monthly-billing prices",
+   "Business plan prices"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://gamma.app/",
+    "https://gamma.app/pricing"
+   ],
+   "pricing_url": "https://gamma.app/pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan (400 credits at sign-up); Plus US$9/mo, Pro US$18/mo, Ultra US$90/mo billed annually.",
+   "pricing": [
+    "**Free:** US$0; 400 AI credits at sign-up.",
+    "**Plus:** US$9 per month billed annually (US$108 a year); 1,500 credits a month.",
+    "**Pro:** US$18 per month billed annually (US$216 a year); 4,000 credits a month.",
+    "**Ultra:** US$90 per month billed annually (US$1,080 a year); 20,000 credits a month.",
+    "Annual billing saves up to 28% compared with monthly; taxes may apply. Business plans are on a separate tab."
+   ],
+   "unverified": [
+    "monthly-billing prices",
+    "Business plan prices"
+   ]
+  }
+ },
+ {
+  "slug": "beautiful-ai",
+  "tagline": "Presentation software whose Smart Slides format themselves as you add content.",
+  "summary": "Beautiful.ai builds presentations from 300+ Smart Slide layouts that adjust spacing, alignment and design automatically as you add text, images and data. AI can generate a full deck from a prompt or from files and links, write and translate content, and create images. Team workspaces add shared slide and template libraries, locked brand themes, live data links and viewer analytics. It suits sales, marketing and consulting teams that need on-brand decks without a designer.\n\n**Example:** a sales team keeps an approved slide library and brand theme so every rep's pitch deck stays consistent.",
+  "use_cases": [
+   "On-brand sales and marketing decks",
+   "Generating a first draft deck from files or links",
+   "Shared slide libraries for teams"
+  ],
+  "features": [
+   "300+ Smart Slide layouts that auto-format",
+   "AI deck generation, writing and translation into 100+ languages",
+   "Custom brand themes",
+   "Shared slide, template and asset libraries",
+   "Viewer and slide analytics"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Beautiful.ai: Features, Pricing and Alternatives",
+  "seo_description": "What Beautiful.ai does, its Pro, Team and Enterprise prices from the official pricing page, and the AI presentation tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "gamma",
+    "best_for": "Decks, docs and simple websites from one prompt",
+    "rationale": "Gamma's AI creates presentations, documents, social visuals and websites, imports PowerPoint or PDF files and exports to PowerPoint, PDF or Google Slides.",
+    "tradeoffs": "Generation uses monthly AI credits that vary by plan."
+   },
+   {
+    "slug": "plus-ai",
+    "best_for": "AI inside PowerPoint and Google Slides",
+    "rationale": "Plus AI works as an add-in for PowerPoint and Google Slides, creating and rewriting slides in the files you already use.",
+    "tradeoffs": "Paid plans only after a 7-day trial; usage is metered in credits."
+   }
+  ],
+  "verify": [
+   "Team plan billing period",
+   "Monthly Pro price"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.beautiful.ai/",
+    "https://www.beautiful.ai/pricing"
+   ],
+   "pricing_url": "https://www.beautiful.ai/pricing",
+   "price_model": "subscription",
+   "price_text": "14-day free trial. Pro US$14.50/mo billed annually (or US$45 billed monthly); Team US$40 per user/mo; Enterprise custom.",
+   "pricing": [
+    "**Free trial:** 14 days on every plan; there is no free plan.",
+    "**Pro (individuals):** US$14.50 per month billed annually.",
+    "**Pro billed monthly:** US$45 a month, offered for one-off projects; cancel anytime.",
+    "**Team:** US$40 per user per month (for 2 to 20 seats); the page offers monthly and annual billing and we could not confirm which period this price applies to.",
+    "**Enterprise:** custom pricing (contact sales). An SMB flat-rate plan is described on a separate page."
+   ],
+   "unverified": [
+    "Team plan billing period",
+    "SMB plan price"
+   ]
+  }
+ },
+ {
+  "slug": "plus-ai",
+  "tagline": "An AI presentation add-in that works inside PowerPoint and Google Slides.",
+  "summary": "Plus AI creates and edits presentations inside PowerPoint and Google Slides rather than in a separate editor. You can generate a deck from a prompt or a file, rewrite and remix existing slides, and apply templates, then keep working in your usual software. It also offers an MCP server and a Presentation API for automated deck creation. It suits teams whose decks must stay in PowerPoint or Google Slides.\n\n**Example:** an account manager uses Plus AI in Google Slides to turn a quarterly report into a client review deck in the company template.",
+  "use_cases": [
+   "Generating decks inside PowerPoint or Google Slides",
+   "Rewriting and restyling existing slides",
+   "Automating deck creation through the API"
+  ],
+  "features": [
+   "Add-in for PowerPoint and Google Slides",
+   "Decks from prompts or files",
+   "Slide rewriting and remixing",
+   "Templates",
+   "MCP server and Presentation API"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Plus AI: Features, Pricing and Alternatives",
+  "seo_description": "What Plus AI does in PowerPoint and Google Slides, its credit-based plans from the official pricing page, and AI presentation tools to compare.",
+  "alternatives": [
+   {
+    "slug": "gamma",
+    "best_for": "Decks, docs and simple websites from one prompt",
+    "rationale": "Gamma's AI creates presentations, documents, social visuals and websites, imports PowerPoint or PDF files and exports to PowerPoint, PDF or Google Slides.",
+    "tradeoffs": "Generation uses monthly AI credits that vary by plan."
+   },
+   {
+    "slug": "beautiful-ai",
+    "best_for": "Auto-formatting Smart Slides with brand control",
+    "rationale": "Beautiful.ai's 300+ Smart Slide layouts re-format as you add content, with AI generation, custom brand themes and team libraries.",
+    "tradeoffs": "No free plan; there is a 14-day free trial."
+   }
+  ],
+  "verify": [
+   "Enterprise pricing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://plusai.com/",
+    "https://plusai.com/pricing"
+   ],
+   "pricing_url": "https://plusai.com/pricing",
+   "price_model": "subscription",
+   "price_text": "7-day free trial (1,000 credits). Per user per month: Basic US$10, Pro US$20, Team US$30, Max US$200 billed annually; more monthly.",
+   "pricing": [
+    "**Free trial:** 7 days with 1,000 credits; there is no free plan.",
+    "**Basic:** US$10 per user per month billed annually, or US$15 billed monthly; 1,500 credits.",
+    "**Pro:** US$20 per user per month billed annually, or US$25 billed monthly; 3,000 credits.",
+    "**Team:** US$30 per user per month billed annually, or US$40 billed monthly; 6,000 credits.",
+    "**Max:** US$200 per user per month billed annually, or US$240 billed monthly; unlimited credits. **Enterprise:** by demo."
+   ],
+   "unverified": [
+    "Enterprise pricing"
+   ]
+  }
+ },
+ {
+  "slug": "fathom",
+  "tagline": "An AI notetaker that records, transcribes and summarises Zoom, Google Meet and Teams calls.",
+  "summary": "Fathom records and transcribes Zoom, Google Meet and Microsoft Teams meetings, either with a meeting bot or bot-free (in beta on Mac), and sends a summary and action items right after the call. You can search past calls, make clips and playlists, ask questions across meetings with Ask Fathom, and connect meeting data to ChatGPT, Claude and other tools through integrations and MCP. Team plans add shared workspaces, trackers and CRM syncing. Fathom says it is now part of Superhuman.\n\n**Example:** a sales rep finishes a discovery call and Fathom's Business plan writes the call notes into the CRM deal record automatically.",
+  "use_cases": [
+   "Automatic meeting notes and action items",
+   "Searching and clipping past calls",
+   "Syncing sales call notes to a CRM"
+  ],
+  "features": [
+   "Unlimited recording and transcription on the free plan",
+   "Instant AI summaries and action items",
+   "Bot or bot-free capture (bot-free in beta on Mac)",
+   "Ask Fathom search across calls",
+   "CRM, Slack, Zapier, MCP and public API integrations"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Fathom: AI Meeting Notetaker Features, Pricing and Alternatives",
+  "seo_description": "What Fathom does, its free plan and per-user Team, Business and Enterprise prices from the official pricing page, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "otter-ai",
+    "best_for": "Live meeting transcripts",
+    "rationale": "Otter.ai joins Zoom, Google Meet and Microsoft Teams meetings to produce live transcripts, summaries and action items, and can transcribe recordings.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Otter's pricing page."
+   },
+   {
+    "slug": "fireflies-ai",
+    "best_for": "Searchable call notes pushed into CRMs",
+    "rationale": "Fireflies.ai records and transcribes calls on major video platforms, then produces summaries, action items and searchable transcripts it can push into CRMs.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Fireflies' pricing page."
+   }
+  ],
+  "verify": [
+   "Whether listed prices are monthly or annual billing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.fathom.ai/",
+    "https://www.fathom.ai/pricing"
+   ],
+   "pricing_url": "https://www.fathom.ai/pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan for individuals; Premium US$16, Team US$15, Business US$25, Enterprise US$35 per user/month.",
+   "pricing": [
+    "**Free (individuals):** US$0, free forever; unlimited recordings and transcription, instant AI summaries.",
+    "**Premium (individuals):** US$16 per user per month.",
+    "**Team:** US$15 per user per month, 2-user minimum. **Business:** US$25 per user per month, 2-user minimum, adds CRM field sync and coaching metrics.",
+    "**Enterprise:** US$35 per user per month, annual billing only.",
+    "The page has a monthly/annual toggle (annual saves 25%+); we could not confirm which billing period the listed prices show. Paid plans offer a free trial and a 90-day money-back guarantee."
+   ],
+   "unverified": [
+    "billing period of listed Premium, Team and Business prices"
+   ]
+  }
+ },
+ {
+  "slug": "taskade",
+  "tagline": "An AI workspace for building apps, AI agents and automations, alongside tasks and notes.",
+  "summary": "Taskade is an AI-native workspace where you describe what you need in plain language and it builds a live app, an AI agent or an automated workflow. Agents can be trained on your own documents and given tools; automations connect 100+ integrations and MCP. It also keeps the original Taskade basics of task lists, mind maps and outlines, with apps for web, iOS, Android, Mac and Windows. It suits small teams and solo founders who want internal tools without code.\n\n**Example:** a small agency builds a client portal and an intake agent in Taskade, then automates follow-up tasks when a new request arrives.",
+  "use_cases": [
+   "Building internal tools and client portals from a prompt",
+   "Custom AI agents trained on team documents",
+   "Task lists, mind maps and project outlines"
+  ],
+  "features": [
+   "Apps generated from plain-language prompts",
+   "AI agents trained on your data",
+   "Automations with 100+ integrations and MCP",
+   "Task lists, mind maps and outlines",
+   "Web, iOS, Android, Mac and Windows apps"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android",
+   "macos",
+   "windows"
+  ],
+  "seo_title": "Taskade: AI Workspace Features, Pricing and Alternatives",
+  "seo_description": "What Taskade does, its Free, Starter, Pro and Business plans from the official pricing page, and the AI productivity tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "motion",
+    "best_for": "Automatic planning of tasks, projects and meetings",
+    "rationale": "Motion builds a schedule from tasks, deadlines and meetings and re-plans automatically as priorities change, with project and team features.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Motion's pricing page."
+   },
+   {
+    "slug": "clickup",
+    "best_for": "One workspace for projects, docs and chat",
+    "rationale": "ClickUp organises tasks in spaces, folders and lists with list, board, calendar and Gantt views, plus docs, whiteboards, chat, goals, time tracking and AI.",
+    "tradeoffs": "Its breadth takes time to set up; plans were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Monthly-billing prices",
+   "Max and Enterprise prices",
+   "Whether listed prices include a promotion"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.taskade.com/",
+    "https://www.taskade.com/pricing"
+   ],
+   "pricing_url": "https://www.taskade.com/pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan (2 users, 3 apps). Starter US$6/mo, Pro US$10/mo, Business US$25/mo, billed annually.",
+   "pricing": [
+    "**Free:** US$0; 2 users, 3 AI apps, 1 agent, 10 automation runs a month.",
+    "**Starter:** US$6 per month billed annually (US$72 a year); 3 users included, 350 automation runs a month.",
+    "**Pro:** US$10 per month billed annually (US$120 a year); 10 users included, 1,000 automation runs a month.",
+    "**Business:** US$25 per month billed annually (US$300 a year); unlimited users, 10,000 automation runs a month, SAML SSO.",
+    "Max and Enterprise plans are listed. When checked, the page showed a \"30% off\" promotion banner; we could not confirm whether the listed prices include it."
+   ],
+   "unverified": [
+    "monthly-billing prices",
+    "Max and Enterprise prices",
+    "promotion applied to listed prices"
+   ]
+  }
+ },
+ {
+  "slug": "shortwave",
+  "tagline": "An AI email client whose agent organises, searches, writes and schedules for you.",
+  "summary": "Shortwave is an email app with an AI agent you can ask to organise the inbox, find answers across your email and attachments, draft replies in your own style or check your calendar and book meetings. AI filters written in plain English label, archive or star messages automatically, and integrations with Slack, Notion, Asana and HubSpot let the agent work across tools. It also has split inboxes, bundles, todos and delivery schedules, with apps for iOS, Android, Mac and Windows.\n\n**Example:** a founder asks Shortwave to find every email about a customer's renewal and summarise the open questions before a call.",
+  "use_cases": [
+   "Searching and summarising email threads",
+   "Drafting replies in your own voice",
+   "Automatic filtering and inbox organisation"
+  ],
+  "features": [
+   "AI agent for organising, searching and writing",
+   "AI filters written in plain English",
+   "AI search across emails and attachments",
+   "Calendar scheduling from the inbox",
+   "Integrations with Slack, Notion, Asana and HubSpot"
+  ],
+  "platforms": [
+   "ios",
+   "android",
+   "macos",
+   "windows"
+  ],
+  "seo_title": "Shortwave: AI Email Client Features, Pricing and Alternatives",
+  "seo_description": "What Shortwave does, its per-seat Business, Premier and Max prices from the official pricing page, and the AI email tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "superhuman",
+    "best_for": "Fast keyboard-driven email for Gmail and Outlook",
+    "rationale": "Superhuman is an email app for Gmail and Outlook accounts focused on speed, with shortcuts, split inboxes, reminders and AI writing.",
+    "tradeoffs": "It replaces your email app; plans were not reviewed for this page."
+   },
+   {
+    "slug": "sanebox",
+    "best_for": "Filtering any inbox without changing email apps",
+    "rationale": "SaneBox works with Gmail, Outlook, Apple Mail, Yahoo and any IMAP account, moving unimportant mail into folders such as SaneLater.",
+    "tradeoffs": "No free plan after the 7-day trial; feature count depends on plan."
+   }
+  ],
+  "verify": [
+   "Billing period of listed prices",
+   "Individual plan prices",
+   "Free plan limits"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.shortwave.com/",
+    "https://www.shortwave.com/pricing/"
+   ],
+   "pricing_url": "https://www.shortwave.com/pricing/",
+   "price_model": "subscription",
+   "price_text": "14-day free trial. Business tab: Business US$30, Premier US$45, Max US$120 per seat per month.",
+   "pricing": [
+    "**Free trial:** 14 days. The homepage also says you can get started for free with no credit card; free-plan limits were not shown on the pricing page.",
+    "**Business:** US$30 per seat per month; 5 years of AI search history, 3 AI filters.",
+    "**Premier:** US$45 per seat per month; 2x AI usage, unlimited AI search history, 10 AI filters.",
+    "**Max:** US$120 per seat per month; 6x AI usage, 50 AI filters.",
+    "These are the Business-tab prices; the billing period (monthly or annual) was not stated in the text we read, and Individual-tab prices were not recorded."
+   ],
+   "unverified": [
+    "billing period",
+    "Individual plan prices",
+    "free plan limits"
+   ]
+  }
+ },
+ {
+  "slug": "sanebox",
+  "tagline": "AI email filtering that works on top of any inbox, without a new email app.",
+  "summary": "SaneBox connects to your existing email account (Gmail, Outlook, Apple Mail, Yahoo or any IMAP provider) and learns which messages matter, moving the rest into folders such as SaneLater so your inbox shows important mail first. Other features unsubscribe a sender with one drag (SaneBlackHole), remind you about emails with no reply, snooze messages, gather newsletters and send a daily digest. An optional AI bundle drafts replies and summarises folders. It suits people who want a calmer inbox but want to keep their email app.\n\n**Example:** a manager keeps using Outlook while SaneBox files newsletters and low-priority messages into SaneLater for one daily review.",
+  "use_cases": [
+   "Clearing low-priority email out of the inbox",
+   "Following up on emails that got no reply",
+   "Unsubscribing and batching newsletters"
+  ],
+  "features": [
+   "Works with any email app and IMAP provider",
+   "SaneLater filtering of unimportant email",
+   "One-drag unsubscribe with SaneBlackHole",
+   "No-reply reminders and snooze",
+   "AI bundle: drafts, folder summaries and digests"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "SaneBox: AI Email Filtering Features, Pricing and Alternatives",
+  "seo_description": "What SaneBox does, its Snack, Lunch and Dinner plans from the official pricing page, and the AI email tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "superhuman",
+    "best_for": "Fast keyboard-driven email for Gmail and Outlook",
+    "rationale": "Superhuman is an email app for Gmail and Outlook accounts focused on speed, with shortcuts, split inboxes, reminders and AI writing.",
+    "tradeoffs": "It replaces your email app; plans were not reviewed for this page."
+   },
+   {
+    "slug": "shortwave",
+    "best_for": "AI email client with an agent that searches and writes",
+    "rationale": "Shortwave's AI agent organises, searches, drafts in your style and schedules from the inbox, with AI filters written in plain English.",
+    "tradeoffs": "It is a new email app to adopt; paid plans are per seat after a 14-day trial."
+   }
+  ],
+  "verify": [
+   "Monthly-billing prices"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.sanebox.com/",
+    "https://www.sanebox.com/pricing"
+   ],
+   "pricing_url": "https://www.sanebox.com/pricing",
+   "price_model": "subscription",
+   "price_text": "7-day free trial. Snack US$5.42/mo, Lunch US$9.08/mo, Dinner US$26.58/mo, paid annually.",
+   "pricing": [
+    "**Free trial:** 7 days with all features for up to 4 email accounts, no credit card; there is no free plan.",
+    "**Snack:** US$5.42 per month paid annually; 1 email account, 2 features.",
+    "**Lunch:** US$9.08 per month paid annually; 2 email accounts, 6 features per account.",
+    "**Dinner:** US$26.58 per month paid annually; 4 email accounts, all features including the AI bundle, phone support.",
+    "Monthly billing is offered at different prices (not recorded). Education, non-profit and government users can get an extra 25% off."
+   ],
+   "unverified": [
+    "monthly-billing prices"
+   ]
+  }
+ },
+ {
+  "slug": "trevor-ai",
+  "tagline": "An AI daily planner that time-blocks your tasks into your calendar.",
+  "summary": "Trevor AI brings task lists and calendars together in one view and helps you turn to-dos into time blocks. It estimates how long each task will take, looks at your availability and suggests a slot you can accept with one click, or plans your whole day or week automatically; you can also drag tasks onto the calendar yourself. It works in the browser on desktop and mobile. It suits individuals who want a simple daily plan rather than a full project tool.\n\n**Example:** a freelancer connects a to-do list and Google Calendar each morning and lets Trevor block time for the three most important tasks.",
+  "use_cases": [
+   "Planning a daily or weekly schedule",
+   "Time-blocking tasks around meetings",
+   "Keeping personal and work tasks in one view"
+  ],
+  "features": [
+   "Multiple task lists and calendars in one view",
+   "AI task-duration estimates",
+   "One-click scheduling suggestions",
+   "Automatic day and week planning",
+   "Drag-and-drop planning with real-time sync"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Trevor AI: AI Planner Features, Pricing and Alternatives",
+  "seo_description": "What Trevor AI does, its free plan and Pro price from the official site, and the AI scheduling and calendar tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "reclaim-ai",
+    "best_for": "Protecting time for tasks, habits and breaks",
+    "rationale": "Reclaim.ai finds time in Google or Outlook calendars for tasks, habits, breaks and meetings and adjusts as schedules change.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Reclaim's pricing page."
+   },
+   {
+    "slug": "motion",
+    "best_for": "Automatic planning of tasks, projects and meetings",
+    "rationale": "Motion builds a schedule from tasks, deadlines and meetings and re-plans automatically as priorities change, with project and team features.",
+    "tradeoffs": "Its plans were not reviewed for this page; check Motion's pricing page."
+   }
+  ],
+  "verify": [
+   "Whether the Pro price includes the sign-up discount"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.trevorai.com/"
+   ],
+   "pricing_url": "https://www.trevorai.com/#features-pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan for personal use; Pro US$5/month paid annually or US$6/month paid monthly.",
+   "pricing": [
+    "**Free plan:** for personal use; task hub, smart planner, unlimited task scheduling and focus mode.",
+    "**Pro:** US$5 per month paid annually, or US$6 per month paid monthly. Trevor says the price shown may include a 25% discount applied on sign-up.",
+    "Pro includes a 30-day money-back guarantee, and a 7-day trial may be included."
+   ],
+   "unverified": [
+    "Pro price after the sign-up discount"
+   ]
+  }
+ },
+ {
+  "slug": "humata",
+  "tagline": "An AI tool that answers questions across your documents with cited sources.",
+  "summary": "Humata lets you upload PDFs and other documents and ask questions across all of them. It summarises long papers, compares documents and answers with highlighted citations that link back to the passage in the source file. Teams get shared, permission-controlled workspaces, and answers can be embedded on a webpage or reached through an API. Humata says it never trains AI models on your data. It suits researchers, analysts and teams with large document libraries.\n\n**Example:** an analyst uploads a set of industry reports and asks Humata to compare the market-size estimates, checking each answer against its cited page.",
+  "use_cases": [
+   "Summarising long technical papers",
+   "Comparing several documents",
+   "Answering team questions from a shared document library"
+  ],
+  "features": [
+   "Questions across many uploaded files",
+   "Highlighted citations to source passages",
+   "Document summaries and comparisons",
+   "Team workspaces with role-based access",
+   "Embeddable answers and an API"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Humata: AI Document Q&A Features, Pricing and Alternatives",
+  "seo_description": "What Humata does, its Free, Expert, Team and Enterprise plans and per-page charges from the official pricing page, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "chatpdf",
+    "best_for": "Quick questions to a PDF with page citations",
+    "rationale": "ChatPDF answers questions about uploaded PDFs with citations to the source pages, supports multi-file folders and works in any language.",
+    "tradeoffs": "Paid plan details were not shown on the public pages checked."
+   },
+   {
+    "slug": "adobe-acrobat",
+    "best_for": "Editing, signing and converting PDFs",
+    "rationale": "Adobe Acrobat edits, converts, signs and organises PDFs.",
+    "tradeoffs": "Check Adobe's plan page for which plans include AI features."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.humata.ai/",
+    "https://www.humata.ai/pricing"
+   ],
+   "pricing_url": "https://www.humata.ai/pricing",
+   "price_model": "freemium",
+   "price_text": "Free (60 pages); Expert US$9.99/month (3 users); Team US$49 per user/month; extra pages US$0.01–0.02 each.",
+   "pricing": [
+    "**Free:** US$0; 1 user, 60 pages a month.",
+    "**Expert:** US$9.99 per month; up to 3 users, 500 pages a month, then US$0.02 per additional page.",
+    "**Team:** US$49 per user per month; up to 10 users, 5,000 pages a month, then US$0.01 per additional page; OCR and folder-level permissions.",
+    "**Enterprise:** custom (chat with sales)."
+   ],
+   "unverified": []
+  }
+ },
+ {
+  "slug": "glean",
+  "tagline": "An enterprise AI platform for permission-aware search, an assistant and agents across work apps.",
+  "summary": "Glean connects to a company's work apps, such as Slack, Google Drive, Jira, Confluence, SharePoint, GitHub and Salesforce, and lets employees search across them, ask an AI assistant and build agents. Answers respect each user's existing permissions. Glean says it connects to 275+ apps and data sources and can use 40+ language models. It is aimed at large organisations rolling out AI across departments.\n\n**Example:** a new support engineer asks Glean how a known bug was resolved and gets an answer drawn from the Jira ticket, the Slack thread and the Confluence runbook.",
+  "use_cases": [
+   "Company-wide search across work apps",
+   "An AI assistant grounded in company knowledge",
+   "Building AI agents for team workflows"
+  ],
+  "features": [
+   "Search across 275+ connected apps and data sources",
+   "Permission-aware answers",
+   "AI assistant and agent builder",
+   "Choice of 40+ language models",
+   "Connectors for Slack, Drive, Jira, Confluence, SharePoint, GitHub and Salesforce"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Glean: Enterprise AI Search Features, Pricing and Alternatives",
+  "seo_description": "What Glean does for enterprise search and AI agents, what we found about pricing, and the AI knowledge management tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "guru",
+    "best_for": "Verified, governed company knowledge",
+    "rationale": "Guru structures and verifies company knowledge with verification workflows and delivers cited, permission-aware answers in Slack, Teams and via MCP.",
+    "tradeoffs": "Sold as a custom package scoped with sales."
+   },
+   {
+    "slug": "notion",
+    "best_for": "Docs, wikis and databases with built-in AI",
+    "rationale": "Notion combines documents, wikis and databases in one workspace, and its built-in AI can write, summarise and search across the workspace.",
+    "tradeoffs": "Knowledge stays accurate only if teams maintain pages; plans were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Pricing (demo only)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.glean.com/"
+   ],
+   "price_model": "unknown",
+   "pricing": [],
+   "unverified": [
+    "pricing: glean.com/pricing redirects to the homepage, which offers a demo"
+   ]
+  }
+ },
+ {
+  "slug": "guru",
+  "tagline": "A governed knowledge layer that keeps company knowledge verified for people and AI tools.",
+  "summary": "Guru gathers company knowledge into a structured, verified source of truth and delivers it to people and AI tools. Verification workflows and usage signals flag stale or conflicting content, and Knowledge Agents give cited, permission-aware answers in Slack, Microsoft Teams and other tools. Through 100+ integrations and MCP, other AI assistants can draw on the same governed knowledge. Guru sells it as a package with a solution-engineering team that helps design and roll it out.\n\n**Example:** a support team flags an outdated refund policy; Guru routes it to the policy owner and updates the answer everywhere it appears.",
+  "use_cases": [
+   "A verified internal knowledge base",
+   "Cited answers to policy and product questions in Slack or Teams",
+   "Feeding governed knowledge to AI assistants via MCP"
+  ],
+  "features": [
+   "Verification workflows for knowledge",
+   "Knowledge Agents with cited, permission-aware answers",
+   "AI search",
+   "100+ integrations and MCP delivery",
+   "SOC 2 Type II and HIPAA compliance, SSO and SCIM"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Guru: AI Knowledge Management Features, Pricing and Alternatives",
+  "seo_description": "What Guru does, how its custom pricing works according to its pricing page, and the AI knowledge management tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "glean",
+    "best_for": "Permission-aware enterprise search and AI agents",
+    "rationale": "Glean connects to 275+ work apps such as Slack, Google Drive, Jira, Confluence and Salesforce for permission-aware search, an assistant and agents.",
+    "tradeoffs": "Built for enterprises; pricing is not published and starts with a demo."
+   },
+   {
+    "slug": "notion",
+    "best_for": "Docs, wikis and databases with built-in AI",
+    "rationale": "Notion combines documents, wikis and databases in one workspace, and its built-in AI can write, summarise and search across the workspace.",
+    "tradeoffs": "Knowledge stays accurate only if teams maintain pages; plans were not reviewed for this page."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.getguru.com/",
+    "https://www.getguru.com/pricing"
+   ],
+   "pricing_url": "https://www.getguru.com/pricing",
+   "price_model": "contact_sales",
+   "price_text": "Custom package priced by Guru's sales team; no list prices published.",
+   "pricing": [
+    "**Custom pricing (contact sales):** Guru's pricing page says the investment is tailored to your organisation's scale, knowledge complexity and AI maturity, and is scoped on a call. It is not sold as a per-seat list price.",
+    "A package includes platform access and a solution-engineering team for setup. Reduced pricing is available to eligible US 501(c)(3) non-profits through Guru for Good."
+   ],
+   "unverified": []
+  }
+ },
+ {
+  "slug": "quadratic",
+  "tagline": "An AI spreadsheet with Python, SQL and live data connections, plus docs and slides.",
+  "summary": "Quadratic is a browser-based spreadsheet where cells can hold formulas, Python, SQL or JavaScript, and AI agents can pull data, run the analysis and write it up. It connects directly to databases and apps such as Postgres, MySQL, Snowflake and QuickBooks, extracts data from PDFs, and now includes linked docs and slides that update when the data changes. Teams edit the same files in real time. It suits analysts, finance teams and anyone who outgrows plain spreadsheets.\n\n**Example:** a finance lead asks Quadratic's agent to pull quarterly revenue from Postgres, build a model and draft a board update linked to it.",
+  "use_cases": [
+   "Analysing database data in a spreadsheet",
+   "Python and SQL analysis without a separate notebook",
+   "Reports and slides linked to live models"
+  ],
+  "features": [
+   "Python, SQL, JavaScript and formulas in cells",
+   "AI agents for analysis and write-ups",
+   "Connections to Postgres, MySQL, Snowflake and QuickBooks",
+   "Linked docs and slides",
+   "Real-time collaboration, MCP and API"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Quadratic: AI Spreadsheet Features, Pricing and Alternatives",
+  "seo_description": "What Quadratic does, its Free, Pro, Business and Enterprise plans from the official pricing page, and AI spreadsheet tools to compare.",
+  "alternatives": [
+   {
+    "slug": "julius",
+    "best_for": "Chat-based analysis of spreadsheets and databases",
+    "rationale": "Julius analyses Excel and CSV data or connected databases such as Postgres, Snowflake and SQL Server, and builds charts, reports and slides.",
+    "tradeoffs": "Its pricing page could not be read; check Julius' site."
+   },
+   {
+    "slug": "ajelix",
+    "best_for": "EU-hosted AI chat for office files and reports",
+    "rationale": "Ajelix offers a private AI workspace that works with office files to produce documents, reports and analyses, hosted in the EU, private cloud or on-premises.",
+    "tradeoffs": "Paid plans are priced per user per month."
+   }
+  ],
+  "verify": [
+   "Monthly-billing prices"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.quadratichq.com/",
+    "https://www.quadratichq.com/pricing"
+   ],
+   "pricing_url": "https://www.quadratichq.com/pricing",
+   "price_model": "freemium",
+   "price_text": "Free plan; Pro US$18 and Business US$36 per user/month billed annually; Enterprise custom.",
+   "pricing": [
+    "**Personal (free):** US$0; limited AI usage, sharing, files and connections.",
+    "**Pro:** US$18 per user per month billed annually; includes US$20 of AI credits a month.",
+    "**Business:** US$36 per user per month billed annually; includes US$40 of AI credits a month, with extra credits on demand.",
+    "**Enterprise:** custom (contact sales); SSO and a self-hosting option.",
+    "Yearly billing saves 10% compared with monthly. An education plan is available."
+   ],
+   "unverified": [
+    "monthly-billing prices"
+   ]
+  }
+ },
+ {
+  "slug": "ajelix",
+  "tagline": "A European AI workspace that turns business data and files into reports, documents and analysis.",
+  "summary": "Ajelix offers an AI chat workspace for work: you bring spreadsheets, documents and other files, and its agents analyse data, run research and produce reports, presentations and other documents. It integrates with Google Workspace (Sheets, Slides, Docs and Forms) and offers frontier and open-weight models through one governed layer. Ajelix describes itself as a European AI lab, with EU-hosted, private-cloud or on-premises options and role-based access and audit trails for enterprises.\n\n**Example:** a finance analyst uploads a sales spreadsheet and asks Ajelix to build charts and a written summary for a monthly report.",
+  "use_cases": [
+   "Spreadsheet analysis and charting",
+   "Turning data into reports and presentations",
+   "A private AI workspace for regulated teams"
+  ],
+  "features": [
+   "Agentic AI chat for files and data",
+   "Spreadsheet, research and report workflows",
+   "Google Sheets, Slides and Docs integrations",
+   "Choice of frontier and open-weight models",
+   "EU-hosted, private-cloud or on-premises deployment"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Ajelix: AI Data Analysis Features, Pricing and Alternatives",
+  "seo_description": "What Ajelix does, its Lite, Pro and Max per-user prices from the official pricing page, and the AI spreadsheet and data tools to compare.",
+  "alternatives": [
+   {
+    "slug": "quadratic",
+    "best_for": "A code-capable AI spreadsheet with live data connections",
+    "rationale": "Quadratic is a spreadsheet with Python, SQL, JavaScript and formulas, AI agents and connections to Postgres, MySQL, Snowflake and QuickBooks.",
+    "tradeoffs": "Free plan limits AI usage, sharing, files and connections."
+   },
+   {
+    "slug": "julius",
+    "best_for": "Chat-based analysis of spreadsheets and databases",
+    "rationale": "Julius analyses Excel and CSV data or connected databases such as Postgres, Snowflake and SQL Server, and builds charts, reports and slides.",
+    "tradeoffs": "Its pricing page could not be read; check Julius' site."
+   }
+  ],
+  "verify": [
+   "Annual-billing prices",
+   "Free plan limits",
+   "Enterprise price"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://ajelix.com/",
+    "https://ajelix.com/pricing/"
+   ],
+   "pricing_url": "https://ajelix.com/pricing/",
+   "price_model": "subscription",
+   "price_text": "Per user per month, billed monthly: Lite US$39, Pro US$99, Max US$199; Enterprise via sales.",
+   "pricing": [
+    "**Lite:** US$39 per user per month, billed monthly; 20 MB max file, 500 MB workspace.",
+    "**Pro:** US$99 per user per month, billed monthly; 100 MB max file, 2 GB workspace.",
+    "**Max:** US$199 per user per month, billed monthly; 500 MB max file, 10 GB workspace.",
+    "**Enterprise:** custom usage and dedicated compute (contact sales). The page also showed a per-user figure for Enterprise that we could not reconcile, so we have not listed it.",
+    "A yearly billing option exists (not recorded). The FAQ mentions a free plan, but its limits were not shown."
+   ],
+   "unverified": [
+    "annual-billing prices",
+    "free plan limits",
+    "Enterprise price"
+   ]
+  }
+ },
+ {
+  "slug": "thoughtspot",
+  "tagline": "An analytics platform where people ask questions of business data in plain language.",
+  "summary": "ThoughtSpot lets business users search and question their data in plain language and get answers grounded in a governed semantic layer. Its Spotter AI agent analyses data conversationally, Liveboards provide interactive AI-assisted dashboards, and automated monitoring flags anomalies and changes in KPIs. It connects live to cloud data platforms such as Snowflake, Databricks and Redshift, and analytics can be embedded in other apps. It suits companies that want self-service analytics beyond static reports.\n\n**Example:** a sales manager types \"pipeline by region this quarter versus last\" and drills into the region that dropped.",
+  "use_cases": [
+   "Self-service answers from company data",
+   "AI-assisted dashboards and KPI alerts",
+   "Embedding analytics in customer-facing apps"
+  ],
+  "features": [
+   "Natural-language search over governed data",
+   "Spotter AI analytics agent",
+   "Liveboards and automated anomaly alerts",
+   "Live connections to Snowflake, Databricks and Redshift",
+   "Embedded analytics (add-on) and iOS and Android apps"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "ThoughtSpot: AI Analytics Features, Pricing and Alternatives",
+  "seo_description": "What ThoughtSpot does, its Essentials per-user price from the official pricing page, and the AI business intelligence tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "tableau",
+    "best_for": "Interactive dashboards over many data sources",
+    "rationale": "Tableau connects to many data sources to build interactive dashboards and visual analysis for organisations.",
+    "tradeoffs": "Its licences were not reviewed for this page; check Tableau's pricing page."
+   },
+   {
+    "slug": "datarobot",
+    "best_for": "Building, deploying and governing ML models and AI agents",
+    "rationale": "DataRobot is an enterprise platform to build, deploy, monitor and govern predictive models and AI agents in the cloud or on-premises.",
+    "tradeoffs": "Aimed at data science teams; pricing starts with a demo."
+   }
+  ],
+  "verify": [
+   "Pro and Enterprise pricing",
+   "Usage-based pricing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.thoughtspot.com/",
+    "https://www.thoughtspot.com/pricing"
+   ],
+   "pricing_url": "https://www.thoughtspot.com/pricing",
+   "price_model": "subscription",
+   "price_text": "Free trial. Essentials from US$50 per user/month billed annually; Pro and Enterprise via sales.",
+   "pricing": [
+    "**Free trial:** available.",
+    "**Essentials:** \"starting as low as\" US$50 per user per month, billed annually; up to 1,000 users and 250 million rows of data; 25 Spotter AI queries per user a month.",
+    "**Pro and Enterprise:** contact sales. A usage-based pricing option is also offered (not recorded).",
+    "ThoughtSpot says it does not meter or charge for LLM tokens; if you use your own LLM provider, that provider's fees apply."
+   ],
+   "unverified": [
+    "Pro and Enterprise prices",
+    "usage-based prices"
+   ]
+  }
+ },
+ {
+  "slug": "datarobot",
+  "tagline": "An enterprise platform for building, deploying and governing AI agents and predictive models.",
+  "summary": "DataRobot gives data science and IT teams one platform to build, deploy, monitor and govern predictive models, generative AI and AI agents. It provides blueprints and integrations for building, compute orchestration for deploying to cloud, hybrid or on-premises environments, real-time monitoring, and governance that tracks every asset across its lifecycle. It is co-developed with SAP and NVIDIA for those ecosystems. It suits large organisations running many AI use cases, such as forecasting and supply-chain planning.\n\n**Example:** a manufacturer builds a demand-forecasting model in DataRobot, deploys it on-premises and monitors its accuracy over time.",
+  "use_cases": [
+   "Forecasting and predictive modelling",
+   "Deploying and monitoring AI agents in production",
+   "Governing AI across an organisation"
+  ],
+  "features": [
+   "Predictive, generative and agentic AI in one platform",
+   "Deployment to cloud, hybrid or on-premises",
+   "Real-time monitoring of model and agent quality",
+   "Lifecycle governance and audit",
+   "SAP and NVIDIA integrations"
+  ],
+  "platforms": [
+   "web",
+   "self_hosted"
+  ],
+  "seo_title": "DataRobot: Enterprise AI Platform Features and Alternatives",
+  "seo_description": "What DataRobot does for predictive models and AI agents, what we found about pricing, and the AI business intelligence tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "thoughtspot",
+    "best_for": "Natural-language search over governed business data",
+    "rationale": "ThoughtSpot lets people ask questions in plain language over live data in Snowflake, Databricks and similar, with AI dashboards and anomaly alerts.",
+    "tradeoffs": "Essentials is billed annually per user; higher tiers need sales."
+   },
+   {
+    "slug": "tableau",
+    "best_for": "Interactive dashboards over many data sources",
+    "rationale": "Tableau connects to many data sources to build interactive dashboards and visual analysis for organisations.",
+    "tradeoffs": "Its licences were not reviewed for this page; check Tableau's pricing page."
+   }
+  ],
+  "verify": [
+   "Pricing (demo only)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.datarobot.com/"
+   ],
+   "price_model": "unknown",
+   "pricing": [],
+   "unverified": [
+    "pricing: datarobot.com/pricing redirects to the homepage, which offers a demo"
+   ]
+  }
+ },
+ {
+  "slug": "braze",
+  "tagline": "A customer engagement platform for cross-channel messaging driven by real-time data.",
+  "summary": "Braze helps consumer brands send personalised messages across email, mobile push, in-app and web messages, SMS, RCS and WhatsApp from one platform. Journey orchestration builds multi-step, cross-channel campaigns; the Braze Data Platform ingests and segments customer data without copying it; and BrazeAI adds predictive audiences, personalised recommendations, generative content and AI decisioning. It suits retail, media, travel, finance and app businesses with large customer bases.\n\n**Example:** a food-delivery app sends a push notification, then an email if it goes unopened, offering each lapsed customer a dish recommended by BrazeAI.",
+  "use_cases": [
+   "Cross-channel lifecycle campaigns",
+   "Onboarding and retention journeys for apps",
+   "AI-personalised offers and recommendations"
+  ],
+  "features": [
+   "Email, push, in-app, web, SMS, RCS and WhatsApp",
+   "Multi-step journey orchestration",
+   "Braze Data Platform with zero-copy segmentation",
+   "BrazeAI predictions, recommendations and generative content",
+   "Reporting and analytics"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Braze: Customer Engagement Features, Pricing and Alternatives",
+  "seo_description": "What Braze does, how its Go, Select, Pro and Enterprise editions are priced, and the AI marketing automation tools worth comparing.",
+  "alternatives": [
+   {
+    "slug": "hubspot",
+    "best_for": "CRM-centred marketing, sales and service",
+    "rationale": "HubSpot's Hubs share one CRM across marketing automation and email, sales pipelines, service ticketing and content, with free CRM tools to start.",
+    "tradeoffs": "Advanced automation sits in paid tiers; plans were not reviewed for this page."
+   },
+   {
+    "slug": "activecampaign",
+    "best_for": "Branching email automation with a sales CRM",
+    "rationale": "ActiveCampaign combines email marketing, segmentation, site tracking and a sales CRM, triggering messages from customer behaviour.",
+    "tradeoffs": "Its plans were not reviewed for this page; check ActiveCampaign's pricing page."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-08",
+   "sources": [
+    "https://www.braze.com/",
+    "https://www.braze.com/pricing"
+   ],
+   "pricing_url": "https://www.braze.com/pricing",
+   "price_model": "contact_sales",
+   "price_text": "Quote-based: Go, Select, Pro and Enterprise editions via \"Get pricing\"; free trial offered.",
+   "pricing": [
+    "**Editions:** Braze Go, Select, Pro and Enterprise. Braze does not publish prices; each edition is priced through its \"Get pricing\" form (contact sales).",
+    "A free trial is offered from the pricing page."
+   ],
+   "unverified": []
+  }
+ }
+]
