@@ -1,12 +1,16 @@
 ---
 import { env } from "cloudflare:workers";
-import AiCategoryView from "~/components/public/views/AiCategoryView.astro";
-import { getAiCategory, resolveBlocks } from "~/lib/public/content";
+import CategoryView from "~/components/public/views/CategoryView.astro";
+import { getAiCategory } from "~/lib/public/content";
+import { filterParams, loadCategoryView, pageParam } from "~/lib/public/views";
 
-// Public only while the category is published and every tool in it is live (lib/ai-tools/paths.ts).
+// Same page as /categories/{slug}/ (CategoryView), inside the AI Tools section. Public only while the category is
+// published, under a published AI Tools root, and every tool in it is live (lib/ai-tools/paths.ts).
 const category = await getAiCategory(env.DB, Astro.params.slug ?? "");
-if (!category) return Astro.rewrite("/404/");
-const intro = await resolveBlocks(env.DB, category.intro_blocks, false);
+const page = pageParam(Astro.url);
+if (!category || !page) return Astro.rewrite("/404/");
+const view = await loadCategoryView(env.DB, category, page, false, filterParams(Astro.url));
+if (page > view.pages && page > 1) return Astro.rewrite("/404/");
 ---
 
-<AiCategoryView category={category} intro={intro} />
+<CategoryView view={view} />

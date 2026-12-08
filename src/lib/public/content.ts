@@ -535,6 +535,8 @@ export interface RelatedCategory {
   slug: string;
   name: string;
   software_count: number;
+  /** Set for AI Tools subcategories, whose pages live under /ai-tools/. */
+  parent_slug?: string | null;
 }
 
 /**
@@ -575,6 +577,32 @@ export async function relatedCategories(db: D1Database, categoryId: number, limi
       .all<RelatedCategory & { score: number }>()
   ).results;
   return rows.map(({ slug, name, software_count }) => ({ slug, name, software_count }));
+}
+
+/**
+ * Other AI Tools subcategories for an AI category page: the nearest ones in workbook order (neighbouring topics),
+ * publicly only those that are visible themselves.
+ */
+export async function relatedAiCategories(
+  db: D1Database,
+  category: { id: number },
+  preview = false,
+  limit = 6,
+): Promise<RelatedCategory[]> {
+  return (
+    await db
+      .prepare(
+        `SELECT c.slug, c.name, '${AI_ROOT_SLUG}' AS parent_slug,
+                (SELECT COUNT(*) FROM software_categories sc JOIN software s ON s.id = sc.software_id
+                  WHERE sc.category_id = c.id AND ${live("s", preview)}) AS software_count
+           FROM categories c
+          WHERE c.id <> ?1 AND ${isAiSubSql("c")} AND ${preview ? live("c", true) : categoryVisibleSql("c")}
+          ORDER BY ABS(c.sort_order - (SELECT sort_order FROM categories WHERE id = ?1)), c.sort_order
+          LIMIT ?2`,
+      )
+      .bind(category.id, limit)
+      .all<RelatedCategory>()
+  ).results;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -635,15 +663,6 @@ export async function getAiCategory(db: D1Database, slug: string, preview = fals
   if (!c) return null;
   const tools = await aiToolsByCategory(db, [c.id], preview);
   return { ...c, tools: tools.get(c.id) ?? [] };
-}
-
-/** Like getAiCategory, by id (admin preview). */
-export async function getAiCategoryById(db: D1Database, id: number, preview = false): Promise<AiCategory | null> {
-  const row = await db
-    .prepare(`SELECT c.slug FROM categories c WHERE c.id = ? AND ${isAiSubSql("c")} AND c.deleted_at IS NULL`)
-    .bind(id)
-    .first<{ slug: string }>();
-  return row ? getAiCategory(db, row.slug, preview) : null;
 }
 
 export interface AiToolCard extends SoftwareCard {

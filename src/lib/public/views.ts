@@ -4,6 +4,7 @@ import {
   comparisonsFor,
   getSoftwareById,
   listSoftwareCards,
+  relatedAiCategories,
   relatedCategories,
   resolveBlocks,
   type PublicCategory,
@@ -12,6 +13,7 @@ import {
   type PublicSoftware,
 } from "./content";
 import { ROOT_COLLECTIONS } from "../content/entities";
+import { isAiSubcategory } from "../ai-tools/paths";
 import { PLATFORMS } from "../content/forms";
 import { activeAffiliate } from "../monetization/outbound";
 
@@ -70,7 +72,7 @@ export async function loadCategoryView(
       preview,
     }),
     resolveBlocks(db, category.intro_blocks, preview),
-    relatedCategories(db, category.id),
+    isAiSubcategory(category) ? relatedAiCategories(db, category, preview) : relatedCategories(db, category.id),
   ]);
   // The header badge always shows the category's full size, even while a filter narrows the list.
   const totalTools = isFiltered(filter)

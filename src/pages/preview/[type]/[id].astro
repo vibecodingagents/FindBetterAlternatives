@@ -6,17 +6,14 @@ import CategoryView from "~/components/public/views/CategoryView.astro";
 import ComparisonView from "~/components/public/views/ComparisonView.astro";
 import PageView from "~/components/public/views/PageView.astro";
 import AiToolsIndexView from "~/components/public/views/AiToolsIndexView.astro";
-import AiCategoryView from "~/components/public/views/AiCategoryView.astro";
 import {
-  getAiCategoryById,
   getCategoryById,
   getComparisonById,
   getPageById,
   getSoftwareById,
   listAiCategories,
-  resolveBlocks,
 } from "~/lib/public/content";
-import { isAiRoot, isAiSubcategory } from "~/lib/ai-tools/paths";
+import { isAiRoot } from "~/lib/ai-tools/paths";
 import { loadCategoryView, loadComparisonView, loadPageView, loadSoftwareView } from "~/lib/public/views";
 import { ENTITIES, isEntityType } from "~/lib/content/entities";
 import { deny, idParam, notFound } from "~/lib/admin/guard";
@@ -42,11 +39,6 @@ let out:
       root: NonNullable<Awaited<ReturnType<typeof getCategoryById>>>;
       categories: Awaited<ReturnType<typeof listAiCategories>>;
     }
-  | {
-      kind: "ai-category";
-      category: NonNullable<Awaited<ReturnType<typeof getAiCategoryById>>>;
-      intro: Awaited<ReturnType<typeof resolveBlocks>>;
-    }
   | { kind: "comparison"; v: NonNullable<Awaited<ReturnType<typeof loadComparisonView>>> }
   | { kind: "page"; v: Awaited<ReturnType<typeof loadPageView>> }
   | null = null;
@@ -63,12 +55,9 @@ if (type === "software") {
   const c = await getCategoryById(env.DB, id, true);
   if (c) {
     status = c.status;
+    // AI subcategories use the ordinary category page (CategoryView), like the public /ai-tools/{slug}/ route.
     if (isAiRoot(c)) out = { kind: "ai-index", root: c, categories: await listAiCategories(env.DB, true) };
-    else if (isAiSubcategory(c)) {
-      const category = await getAiCategoryById(env.DB, id, true);
-      if (category)
-        out = { kind: "ai-category", category, intro: await resolveBlocks(env.DB, category.intro_blocks, true) };
-    } else out = { kind: "category", v: await loadCategoryView(env.DB, c, 1, true) };
+    else out = { kind: "category", v: await loadCategoryView(env.DB, c, 1, true) };
   }
 } else if (type === "comparison") {
   const c = await getComparisonById(env.DB, id, true);
@@ -92,6 +81,5 @@ const preview = banner(status);
 {out.kind === "alternatives" && <AlternativesView view={out.v} preview={preview} />}
 {out.kind === "category" && <CategoryView view={out.v} preview={preview} />}
 {out.kind === "ai-index" && <AiToolsIndexView root={out.root} categories={out.categories} preview={preview} />}
-{out.kind === "ai-category" && <AiCategoryView category={out.category} intro={out.intro} preview={preview} />}
 {out.kind === "comparison" && <ComparisonView view={out.v} preview={preview} />}
 {out.kind === "page" && <PageView view={out.v} preview={preview} />}

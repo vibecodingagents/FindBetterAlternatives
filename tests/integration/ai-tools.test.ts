@@ -12,6 +12,7 @@ import {
   listCategories,
   sitemapEntries,
 } from "~/lib/public/content";
+import { loadCategoryView } from "~/lib/public/views";
 
 let t: TestDb;
 let a: Awaited<ReturnType<typeof actors>>;
@@ -169,6 +170,14 @@ describe("AI Tools visibility", () => {
     expect(page?.tools.map((x) => x.slug).sort()).toEqual([...cat.tools].sort());
     expect(await getAiRoot(t.db)).not.toBeNull();
     expect((await listAiCategories(t.db)).map((c) => c.slug)).toEqual([cat.slug]);
+
+    // The page uses the ordinary category template data: listing of its tools and other visible AI categories.
+    const view = await loadCategoryView(t.db, page as NonNullable<typeof page>, 1, false);
+    expect(view.listing.rows.map((r) => r.slug).sort()).toEqual([...cat.tools].sort());
+    expect(view.related).toEqual([]); // no other AI category is public yet
+    const previewView = await loadCategoryView(t.db, page as NonNullable<typeof page>, 1, true);
+    expect(previewView.related.length).toBe(6);
+    expect(previewView.related.every((r) => r.parent_slug === "ai-tools")).toBe(true);
 
     const listed = (await listCategories(t.db)).map((c) => c.slug);
     expect(listed).toContain("ai-tools");
