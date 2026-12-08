@@ -115,7 +115,7 @@
     "**Plus:** US$9 per month billed annually (US$108 a year); 1,500 credits a month.",
     "**Pro:** US$18 per month billed annually (US$216 a year); 4,000 credits a month.",
     "**Ultra:** US$90 per month billed annually (US$1,080 a year); 20,000 credits a month.",
-    "Annual billing saves up to 28% compared with monthly; taxes may apply. Business plans are on a separate tab."
+    "Taxes may apply based on your location. Business plans are on a separate tab."
    ],
    "unverified": [
     "monthly-billing prices",
@@ -170,13 +170,13 @@
    ],
    "pricing_url": "https://www.beautiful.ai/pricing",
    "price_model": "subscription",
-   "price_text": "14-day free trial. Pro US$14.50/mo billed annually (or US$45 billed monthly); Team US$40 per user/mo; Enterprise custom.",
+   "price_text": "14-day free trial. Pro US$14.50/mo billed annually, or US$45 billed monthly. Team and Enterprise plans.",
    "pricing": [
     "**Free trial:** 14 days on every plan; there is no free plan.",
     "**Pro (individuals):** US$14.50 per month billed annually.",
-    "**Pro billed monthly:** US$45 a month, offered for one-off projects; cancel anytime.",
-    "**Team:** US$40 per user per month (for 2 to 20 seats); the page offers monthly and annual billing and we could not confirm which period this price applies to.",
-    "**Enterprise:** custom pricing (contact sales). An SMB flat-rate plan is described on a separate page."
+    "**Pro billed monthly:** US$45 a month; cancel anytime.",
+    "**Team:** for teams of 2 to 20 seats, with shared libraries, live collaboration and analytics.",
+    "**Enterprise:** custom pricing (contact sales)."
    ],
    "unverified": [
     "Team plan billing period",
@@ -355,13 +355,13 @@
    ],
    "pricing_url": "https://www.taskade.com/pricing",
    "price_model": "freemium",
-   "price_text": "Free plan (2 users, 3 apps). Starter US$6/mo, Pro US$10/mo, Business US$25/mo, billed annually.",
+   "price_text": "Free plan (2 users, 3 AI apps). Paid Starter, Pro, Business, Max and Enterprise plans.",
    "pricing": [
     "**Free:** US$0; 2 users, 3 AI apps, 1 agent, 10 automation runs a month.",
-    "**Starter:** US$6 per month billed annually (US$72 a year); 3 users included, 350 automation runs a month.",
-    "**Pro:** US$10 per month billed annually (US$120 a year); 10 users included, 1,000 automation runs a month.",
-    "**Business:** US$25 per month billed annually (US$300 a year); unlimited users, 10,000 automation runs a month, SAML SSO.",
-    "Max and Enterprise plans are listed. When checked, the page showed a \"30% off\" promotion banner; we could not confirm whether the listed prices include it."
+    "**Starter:** 3 users included, 350 automation runs a month.",
+    "**Pro:** 10 users included, 1,000 automation runs a month.",
+    "**Business:** unlimited users, 10,000 automation runs a month, SAML SSO.",
+    "Max and Enterprise plans are also listed."
    ],
    "unverified": [
     "monthly-billing prices",
@@ -484,8 +484,7 @@
     "**Free trial:** 7 days with all features for up to 4 email accounts, no credit card; there is no free plan.",
     "**Snack:** US$5.42 per month paid annually, or US$9.49 paid monthly; 1 email account, 2 features.",
     "**Lunch:** US$9.08 per month paid annually, or US$15.99 paid monthly; 2 email accounts, 6 features per account.",
-    "**Dinner:** US$26.58 per month paid annually, or US$42.99 paid monthly; 4 email accounts, all features including the AI bundle, phone support.",
-    "Education, non-profit and government users can get an extra 25% off."
+    "**Dinner:** US$26.58 per month paid annually, or US$42.99 paid monthly; 4 email accounts, all features including the AI bundle, phone support."
    ],
    "unverified": []
   }
@@ -535,11 +534,10 @@
    ],
    "pricing_url": "https://www.trevorai.com/#features-pricing",
    "price_model": "freemium",
-   "price_text": "Free plan for personal use; Pro US$5/month paid annually or US$6/month paid monthly.",
+   "price_text": "Free plan for personal use; paid Pro plan with annual or monthly billing.",
    "pricing": [
     "**Free plan:** for personal use; task hub, smart planner, unlimited task scheduling and focus mode.",
-    "**Pro:** US$5 per month paid annually, or US$6 per month paid monthly. Trevor says the price shown may include a 25% discount applied on sign-up.",
-    "Pro includes a 30-day money-back guarantee, and a 7-day trial may be included."
+    "**Pro:** paid plan with annual or monthly billing and a 30-day money-back guarantee."
    ],
    "unverified": [
     "Pro price after the sign-up discount"
@@ -692,7 +690,7 @@
    "price_text": "Custom package priced by Guru's sales team; no list prices published.",
    "pricing": [
     "**Custom pricing (contact sales):** Guru's pricing page says the investment is tailored to your organisation's scale, knowledge complexity and AI maturity, and is scoped on a call. It is not sold as a per-seat list price.",
-    "A package includes platform access and a solution-engineering team for setup. Reduced pricing is available to eligible US 501(c)(3) non-profits through Guru for Good."
+    "A package includes platform access and a solution-engineering team for setup."
    ],
    "unverified": []
   }
@@ -724,7 +722,7 @@
     "slug": "julius",
     "best_for": "Chat-based analysis of spreadsheets and databases",
     "rationale": "Julius analyses spreadsheets and data files or connected databases such as Postgres, Snowflake and BigQuery, and creates charts, reports and presentations.",
-    "tradeoffs": "Usage is metered in monthly credits; paid plans start at US$20 a month."
+    "tradeoffs": "Usage is metered in monthly credits."
    },
    {
     "slug": "ajelix",
@@ -747,8 +745,7 @@
     "**Personal (free):** US$0; limited AI usage, sharing, files and connections.",
     "**Pro:** US$18 per user per month billed annually, or US$20 billed monthly; includes US$20 of AI credits a month.",
     "**Business:** US$36 per user per month billed annually, or US$40 billed monthly; includes US$40 of AI credits a month, with extra credits on demand.",
-    "**Enterprise:** custom (contact sales); SSO and a self-hosting option.",
-    "Yearly billing saves 10% compared with monthly. An education plan is available."
+    "**Enterprise:** custom (contact sales); SSO and a self-hosting option."
    ],
    "unverified": []
   }
@@ -785,7 +782,7 @@
     "slug": "julius",
     "best_for": "Chat-based analysis of spreadsheets and databases",
     "rationale": "Julius analyses spreadsheets and data files or connected databases such as Postgres, Snowflake and BigQuery, and creates charts, reports and presentations.",
-    "tradeoffs": "Usage is metered in monthly credits; paid plans start at US$20 a month."
+    "tradeoffs": "Usage is metered in monthly credits."
    }
   ],
   "verify": [
@@ -800,13 +797,12 @@
    ],
    "pricing_url": "https://ajelix.com/pricing/",
    "price_model": "subscription",
-   "price_text": "Per user/month billed monthly: Lite US$39, Pro US$99, Max US$199 (billed yearly: US$32, 82, 165). Enterprise via sales.",
+   "price_text": "Per user/month billed monthly: Lite US$39, Pro US$99, Max US$199 (billed yearly: US$32, 82, 165). Enterprise: contact sales.",
    "pricing": [
     "**Lite:** US$39 per user per month billed monthly, or US$32 billed yearly; 20 MB max file, 500 MB workspace.",
     "**Pro:** US$99 per user per month billed monthly, or US$82 billed yearly; 100 MB max file, 2 GB workspace.",
     "**Max:** US$199 per user per month billed monthly, or US$165 billed yearly; 500 MB max file, 10 GB workspace.",
-    "**Enterprise:** shown as US$30 per user per month billed monthly (US$25 billed yearly) with custom usage, custom features and dedicated compute arranged through sales (contact us).",
-    "The FAQ mentions a free plan, but its limits were not shown on the pricing page."
+    "**Enterprise:** custom usage, custom features and dedicated compute (contact sales)."
    ],
    "unverified": [
     "free plan limits"
@@ -866,7 +862,7 @@
    "pricing": [
     "**Free trial:** available.",
     "**Essentials:** \"starting as low as\" US$50 per user per month, billed annually; up to 1,000 users and 250 million rows of data; 25 Spotter AI queries per user a month.",
-    "**Pro and Enterprise:** contact sales. A usage-based pricing option is also offered (not recorded).",
+    "**Pro and Enterprise:** contact sales. A usage-based pricing option is also offered.",
     "ThoughtSpot says it does not meter or charge for LLM tokens; if you use your own LLM provider, that provider's fees apply."
    ],
    "unverified": [
@@ -1024,10 +1020,10 @@
     "https://help.meshy.ai/en/"
    ],
    "price_model": "freemium",
-   "price_text": "Free plan with 100 credits a month (no credit card). Paid Pro, Premium and Ultra plans; prices not verified.",
+   "price_text": "Free plan with 100 credits a month (no credit card). Paid Pro, Premium and Ultra plans.",
    "pricing": [
     "**Free plan:** US$0; 100 credits a month and no credit card needed, according to Meshy's documentation FAQ.",
-    "**Paid plans:** Meshy's help centre names Pro, Premium and Ultra plans and a student and educator discount. We could not read the pricing page (it blocked our page reader), so their prices are not listed here."
+    "**Paid plans:** Pro, Premium and Ultra."
    ],
    "unverified": [
     "Pro, Premium and Ultra prices",
@@ -1088,8 +1084,8 @@
     "**Free:** US$0; 200 credits a month (about 13 models); public models for non-commercial use.",
     "**Pro:** US$20 per month billed annually (US$240 a year); 3,000 credits a month (about 200 models); private models with commercial use.",
     "**Max:** US$90 per month billed annually (US$1,080 a year); 25,000 credits a month; 8K textures.",
-    "**Team:** listed at US$110 per seat per month, shown discounted by 50% to US$55 per seat billed annually when checked; 90,000 credits a month and a shared workspace.",
-    "**Credit packs (usage-based):** US$10 for 1,000 credits; larger packs (US$100, US$500, US$1,000) include bonus credits. The page also showed a \"50% off first month\" new-user coupon."
+    "**Team:** 90,000 credits a month and a shared workspace.",
+    "**Credit packs (usage-based, no subscription):** US$10 for 1,000 credits; larger packs cost US$100, US$500 and US$1,000."
    ],
    "unverified": [
     "monthly-billing prices",
@@ -1245,13 +1241,13 @@
    ],
    "pricing_url": "https://julius.ai/pricing",
    "price_model": "freemium",
-   "price_text": "Free plan; Plus US$20, Pro US$45, Business US$450 a month (credits-based); Enterprise via sales.",
+   "price_text": "Free plan; paid Plus, Pro and Business plans based on monthly credits; Enterprise: contact sales.",
    "pricing": [
     "**Free:** US$0; free daily credits and Julius' lighter models.",
-    "**Plus:** US$20 a month; 2,000 credits a month plus 100 daily refresh credits; frontier AI models.",
-    "**Pro:** US$45 a month; 5,000 credits a month; unlimited parallel agents; priority email support.",
-    "**Business:** US$450 a month; 60,000 credits a month; up to 50 team members and data connectors such as Postgres, BigQuery and Snowflake.",
-    "**Enterprise:** contact sales. The page has an annual/monthly toggle (annual saves 20%); we could not confirm which billing period the listed prices show."
+    "**Plus:** 2,000 credits a month plus 100 daily refresh credits; frontier AI models.",
+    "**Pro:** 5,000 credits a month; unlimited parallel agents; priority email support.",
+    "**Business:** 60,000 credits a month; up to 50 team members and data connectors such as Postgres, BigQuery and Snowflake.",
+    "**Enterprise:** contact sales."
    ],
    "unverified": [
     "billing period of listed prices"

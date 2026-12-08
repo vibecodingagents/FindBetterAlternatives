@@ -170,7 +170,7 @@
       "price_text": "Search: free with ads; ad-free Premium in the Brave browser. API: US$5 per 1,000 search requests, with US$5 free credit a month.",
       "pricing": [
         "**Brave Search (free):** free to use in any browser; results include privacy-preserving ads.",
-        "**Brave Search Premium:** a paid, ad-free version, available only in the Brave browser; its price was not shown on the page checked.",
+        "**Brave Search Premium:** a paid, ad-free version, available only in the Brave browser.",
         "**Search API – Search plan (usage-based, prepaid credits, no subscription):** US$5 per 1,000 requests, including US$5 in free credits each month.",
         "**Search API – Answers plan:** US$4 per 1,000 requests plus US$5 per million input/output tokens, including US$5 in free credits each month.",
         "**Enterprise:** custom terms (contact Brave)."
@@ -235,8 +235,7 @@
         "**Basic (free plan):** unlimited search, summaries and chat with papers; limited use of the research agent and reports.",
         "**Pro:** US$49 per user per month, billed annually as US$588. Adds the systematic review workflow (screens up to 5,000 papers) and API access.",
         "**Scale:** US$229 per user per month, billed annually as US$2,748. Five times Pro's usage, figure extraction and real-time collaboration.",
-        "**Enterprise:** custom pricing (talk to sales).",
-        "Monthly billing is also offered; its prices were not recorded on this check."
+        "**Enterprise:** custom pricing (talk to sales)."
       ],
       "unverified": [
         "monthly-billing prices"
@@ -290,13 +289,12 @@
       ],
       "pricing_url": "https://consensus.app/pricing/",
       "price_model": "freemium",
-      "price_text": "Free plan (limited use). Pro US$12/month and Deep US$45/month when billed annually (US$144 and US$540 a year). Discounts for students and clinicians.",
+      "price_text": "Free plan (limited use). Pro US$12/month and Deep US$45/month when billed annually (US$144 and US$540 a year).",
       "pricing": [
         "**Free plan:** US$0 with limited usage, in the app or in your AI tools.",
         "**Pro:** US$12 per month billed annually (US$144 a year); expanded usage and higher-effort analysis.",
         "**Deep:** US$45 per month billed annually (US$540 a year); maximum usage for frequent literature reviews.",
-        "**Discounts:** students and faculty with a school email, and US clinicians with an NPI number, can get up to 40% off.",
-        "Monthly billing and Team/Enterprise plans are also offered; their prices were not recorded on this check."
+        "Team and Enterprise plans are also offered."
       ],
       "unverified": [
         "monthly-billing prices",
@@ -423,7 +421,7 @@
         "**Premium:** US$12.99 per month, billed annually, for 300,000 words a month, the advanced scan and downloadable reports.",
         "**Professional:** US$24.99 per month, billed annually, for 500,000 words a month, batch uploads of up to 250 files and LMS integration.",
         "**Professional Team:** US$24.99 per seat per month billed annually, minimum 2 seats.",
-        "Monthly billing is offered at a higher price (annual saves about 45%). The API is priced separately."
+        "The API is priced separately."
       ],
       "unverified": [
         "exact monthly-billing prices",
@@ -487,7 +485,7 @@
         "**Free plan:** US$0, no subscription; a small credit allowance for limited use. One credit covers 100 words.",
         "**Pro:** US$12.95 per month with annual billing, including 2,000 credits (200,000 words) a month; extra seats US$8.62 a month.",
         "**Enterprise:** US$136.58 per month with annual billing, including 15,000 credits (1.5 million words) a month, API access and 1-year scan history; extra seats US$19.04 a month.",
-        "**Usage charges:** more credits can be bought on top of a plan. Prices are in US dollars; monthly billing costs more (annual saves up to 23%)."
+        "**Usage charges:** more credits can be bought on top of a plan. Prices are in US dollars."
       ],
       "unverified": [
         "exact free allowance (page lists both 10,000 words one-time and 60 credits a day)",
@@ -612,7 +610,7 @@
         "**Individual:** US$8.74 per month, billed annually; 300,000 characters and 3 files a month. 30-day free trial.",
         "**Team:** US$28.74 per user per month, billed annually; 1,000,000 characters per user and 20 files a month, SSO. 30-day free trial.",
         "**Business:** US$57.49 per user per month, billed annually; unlimited characters (fair use) and 100 files a month.",
-        "**Enterprise:** custom pricing (contact sales). Add-on: Write Pro US$7.49 per user per month billed annually. Monthly billing costs more (annual saves 16%). API and Voice are priced separately."
+        "**Enterprise:** custom pricing (contact sales). Add-on: Write Pro US$7.49 per user per month billed annually. API and Voice are priced separately."
       ],
       "unverified": [
         "monthly-billing prices",
@@ -725,13 +723,13 @@
       ],
       "pricing_url": "https://phrase.com/pricing/",
       "price_model": "subscription",
-      "price_text": "Team: 1,245 per month billed annually (US dollar view). Business and Enterprise: custom. 14-day free trial.",
+      "price_text": "14-day free trial. Team, Business and Enterprise plans; Business and Enterprise are custom-priced.",
       "pricing": [
         "**Free trial:** every plan comes with a 14-day free trial of the platform.",
-        "**Team:** 1,245 per month, billed annually (shown with US dollars selected); unlimited TMS seats and 20 Strings seats.",
+        "**Team:** unlimited TMS seats and 20 Strings seats.",
         "**Business:** custom price (get in touch); 150 Strings seats and SSO.",
         "**Enterprise:** custom price; all integrations and a premium success plan.",
-        "Separate Developer & Designer and Freelancer & LSP plans are listed; their prices were not recorded on this check."
+        "Separate Developer & Designer and Freelancer & LSP plans are also listed."
       ],
       "unverified": [
         "currency symbol for the Team price (page text showed only the number)",
@@ -788,13 +786,13 @@
       ],
       "pricing_url": "https://ideogram.ai/pricing/",
       "price_model": "subscription",
-      "price_text": "Plus US$20/month, Pro US$60/month, Max US$125/month (plan comparison; yearly billing 20% off). Credit packs from US$10, no subscription.",
+      "price_text": "Credit packs from US$10 (1 cent per credit), no subscription. Plus, Pro and Max subscription plans.",
       "pricing": [
         "**Pay as you go:** credit packs from US$10 (1 cent per credit), no subscription; unused credits last a year.",
-        "**Plus:** US$20 per month, 2,400 priority credits a month and unlimited relaxed-queue use.",
-        "**Pro:** US$60 per month, 7,500 priority credits a month.",
-        "**Max:** US$125 per month, 16,000 priority credits a month.",
-        "**Usage:** each image uses credits by model and quality. Yearly billing saves 20%. The API is billed per request (per image, SVG or second of video); team and Enterprise plans are separate. Prices exclude tax."
+        "**Plus:** 2,400 priority credits a month and unlimited relaxed-queue use.",
+        "**Pro:** 7,500 priority credits a month.",
+        "**Max:** 16,000 priority credits a month.",
+        "**Usage:** each image uses credits by model and quality. The API is billed per request (per image, SVG or second of video); team and Enterprise plans are separate. Prices exclude tax."
       ],
       "unverified": [
         "whether the plan comparison shows monthly- or yearly-billing rates",
@@ -914,7 +912,7 @@
         "**Basic:** US$10 per month, billed annually (US$120 a year); 1,000 credits a month and commercial rights.",
         "**Pro:** US$16 per month, billed annually (US$192 a year); 2,000 credits a month and video generation.",
         "**Teams:** US$18 per seat per month, billed annually; 2,000 credits per seat, shared workspace and SSO.",
-        "**Usage charges:** top-up credits can be bought and do not expire; monthly credits reset each cycle. Monthly billing costs more (annual saves 20%). Prices exclude VAT. The API is billed separately in API units."
+        "**Usage charges:** top-up credits can be bought and do not expire; monthly credits reset each cycle. Prices exclude VAT. The API is billed separately in API units."
       ],
       "unverified": [
         "monthly-billing prices"
@@ -963,13 +961,13 @@
       ],
       "pricing_url": "https://www.krikey.ai/pricing",
       "price_model": "freemium",
-      "price_text": "Free plan (20 one-time credits). Pro US$15/month; Teams US$30/month for 3 seats. Week pass US$6 one-time. Yearly billing saves up to 33%.",
+      "price_text": "Free plan (20 one-time credits). Pro US$15/month; Teams US$30/month for 3 seats. Week pass US$6 one-time.",
       "pricing": [
         "**Free plan:** US$0, 20 one-time credits, 720p exports, non-commercial use.",
         "**Pro:** US$15 per month (monthly billing), 165 credits a month, watermark removal, 1080p and 4K, FBX export.",
         "**Teams:** US$30 per month for 3 seats (US$10 per seat, minimum 3), 165 credits per seat a month.",
         "**Week pass:** US$6 one-time for 50 credits, no subscription.",
-        "**Enterprise:** custom (contact sales). Education discounts on request. Yearly billing saves up to 33%. Credits are used per video, character or voice edit."
+        "**Enterprise:** custom (contact sales). Credits are used per video, character or voice edit."
       ]
     }
   },
@@ -1022,7 +1020,7 @@
         "**SayMotion Starter:** US$9 per month, paid annually; 15 credits a month and a commercial licence.",
         "**SayMotion Professional:** US$39 per month, paid annually; 400 credits a month.",
         "**SayMotion Studio:** US$83 per month, paid annually; 1,000 credits a month.",
-        "**Animate 3D (video to 3D animation):** described as free to use with sign-up; its paid plans are on a separate pricing page that was not recorded on this check. Monthly billing and API pricing are also offered."
+        "**Animate 3D (video to 3D animation):** free to use with sign-up; its paid plans are on a separate pricing page."
       ],
       "unverified": [
         "Animate 3D plan prices",
@@ -1141,7 +1139,7 @@
       "price_text": "Free: 2 hours of processed audio per month. Paid by hours of audio: yearly plans from US$11/month (9 h); one-time credits from US$12 (5 h).",
       "pricing": [
         "**Free plan:** 2 hours of processed audio a month; productions include an Auphonic jingle; unused hours do not carry over.",
-        "**Recurring credits (billed yearly):** from US$11 per month for 9 hours a month (US$132 a year), up to US$245 per month for 250 hours. Monthly billing is also offered (yearly saves 20%).",
+        "**Recurring credits (billed yearly):** from US$11 per month for 9 hours a month (US$132 a year), up to US$245 per month for 250 hours.",
         "**One-time credits (no subscription):** from US$12 for 5 hours (US$2.40 per hour) to US$171 for 100 hours; they never expire.",
         "**Billing unit:** hours of processed audio. Prices exclude VAT or sales tax."
       ]
@@ -1193,12 +1191,11 @@
       ],
       "pricing_url": "https://izotope.com/collections/all",
       "price_model": "paid",
-      "price_text": "One-time purchases, e.g. RX 12 Elements US$99, RX 12 Standard US$399, Ozone 12 Standard US$219 (list prices; sales vary). Some plug-ins free.",
+      "price_text": "One-time purchases, e.g. RX 12 Elements US$99, RX 12 Standard US$399, Ozone 12 Standard US$219 (list prices). Some plug-ins free.",
       "pricing": [
         "**One-time purchases (list prices):** RX 12 Elements US$99, RX 12 Standard US$399, RX 12 Advanced US$1,399; Ozone 12 Elements US$55, Standard US$219, Advanced US$499; Neutron 5 US$299; Nectar 5 US$249.",
         "**Free plug-ins:** Ozone Imager, Vocal Doubler, Vinyl and Trash Lite are free downloads.",
-        "**Sales:** the shop showed temporary sale prices below these list prices on the day of checking.",
-        "**Subscription:** iZotope also offers a subscription; its price was not recorded on this check."
+        "**Subscription:** iZotope also offers a subscription."
       ],
       "unverified": [
         "subscription price",
@@ -1260,7 +1257,7 @@
         "**Studio Creator:** US$19 per month billed annually (US$228 a year); 24 hours of voice generation a year and commercial rights.",
         "**Studio Business:** US$66 per month billed annually (US$792 a year); 96 hours of voice generation a year and a business licence.",
         "**API (usage-based):** free trial with US$10 of API credit; then pay as you go at US$0.01 per 1,000 characters (Falcon 2.1) or US$0.03 per 1,000 characters (Gen3) for text-to-speech; speech-to-text US$0.12 per hour; voice changer US$0.10 per minute; translation US$0.02 per 1,000 characters. Purchased credit never expires.",
-        "**Enterprise:** custom (contact sales). Monthly Studio billing costs more (yearly saves 33%)."
+        "**Enterprise:** custom (contact sales)."
       ],
       "unverified": [
         "monthly-billing Studio prices",
@@ -1375,7 +1372,7 @@
         "**Free plan:** €0, 3 downloads a month, tracks up to 3 minutes; AIVA owns the copyright, no monetisation and you must credit AIVA.",
         "**Standard:** €11 per month plus VAT, billed annually; 15 downloads a month and limited monetisation on YouTube, Twitch, TikTok and Instagram; AIVA owns the copyright.",
         "**Pro:** €33 per month plus VAT, billed annually; 300 downloads a month, all file formats and full copyright ownership.",
-        "Monthly billing is also offered; its prices were not recorded on this check. Student, school and enterprise pricing is by request."
+        "Enterprise pricing is by request."
       ],
       "unverified": [
         "monthly-billing prices"
@@ -1430,13 +1427,13 @@
       ],
       "pricing_url": "https://soundraw.io/pricing",
       "price_model": "subscription",
-      "price_text": "Creator US$16.99/month, or US$11.04/month billed annually. Artist plans US$29.99–50/month (US$19.49–32.50 annually). Enterprise: contact.",
+      "price_text": "Creator and Artist subscription plans; Enterprise (10+ employees): contact sales.",
       "pricing": [
-        "**Creator** (background music for videos and podcasts, unlimited downloads): US$16.99 per month, or US$11.04 per month with annual billing.",
-        "**Artist Starter** (distribute songs, 10 downloads a month): US$29.99 per month, or US$19.49 with annual billing.",
-        "**Artist Pro** (20 downloads a month, WAV and stems): US$35.99 per month, or US$23.39 with annual billing.",
-        "**Artist Unlimited:** US$50 per month, or US$32.50 with annual billing.",
-        "**Enterprise (10+ employees):** contact sales. The site offers a free try; no free plan is listed on the pricing page."
+        "**Creator:** background music for videos and podcasts, unlimited downloads.",
+        "**Artist Starter:** distribute songs, 10 downloads a month.",
+        "**Artist Pro:** 20 downloads a month, WAV and stems.",
+        "**Artist Unlimited:** unlimited downloads for artists.",
+        "**Enterprise (10+ employees):** contact sales. No free plan is listed on the pricing page."
       ],
       "unverified": [
         "which column is monthly vs annual (page lists both figures per plan)"

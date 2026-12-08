@@ -321,7 +321,7 @@ for (const p of profiles) {
       summary.alternatives++;
     }
 
-    if (!args["no-submit"]) {
+    if (!args["no-submit"] && status !== "in review") {
       const fresh = await req(path);
       const r = await req(
         path,
