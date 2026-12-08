@@ -1,0 +1,12 @@
+---
+import { env } from "cloudflare:workers";
+import AiToolsIndexView from "~/components/public/views/AiToolsIndexView.astro";
+import { getAiRoot, listAiCategories } from "~/lib/public/content";
+
+// Public only while the AI Tools root is published and at least one subcategory is complete (lib/ai-tools/paths.ts).
+const root = await getAiRoot(env.DB);
+if (!root) return Astro.rewrite("/404/");
+const categories = await listAiCategories(env.DB);
+---
+
+<AiToolsIndexView root={root} categories={categories} />

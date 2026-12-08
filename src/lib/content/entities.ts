@@ -1,3 +1,4 @@
+import { categoryPath } from "../ai-tools/paths";
 /** Editorial entity definitions shared by the store, admin screens and revision snapshots. */
 export type EntityType = "software" | "category" | "comparison" | "page";
 export const ENTITY_TYPES: readonly EntityType[] = ["software", "category", "comparison", "page"];
@@ -46,6 +47,7 @@ export const ENTITIES: Record<EntityType, EntityDef> = {
       "summary",
       "body_blocks",
       "official_url",
+      "pricing_url",
       "logo_media_id",
       "primary_category_id",
       "price_model",
@@ -207,7 +209,7 @@ export function publicPaths(type: EntityType, rec: Row): string[] {
     case "software":
       return [`/software/${slug}/`, `/alternatives/${slug}/`];
     case "category":
-      return [`/categories/${slug}/`];
+      return [categoryPath({ slug, parent_slug: (rec["parent_slug"] as string | null | undefined) ?? null })];
     case "comparison":
       return [`/compare/${slug}/`];
     case "page": {

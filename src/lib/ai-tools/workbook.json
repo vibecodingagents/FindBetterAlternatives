@@ -1,0 +1,1778 @@
+{
+  "source": "AI-Tool-Categories.xlsx (sheets: Category Index, Tool Websites)",
+  "categories": [
+    {
+      "no": 1,
+      "name": "AI Chatbots & Assistants",
+      "slug": "chatbots-assistants",
+      "mock_slug": "chatbots-assistants",
+      "tools": ["chatgpt", "claude", "google-gemini"]
+    },
+    {
+      "no": 2,
+      "name": "AI Agents & Automation",
+      "slug": "agents-automation",
+      "mock_slug": "agents-automation",
+      "tools": ["zapier", "n8n", "lindy"]
+    },
+    {
+      "no": 3,
+      "name": "AI Search Engines",
+      "slug": "search-engines",
+      "mock_slug": "search-engines",
+      "tools": ["perplexity", "you-com", "brave-search"]
+    },
+    {
+      "no": 4,
+      "name": "AI Research Tools",
+      "slug": "research-tools",
+      "mock_slug": "research-tools",
+      "tools": ["elicit", "consensus", "scispace"]
+    },
+    {
+      "no": 5,
+      "name": "AI Writing & Editing",
+      "slug": "writing-editing",
+      "mock_slug": "writing-editing",
+      "tools": ["grammarly", "wordtune", "jasper"]
+    },
+    {
+      "no": 6,
+      "name": "AI Content Detection & Verification",
+      "slug": "content-detection-verification",
+      "mock_slug": "content-detection-verification",
+      "tools": ["gptzero", "originality-ai", "hive-moderation"]
+    },
+    {
+      "no": 7,
+      "name": "AI Translation & Localization",
+      "slug": "translation-localization",
+      "mock_slug": "translation-localization",
+      "tools": ["deepl", "smartling", "phrase"]
+    },
+    {
+      "no": 8,
+      "name": "AI Image Generation & Editing",
+      "slug": "image-generation-editing",
+      "mock_slug": "image-generation-editing",
+      "tools": ["midjourney", "adobe-firefly", "ideogram"]
+    },
+    {
+      "no": 9,
+      "name": "AI Graphic Design & Branding",
+      "slug": "graphic-design-branding",
+      "mock_slug": "graphic-design-branding",
+      "tools": ["canva", "looka", "recraft"]
+    },
+    {
+      "no": 10,
+      "name": "AI Video Generation & Editing",
+      "slug": "video-generation-editing",
+      "mock_slug": "video-generation-editing",
+      "tools": ["runway", "synthesia", "descript"]
+    },
+    {
+      "no": 11,
+      "name": "AI Animation & Motion Graphics",
+      "slug": "animation-motion-graphics",
+      "mock_slug": "animation-motion-graphics",
+      "tools": ["krikey-ai", "deepmotion", "autodesk-flow-studio"]
+    },
+    {
+      "no": 12,
+      "name": "AI Audio Editing & Production",
+      "slug": "audio-editing-production",
+      "mock_slug": "audio-editing-production",
+      "tools": ["adobe-podcast", "auphonic", "izotope"]
+    },
+    {
+      "no": 13,
+      "name": "AI Voice & Speech Generation",
+      "slug": "voice-speech-generation",
+      "mock_slug": "voice-speech-generation",
+      "tools": ["elevenlabs", "murf", "wellsaid"]
+    },
+    {
+      "no": 14,
+      "name": "AI Music Generation & Production",
+      "slug": "music-generation-production",
+      "mock_slug": "music-generation-production",
+      "tools": ["suno", "aiva", "soundraw"]
+    },
+    {
+      "no": 15,
+      "name": "AI Avatars & Digital Humans",
+      "slug": "avatars-digital-humans",
+      "mock_slug": "avatars-digital-humans",
+      "tools": ["heygen", "synthesia", "d-id"]
+    },
+    {
+      "no": 16,
+      "name": "AI 3D Modeling & Rendering",
+      "slug": "3d-modeling-rendering",
+      "mock_slug": "3d-modeling-rendering",
+      "tools": ["meshy", "tripo", "kaedim"]
+    },
+    {
+      "no": 17,
+      "name": "AI Presentation Tools",
+      "slug": "presentation-tools",
+      "mock_slug": "presentation-tools",
+      "tools": ["gamma", "beautiful-ai", "plus-ai"]
+    },
+    {
+      "no": 18,
+      "name": "AI Transcription & Meeting Assistants",
+      "slug": "transcription-meeting-assistants",
+      "mock_slug": "transcription-meeting-assistants",
+      "tools": ["otter-ai", "fireflies-ai", "fathom"]
+    },
+    {
+      "no": 19,
+      "name": "AI Productivity & Task Management",
+      "slug": "productivity-task-management",
+      "mock_slug": "productivity-task-management",
+      "tools": ["motion", "taskade", "clickup"]
+    },
+    {
+      "no": 20,
+      "name": "AI Email & Inbox Management",
+      "slug": "email-inbox-management",
+      "mock_slug": "email-inbox-management",
+      "tools": ["superhuman", "shortwave", "sanebox"]
+    },
+    {
+      "no": 21,
+      "name": "AI Scheduling & Calendar Tools",
+      "slug": "scheduling-calendar-tools",
+      "mock_slug": "scheduling-calendar-tools",
+      "tools": ["reclaim-ai", "motion", "trevor-ai"]
+    },
+    {
+      "no": 22,
+      "name": "AI Project Management",
+      "slug": "project-management",
+      "mock_slug": "project-management",
+      "tools": ["asana", "clickup", "monday-com"]
+    },
+    {
+      "no": 23,
+      "name": "AI Document & PDF Tools",
+      "slug": "document-pdf-tools",
+      "mock_slug": "document-pdf-tools",
+      "tools": ["adobe-acrobat", "chatpdf", "humata"]
+    },
+    {
+      "no": 24,
+      "name": "AI Knowledge Management",
+      "slug": "knowledge-management",
+      "mock_slug": "knowledge-management",
+      "tools": ["glean", "guru", "notion"]
+    },
+    {
+      "no": 25,
+      "name": "AI Spreadsheets & Data Analysis",
+      "slug": "spreadsheets-data-analysis",
+      "mock_slug": "spreadsheets-data-analysis",
+      "tools": ["julius", "quadratic", "ajelix"]
+    },
+    {
+      "no": 26,
+      "name": "AI Business Intelligence & Forecasting",
+      "slug": "business-intelligence-forecasting",
+      "mock_slug": "business-intelligence-forecasting",
+      "tools": ["thoughtspot", "tableau", "datarobot"]
+    },
+    {
+      "no": 27,
+      "name": "AI Forms & Surveys",
+      "slug": "forms-surveys",
+      "mock_slug": "forms-surveys",
+      "tools": ["typeform", "jotform", "surveymonkey"]
+    },
+    {
+      "no": 28,
+      "name": "AI Marketing Automation",
+      "slug": "marketing-automation",
+      "mock_slug": "marketing-automation",
+      "tools": ["hubspot", "activecampaign", "braze"]
+    },
+    {
+      "no": 29,
+      "name": "AI SEO & Search Visibility",
+      "slug": "seo-search-visibility",
+      "mock_slug": "seo-search-visibility",
+      "tools": ["semrush", "ahrefs", "surfer"]
+    },
+    {
+      "no": 30,
+      "name": "AI Advertising Tools",
+      "slug": "advertising-tools",
+      "mock_slug": "advertising-tools",
+      "tools": ["adcreative-ai", "pencil", "smartly"]
+    },
+    {
+      "no": 31,
+      "name": "AI Social Media Tools",
+      "slug": "social-media-tools",
+      "mock_slug": "social-media-tools",
+      "tools": ["buffer", "hootsuite", "sprout-social"]
+    },
+    {
+      "no": 32,
+      "name": "AI Email Marketing",
+      "slug": "ai-email-marketing",
+      "mock_slug": "email-marketing",
+      "tools": ["klaviyo", "mailchimp", "brevo"]
+    },
+    {
+      "no": 33,
+      "name": "AI Sales & Prospecting",
+      "slug": "sales-prospecting",
+      "mock_slug": "sales-prospecting",
+      "tools": ["clay", "apollo-io", "gong"]
+    },
+    {
+      "no": 34,
+      "name": "AI Customer Support",
+      "slug": "ai-customer-support",
+      "mock_slug": "customer-support",
+      "tools": ["intercom", "zendesk", "ada"]
+    },
+    {
+      "no": 35,
+      "name": "AI Voice Agents & Receptionists",
+      "slug": "voice-agents-receptionists",
+      "mock_slug": "voice-agents-receptionists",
+      "tools": ["retell-ai", "vapi", "synthflow"]
+    },
+    {
+      "no": 36,
+      "name": "AI E-commerce & Retail",
+      "slug": "e-commerce-retail",
+      "mock_slug": "e-commerce-retail",
+      "tools": ["shopify", "nosto", "bloomreach"]
+    },
+    {
+      "no": 37,
+      "name": "AI Market & Customer Research",
+      "slug": "market-customer-research",
+      "mock_slug": "market-customer-research",
+      "tools": ["qualtrics", "dovetail", "yabble"]
+    },
+    {
+      "no": 38,
+      "name": "AI HR & Recruiting",
+      "slug": "hr-recruiting",
+      "mock_slug": "hr-recruiting",
+      "tools": ["eightfold", "hirevue", "textio"]
+    },
+    {
+      "no": 39,
+      "name": "AI Career & Job Search",
+      "slug": "career-job-search",
+      "mock_slug": "career-job-search",
+      "tools": ["teal", "rezi", "jobscan"]
+    },
+    {
+      "no": 40,
+      "name": "AI Finance & Accounting",
+      "slug": "finance-accounting",
+      "mock_slug": "finance-accounting",
+      "tools": ["vic-ai", "datarails", "ramp"]
+    },
+    {
+      "no": 41,
+      "name": "AI Investing & Trading",
+      "slug": "investing-trading",
+      "mock_slug": "investing-trading",
+      "tools": ["trendspider", "trade-ideas", "danelfin"]
+    },
+    {
+      "no": 42,
+      "name": "AI Legal Tools",
+      "slug": "legal-tools",
+      "mock_slug": "legal-tools",
+      "tools": ["harvey", "spellbook", "vlex"]
+    },
+    {
+      "no": 43,
+      "name": "AI Compliance & Risk Management",
+      "slug": "compliance-risk-management",
+      "mock_slug": "compliance-risk-management",
+      "tools": ["workiva", "auditboard", "datasnipper"]
+    },
+    {
+      "no": 44,
+      "name": "AI Coding & Developer Tools",
+      "slug": "coding-developer-tools",
+      "mock_slug": "coding-developer-tools",
+      "tools": ["cursor", "github-copilot", "tabnine"]
+    },
+    {
+      "no": 45,
+      "name": "AI Website & App Builders",
+      "slug": "website-app-builders",
+      "mock_slug": "website-app-builders",
+      "tools": ["lovable", "bolt-new", "v0"]
+    },
+    {
+      "no": 46,
+      "name": "AI Software Testing & QA",
+      "slug": "software-testing-qa",
+      "mock_slug": "software-testing-qa",
+      "tools": ["mabl", "testim", "applitools"]
+    },
+    {
+      "no": 47,
+      "name": "AI Cybersecurity",
+      "slug": "cybersecurity",
+      "mock_slug": "cybersecurity",
+      "tools": ["darktrace", "crowdstrike", "sentinelone"]
+    },
+    {
+      "no": 48,
+      "name": "AI Models & Development Platforms",
+      "slug": "models-development-platforms",
+      "mock_slug": "models-development-platforms",
+      "tools": ["hugging-face", "replicate", "together-ai"]
+    },
+    {
+      "no": 49,
+      "name": "AI Data Preparation & Labeling",
+      "slug": "data-preparation-labeling",
+      "mock_slug": "data-preparation-labeling",
+      "tools": ["labelbox", "roboflow", "encord"]
+    },
+    {
+      "no": 50,
+      "name": "AI Robotics & Physical Automation",
+      "slug": "robotics-physical-automation",
+      "mock_slug": "robotics-physical-automation",
+      "tools": ["intrinsic", "nvidia-isaac", "covariant"]
+    },
+    {
+      "no": 51,
+      "name": "AI Education & Tutoring",
+      "slug": "education-tutoring",
+      "mock_slug": "education-tutoring",
+      "tools": ["khanmigo", "quizlet", "magicschool"]
+    },
+    {
+      "no": 52,
+      "name": "AI Language Learning",
+      "slug": "language-learning",
+      "mock_slug": "language-learning",
+      "tools": ["duolingo", "speak", "elsa-speak"]
+    },
+    {
+      "no": 53,
+      "name": "AI Healthcare & Clinical Tools",
+      "slug": "healthcare-clinical-tools",
+      "mock_slug": "healthcare-clinical-tools",
+      "tools": ["abridge", "aidoc", "nabla"]
+    },
+    {
+      "no": 54,
+      "name": "AI Wellness & Mental Health",
+      "slug": "wellness-mental-health",
+      "mock_slug": "wellness-mental-health",
+      "tools": ["wysa", "youper", "limbic"]
+    },
+    {
+      "no": 55,
+      "name": "AI Fitness & Nutrition",
+      "slug": "fitness-nutrition",
+      "mock_slug": "fitness-nutrition",
+      "tools": ["fitbod", "freeletics", "foodvisor"]
+    },
+    {
+      "no": 56,
+      "name": "AI Fashion & Beauty",
+      "slug": "fashion-beauty",
+      "mock_slug": "fashion-beauty",
+      "tools": ["perfect-corp", "vue-ai", "lily-ai"]
+    },
+    {
+      "no": 57,
+      "name": "AI Travel Planning",
+      "slug": "travel-planning",
+      "mock_slug": "travel-planning",
+      "tools": ["mindtrip", "layla", "wanderboat"]
+    },
+    {
+      "no": 58,
+      "name": "AI Gaming & Game Development",
+      "slug": "gaming-game-development",
+      "mock_slug": "gaming-game-development",
+      "tools": ["inworld", "scenario", "rosebud-ai"]
+    },
+    {
+      "no": 59,
+      "name": "AI Real Estate",
+      "slug": "real-estate",
+      "mock_slug": "real-estate",
+      "tools": ["restb-ai", "housecanary", "eliseai"]
+    },
+    {
+      "no": 60,
+      "name": "AI Architecture & Interior Design",
+      "slug": "architecture-interior-design",
+      "mock_slug": "architecture-interior-design",
+      "tools": ["planner-5d", "finch", "maket"]
+    },
+    {
+      "no": 61,
+      "name": "AI Engineering & CAD",
+      "slug": "engineering-cad",
+      "mock_slug": "engineering-cad",
+      "tools": ["autodesk-fusion", "ptc-creo", "altair"]
+    },
+    {
+      "no": 62,
+      "name": "AI Manufacturing & Quality Control",
+      "slug": "manufacturing-quality-control",
+      "mock_slug": "manufacturing-quality-control",
+      "tools": ["instrumental", "landing-ai", "augury"]
+    },
+    {
+      "no": 63,
+      "name": "AI Logistics & Supply Chain",
+      "slug": "logistics-supply-chain",
+      "mock_slug": "logistics-supply-chain",
+      "tools": ["o9-solutions", "project44", "blue-yonder"]
+    },
+    {
+      "no": 64,
+      "name": "AI Agriculture & Farming",
+      "slug": "agriculture-farming",
+      "mock_slug": "agriculture-farming",
+      "tools": ["cropx", "taranis", "prospera"]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Abridge",
+      "url": "https://abridge.com",
+      "existing": false,
+      "slug": "abridge",
+      "categories": [53]
+    },
+    {
+      "name": "ActiveCampaign",
+      "url": "https://activecampaign.com",
+      "existing": true,
+      "slug": "activecampaign",
+      "categories": [28]
+    },
+    {
+      "name": "Ada",
+      "url": "https://ada.cx",
+      "existing": false,
+      "slug": "ada",
+      "categories": [34]
+    },
+    {
+      "name": "AdCreative.ai",
+      "url": "https://adcreative.ai",
+      "existing": false,
+      "slug": "adcreative-ai",
+      "categories": [30]
+    },
+    {
+      "name": "Adobe Acrobat",
+      "url": "https://acrobat.adobe.com",
+      "existing": false,
+      "slug": "adobe-acrobat",
+      "categories": [23]
+    },
+    {
+      "name": "Adobe Firefly",
+      "url": "https://firefly.adobe.com",
+      "existing": true,
+      "slug": "adobe-firefly",
+      "categories": [8]
+    },
+    {
+      "name": "Adobe Podcast",
+      "url": "https://podcast.adobe.com",
+      "existing": false,
+      "slug": "adobe-podcast",
+      "categories": [12]
+    },
+    {
+      "name": "Ahrefs",
+      "url": "https://ahrefs.com",
+      "existing": true,
+      "slug": "ahrefs",
+      "categories": [29]
+    },
+    {
+      "name": "Aidoc",
+      "url": "https://aidoc.com",
+      "existing": false,
+      "slug": "aidoc",
+      "categories": [53]
+    },
+    {
+      "name": "AIVA",
+      "url": "https://aiva.ai",
+      "existing": false,
+      "slug": "aiva",
+      "categories": [14]
+    },
+    {
+      "name": "Ajelix",
+      "url": "https://ajelix.com",
+      "existing": false,
+      "slug": "ajelix",
+      "categories": [25]
+    },
+    {
+      "name": "Altair",
+      "url": "https://altair.com",
+      "existing": false,
+      "slug": "altair",
+      "categories": [61]
+    },
+    {
+      "name": "Apollo",
+      "url": "https://apollo.io",
+      "existing": true,
+      "slug": "apollo-io",
+      "categories": [33]
+    },
+    {
+      "name": "Applitools",
+      "url": "https://applitools.com",
+      "existing": false,
+      "slug": "applitools",
+      "categories": [46]
+    },
+    {
+      "name": "Asana",
+      "url": "https://asana.com",
+      "existing": true,
+      "slug": "asana",
+      "categories": [22]
+    },
+    {
+      "name": "AuditBoard",
+      "url": "https://auditboard.com",
+      "existing": false,
+      "slug": "auditboard",
+      "categories": [43]
+    },
+    {
+      "name": "Augury",
+      "url": "https://augury.com",
+      "existing": false,
+      "slug": "augury",
+      "categories": [62]
+    },
+    {
+      "name": "Auphonic",
+      "url": "https://auphonic.com",
+      "existing": false,
+      "slug": "auphonic",
+      "categories": [12]
+    },
+    {
+      "name": "Autodesk Flow Studio",
+      "url": "https://autodesk.com/products/flow-studio",
+      "existing": false,
+      "slug": "autodesk-flow-studio",
+      "categories": [11]
+    },
+    {
+      "name": "Autodesk Fusion",
+      "url": "https://autodesk.com/products/fusion-360",
+      "existing": false,
+      "slug": "autodesk-fusion",
+      "categories": [61]
+    },
+    {
+      "name": "Beautiful.ai",
+      "url": "https://beautiful.ai",
+      "existing": false,
+      "slug": "beautiful-ai",
+      "categories": [17]
+    },
+    {
+      "name": "Bloomreach",
+      "url": "https://bloomreach.com",
+      "existing": false,
+      "slug": "bloomreach",
+      "categories": [36]
+    },
+    {
+      "name": "Blue Yonder",
+      "url": "https://blueyonder.com",
+      "existing": false,
+      "slug": "blue-yonder",
+      "categories": [63]
+    },
+    {
+      "name": "Bolt",
+      "url": "https://bolt.new",
+      "existing": true,
+      "slug": "bolt-new",
+      "categories": [45]
+    },
+    {
+      "name": "Brave Search",
+      "url": "https://search.brave.com",
+      "existing": false,
+      "slug": "brave-search",
+      "categories": [3]
+    },
+    {
+      "name": "Braze",
+      "url": "https://braze.com",
+      "existing": false,
+      "slug": "braze",
+      "categories": [28]
+    },
+    {
+      "name": "Brevo",
+      "url": "https://brevo.com",
+      "existing": true,
+      "slug": "brevo",
+      "categories": [32]
+    },
+    {
+      "name": "Buffer",
+      "url": "https://buffer.com",
+      "existing": true,
+      "slug": "buffer",
+      "categories": [31]
+    },
+    {
+      "name": "Canva",
+      "url": "https://canva.com",
+      "existing": true,
+      "slug": "canva",
+      "categories": [9]
+    },
+    {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com",
+      "existing": true,
+      "slug": "chatgpt",
+      "categories": [1]
+    },
+    {
+      "name": "ChatPDF",
+      "url": "https://chatpdf.com",
+      "existing": false,
+      "slug": "chatpdf",
+      "categories": [23]
+    },
+    {
+      "name": "Claude",
+      "url": "https://claude.ai",
+      "existing": true,
+      "slug": "claude",
+      "categories": [1]
+    },
+    {
+      "name": "Clay",
+      "url": "https://clay.com",
+      "existing": false,
+      "slug": "clay",
+      "categories": [33]
+    },
+    {
+      "name": "ClickUp",
+      "url": "https://clickup.com",
+      "existing": true,
+      "slug": "clickup",
+      "categories": [19, 22]
+    },
+    {
+      "name": "Consensus",
+      "url": "https://consensus.app",
+      "existing": false,
+      "slug": "consensus",
+      "categories": [4]
+    },
+    {
+      "name": "Covariant",
+      "url": "https://covariant.ai",
+      "existing": false,
+      "slug": "covariant",
+      "categories": [50]
+    },
+    {
+      "name": "CropX",
+      "url": "https://cropx.com",
+      "existing": false,
+      "slug": "cropx",
+      "categories": [64]
+    },
+    {
+      "name": "CrowdStrike",
+      "url": "https://crowdstrike.com",
+      "existing": false,
+      "slug": "crowdstrike",
+      "categories": [47]
+    },
+    {
+      "name": "Cursor",
+      "url": "https://cursor.com",
+      "existing": true,
+      "slug": "cursor",
+      "categories": [44]
+    },
+    {
+      "name": "D-ID",
+      "url": "https://d-id.com",
+      "existing": false,
+      "slug": "d-id",
+      "categories": [15]
+    },
+    {
+      "name": "Danelfin",
+      "url": "https://danelfin.com",
+      "existing": false,
+      "slug": "danelfin",
+      "categories": [41]
+    },
+    {
+      "name": "Darktrace",
+      "url": "https://darktrace.com",
+      "existing": false,
+      "slug": "darktrace",
+      "categories": [47]
+    },
+    {
+      "name": "Datarails",
+      "url": "https://datarails.com",
+      "existing": false,
+      "slug": "datarails",
+      "categories": [40]
+    },
+    {
+      "name": "DataRobot",
+      "url": "https://datarobot.com",
+      "existing": false,
+      "slug": "datarobot",
+      "categories": [26]
+    },
+    {
+      "name": "DataSnipper",
+      "url": "https://datasnipper.com",
+      "existing": false,
+      "slug": "datasnipper",
+      "categories": [43]
+    },
+    {
+      "name": "DeepL",
+      "url": "https://deepl.com",
+      "existing": false,
+      "slug": "deepl",
+      "categories": [7]
+    },
+    {
+      "name": "DeepMotion",
+      "url": "https://deepmotion.com",
+      "existing": false,
+      "slug": "deepmotion",
+      "categories": [11]
+    },
+    {
+      "name": "Descript",
+      "url": "https://descript.com",
+      "existing": true,
+      "slug": "descript",
+      "categories": [10]
+    },
+    {
+      "name": "Dovetail",
+      "url": "https://dovetail.com",
+      "existing": false,
+      "slug": "dovetail",
+      "categories": [37]
+    },
+    {
+      "name": "Duolingo",
+      "url": "https://duolingo.com",
+      "existing": false,
+      "slug": "duolingo",
+      "categories": [52]
+    },
+    {
+      "name": "Eightfold",
+      "url": "https://eightfold.ai",
+      "existing": false,
+      "slug": "eightfold",
+      "categories": [38]
+    },
+    {
+      "name": "ElevenLabs",
+      "url": "https://elevenlabs.io",
+      "existing": true,
+      "slug": "elevenlabs",
+      "categories": [13]
+    },
+    {
+      "name": "Elicit",
+      "url": "https://elicit.com",
+      "existing": false,
+      "slug": "elicit",
+      "categories": [4]
+    },
+    {
+      "name": "EliseAI",
+      "url": "https://eliseai.com",
+      "existing": false,
+      "slug": "eliseai",
+      "categories": [59]
+    },
+    {
+      "name": "ELSA Speak",
+      "url": "https://elsaspeak.com",
+      "existing": false,
+      "slug": "elsa-speak",
+      "categories": [52]
+    },
+    {
+      "name": "Encord",
+      "url": "https://encord.com",
+      "existing": false,
+      "slug": "encord",
+      "categories": [49]
+    },
+    {
+      "name": "Fathom",
+      "url": "https://fathom.video",
+      "existing": false,
+      "slug": "fathom",
+      "categories": [18]
+    },
+    {
+      "name": "Finch",
+      "url": "https://finch3d.com",
+      "existing": false,
+      "slug": "finch",
+      "categories": [60]
+    },
+    {
+      "name": "Fireflies",
+      "url": "https://fireflies.ai",
+      "existing": true,
+      "slug": "fireflies-ai",
+      "categories": [18]
+    },
+    {
+      "name": "Fitbod",
+      "url": "https://fitbod.me",
+      "existing": false,
+      "slug": "fitbod",
+      "categories": [55]
+    },
+    {
+      "name": "Foodvisor",
+      "url": "https://foodvisor.io",
+      "existing": false,
+      "slug": "foodvisor",
+      "categories": [55]
+    },
+    {
+      "name": "Freeletics",
+      "url": "https://freeletics.com",
+      "existing": false,
+      "slug": "freeletics",
+      "categories": [55]
+    },
+    {
+      "name": "Gamma",
+      "url": "https://gamma.app",
+      "existing": false,
+      "slug": "gamma",
+      "categories": [17]
+    },
+    {
+      "name": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
+      "existing": true,
+      "slug": "github-copilot",
+      "categories": [44]
+    },
+    {
+      "name": "Glean",
+      "url": "https://glean.com",
+      "existing": false,
+      "slug": "glean",
+      "categories": [24]
+    },
+    {
+      "name": "Gong",
+      "url": "https://gong.io",
+      "existing": true,
+      "slug": "gong",
+      "categories": [33]
+    },
+    {
+      "name": "Gemini",
+      "url": "https://gemini.google.com",
+      "existing": true,
+      "slug": "google-gemini",
+      "categories": [1]
+    },
+    {
+      "name": "GPTZero",
+      "url": "https://gptzero.me",
+      "existing": false,
+      "slug": "gptzero",
+      "categories": [6]
+    },
+    {
+      "name": "Grammarly",
+      "url": "https://grammarly.com",
+      "existing": true,
+      "slug": "grammarly",
+      "categories": [5]
+    },
+    {
+      "name": "Guru",
+      "url": "https://getguru.com",
+      "existing": false,
+      "slug": "guru",
+      "categories": [24]
+    },
+    {
+      "name": "Harvey",
+      "url": "https://harvey.ai",
+      "existing": false,
+      "slug": "harvey",
+      "categories": [42]
+    },
+    {
+      "name": "HeyGen",
+      "url": "https://heygen.com",
+      "existing": true,
+      "slug": "heygen",
+      "categories": [15]
+    },
+    {
+      "name": "HireVue",
+      "url": "https://hirevue.com",
+      "existing": false,
+      "slug": "hirevue",
+      "categories": [38]
+    },
+    {
+      "name": "Hive Moderation",
+      "url": "https://hivemoderation.com",
+      "existing": false,
+      "slug": "hive-moderation",
+      "categories": [6]
+    },
+    {
+      "name": "Hootsuite",
+      "url": "https://hootsuite.com",
+      "existing": true,
+      "slug": "hootsuite",
+      "categories": [31]
+    },
+    {
+      "name": "HouseCanary",
+      "url": "https://housecanary.com",
+      "existing": false,
+      "slug": "housecanary",
+      "categories": [59]
+    },
+    {
+      "name": "HubSpot",
+      "url": "https://hubspot.com",
+      "existing": true,
+      "slug": "hubspot",
+      "categories": [28]
+    },
+    {
+      "name": "Hugging Face",
+      "url": "https://huggingface.co",
+      "existing": true,
+      "slug": "hugging-face",
+      "categories": [48]
+    },
+    {
+      "name": "Humata",
+      "url": "https://humata.ai",
+      "existing": false,
+      "slug": "humata",
+      "categories": [23]
+    },
+    {
+      "name": "Ideogram",
+      "url": "https://ideogram.ai",
+      "existing": false,
+      "slug": "ideogram",
+      "categories": [8]
+    },
+    {
+      "name": "Instrumental",
+      "url": "https://instrumental.com",
+      "existing": false,
+      "slug": "instrumental",
+      "categories": [62]
+    },
+    {
+      "name": "Intercom",
+      "url": "https://intercom.com",
+      "existing": true,
+      "slug": "intercom",
+      "categories": [34]
+    },
+    {
+      "name": "Intrinsic",
+      "url": "https://intrinsic.ai",
+      "existing": false,
+      "slug": "intrinsic",
+      "categories": [50]
+    },
+    {
+      "name": "Inworld",
+      "url": "https://inworld.ai",
+      "existing": false,
+      "slug": "inworld",
+      "categories": [58]
+    },
+    {
+      "name": "iZotope",
+      "url": "https://izotope.com",
+      "existing": false,
+      "slug": "izotope",
+      "categories": [12]
+    },
+    {
+      "name": "Jasper",
+      "url": "https://jasper.ai",
+      "existing": true,
+      "slug": "jasper",
+      "categories": [5]
+    },
+    {
+      "name": "Jobscan",
+      "url": "https://jobscan.co",
+      "existing": false,
+      "slug": "jobscan",
+      "categories": [39]
+    },
+    {
+      "name": "Jotform",
+      "url": "https://jotform.com",
+      "existing": true,
+      "slug": "jotform",
+      "categories": [27]
+    },
+    {
+      "name": "Julius",
+      "url": "https://julius.ai",
+      "existing": false,
+      "slug": "julius",
+      "categories": [25]
+    },
+    {
+      "name": "Kaedim",
+      "url": "https://kaedim3d.com",
+      "existing": false,
+      "slug": "kaedim",
+      "categories": [16]
+    },
+    {
+      "name": "Khanmigo",
+      "url": "https://khanmigo.ai",
+      "existing": false,
+      "slug": "khanmigo",
+      "categories": [51]
+    },
+    {
+      "name": "Klaviyo",
+      "url": "https://klaviyo.com",
+      "existing": true,
+      "slug": "klaviyo",
+      "categories": [32]
+    },
+    {
+      "name": "Krikey AI",
+      "url": "https://krikey.ai",
+      "existing": false,
+      "slug": "krikey-ai",
+      "categories": [11]
+    },
+    {
+      "name": "Labelbox",
+      "url": "https://labelbox.com",
+      "existing": false,
+      "slug": "labelbox",
+      "categories": [49]
+    },
+    {
+      "name": "Landing AI",
+      "url": "https://landing.ai",
+      "existing": false,
+      "slug": "landing-ai",
+      "categories": [62]
+    },
+    {
+      "name": "Layla",
+      "url": "https://layla.ai",
+      "existing": false,
+      "slug": "layla",
+      "categories": [57]
+    },
+    {
+      "name": "Lily AI",
+      "url": "https://lily.ai",
+      "existing": false,
+      "slug": "lily-ai",
+      "categories": [56]
+    },
+    {
+      "name": "Limbic",
+      "url": "https://limbic.ai",
+      "existing": false,
+      "slug": "limbic",
+      "categories": [54]
+    },
+    {
+      "name": "Lindy",
+      "url": "https://lindy.ai",
+      "existing": false,
+      "slug": "lindy",
+      "categories": [2]
+    },
+    {
+      "name": "Looka",
+      "url": "https://looka.com",
+      "existing": false,
+      "slug": "looka",
+      "categories": [9]
+    },
+    {
+      "name": "Lovable",
+      "url": "https://lovable.dev",
+      "existing": true,
+      "slug": "lovable",
+      "categories": [45]
+    },
+    {
+      "name": "mabl",
+      "url": "https://mabl.com",
+      "existing": false,
+      "slug": "mabl",
+      "categories": [46]
+    },
+    {
+      "name": "MagicSchool",
+      "url": "https://magicschool.ai",
+      "existing": false,
+      "slug": "magicschool",
+      "categories": [51]
+    },
+    {
+      "name": "Mailchimp",
+      "url": "https://mailchimp.com",
+      "existing": true,
+      "slug": "mailchimp",
+      "categories": [32]
+    },
+    {
+      "name": "Maket",
+      "url": "https://maket.ai",
+      "existing": false,
+      "slug": "maket",
+      "categories": [60]
+    },
+    {
+      "name": "Meshy",
+      "url": "https://meshy.ai",
+      "existing": false,
+      "slug": "meshy",
+      "categories": [16]
+    },
+    {
+      "name": "Midjourney",
+      "url": "https://midjourney.com",
+      "existing": true,
+      "slug": "midjourney",
+      "categories": [8]
+    },
+    {
+      "name": "Mindtrip",
+      "url": "https://mindtrip.ai",
+      "existing": false,
+      "slug": "mindtrip",
+      "categories": [57]
+    },
+    {
+      "name": "monday.com",
+      "url": "https://monday.com",
+      "existing": true,
+      "slug": "monday-com",
+      "categories": [22]
+    },
+    {
+      "name": "Motion",
+      "url": "https://usemotion.com",
+      "existing": true,
+      "slug": "motion",
+      "categories": [19, 21]
+    },
+    {
+      "name": "Murf",
+      "url": "https://murf.ai",
+      "existing": false,
+      "slug": "murf",
+      "categories": [13]
+    },
+    {
+      "name": "n8n",
+      "url": "https://n8n.io",
+      "existing": true,
+      "slug": "n8n",
+      "categories": [2]
+    },
+    {
+      "name": "Nabla",
+      "url": "https://nabla.com",
+      "existing": false,
+      "slug": "nabla",
+      "categories": [53]
+    },
+    {
+      "name": "Nosto",
+      "url": "https://nosto.com",
+      "existing": false,
+      "slug": "nosto",
+      "categories": [36]
+    },
+    {
+      "name": "Notion",
+      "url": "https://notion.com",
+      "existing": true,
+      "slug": "notion",
+      "categories": [24]
+    },
+    {
+      "name": "NVIDIA Isaac",
+      "url": "https://developer.nvidia.com/isaac",
+      "existing": false,
+      "slug": "nvidia-isaac",
+      "categories": [50]
+    },
+    {
+      "name": "o9 Solutions",
+      "url": "https://o9solutions.com",
+      "existing": false,
+      "slug": "o9-solutions",
+      "categories": [63]
+    },
+    {
+      "name": "Originality.ai",
+      "url": "https://originality.ai",
+      "existing": false,
+      "slug": "originality-ai",
+      "categories": [6]
+    },
+    {
+      "name": "Otter",
+      "url": "https://otter.ai",
+      "existing": true,
+      "slug": "otter-ai",
+      "categories": [18]
+    },
+    {
+      "name": "Pencil",
+      "url": "https://trypencil.com",
+      "existing": false,
+      "slug": "pencil",
+      "categories": [30]
+    },
+    {
+      "name": "Perfect Corp",
+      "url": "https://perfectcorp.com",
+      "existing": false,
+      "slug": "perfect-corp",
+      "categories": [56]
+    },
+    {
+      "name": "Perplexity",
+      "url": "https://perplexity.ai",
+      "existing": true,
+      "slug": "perplexity",
+      "categories": [3]
+    },
+    {
+      "name": "Phrase",
+      "url": "https://phrase.com",
+      "existing": false,
+      "slug": "phrase",
+      "categories": [7]
+    },
+    {
+      "name": "Planner 5D",
+      "url": "https://planner5d.com",
+      "existing": false,
+      "slug": "planner-5d",
+      "categories": [60]
+    },
+    {
+      "name": "Plus AI",
+      "url": "https://plusai.com",
+      "existing": false,
+      "slug": "plus-ai",
+      "categories": [17]
+    },
+    {
+      "name": "project44",
+      "url": "https://project44.com",
+      "existing": false,
+      "slug": "project44",
+      "categories": [63]
+    },
+    {
+      "name": "Prospera",
+      "url": "https://prospera.ag",
+      "existing": false,
+      "slug": "prospera",
+      "categories": [64]
+    },
+    {
+      "name": "PTC Creo",
+      "url": "https://ptc.com/en/products/creo",
+      "existing": false,
+      "slug": "ptc-creo",
+      "categories": [61]
+    },
+    {
+      "name": "Quadratic",
+      "url": "https://quadratichq.com",
+      "existing": false,
+      "slug": "quadratic",
+      "categories": [25]
+    },
+    {
+      "name": "Qualtrics",
+      "url": "https://qualtrics.com",
+      "existing": false,
+      "slug": "qualtrics",
+      "categories": [37]
+    },
+    {
+      "name": "Quizlet",
+      "url": "https://quizlet.com",
+      "existing": false,
+      "slug": "quizlet",
+      "categories": [51]
+    },
+    {
+      "name": "Ramp",
+      "url": "https://ramp.com",
+      "existing": false,
+      "slug": "ramp",
+      "categories": [40]
+    },
+    {
+      "name": "Reclaim",
+      "url": "https://reclaim.ai",
+      "existing": true,
+      "slug": "reclaim-ai",
+      "categories": [21]
+    },
+    {
+      "name": "Recraft",
+      "url": "https://recraft.ai",
+      "existing": false,
+      "slug": "recraft",
+      "categories": [9]
+    },
+    {
+      "name": "Replicate",
+      "url": "https://replicate.com",
+      "existing": false,
+      "slug": "replicate",
+      "categories": [48]
+    },
+    {
+      "name": "Restb.ai",
+      "url": "https://restb.ai",
+      "existing": false,
+      "slug": "restb-ai",
+      "categories": [59]
+    },
+    {
+      "name": "Retell AI",
+      "url": "https://retellai.com",
+      "existing": false,
+      "slug": "retell-ai",
+      "categories": [35]
+    },
+    {
+      "name": "Rezi",
+      "url": "https://rezi.ai",
+      "existing": false,
+      "slug": "rezi",
+      "categories": [39]
+    },
+    {
+      "name": "Roboflow",
+      "url": "https://roboflow.com",
+      "existing": false,
+      "slug": "roboflow",
+      "categories": [49]
+    },
+    {
+      "name": "Rosebud AI",
+      "url": "https://rosebud.ai",
+      "existing": false,
+      "slug": "rosebud-ai",
+      "categories": [58]
+    },
+    {
+      "name": "Runway",
+      "url": "https://runwayml.com",
+      "existing": true,
+      "slug": "runway",
+      "categories": [10]
+    },
+    {
+      "name": "SaneBox",
+      "url": "https://sanebox.com",
+      "existing": false,
+      "slug": "sanebox",
+      "categories": [20]
+    },
+    {
+      "name": "Scenario",
+      "url": "https://scenario.com",
+      "existing": false,
+      "slug": "scenario",
+      "categories": [58]
+    },
+    {
+      "name": "SciSpace",
+      "url": "https://scispace.com",
+      "existing": false,
+      "slug": "scispace",
+      "categories": [4]
+    },
+    {
+      "name": "Semrush",
+      "url": "https://semrush.com",
+      "existing": true,
+      "slug": "semrush",
+      "categories": [29]
+    },
+    {
+      "name": "SentinelOne",
+      "url": "https://sentinelone.com",
+      "existing": false,
+      "slug": "sentinelone",
+      "categories": [47]
+    },
+    {
+      "name": "Shopify",
+      "url": "https://shopify.com",
+      "existing": true,
+      "slug": "shopify",
+      "categories": [36]
+    },
+    {
+      "name": "Shortwave",
+      "url": "https://shortwave.com",
+      "existing": false,
+      "slug": "shortwave",
+      "categories": [20]
+    },
+    {
+      "name": "Smartling",
+      "url": "https://smartling.com",
+      "existing": false,
+      "slug": "smartling",
+      "categories": [7]
+    },
+    {
+      "name": "Smartly",
+      "url": "https://smartly.io",
+      "existing": false,
+      "slug": "smartly",
+      "categories": [30]
+    },
+    {
+      "name": "Soundraw",
+      "url": "https://soundraw.io",
+      "existing": false,
+      "slug": "soundraw",
+      "categories": [14]
+    },
+    {
+      "name": "Speak",
+      "url": "https://speak.com",
+      "existing": false,
+      "slug": "speak",
+      "categories": [52]
+    },
+    {
+      "name": "Spellbook",
+      "url": "https://spellbook.legal",
+      "existing": false,
+      "slug": "spellbook",
+      "categories": [42]
+    },
+    {
+      "name": "Sprout Social",
+      "url": "https://sproutsocial.com",
+      "existing": true,
+      "slug": "sprout-social",
+      "categories": [31]
+    },
+    {
+      "name": "Suno",
+      "url": "https://suno.com",
+      "existing": true,
+      "slug": "suno",
+      "categories": [14]
+    },
+    {
+      "name": "Superhuman",
+      "url": "https://superhuman.com",
+      "existing": true,
+      "slug": "superhuman",
+      "categories": [20]
+    },
+    {
+      "name": "Surfer",
+      "url": "https://surferseo.com",
+      "existing": true,
+      "slug": "surfer",
+      "categories": [29]
+    },
+    {
+      "name": "SurveyMonkey",
+      "url": "https://surveymonkey.com",
+      "existing": true,
+      "slug": "surveymonkey",
+      "categories": [27]
+    },
+    {
+      "name": "Synthesia",
+      "url": "https://synthesia.io",
+      "existing": true,
+      "slug": "synthesia",
+      "categories": [10, 15]
+    },
+    {
+      "name": "Synthflow",
+      "url": "https://synthflow.ai",
+      "existing": false,
+      "slug": "synthflow",
+      "categories": [35]
+    },
+    {
+      "name": "Tableau",
+      "url": "https://tableau.com",
+      "existing": true,
+      "slug": "tableau",
+      "categories": [26]
+    },
+    {
+      "name": "Tabnine",
+      "url": "https://tabnine.com",
+      "existing": false,
+      "slug": "tabnine",
+      "categories": [44]
+    },
+    {
+      "name": "Taranis",
+      "url": "https://taranis.com",
+      "existing": false,
+      "slug": "taranis",
+      "categories": [64]
+    },
+    {
+      "name": "Taskade",
+      "url": "https://taskade.com",
+      "existing": false,
+      "slug": "taskade",
+      "categories": [19]
+    },
+    {
+      "name": "Teal",
+      "url": "https://tealhq.com",
+      "existing": false,
+      "slug": "teal",
+      "categories": [39]
+    },
+    {
+      "name": "Testim",
+      "url": "https://testim.io",
+      "existing": false,
+      "slug": "testim",
+      "categories": [46]
+    },
+    {
+      "name": "Textio",
+      "url": "https://textio.com",
+      "existing": false,
+      "slug": "textio",
+      "categories": [38]
+    },
+    {
+      "name": "ThoughtSpot",
+      "url": "https://thoughtspot.com",
+      "existing": false,
+      "slug": "thoughtspot",
+      "categories": [26]
+    },
+    {
+      "name": "Together AI",
+      "url": "https://together.ai",
+      "existing": false,
+      "slug": "together-ai",
+      "categories": [48]
+    },
+    {
+      "name": "Trade Ideas",
+      "url": "https://trade-ideas.com",
+      "existing": false,
+      "slug": "trade-ideas",
+      "categories": [41]
+    },
+    {
+      "name": "TrendSpider",
+      "url": "https://trendspider.com",
+      "existing": false,
+      "slug": "trendspider",
+      "categories": [41]
+    },
+    {
+      "name": "Trevor AI",
+      "url": "https://trevorai.com",
+      "existing": false,
+      "slug": "trevor-ai",
+      "categories": [21]
+    },
+    {
+      "name": "Tripo",
+      "url": "https://tripo3d.ai",
+      "existing": false,
+      "slug": "tripo",
+      "categories": [16]
+    },
+    {
+      "name": "Typeform",
+      "url": "https://typeform.com",
+      "existing": true,
+      "slug": "typeform",
+      "categories": [27]
+    },
+    {
+      "name": "v0",
+      "url": "https://v0.app",
+      "existing": true,
+      "slug": "v0",
+      "categories": [45]
+    },
+    {
+      "name": "Vapi",
+      "url": "https://vapi.ai",
+      "existing": false,
+      "slug": "vapi",
+      "categories": [35]
+    },
+    {
+      "name": "Vic.ai",
+      "url": "https://vic.ai",
+      "existing": false,
+      "slug": "vic-ai",
+      "categories": [40]
+    },
+    {
+      "name": "vLex",
+      "url": "https://vlex.com",
+      "existing": false,
+      "slug": "vlex",
+      "categories": [42]
+    },
+    {
+      "name": "Vue.ai",
+      "url": "https://vue.ai",
+      "existing": false,
+      "slug": "vue-ai",
+      "categories": [56]
+    },
+    {
+      "name": "Wanderboat",
+      "url": "https://wanderboat.ai",
+      "existing": false,
+      "slug": "wanderboat",
+      "categories": [57]
+    },
+    {
+      "name": "WellSaid",
+      "url": "https://wellsaid.io",
+      "existing": false,
+      "slug": "wellsaid",
+      "categories": [13]
+    },
+    {
+      "name": "Wordtune",
+      "url": "https://wordtune.com",
+      "existing": true,
+      "slug": "wordtune",
+      "categories": [5]
+    },
+    {
+      "name": "Workiva",
+      "url": "https://workiva.com",
+      "existing": false,
+      "slug": "workiva",
+      "categories": [43]
+    },
+    {
+      "name": "Wysa",
+      "url": "https://wysa.com",
+      "existing": false,
+      "slug": "wysa",
+      "categories": [54]
+    },
+    {
+      "name": "Yabble",
+      "url": "https://yabble.com",
+      "existing": false,
+      "slug": "yabble",
+      "categories": [37]
+    },
+    {
+      "name": "You.com",
+      "url": "https://you.com",
+      "existing": false,
+      "slug": "you-com",
+      "categories": [3]
+    },
+    {
+      "name": "Youper",
+      "url": "https://youper.ai",
+      "existing": false,
+      "slug": "youper",
+      "categories": [54]
+    },
+    {
+      "name": "Zapier",
+      "url": "https://zapier.com",
+      "existing": true,
+      "slug": "zapier",
+      "categories": [2]
+    },
+    {
+      "name": "Zendesk",
+      "url": "https://zendesk.com",
+      "existing": true,
+      "slug": "zendesk",
+      "categories": [34]
+    }
+  ]
+}

@@ -103,6 +103,9 @@ export function parseSoftwareForm(form: FormData): { values: Row; categoryIds: n
   const officialRaw = str(form, "official_url");
   const official = officialRaw ? safeHttpUrl(officialRaw) : null;
   if (officialRaw && !official) err.add("official_url", "Enter a full http(s) URL, e.g. https://example.com.");
+  const pricingRaw = str(form, "pricing_url");
+  const pricingUrl = pricingRaw ? safeHttpUrl(pricingRaw) : null;
+  if (pricingRaw && !pricingUrl) err.add("pricing_url", "Enter a full http(s) URL, e.g. https://example.com/pricing.");
   const priceModel = str(form, "price_model") || "unknown";
   if (!(PRICE_MODELS as readonly string[]).includes(priceModel)) err.add("price_model", "Choose a pricing model.");
   const priceText = str(form, "price_text");
@@ -124,6 +127,7 @@ export function parseSoftwareForm(form: FormData): { values: Row; categoryIds: n
     summary: summary || null,
     body_blocks: blocksField(err, form, "body_blocks"),
     official_url: official,
+    pricing_url: pricingUrl,
     primary_category_id: int(form, "primary_category_id"),
     logo_media_id: int(form, "logo_media_id"),
     price_model: priceModel,
@@ -251,6 +255,7 @@ export function softwareFormEcho(form: FormData, base: Row = {}): { rec: Row; ca
     "name",
     "slug",
     "official_url",
+    "pricing_url",
     "tagline",
     "summary",
     "license",

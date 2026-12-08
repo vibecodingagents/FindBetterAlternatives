@@ -183,6 +183,14 @@ const priceLabels: Record<string, string> = {
         </select>
       </div>
       <Field
+        name="pricing_url"
+        label="Official pricing page"
+        type="url"
+        value={s("pricing_url")}
+        hint="The vendor's own pricing page, cited as the pricing source."
+        error={errors["pricing_url"]}
+      />
+      <Field
         name="price_text"
         label="Price text"
         value={s("price_text")}

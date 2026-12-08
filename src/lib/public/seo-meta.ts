@@ -159,3 +159,35 @@ export function alternativesDescription(name: string, alternatives: string[], ye
   const lead = leads.find((l) => l.length + 2 + shortestTail.length <= max) ?? leads.at(-1) ?? name;
   return composeDescription(lead, [tails], max);
 }
+
+/** Automatic title of an AI Tools category page: its exact name, plus the tools when that still fits. */
+export function aiCategoryTitle(name: string, tools: string[], max = TITLE_MAX): string {
+  const n = name.trim();
+  return firstFit([`${n}: ${listJoin(tools)}`, `${n} Tools Compared`, `${n} Tools`], max, n);
+}
+
+/** Automatic meta description of an AI Tools category page, from its name and the tools it lists. */
+export function aiCategoryDescription(name: string, tools: string[], max = DESC_MAX): string {
+  const topic = name.trim();
+  const list = listJoin(tools);
+  const options = [
+    `Compare ${tools.length} ${topic.toLowerCase()} tools: ${list}. See what each one does, how it is priced and the best alternatives.`,
+    `Compare ${list} in ${topic}: what each tool does, how it is priced and its alternatives.`,
+    `Compare ${list}: what each tool does and how it is priced.`,
+  ];
+  return options.find((o) => o.length <= max) ?? clip(options[options.length - 1] ?? "", max);
+}
+
+/** Automatic title and description of the AI Tools directory index. */
+export function aiIndexTitle(categories: number): string {
+  return categories > 1 ? `AI Tools Directory: ${categories} Categories` : "AI Tools Directory";
+}
+export function aiIndexDescription(categories: string[], max = DESC_MAX): string {
+  const first = categories.slice(0, 3);
+  const base = `Browse AI tools by task in ${categories.length} categories`;
+  const options = [
+    `${base}, from ${listJoin(first.map((c) => c.replace(/^AI /, "").toLowerCase()))} to more. Each tool links to its profile and alternatives.`,
+    `${base}. Each tool links to its profile, pricing and alternatives.`,
+  ];
+  return options.find((o) => o.length <= max) ?? clip(options[1] ?? base, max);
+}

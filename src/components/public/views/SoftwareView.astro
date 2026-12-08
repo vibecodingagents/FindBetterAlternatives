@@ -1,4 +1,5 @@
 ---
+import { categoryPath } from "~/lib/ai-tools/paths";
 import { linkAttrs } from "~/lib/links";
 import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
@@ -41,7 +42,7 @@ const description =
   });
 const crumbs = [
   { label: "Categories", href: "/categories/" },
-  ...(primary ? [{ label: primary.name, href: `/categories/${primary.slug}/` }] : []),
+  ...(primary ? [{ label: primary.name, href: categoryPath(primary) }] : []),
   { label: sw.name, href: path },
 ];
 // Structured data: factual fields only. No ratings, reviews or prices we have not verified (CLAUDE.md rule 7).
@@ -98,7 +99,7 @@ const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold 
           <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{sw.name}</h1>
           {primary && (
             <a
-              href={`/categories/${primary.slug}/`}
+              href={categoryPath(primary)}
               class="mt-1 inline-block text-sm font-medium text-brand-700 hover:underline"
             >
               {primary.name}
@@ -236,7 +237,7 @@ const blockText = "[&_.prose-fba]:space-y-4 [&_h2]:text-xl [&_h2]:font-semibold 
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
           {primary && (
             <li>
-              <a href={`/categories/${primary.slug}/`} class="font-medium text-brand-700 underline">
+              <a href={categoryPath(primary)} class="font-medium text-brand-700 underline">
                 <span aria-hidden="true">←</span> {primary.name}
               </a>
             </li>

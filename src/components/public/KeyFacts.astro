@@ -1,11 +1,12 @@
 ---
+import { categoryPath } from "~/lib/ai-tools/paths";
 import { parseJsonArray, type PublicSoftware } from "~/lib/public/content";
 import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
 
 /** A product's key facts as a strip of tiles that fills whole rows. */
 interface Props {
   sw: PublicSoftware;
-  categories: { slug: string; name: string }[];
+  categories: { slug: string; name: string; parent_slug?: string | null }[];
 }
 const { sw, categories } = Astro.props;
 const platforms = parseJsonArray(sw.platforms);
@@ -64,7 +65,7 @@ const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
         {categories.map((c, i) => (
           <>
             {i > 0 && ", "}
-            <a href={`/categories/${c.slug}/`} class="text-brand-700 underline">
+            <a href={categoryPath(c)} class="text-brand-700 underline">
               {c.name}
             </a>
           </>

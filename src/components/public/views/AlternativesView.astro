@@ -1,4 +1,5 @@
 ---
+import { categoryPath } from "~/lib/ai-tools/paths";
 import { linkAttrs } from "~/lib/links";
 import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
@@ -46,7 +47,7 @@ const description = alternativesDescription(
   year,
 );
 const crumbs = [
-  ...(primary ? [{ label: primary.name, href: `/categories/${primary.slug}/` }] : []),
+  ...(primary ? [{ label: primary.name, href: categoryPath(primary) }] : []),
   { label: sw.name, href: `/software/${sw.slug}/` },
   { label: "Alternatives", href: path },
 ];
@@ -311,7 +312,7 @@ const jsonLd = [
         </li>
         {primary && (
           <li>
-            <a href={`/categories/${primary.slug}/`} class="font-medium text-brand-700 underline">
+            <a href={categoryPath(primary)} class="font-medium text-brand-700 underline">
               {primary.name}
             </a>
           </li>

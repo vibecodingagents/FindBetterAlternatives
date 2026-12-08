@@ -2,6 +2,14 @@ import { mediaIdsIn, readBlocks, softwareSlugsIn, type Block } from "../blocks";
 import { mediaByIds } from "../media";
 import { PUBLIC_STATUS_SQL } from "../workflow";
 import { ROOT_COLLECTIONS } from "../content/entities";
+import {
+  AI_ROOT_SLUG,
+  categoryPath,
+  categoryVisibleSql,
+  isAiRootSql,
+  isAiSubSql,
+  parentSlugSql,
+} from "../ai-tools/paths";
 
 /**
  * Public read model. Every query filters to live, non-deleted records unless `preview` is set (admin preview only),
@@ -68,6 +76,8 @@ export interface PublicCategory extends Partial<ShareImageCols> {
   noindex: number;
   status: string;
   updated_at: string;
+  /** Slug of the parent category (null for top-level); decides the public URL (see lib/ai-tools/paths.ts). */
+  parent_slug?: string | null;
   software_count?: number;
 }
 
@@ -116,11 +126,13 @@ export async function categoriesForSoftware(db: D1Database, softwareId: number, 
   return (
     await db
       .prepare(
-        `SELECT c.id, c.slug, c.name FROM categories c JOIN software_categories sc ON sc.category_id = c.id
-         WHERE sc.software_id = ? AND ${live("c", preview)} ORDER BY c.sort_order, c.name`,
+        `SELECT c.id, c.slug, c.name, ${parentSlugSql("c")} AS parent_slug
+         FROM categories c JOIN software_categories sc ON sc.category_id = c.id
+         WHERE sc.software_id = ? AND ${preview ? live("c", true) : categoryVisibleSql("c")}
+         ORDER BY ${isAiSubSql("c")}, c.sort_order, c.name`,
       )
       .bind(softwareId)
-      .all<{ id: number; slug: string; name: string }>()
+      .all<{ id: number; slug: string; name: string; parent_slug: string | null }>()
   ).results;
 }
 
@@ -171,7 +183,7 @@ export async function getCategoryBySlug(db: D1Database, slug: string, preview = 
   return db
     .prepare(
       `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
-              ${SHARE_COLS}
+              ${parentSlugSql("c")} AS parent_slug, ${SHARE_COLS}
        FROM categories c ${shareJoin("c")} WHERE c.slug = ? AND ${live("c", preview)}`,
     )
     .bind(slug)
@@ -182,21 +194,32 @@ export async function getCategoryById(db: D1Database, id: number, preview = fals
   return db
     .prepare(
       `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
-              ${SHARE_COLS}
+              ${parentSlugSql("c")} AS parent_slug, ${SHARE_COLS}
        FROM categories c ${shareJoin("c")} WHERE c.id = ? AND ${live("c", preview)}`,
     )
     .bind(id)
     .first<PublicCategory>();
 }
 
+/**
+ * Top-level categories for /categories/ and the homepage. AI subcategories are listed on /ai-tools/ instead; the
+ * AI Tools root appears as one card (once it has a visible subcategory), counting the tools in those subcategories.
+ */
 export async function listCategories(db: D1Database) {
   return (
     await db
       .prepare(
         `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
-           (SELECT COUNT(*) FROM software_categories sc JOIN software s ON s.id = sc.software_id
-            WHERE sc.category_id = c.id AND ${live("s", false)}) AS software_count
-         FROM categories c WHERE ${live("c", false)} ORDER BY c.sort_order, c.name`,
+           NULL AS parent_slug,
+           CASE WHEN ${isAiRootSql("c")} THEN
+             (SELECT COUNT(DISTINCT sc.software_id) FROM software_categories sc JOIN software s ON s.id = sc.software_id
+              JOIN categories k ON k.id = sc.category_id
+              WHERE k.parent_id = c.id AND ${categoryVisibleSql("k")} AND ${live("s", false)})
+           ELSE
+             (SELECT COUNT(*) FROM software_categories sc JOIN software s ON s.id = sc.software_id
+              WHERE sc.category_id = c.id AND ${live("s", false)})
+           END AS software_count
+         FROM categories c WHERE ${categoryVisibleSql("c")} AND NOT ${isAiSubSql("c")} ORDER BY c.sort_order, c.name`,
       )
       .all<PublicCategory>()
   ).results;
@@ -416,8 +439,11 @@ export async function sitemapEntries(db: D1Database): Promise<SitemapEntry[]> {
   }
   const cats = (
     await db
-      .prepare(`SELECT slug, updated_at FROM categories c WHERE ${live("c", false)} AND noindex = 0`)
-      .all<{ slug: string; updated_at: string }>()
+      .prepare(
+        `SELECT c.slug, ${parentSlugSql("c")} AS parent_slug, c.updated_at FROM categories c
+         WHERE ${categoryVisibleSql("c")} AND c.noindex = 0`,
+      )
+      .all<{ slug: string; parent_slug: string | null; updated_at: string }>()
   ).results;
   if (cats.length)
     out.push({
@@ -428,7 +454,7 @@ export async function sitemapEntries(db: D1Database): Promise<SitemapEntry[]> {
           .sort()
           .at(-1) ?? "",
     });
-  for (const c of cats) out.push({ path: `/categories/${c.slug}/`, lastmod: c.updated_at });
+  for (const c of cats) out.push({ path: categoryPath(c), lastmod: c.updated_at });
   const cmp = (
     await db
       .prepare(
@@ -541,6 +567,7 @@ export async function relatedCategories(db: D1Database, categoryId: number, limi
                 COALESCE((SELECT SUM(w) FROM scores WHERE cid = c.id), 0) AS score
            FROM categories c
           WHERE c.id <> ?1 AND ${live("c", false)} AND ${count} > 0
+            AND NOT ${isAiRootSql("c")} AND NOT ${isAiSubSql("c")}
           ORDER BY score DESC, software_count DESC, c.name COLLATE NOCASE
           LIMIT ?2`,
       )
@@ -548,4 +575,98 @@ export async function relatedCategories(db: D1Database, categoryId: number, limi
       .all<RelatedCategory & { score: number }>()
   ).results;
   return rows.map(({ slug, name, software_count }) => ({ slug, name, software_count }));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// AI Tools directory (/ai-tools/). See lib/ai-tools/paths.ts for URLs and the visibility rule.
+
+export interface AiCategory extends PublicCategory {
+  sort_order: number;
+  tools: AiToolCard[];
+}
+
+/** The AI Tools root category; publicly only while it is visible (published, with a visible subcategory). */
+export async function getAiRoot(db: D1Database, preview = false) {
+  return db
+    .prepare(
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status, c.updated_at,
+              NULL AS parent_slug, ${SHARE_COLS}
+       FROM categories c ${shareJoin("c")}
+       WHERE ${isAiRootSql("c")} AND ${preview ? live("c", true) : categoryVisibleSql("c")}`,
+    )
+    .first<PublicCategory>();
+}
+
+/**
+ * AI subcategories in workbook order, each with its tools (alphabetical: no ranking is implied). Publicly only
+ * visible subcategories are returned; a preview returns every non-deleted subcategory and tool.
+ */
+export async function listAiCategories(db: D1Database, preview = false): Promise<AiCategory[]> {
+  const cats = (
+    await db
+      .prepare(
+        `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status,
+                c.updated_at, c.sort_order, '${AI_ROOT_SLUG}' AS parent_slug
+         FROM categories c WHERE ${isAiSubSql("c")} AND ${preview ? live("c", true) : categoryVisibleSql("c")}
+         ORDER BY c.sort_order, c.name`,
+      )
+      .all<Omit<AiCategory, "tools">>()
+  ).results;
+  if (!cats.length) return [];
+  const tools = await aiToolsByCategory(
+    db,
+    cats.map((c) => c.id),
+    preview,
+  );
+  return cats.map((c) => ({ ...c, tools: tools.get(c.id) ?? [] }));
+}
+
+/** One AI subcategory by slug, with its tools; publicly only while it is visible. */
+export async function getAiCategory(db: D1Database, slug: string, preview = false): Promise<AiCategory | null> {
+  const c = await db
+    .prepare(
+      `SELECT c.id, c.slug, c.name, c.description, c.intro_blocks, c.seo_title, c.seo_description, c.noindex, c.status,
+              c.updated_at, c.sort_order, '${AI_ROOT_SLUG}' AS parent_slug, ${SHARE_COLS}
+       FROM categories c ${shareJoin("c")}
+       WHERE c.slug = ? AND ${isAiSubSql("c")} AND ${preview ? live("c", true) : categoryVisibleSql("c")}`,
+    )
+    .bind(slug)
+    .first<Omit<AiCategory, "tools">>();
+  if (!c) return null;
+  const tools = await aiToolsByCategory(db, [c.id], preview);
+  return { ...c, tools: tools.get(c.id) ?? [] };
+}
+
+/** Like getAiCategory, by id (admin preview). */
+export async function getAiCategoryById(db: D1Database, id: number, preview = false): Promise<AiCategory | null> {
+  const row = await db
+    .prepare(`SELECT c.slug FROM categories c WHERE c.id = ? AND ${isAiSubSql("c")} AND c.deleted_at IS NULL`)
+    .bind(id)
+    .first<{ slug: string }>();
+  return row ? getAiCategory(db, row.slug, preview) : null;
+}
+
+export interface AiToolCard extends SoftwareCard {
+  summary: string | null;
+  status: string;
+}
+
+async function aiToolsByCategory(db: D1Database, ids: number[], preview: boolean) {
+  const map = new Map<number, AiToolCard[]>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const chunk = ids.slice(i, i + 50);
+    const rows = (
+      await db
+        .prepare(
+          `SELECT sc.category_id, ${CARD_COLS}, s.summary, s.status
+             FROM software_categories sc JOIN software s ON s.id = sc.software_id
+            WHERE sc.category_id IN (${chunk.map(() => "?").join(",")}) AND ${live("s", preview)}
+            ORDER BY s.name COLLATE NOCASE`,
+        )
+        .bind(...chunk)
+        .all<AiToolCard & { category_id: number }>()
+    ).results;
+    for (const { category_id, ...r } of rows) map.set(category_id, [...(map.get(category_id) ?? []), r]);
+  }
+  return map;
 }

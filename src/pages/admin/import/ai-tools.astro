@@ -1,0 +1,180 @@
+---
+import { env } from "cloudflare:workers";
+import AdminLayout from "~/components/admin/AdminLayout.astro";
+import Alert from "~/components/admin/Alert.astro";
+import Csrf from "~/components/admin/Csrf.astro";
+import { actorFrom } from "~/lib/admin/actor";
+import { deny } from "~/lib/admin/guard";
+import { toFailure } from "~/lib/admin/result";
+import { planAiImport, runAiImport, TOOLS_PER_RUN, WORKBOOK, type AiImportResult } from "~/lib/ai-tools/import";
+
+/**
+ * AI Tools workbook import. GET shows a dry run of what would change; POST applies it (drafts and category links
+ * only), up to TOOLS_PER_RUN tools per click. Idempotent: running it again changes nothing.
+ */
+const d = deny(Astro.locals.user?.role, "content.publish");
+if (d) return d;
+let error: string | null = null;
+let result: AiImportResult | null = null;
+if (Astro.request.method === "POST") {
+  try {
+    result = await runAiImport(env.DB, await actorFrom(Astro.locals, Astro.request));
+  } catch (e) {
+    const f = toFailure(e);
+    error = f.message;
+    Astro.response.status = f.status;
+  }
+}
+const plan = result?.plan ?? (await planAiImport(env.DB));
+const pending = plan.tools.filter((t) => t.action === "create" || t.action === "link").length;
+const catPending =
+  plan.categories.filter((c) => c.action === "create").length + (plan.root.action === "create" ? 1 : 0);
+const notes = [
+  ...(plan.root.note ? [{ what: "AI Tools root", note: plan.root.note }] : []),
+  ...plan.categories.filter((c) => c.note).map((c) => ({ what: `Category ${c.no}: ${c.name}`, note: c.note ?? "" })),
+  ...plan.tools.filter((t) => t.note).map((t) => ({ what: `Tool: ${t.name}`, note: t.note ?? "" })),
+];
+const label: Record<string, string> = {
+  create: "Will be created as a draft",
+  exists: "Already in the CMS",
+  conflict: "Conflict: skipped",
+  link: "Will get missing AI category links",
+  up_to_date: "Up to date",
+  missing: "Existing profile missing: skipped",
+};
+---
+
+<AdminLayout title="AI Tools import">
+  <Alert tone="error" message={error} />
+  {result && (
+    <Alert
+      tone="success"
+      message={`Done: ${result.categoriesCreated} categories created, ${result.toolsCreated} draft tools created, ${result.toolsLinked} existing tools linked. ${result.remaining} tools still to process.`}
+    />
+  )}
+  <section class="rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-2 text-lg font-semibold">Import the AI Tools workbook</h2>
+    <p class="text-sm text-slate-600">
+      Source: {WORKBOOK.source}. {WORKBOOK.categories.length} categories, {plan.counts.listings} category listings,
+      {WORKBOOK.tools.length} unique tools.
+    </p>
+    <p class="mt-2 text-sm text-slate-600">
+      Creates the “AI Tools” category and its subcategories, and each new tool, as <strong>unpublished drafts</strong>.
+      Tools that already have a profile only get the missing AI category links: their content, status and primary
+      category are not changed. No descriptions, prices or ratings are written. Running it again changes nothing.
+    </p>
+    <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Categories to create</dt>
+        <dd class="text-xl font-semibold">{catPending}</dd>
+      </div>
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Categories in place</dt>
+        <dd class="text-xl font-semibold">{plan.counts.exists}</dd>
+      </div>
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Tools to create</dt>
+        <dd class="text-xl font-semibold">{plan.counts.create}</dd>
+      </div>
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Tools to link</dt>
+        <dd class="text-xl font-semibold">{plan.counts.link}</dd>
+      </div>
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Tools up to date</dt>
+        <dd class="text-xl font-semibold">{plan.counts.up_to_date}</dd>
+      </div>
+      <div class="rounded bg-slate-50 p-3">
+        <dt class="text-slate-600">Conflicts / missing</dt>
+        <dd class="text-xl font-semibold">{plan.counts.conflict + plan.counts.missing}</dd>
+      </div>
+    </dl>
+    {pending + catPending > 0 ? (
+      <form method="post" class="mt-4">
+        <Csrf />
+        <button class="rounded bg-brand-700 px-4 py-2 text-sm text-white">
+          Run import ({Math.min(pending, TOOLS_PER_RUN)} of {pending} tools this run)
+        </button>
+      </form>
+    ) : (
+      <p class="mt-4 text-sm font-medium text-green-700">Everything in the workbook is in the CMS.</p>
+    )}
+  </section>
+
+  {notes.length > 0 && (
+    <section class="mt-6 rounded-lg bg-white p-5 shadow">
+      <h2 class="mb-2 text-lg font-semibold">Notes and conflicts</h2>
+      <ul class="list-disc space-y-1 pl-5 text-sm">
+        {notes.map((n) => (
+          <li>
+            <strong>{n.what}</strong>: {n.note}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="mt-6 rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-2 text-lg font-semibold">Categories</h2>
+    <table class="w-full text-left text-sm">
+      <thead>
+        <tr class="border-b">
+          <th class="p-2">No.</th>
+          <th class="p-2">Name</th>
+          <th class="p-2">URL</th>
+          <th class="p-2">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plan.categories.map((c) => (
+          <tr class="border-b border-slate-100">
+            <td class="p-2">{c.no}</td>
+            <td class="p-2">
+              {c.id ? (
+                <a href={`/admin/categories/${c.id}/`} class="text-brand-700 underline">
+                  {c.name}
+                </a>
+              ) : (
+                c.name
+              )}
+            </td>
+            <td class="p-2 text-xs text-slate-600">/ai-tools/{c.slug}/</td>
+            <td class="p-2">{label[c.action]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="mt-6 rounded-lg bg-white p-5 shadow">
+    <h2 class="mb-2 text-lg font-semibold">Tools</h2>
+    <table class="w-full text-left text-sm">
+      <thead>
+        <tr class="border-b">
+          <th class="p-2">Tool</th>
+          <th class="p-2">Profile</th>
+          <th class="p-2">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {plan.tools.map((t) => (
+          <tr class="border-b border-slate-100">
+            <td class="p-2">
+              {t.id ? (
+                <a href={`/admin/software/${t.id}/`} class="text-brand-700 underline">
+                  {t.name}
+                </a>
+              ) : (
+                t.name
+              )}
+            </td>
+            <td class="p-2 text-xs text-slate-600">
+              /software/{t.slug}/ {t.existing ? "(existing)" : "(new)"}
+            </td>
+            <td class="p-2">{label[t.action]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</AdminLayout>

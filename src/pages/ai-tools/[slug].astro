@@ -1,0 +1,12 @@
+---
+import { env } from "cloudflare:workers";
+import AiCategoryView from "~/components/public/views/AiCategoryView.astro";
+import { getAiCategory, resolveBlocks } from "~/lib/public/content";
+
+// Public only while the category is published and every tool in it is live (lib/ai-tools/paths.ts).
+const category = await getAiCategory(env.DB, Astro.params.slug ?? "");
+if (!category) return Astro.rewrite("/404/");
+const intro = await resolveBlocks(env.DB, category.intro_blocks, false);
+---
+
+<AiCategoryView category={category} intro={intro} />

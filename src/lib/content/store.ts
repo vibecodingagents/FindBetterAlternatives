@@ -6,6 +6,7 @@ import { editPermissionFor, isPublicStatus, planTransition, type Status, type Wo
 import { editableColumns, ENTITIES, publicPaths, type EntityType, type Row, type SqlValue } from "./entities";
 import { readinessProblems } from "./readiness";
 import { assertShareImage } from "./share-media";
+import { parentSlugSql } from "../ai-tools/paths";
 
 export interface Actor {
   id: number;
@@ -106,8 +107,14 @@ export async function runBatch(db: D1Database, stmts: D1PreparedStatement[]) {
   }
 }
 
+/** Categories also carry `parent_slug`, which decides their public URL (see lib/ai-tools/paths.ts). */
+const extraCols = (type: EntityType) => (type === "category" ? `, ${parentSlugSql("t")} AS parent_slug` : "");
+
 export async function getRecord(db: D1Database, type: EntityType, id: number): Promise<Row | null> {
-  return db.prepare(`SELECT * FROM ${ENTITIES[type].table} WHERE id = ?`).bind(id).first<Row>();
+  return db
+    .prepare(`SELECT t.*${extraCols(type)} FROM ${ENTITIES[type].table} t WHERE t.id = ?`)
+    .bind(id)
+    .first<Row>();
 }
 
 async function getLive(db: D1Database, type: EntityType, id: number): Promise<Row> {
@@ -522,7 +529,7 @@ export async function listRecords(
   const rows = (
     await db
       .prepare(
-        `SELECT t.*, u.display_name AS updated_by_name FROM ${def.table} t LEFT JOIN users u ON u.id = t.updated_by
+        `SELECT t.*${extraCols(type)}, u.display_name AS updated_by_name FROM ${def.table} t LEFT JOIN users u ON u.id = t.updated_by
          WHERE ${w} ORDER BY t.updated_at DESC, t.id DESC LIMIT ? OFFSET ?`,
       )
       .bind(...binds, Math.min(o.limit ?? 50, 200), o.offset ?? 0)

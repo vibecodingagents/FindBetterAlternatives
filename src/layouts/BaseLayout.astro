@@ -7,6 +7,8 @@ import Breadcrumbs from "~/components/public/Breadcrumbs.astro";
 import { SITE, isIndexable } from "~/lib/site";
 import { fullPageTitle } from "~/lib/public/seo-meta";
 import { getSettings } from "~/lib/settings";
+import { getAiRoot } from "~/lib/public/content";
+import { withAiToolsLink } from "~/lib/ai-tools/paths";
 import { isPublicStatus } from "~/lib/workflow";
 import ConsentBanner from "~/components/public/ConsentBanner.astro";
 import { adsContext } from "~/lib/monetization/ads";
@@ -68,7 +70,8 @@ const share = customShareImage
     }
   : { ...card, type: "image/jpeg", width: SHARE_IMAGE_WIDTH, height: SHARE_IMAGE_HEIGHT };
 const robots = preview || noindex || !isIndexable(env.APP_ENV) ? "noindex, nofollow" : "index, follow";
-const settings = await getSettings(env.DB);
+const [settings, aiRoot] = await Promise.all([getSettings(env.DB), getAiRoot(env.DB)]);
+const navigation = withAiToolsLink(settings.navigation, !!aiRoot);
 const consent = readConsent(Astro.cookies);
 const [ads, analytics] = await Promise.all([
   adsContext(Astro.locals, env.DB, consent.ads),
@@ -134,7 +137,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
         </a>
       </div>
     )}
-    <SiteHeader navigation={settings.navigation} />
+    <SiteHeader navigation={navigation} />
     <main id="main" class="flex-1">
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <slot />

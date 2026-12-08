@@ -76,6 +76,7 @@ const MULTI_PRODUCT_HOSTS = new Set([
   "figma.com",
   "proton.me",
   "freshworks.com",
+  "autodesk.com",
 ]);
 
 /**
@@ -130,4 +131,5 @@ export const RESERVED_ROOT_SLUGS = new Set([
   "consent",
   "inquiry",
   "_astro",
+  "ai-tools",
 ]);
