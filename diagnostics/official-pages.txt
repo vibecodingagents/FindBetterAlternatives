@@ -1,29 +1,4 @@
-# AI Tools stage 2, batch 3 (AI categories 29–42): official home and pricing pages.
-adcreative-ai https://www.adcreative.ai/ https://www.adcreative.ai/pricing
-pencil https://www.trypencil.com/ https://www.trypencil.com/pricing
-smartly https://www.smartly.io/ https://www.smartly.io/pricing
-clay https://www.clay.com/ https://www.clay.com/pricing
-ada https://www.ada.cx/ https://www.ada.cx/pricing
-retell-ai https://www.retellai.com/ https://www.retellai.com/pricing
-synthflow https://synthflow.ai/ https://synthflow.ai/pricing
-vapi https://vapi.ai/ https://vapi.ai/pricing
-bloomreach https://www.bloomreach.com/ https://www.bloomreach.com/en/pricing
-nosto https://www.nosto.com/ https://www.nosto.com/pricing/
-dovetail https://dovetail.com/ https://dovetail.com/pricing/
-qualtrics https://www.qualtrics.com/ https://www.qualtrics.com/pricing/
-yabble https://www.yabble.com/ https://www.yabble.com/pricing
-eightfold https://eightfold.ai/ https://eightfold.ai/platform/
-hirevue https://www.hirevue.com/ https://www.hirevue.com/pricing
-textio https://textio.com/ https://textio.com/pricing
-jobscan https://www.jobscan.co/ https://www.jobscan.co/pricing
-rezi https://www.rezi.ai/ https://www.rezi.ai/pricing
-teal https://www.tealhq.com/ https://www.tealhq.com/pricing
-datarails https://www.datarails.com/ https://www.datarails.com/pricing/
-ramp https://ramp.com/ https://ramp.com/pricing
-vic-ai https://www.vic.ai/ https://www.vic.ai/pricing
-danelfin https://danelfin.com/ https://danelfin.com/pricing
-trade-ideas https://www.trade-ideas.com/ https://www.trade-ideas.com/pricing/
-trendspider https://trendspider.com/ https://trendspider.com/pricing/
-harvey https://www.harvey.ai/ https://www.harvey.ai/platform
-spellbook https://www.spellbook.legal/ https://www.spellbook.legal/pricing
-vlex https://vlex.com/ https://vlex.com/pricing
+# AI Tools stage 2, batch 3 gap run: blocked or failed pages.
+ada https://www.ada.cx/platform/ https://docs.ada.cx/ https://www.ada.cx/pricing/
+bloomreach https://www.bloomreach.com/en/ https://documentation.bloomreach.com/ https://www.bloomreach.com/en/products/
+trendspider https://trendspider.com/ https://trendspider.com/pricing/ https://help.trendspider.com/
