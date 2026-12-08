@@ -1,5 +1,5 @@
 ---
-import { categoryPath } from "~/lib/ai-tools/paths";
+import { categoryPath, isAiSubcategory } from "~/lib/ai-tools/paths";
 import { linkAttrs } from "~/lib/links";
 import NewTabHint from "~/components/public/NewTabHint.astro";
 import BaseLayout from "~/layouts/BaseLayout.astro";
@@ -40,8 +40,11 @@ const description =
     platforms: platforms.map((p) => PLATFORM_LABELS[p] ?? p),
     alternatives: alternatives.map((a) => a.name),
   });
+// AI tools sit under the AI Tools directory, the same trail their category pages use.
 const crumbs = [
-  { label: "Categories", href: "/categories/" },
+  primary && isAiSubcategory(primary)
+    ? { label: "AI Tools", href: "/ai-tools/" }
+    : { label: "Categories", href: "/categories/" },
   ...(primary ? [{ label: primary.name, href: categoryPath(primary) }] : []),
   { label: sw.name, href: path },
 ];
