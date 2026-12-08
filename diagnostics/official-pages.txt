@@ -1,4 +1,3 @@
-# AI Tools stage 2, batch 3 gap run: blocked or failed pages.
-ada https://www.ada.cx/platform/ https://docs.ada.cx/ https://www.ada.cx/pricing/
-bloomreach https://www.bloomreach.com/en/ https://documentation.bloomreach.com/ https://www.bloomreach.com/en/products/
-trendspider https://trendspider.com/ https://trendspider.com/pricing/ https://help.trendspider.com/
+# AI Tools stage 2, batch 3 gap run 2: Ada docs, TrendSpider pricing and billing help.
+ada https://docs.ada.cx/docs/welcome https://docs.ada.cx/llms.txt
+trendspider https://trendspider.com/pricing/ https://help.trendspider.com/kb/account-management/billing-faq https://trendspider.com/product/
