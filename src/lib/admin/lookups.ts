@@ -1,8 +1,19 @@
-/** Option lists for admin selects (include drafts: editors may link to unpublished records). */
+/**
+ * Option lists for admin selects (include drafts: editors may link to unpublished records).
+ * Sub-categories are labelled "Parent › Child" and listed directly under their parent, so the
+ * AI Tools sub-categories stay together instead of being scattered through one long A–Z list.
+ */
 export async function categoryOptions(db: D1Database) {
   return (
     await db
-      .prepare("SELECT id, name, status FROM categories WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE")
+      .prepare(
+        `SELECT c.id, c.status,
+                CASE WHEN p.id IS NULL THEN c.name ELSE p.name || ' › ' || c.name END AS name
+           FROM categories c
+           LEFT JOIN categories p ON p.id = c.parent_id AND p.deleted_at IS NULL
+          WHERE c.deleted_at IS NULL
+          ORDER BY COALESCE(p.name, c.name) COLLATE NOCASE, p.id IS NOT NULL, c.sort_order, c.name COLLATE NOCASE`,
+      )
       .all<{ id: number; name: string; status: string }>()
   ).results;
 }
