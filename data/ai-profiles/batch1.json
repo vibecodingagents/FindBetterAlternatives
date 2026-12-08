@@ -16,7 +16,10 @@
       "Scheduled routines, persistent memory of your rules, and approvals before outside actions",
       "Choice of AI model for each task"
     ],
-    "platforms": ["web", "browser_extension"],
+    "platforms": [
+      "web",
+      "browser_extension"
+    ],
     "seo_title": "Lindy: AI Assistant Features, Pricing and Alternatives",
     "seo_description": "What Lindy does, its key features, current pricing from the official site, and the AI automation tools worth comparing it with.",
     "alternatives": [
@@ -33,10 +36,17 @@
         "tradeoffs": "Needs more technical setup than an assistant you instruct in plain English."
       }
     ],
-    "verify": ["integration count and phone/meeting features", "Team price and credit allowance", "whether the $50 credit offer still lasts 7 days"],
+    "verify": [
+      "integration count and phone/meeting features",
+      "Team price and credit allowance",
+      "whether the $50 credit offer still lasts 7 days"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.lindy.ai/", "https://www.lindy.ai/pricing"],
+      "sources": [
+        "https://www.lindy.ai/",
+        "https://www.lindy.ai/pricing"
+      ],
       "pricing_url": "https://www.lindy.ai/pricing",
       "price_model": "subscription",
       "price_text": "Team: US$29.99 per user per month with 3,000 credits; extra credits US$10 per 1,000. Free start: US$50 in credits for 7 days.",
@@ -64,7 +74,9 @@
       "Inference Router API for open-weight models with built-in web search",
       "MCP server, SDKs and enterprise options (zero data retention, SOC 2)"
     ],
-    "platforms": ["api"],
+    "platforms": [
+      "api"
+    ],
     "seo_title": "You.com: Search APIs for AI, Pricing and Alternatives",
     "seo_description": "What You.com's search and research APIs do, per-call pricing from the official site, and the AI search tools worth comparing it with.",
     "alternatives": [
@@ -81,11 +93,18 @@
         "tradeoffs": "Compare API endpoints and per-request costs for your own workload."
       }
     ],
-    "verify": ["product focus (APIs only)", "per-call prices for each endpoint", "free MCP query allowance"],
+    "verify": [
+      "product focus (APIs only)",
+      "per-call prices for each endpoint",
+      "free MCP query allowance"
+    ],
     "conflict_note": "You.com's consumer search app is no longer the focus of its official site; this profile describes the APIs it now sells.",
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://you.com/", "https://you.com/pricing"],
+      "sources": [
+        "https://you.com/",
+        "https://you.com/pricing"
+      ],
       "pricing_url": "https://you.com/pricing",
       "price_model": "freemium",
       "price_text": "Pay as you go: Web Search API US$5 per 1,000 calls; Research API US$12–1,200 per 1,000 calls by depth. Free: 100 searches a day via MCP.",
@@ -95,6 +114,70 @@
         "**Research API:** US$12 (Lite), US$50 (Standard), US$100 (Deep), US$450 (Exhaustive) or US$1,200 (Frontier) per 1,000 calls.",
         "**New accounts:** US$10 of free credit (about 2,000 searches).",
         "**Enterprise:** custom pricing, rate limits and support (talk to sales)."
+      ]
+    }
+  },
+  {
+    "slug": "brave-search",
+    "tagline": "A private search engine with its own independent index, AI answers and a search API.",
+    "summary": "Brave Search is a search engine from Brave Software that serves results from its own web index rather than relying on Google or Bing. It does not build a profile of you, and it adds AI-generated answers on the results page; Ask Brave combines AI chat with search results so you can ask follow-up questions. Goggles let you re-rank results with custom rules. It works in any browser at search.brave.com and is the default in the Brave browser. For developers, the Brave Search API gives AI apps and agents web results and compact page context from the same index.\n\n**Example:** someone who wants to avoid tracking sets Brave Search as their default search engine and uses Ask Brave for quick summarised answers with sources.",
+    "use_cases": [
+      "Private everyday web search without profiling",
+      "Getting AI-summarised answers with follow-up questions",
+      "Grounding AI apps and agents in live web data through the API"
+    ],
+    "features": [
+      "Results from Brave's own independent index",
+      "AI answers and Ask Brave chat on the results page",
+      "Goggles for custom re-ranking and filtering",
+      "Search API with web, news, image, video and LLM Context endpoints",
+      "Available in any browser; default in the Brave browser"
+    ],
+    "platforms": [
+      "web",
+      "api"
+    ],
+    "seo_title": "Brave Search: Private AI Search, API Pricing, Alternatives",
+    "seo_description": "What Brave Search offers, its free search and API prices from official Brave pages, and the AI search engines worth comparing.",
+    "alternatives": [
+      {
+        "slug": "perplexity",
+        "best_for": "Answer-first research with cited sources",
+        "rationale": "Perplexity writes a direct answer to each question and shows the sources it used, with deeper multi-step research reports, so it suits research more than browsing a list of links.",
+        "tradeoffs": "It is an answer engine rather than a traditional results page; compare privacy terms."
+      },
+      {
+        "slug": "you-com",
+        "best_for": "Developers comparing web search APIs",
+        "rationale": "You.com sells web search, extract and research APIs for AI applications, with a free MCP tier and per-call pricing, as an alternative to the Brave Search API.",
+        "tradeoffs": "API product only; it is not positioned as a consumer search engine."
+      }
+    ],
+    "verify": [
+      "Premium price (not shown on the help page)",
+      "API plan prices and free monthly credit"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://search.brave.com/",
+        "https://brave.com/search/",
+        "https://brave.com/search/api/",
+        "https://search.brave.com/help/premium"
+      ],
+      "pricing_url": "https://brave.com/search/api/",
+      "price_model": "freemium",
+      "price_text": "Search: free with ads; ad-free Premium in the Brave browser. API: US$5 per 1,000 search requests, with US$5 free credit a month.",
+      "pricing": [
+        "**Brave Search (free):** free to use in any browser; results include privacy-preserving ads.",
+        "**Brave Search Premium:** a paid, ad-free version, available only in the Brave browser; its price was not shown on the page checked.",
+        "**Search API – Search plan (usage-based, prepaid credits, no subscription):** US$5 per 1,000 requests, including US$5 in free credits each month.",
+        "**Search API – Answers plan:** US$4 per 1,000 requests plus US$5 per million input/output tokens, including US$5 in free credits each month.",
+        "**Enterprise:** custom terms (contact Brave)."
+      ],
+      "unverified": [
+        "Premium price",
+        "headline 'up to $20 in free calls' versus $5 per plan"
       ]
     }
   },
@@ -114,7 +197,10 @@
       "Library for saving sources and Routines that track new research",
       "Zotero import and API/MCP access on paid plans"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Elicit: AI Research Assistant Features, Pricing, Alternatives",
     "seo_description": "What Elicit does for literature search and systematic reviews, its plans and prices from the official site, and the research tools to compare.",
     "alternatives": [
@@ -126,15 +212,22 @@
       },
       {
         "slug": "scispace",
-        "best_for": "Reading and understanding individual papers",
-        "rationale": "SciSpace is another AI tool for working with research literature, used to search for and read academic papers.",
-        "tradeoffs": "Compare features and plans on its official site before switching."
+        "best_for": "Reading papers and academic writing tools",
+        "rationale": "SciSpace pairs literature review and chat with PDF over 270 million papers with writing tools such as an AI writer, paraphraser and citation generator.",
+        "tradeoffs": "No free plan is listed on its pricing page; compare usage limits."
       }
     ],
-    "verify": ["paper and trial counts", "plan names and annual prices", "monthly prices if needed"],
+    "verify": [
+      "paper and trial counts",
+      "plan names and annual prices",
+      "monthly prices if needed"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://elicit.com/", "https://elicit.com/pricing"],
+      "sources": [
+        "https://elicit.com/",
+        "https://elicit.com/pricing"
+      ],
       "pricing_url": "https://elicit.com/pricing",
       "price_model": "freemium",
       "price_text": "Basic: free. Pro: US$49 per user/month billed annually (US$588). Scale: US$229 per user/month billed annually (US$2,748). Enterprise: custom.",
@@ -145,7 +238,132 @@
         "**Enterprise:** custom pricing (talk to sales).",
         "Monthly billing is also offered; its prices were not recorded on this check."
       ],
-      "unverified": ["monthly-billing prices"]
+      "unverified": [
+        "monthly-billing prices"
+      ]
+    }
+  },
+  {
+    "slug": "consensus",
+    "tagline": "An AI academic search engine that answers research questions from peer-reviewed papers.",
+    "summary": "Consensus is an AI search engine for scientific literature. You ask a research question in plain language and it searches more than 400 million scholarly works, then its agents read the papers, pull out the relevant data and cite every claim. It can build tables of studies, show how thinking in a field has changed, and compare two options such as treatments. Where a publisher partner licenses it, answers draw on the full paper rather than only the abstract. You can save work to a library and use Consensus inside ChatGPT, Claude, Copilot and other AI tools. It is used by students, academics and clinicians.\n\n**Example:** a graduate student asks which therapy works better for moderate depression and gets a cited comparison of the studies, which they save to their library for a literature review.",
+    "use_cases": [
+      "Answering research questions with cited peer-reviewed sources",
+      "Building tables of studies for a literature review",
+      "Checking the evidence behind a health or policy claim"
+    ],
+    "features": [
+      "Search across 400M+ scholarly works",
+      "Agents that read papers, extract data and cite each claim",
+      "Paper search, data extraction and citation graph",
+      "Library for saving work",
+      "Connectors for ChatGPT, Claude, Copilot and other MCP clients"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "seo_title": "Consensus: AI Academic Search Features, Pricing, Alternatives",
+    "seo_description": "What Consensus does for research questions, its free and paid plans with prices from the official site, and the research tools to compare.",
+    "alternatives": [
+      {
+        "slug": "elicit",
+        "best_for": "Systematic reviews and large data extraction",
+        "rationale": "Elicit has a dedicated systematic review workflow that screens thousands of papers and extracts data into tables, plus cited research reports.",
+        "tradeoffs": "Its paid plans cost more; check which features you need."
+      },
+      {
+        "slug": "scispace",
+        "best_for": "Reading, writing and an all-in-one research toolkit",
+        "rationale": "SciSpace combines literature review and paper chat with writing tools such as a paraphraser, citation generator and AI writer, plus a research agent.",
+        "tradeoffs": "Compare usage limits by plan."
+      }
+    ],
+    "verify": [
+      "plan names and prices",
+      "corpus size"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://consensus.app/",
+        "https://consensus.app/pricing/"
+      ],
+      "pricing_url": "https://consensus.app/pricing/",
+      "price_model": "freemium",
+      "price_text": "Free plan (limited use). Pro US$12/month and Deep US$45/month when billed annually (US$144 and US$540 a year). Discounts for students and clinicians.",
+      "pricing": [
+        "**Free plan:** US$0 with limited usage, in the app or in your AI tools.",
+        "**Pro:** US$12 per month billed annually (US$144 a year); expanded usage and higher-effort analysis.",
+        "**Deep:** US$45 per month billed annually (US$540 a year); maximum usage for frequent literature reviews.",
+        "**Discounts:** students and faculty with a school email, and US clinicians with an NPI number, can get up to 40% off.",
+        "Monthly billing and Team/Enterprise plans are also offered; their prices were not recorded on this check."
+      ],
+      "unverified": [
+        "monthly-billing prices",
+        "Team and Enterprise prices"
+      ]
+    }
+  },
+  {
+    "slug": "scispace",
+    "tagline": "An AI research platform for finding, reading and writing about scientific papers.",
+    "summary": "SciSpace is an AI platform for working with scientific literature. It lets you search and analyse more than 270 million research papers, run literature reviews, chat with a PDF to have difficult passages explained, and use a research agent for deeper tasks such as systematic reviews and reports. Writing tools include an AI writer, paraphraser, citation generator and data extraction. It also has a Chrome extension and a mobile app. It is used by students, academics and researchers who read and write papers.\n\n**Example:** a PhD student uploads a dense methods paper, highlights a section and asks SciSpace to explain it in plain language, then generates citations for the papers it recommends.",
+    "use_cases": [
+      "Literature searches and reviews",
+      "Understanding difficult papers by chatting with the PDF",
+      "Drafting and citing academic writing"
+    ],
+    "features": [
+      "Search and analysis across 270M+ research papers",
+      "Literature Review and Chat with PDF",
+      "SciSpace research agent, including systematic review support",
+      "AI writer, paraphraser, citation generator and data extraction",
+      "Chrome extension and mobile app"
+    ],
+    "platforms": [
+      "web",
+      "browser_extension"
+    ],
+    "seo_title": "SciSpace: AI Research Tool Features, Pricing and Alternatives",
+    "seo_description": "What SciSpace does for literature search and paper reading, plan prices from its official pricing page, and the research tools to compare.",
+    "alternatives": [
+      {
+        "slug": "elicit",
+        "best_for": "Rigorous evidence synthesis and systematic reviews",
+        "rationale": "Elicit searches 138 million papers and clinical trials and adds a systematic review workflow with sentence-level citations, aimed at high-stakes research.",
+        "tradeoffs": "Fewer writing tools such as paraphrasing or citation generation."
+      },
+      {
+        "slug": "consensus",
+        "best_for": "Quick evidence-based answers to research questions",
+        "rationale": "Consensus answers plain-language questions from 400 million scholarly works with citations and has a free plan for occasional use.",
+        "tradeoffs": "Focused on search and evidence rather than writing tools."
+      }
+    ],
+    "verify": [
+      "whether a free plan exists",
+      "plan prices",
+      "homepage features (homepage blocked automated reading)"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://scispace.com/pricing"
+      ],
+      "pricing_url": "https://scispace.com/pricing",
+      "price_model": "subscription",
+      "price_text": "Premium US$20/month (US$12/month billed annually); Advanced US$90 (US$70); Max US$200 (US$160). Enterprise on application.",
+      "pricing": [
+        "**Premium:** US$20 per month with monthly billing, or US$12 per month billed annually.",
+        "**Advanced:** US$90 per month, or US$70 per month billed annually; adds the Pro and Expert models and citation-verified reports.",
+        "**Max:** US$200 per month, or US$160 per month billed annually; Max Thinking model and up to 16 parallel agent chats.",
+        "**Enterprise:** apply for access; shared credit pools, SSO/SCIM and consolidated billing.",
+        "Usage is metered in credits. All plans have a 24-hour money-back guarantee. A free plan is not listed on the pricing page."
+      ],
+      "unverified": [
+        "free plan availability",
+        "homepage content (blocked by a bot check)"
+      ]
     }
   },
   {
@@ -164,7 +382,11 @@
       "Chrome extension plus Google Classroom and Canvas integrations",
       "API for developers"
     ],
-    "platforms": ["web", "browser_extension", "api"],
+    "platforms": [
+      "web",
+      "browser_extension",
+      "api"
+    ],
     "seo_title": "GPTZero: AI Detector Features, Pricing and Alternatives",
     "seo_description": "What GPTZero checks, its free and paid plans from the official pricing page, and the AI content detection tools worth comparing.",
     "alternatives": [
@@ -181,11 +403,18 @@
         "tradeoffs": "Built for developers and trust-and-safety teams, not for checking individual documents."
       }
     ],
-    "verify": ["word allowances", "annual vs monthly prices", "integrations list"],
+    "verify": [
+      "word allowances",
+      "annual vs monthly prices",
+      "integrations list"
+    ],
     "conflict_note": "AI detectors can produce false positives; the page should not present any accuracy claim as verified.",
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://gptzero.me/", "https://gptzero.me/pricing"],
+      "sources": [
+        "https://gptzero.me/",
+        "https://gptzero.me/pricing"
+      ],
       "pricing_url": "https://gptzero.me/pricing",
       "price_model": "freemium",
       "price_text": "Free: 10,000 words/month. Premium: US$12.99/month billed annually. Professional: US$24.99/month billed annually.",
@@ -196,7 +425,10 @@
         "**Professional Team:** US$24.99 per seat per month billed annually, minimum 2 seats.",
         "Monthly billing is offered at a higher price (annual saves about 45%). The API is priced separately."
       ],
-      "unverified": ["exact monthly-billing prices", "API prices"]
+      "unverified": [
+        "exact monthly-billing prices",
+        "API prices"
+      ]
     }
   },
   {
@@ -215,7 +447,11 @@
       "Bulk and full-site scans, team roles and shareable reports",
       "API access on the Enterprise plan"
     ],
-    "platforms": ["web", "browser_extension", "api"],
+    "platforms": [
+      "web",
+      "browser_extension",
+      "api"
+    ],
     "seo_title": "Originality.ai: AI Checker Features, Pricing, Alternatives",
     "seo_description": "What Originality.ai checks, its credit-based plans and prices from the official site, and the AI detection tools worth comparing.",
     "alternatives": [
@@ -232,11 +468,18 @@
         "tradeoffs": "Most of its detection models are priced through sales."
       }
     ],
-    "verify": ["plan prices and billing period", "credit allowances", "free plan terms"],
+    "verify": [
+      "plan prices and billing period",
+      "credit allowances",
+      "free plan terms"
+    ],
     "conflict_note": "AI detectors can produce false positives; do not present accuracy claims as verified.",
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://originality.ai/", "https://originality.ai/pricing"],
+      "sources": [
+        "https://originality.ai/",
+        "https://originality.ai/pricing"
+      ],
       "pricing_url": "https://originality.ai/pricing",
       "price_model": "freemium",
       "price_text": "Free: limited credits. Pro: US$12.95/month billed annually (2,000 credits). Enterprise: US$136.58/month billed annually (15,000 credits).",
@@ -246,7 +489,10 @@
         "**Enterprise:** US$136.58 per month with annual billing, including 15,000 credits (1.5 million words) a month, API access and 1-year scan history; extra seats US$19.04 a month.",
         "**Usage charges:** more credits can be bought on top of a plan. Prices are in US dollars; monthly billing costs more (annual saves up to 23%)."
       ],
-      "unverified": ["exact free allowance (page lists both 10,000 words one-time and 60 credits a day)", "monthly-billing prices"]
+      "unverified": [
+        "exact free allowance (page lists both 10,000 words one-time and 60 credits a day)",
+        "monthly-billing prices"
+      ]
     }
   },
   {
@@ -265,7 +511,9 @@
       "Custom models and prompt-based moderation with a vision language model",
       "Logo, celebrity and face detection models"
     ],
-    "platforms": ["api"],
+    "platforms": [
+      "api"
+    ],
     "seo_title": "Hive Moderation: Features, Pricing and Alternatives",
     "seo_description": "What Hive's moderation and AI-detection APIs do, usage-based prices from the official pricing page, and the tools worth comparing.",
     "alternatives": [
@@ -282,11 +530,18 @@
         "tradeoffs": "Focused on written content, not on platform-wide media moderation."
       }
     ],
-    "verify": ["company rename to Deploy and the product name to use", "per-request prices", "which models are sales-only"],
+    "verify": [
+      "company rename to Deploy and the product name to use",
+      "per-request prices",
+      "which models are sales-only"
+    ],
     "conflict_note": "Hive's pricing page now redirects to deploy.com after the company renamed itself Deploy; a reviewer should decide whether the profile name changes.",
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://hivemoderation.com/", "https://deploy.com/pricing"],
+      "sources": [
+        "https://hivemoderation.com/",
+        "https://deploy.com/pricing"
+      ],
       "pricing_url": "https://deploy.com/pricing",
       "price_model": "paid",
       "price_text": "Usage-based: Visual Moderation US$3.00 per 1,000 requests; Text Moderation US$0.50 per 1,000 requests. Most other models: contact sales.",
@@ -313,7 +568,15 @@
       "Apps for Windows, Mac, iOS and Android, browser extensions and Office add-ins",
       "API for developers"
     ],
-    "platforms": ["web", "windows", "macos", "ios", "android", "browser_extension", "api"],
+    "platforms": [
+      "web",
+      "windows",
+      "macos",
+      "ios",
+      "android",
+      "browser_extension",
+      "api"
+    ],
     "seo_title": "DeepL: AI Translator Features, Pricing and Alternatives",
     "seo_description": "What DeepL translates, its free version and Pro plans with prices from the official site, and the translation tools worth comparing.",
     "alternatives": [
@@ -330,10 +593,17 @@
         "tradeoffs": "Plans start at a much higher price than a personal translator."
       }
     ],
-    "verify": ["plan prices (USD, billed annually)", "character and file limits", "language count"],
+    "verify": [
+      "plan prices (USD, billed annually)",
+      "character and file limits",
+      "language count"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.deepl.com/en/translator", "https://www.deepl.com/en/pro"],
+      "sources": [
+        "https://www.deepl.com/en/translator",
+        "https://www.deepl.com/en/pro"
+      ],
       "pricing_url": "https://www.deepl.com/en/pro",
       "price_model": "freemium",
       "price_text": "Free version. Individual US$8.74/mo; Team US$28.74/user/mo; Business US$57.49/user/mo (all billed annually). 30-day free trial on Individual and Team.",
@@ -344,7 +614,10 @@
         "**Business:** US$57.49 per user per month, billed annually; unlimited characters (fair use) and 100 files a month.",
         "**Enterprise:** custom pricing (contact sales). Add-on: Write Pro US$7.49 per user per month billed annually. Monthly billing costs more (annual saves 16%). API and Voice are priced separately."
       ],
-      "unverified": ["monthly-billing prices", "API and Voice prices"]
+      "unverified": [
+        "monthly-billing prices",
+        "API and Voice prices"
+      ]
     }
   },
   {
@@ -363,7 +636,10 @@
       "Glossaries, style guides and customizable workflows",
       "Reporting on translation cost, speed and quality"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Smartling: Translation Platform Features and Alternatives",
     "seo_description": "What Smartling does for localization, what its official plans page says about pricing, and the translation tools worth comparing.",
     "alternatives": [
@@ -380,10 +656,17 @@
         "tradeoffs": "No managed human translation services or project workflows."
       }
     ],
-    "verify": ["plan names (Core, Enterprise)", "whether Core is a free plan or a free start", "number of connectors"],
+    "verify": [
+      "plan names (Core, Enterprise)",
+      "whether Core is a free plan or a free start",
+      "number of connectors"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.smartling.com/", "https://www.smartling.com/plans"],
+      "sources": [
+        "https://www.smartling.com/",
+        "https://www.smartling.com/plans"
+      ],
       "pricing_url": "https://www.smartling.com/plans",
       "price_model": "unknown",
       "pricing": [
@@ -409,7 +692,10 @@
       "Translation memory, terminology and style guides",
       "Integrations including Figma, Slack and WordPress, plus an API"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Phrase: Localization Platform Features, Pricing, Alternatives",
     "seo_description": "What Phrase does for translation and localization, its plans and starting price from the official site, and the tools worth comparing.",
     "alternatives": [
@@ -426,10 +712,17 @@
         "tradeoffs": "No project management, string management or vendor workflows."
       }
     ],
-    "verify": ["Team plan price and currency", "free trial length", "seat counts"],
+    "verify": [
+      "Team plan price and currency",
+      "free trial length",
+      "seat counts"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://phrase.com/", "https://phrase.com/pricing/"],
+      "sources": [
+        "https://phrase.com/",
+        "https://phrase.com/pricing/"
+      ],
       "pricing_url": "https://phrase.com/pricing/",
       "price_model": "subscription",
       "price_text": "Team: 1,245 per month billed annually (US dollar view). Business and Enterprise: custom. 14-day free trial.",
@@ -440,7 +733,10 @@
         "**Enterprise:** custom price; all integrations and a premium success plan.",
         "Separate Developer & Designer and Freelancer & LSP plans are listed; their prices were not recorded on this check."
       ],
-      "unverified": ["currency symbol for the Team price (page text showed only the number)", "Developer and Freelancer plan prices"]
+      "unverified": [
+        "currency symbol for the Team price (page text showed only the number)",
+        "Developer and Freelancer plan prices"
+      ]
     }
   },
   {
@@ -459,7 +755,10 @@
       "Access to video models such as Seedance and Kling",
       "API and MCP connection for agents"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Ideogram: AI Image Generator Features, Pricing, Alternatives",
     "seo_description": "What Ideogram does, its credit-based plans and prices from the official pricing page, and the AI image generators worth comparing.",
     "alternatives": [
@@ -476,21 +775,31 @@
         "tradeoffs": "Best value if you already pay for Adobe plans."
       }
     ],
-    "verify": ["plan prices and billing period", "credit amounts", "model versions"],
+    "verify": [
+      "plan prices and billing period",
+      "credit amounts",
+      "model versions"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://ideogram.ai/", "https://ideogram.ai/pricing/"],
+      "sources": [
+        "https://ideogram.ai/",
+        "https://ideogram.ai/pricing/"
+      ],
       "pricing_url": "https://ideogram.ai/pricing/",
       "price_model": "subscription",
-      "price_text": "Plus US$20/month, Pro US$60/month, Max US$125/month (monthly billing; yearly 20% off). Credit packs from US$10 with no subscription.",
+      "price_text": "Plus US$20/month, Pro US$60/month, Max US$125/month (plan comparison; yearly billing 20% off). Credit packs from US$10, no subscription.",
       "pricing": [
         "**Pay as you go:** credit packs from US$10 (1 cent per credit), no subscription; unused credits last a year.",
-        "**Plus:** US$20 per month (monthly billing), 2,400 priority credits a month and unlimited relaxed-queue use.",
+        "**Plus:** US$20 per month, 2,400 priority credits a month and unlimited relaxed-queue use.",
         "**Pro:** US$60 per month, 7,500 priority credits a month.",
         "**Max:** US$125 per month, 16,000 priority credits a month.",
         "**Usage:** each image uses credits by model and quality. Yearly billing saves 20%. The API is billed per request (per image, SVG or second of video); team and Enterprise plans are separate. Prices exclude tax."
       ],
-      "unverified": ["whether a free plan exists (none listed on the pricing page)"]
+      "unverified": [
+        "whether the plan comparison shows monthly- or yearly-billing rates",
+        "whether a free plan exists (none listed on the pricing page)"
+      ]
     }
   },
   {
@@ -509,7 +818,9 @@
       "Social media, business card and email signature designs",
       "Optional AI-generated website"
     ],
-    "platforms": ["web"],
+    "platforms": [
+      "web"
+    ],
     "seo_title": "Looka: AI Logo Maker Features, Pricing and Alternatives",
     "seo_description": "What Looka creates, its logo packages and Brand Kit prices from the official pricing page, and the design tools worth comparing.",
     "alternatives": [
@@ -526,10 +837,17 @@
         "tradeoffs": "A general design generator; it does not produce a ready-made brand kit of templates."
       }
     ],
-    "verify": ["package prices", "subscription terms", "number of templates"],
+    "verify": [
+      "package prices",
+      "subscription terms",
+      "number of templates"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://looka.com/", "https://looka.com/pricing/"],
+      "sources": [
+        "https://looka.com/",
+        "https://looka.com/pricing/"
+      ],
       "pricing_url": "https://looka.com/pricing/",
       "price_model": "paid",
       "price_text": "Free to design. Logo packages: US$35 (Basic) or US$72 (Premium), one-time. Brand Kit: US$96/year; Brand Kit Web: US$129/year.",
@@ -558,7 +876,10 @@
       "Access to other image and video models on paid plans",
       "API and MCP connection"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Recraft: AI Design Tool Features, Pricing and Alternatives",
     "seo_description": "What Recraft generates, its free and paid plans with prices from the official pricing page, and the design tools worth comparing.",
     "alternatives": [
@@ -575,10 +896,16 @@
         "tradeoffs": "Focused on logos and branding templates, not general image generation."
       }
     ],
-    "verify": ["plan prices and credits", "free plan restrictions (public images, no commercial use)"],
+    "verify": [
+      "plan prices and credits",
+      "free plan restrictions (public images, no commercial use)"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.recraft.ai/", "https://www.recraft.ai/pricing"],
+      "sources": [
+        "https://www.recraft.ai/",
+        "https://www.recraft.ai/pricing"
+      ],
       "pricing_url": "https://www.recraft.ai/pricing",
       "price_model": "freemium",
       "price_text": "Free plan (personal use). Basic US$10/month, Pro US$16/month, Teams US$18/seat/month, all billed annually. Prices exclude VAT.",
@@ -589,7 +916,9 @@
         "**Teams:** US$18 per seat per month, billed annually; 2,000 credits per seat, shared workspace and SSO.",
         "**Usage charges:** top-up credits can be bought and do not expire; monthly credits reset each cycle. Monthly billing costs more (annual saves 20%). Prices exclude VAT. The API is billed separately in API units."
       ],
-      "unverified": ["monthly-billing prices"]
+      "unverified": [
+        "monthly-billing prices"
+      ]
     }
   },
   {
@@ -608,7 +937,9 @@
       "Music video and podcast video generators",
       "Exports to MP4, GIF and FBX for Unity and Unreal; runs inside Canva, ChatGPT and Adobe Express"
     ],
-    "platforms": ["web"],
+    "platforms": [
+      "web"
+    ],
     "seo_title": "Krikey AI: 3D Animation Features, Pricing and Alternatives",
     "seo_description": "What Krikey AI animates, its free and paid plans with prices from the official pricing page, and the AI animation tools to compare.",
     "alternatives": [
@@ -617,18 +948,19 @@
         "best_for": "Motion capture from video for game and 3D work",
         "rationale": "DeepMotion turns video into 3D animation (Animate 3D) and text into animation (SayMotion) in the browser, which suits animators who need motion data for their own characters.",
         "tradeoffs": "Focused on motion capture and animation data rather than finished talking-avatar videos."
-      },
-      {
-        "slug": "autodesk-flow-studio",
-        "best_for": "Adding CG characters to live-action footage",
-        "rationale": "Autodesk Flow Studio is Autodesk's AI tool for animating and placing CG characters into live-action video, aimed at filmmakers and VFX artists.",
-        "tradeoffs": "Check its plans on Autodesk's site; it targets film production more than quick social videos."
       }
     ],
-    "verify": ["plan prices and credits", "FBX export plan", "integrations"],
+    "verify": [
+      "plan prices and credits",
+      "FBX export plan",
+      "integrations"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.krikey.ai/", "https://www.krikey.ai/pricing"],
+      "sources": [
+        "https://www.krikey.ai/",
+        "https://www.krikey.ai/pricing"
+      ],
       "pricing_url": "https://www.krikey.ai/pricing",
       "price_model": "freemium",
       "price_text": "Free plan (20 one-time credits). Pro US$15/month; Teams US$30/month for 3 seats. Week pass US$6 one-time. Yearly billing saves up to 33%.",
@@ -638,6 +970,123 @@
         "**Teams:** US$30 per month for 3 seats (US$10 per seat, minimum 3), 165 credits per seat a month.",
         "**Week pass:** US$6 one-time for 50 credits, no subscription.",
         "**Enterprise:** custom (contact sales). Education discounts on request. Yearly billing saves up to 33%. Credits are used per video, character or voice edit."
+      ]
+    }
+  },
+  {
+    "slug": "deepmotion",
+    "tagline": "AI motion capture that turns video or text into 3D character animation in the browser.",
+    "summary": "DeepMotion makes 3D character animation without motion-capture suits or studios. Animate 3D turns an ordinary video of a person moving into 3D animation: you upload a clip, choose a character and settings, and refine the result with a pose editor; it is also offered as an API and a real-time SDK. SayMotion generates 3D animation from a text description instead. Animations can be applied to custom characters and used in game engines such as Unreal Engine. It is used by indie game developers, animators, VR creators, educators and studios.\n\n**Example:** an indie game developer films themselves performing a kick, uploads the video to Animate 3D and downloads the animation for a character in their game.",
+    "use_cases": [
+      "Turning video of real movement into 3D animation",
+      "Generating character animation from a text prompt",
+      "Producing motion for games, VR and short films"
+    ],
+    "features": [
+      "Animate 3D: markerless video-to-3D motion capture in the browser",
+      "SayMotion: text-to-3D animation",
+      "Rotoscope pose editor for refining results",
+      "Custom characters and workflows for engines such as Unreal Engine",
+      "Animate 3D API and real-time SDK"
+    ],
+    "platforms": [
+      "web",
+      "api"
+    ],
+    "seo_title": "DeepMotion: AI Motion Capture Features, Pricing, Alternatives",
+    "seo_description": "What DeepMotion's Animate 3D and SayMotion do, plan prices from its official pricing page, and the AI animation tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "krikey-ai",
+        "best_for": "Finished talking-avatar and social videos",
+        "rationale": "Krikey AI produces finished animated videos (talking avatars, music videos, podcast clips) from text or video, with AI voices, and runs inside Canva and Adobe Express.",
+        "tradeoffs": "Aimed at ready-made videos more than motion data for your own pipeline."
+      }
+    ],
+    "verify": [
+      "Animate 3D plan prices (separate page)",
+      "SayMotion credits per plan"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://www.deepmotion.com/",
+        "https://www.deepmotion.com/animate-3d",
+        "https://www.deepmotion.com/pricing-saymotion"
+      ],
+      "pricing_url": "https://www.deepmotion.com/pricing",
+      "price_model": "freemium",
+      "price_text": "SayMotion: free plan (3 credits/month); Starter US$9, Professional US$39, Studio US$83 per month, paid annually. Animate 3D priced separately.",
+      "pricing": [
+        "**SayMotion (text to 3D animation) – Freemium:** free, no credit card; 3 animation credits and 1 download a month.",
+        "**SayMotion Starter:** US$9 per month, paid annually; 15 credits a month and a commercial licence.",
+        "**SayMotion Professional:** US$39 per month, paid annually; 400 credits a month.",
+        "**SayMotion Studio:** US$83 per month, paid annually; 1,000 credits a month.",
+        "**Animate 3D (video to 3D animation):** described as free to use with sign-up; its paid plans are on a separate pricing page that was not recorded on this check. Monthly billing and API pricing are also offered."
+      ],
+      "unverified": [
+        "Animate 3D plan prices",
+        "monthly-billing prices",
+        "API prices"
+      ]
+    }
+  },
+  {
+    "slug": "adobe-podcast",
+    "tagline": "Adobe's browser-based tools for recording, cleaning up and editing spoken audio.",
+    "summary": "Adobe Podcast is a set of AI audio tools that run in the browser. Enhance Speech removes background noise and echo so voice recordings sound as if they were made in a studio. Studio records solo or with remote guests (each person on a separate 48 kHz track), transcribes everything and lets you edit audio by cutting and pasting the transcript like a document, with royalty-free music and branded audiograms. Other tools caption videos, remove music from a clip and transcribe audio or video. It is aimed at podcasters, educators, video creators and anyone recording voiceovers.\n\n**Example:** a teacher records a lecture on a laptop microphone, runs it through Enhance Speech to remove room echo, and trims mistakes by deleting words from the transcript.",
+    "use_cases": [
+      "Cleaning up noisy or echoey voice recordings",
+      "Recording remote podcast interviews",
+      "Editing spoken audio by editing its transcript"
+    ],
+    "features": [
+      "Enhance Speech noise and echo removal",
+      "Remote recording with separate tracks per speaker",
+      "Transcript-based audio and video editing",
+      "Captions, music removal and transcription tools",
+      "Royalty-free podcast music and audiograms"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "seo_title": "Adobe Podcast: Features, Free vs Premium and Alternatives",
+    "seo_description": "What Adobe Podcast does, its free plan and Firefly Pro pricing from Adobe's official plans page, and the audio tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "auphonic",
+        "best_for": "Automated post-production and publishing",
+        "rationale": "Auphonic processes uploaded files automatically, with loudness targets, multitrack mixdown, filler-word cutting and automatic publishing, and includes 2 free hours a month.",
+        "tradeoffs": "No transcript-based editor or remote recording studio."
+      },
+      {
+        "slug": "izotope",
+        "best_for": "Professional audio repair in a DAW",
+        "rationale": "iZotope's RX and other plug-ins give engineers detailed control over noise removal, restoration and mastering.",
+        "tradeoffs": "Desktop plug-ins with a learning curve and higher one-time prices."
+      }
+    ],
+    "verify": [
+      "free plan limits",
+      "Firefly Pro price and billing terms",
+      "trial length"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://podcast.adobe.com/en",
+        "https://podcast.adobe.com/en/plans"
+      ],
+      "pricing_url": "https://podcast.adobe.com/en/plans",
+      "price_model": "freemium",
+      "price_text": "Free plan with daily limits. Premium features come with the Adobe Firefly Pro plan at US$19.99/month, with a 7-day free trial.",
+      "pricing": [
+        "**Free plan:** Enhance Speech for audio only, files up to 30 minutes and 500 MB, 1 hour of enhanced speech a day; Studio downloads limited to 2 projects a day.",
+        "**Adobe Firefly Pro plan (includes Adobe Podcast Premium):** US$19.99 per month, with a 7-day free trial. Adds video support, bulk upload, adjustable enhancement, up to 4 hours of enhancement a day, files up to 2 hours and 1 GB, unlimited Studio downloads and speaker-separated original recordings.",
+        "The Firefly Pro plan also includes up to 4,000 generative credits a month and premium Adobe Express features."
+      ],
+      "unverified": [
+        "whether US$19.99 is a monthly or annual-commitment price"
       ]
     }
   },
@@ -657,7 +1106,10 @@
       "Speech-to-text with automatic show notes and chapters",
       "API, CLI, watch folders and automatic publishing"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Auphonic: Audio Post-Production Features, Pricing, Alternatives",
     "seo_description": "What Auphonic does to your audio, its free hours and paid credit prices from the official pricing page, and the audio tools to compare.",
     "alternatives": [
@@ -674,10 +1126,16 @@
         "tradeoffs": "Desktop plug-ins that need audio editing skills rather than an upload-and-process service."
       }
     ],
-    "verify": ["free hours per month", "credit plan prices (USD)"],
+    "verify": [
+      "free hours per month",
+      "credit plan prices (USD)"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://auphonic.com/", "https://auphonic.com/pricing"],
+      "sources": [
+        "https://auphonic.com/",
+        "https://auphonic.com/pricing"
+      ],
       "pricing_url": "https://auphonic.com/pricing",
       "price_model": "freemium",
       "price_text": "Free: 2 hours of processed audio per month. Paid by hours of audio: yearly plans from US$11/month (9 h); one-time credits from US$12 (5 h).",
@@ -722,10 +1180,17 @@
         "tradeoffs": "Built for spoken audio, not music mixing or mastering."
       }
     ],
-    "verify": ["supported operating systems and plug-in formats", "list prices outside sales", "subscription price"],
+    "verify": [
+      "supported operating systems and plug-in formats",
+      "list prices outside sales",
+      "subscription price"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://izotope.com/", "https://izotope.com/collections/all"],
+      "sources": [
+        "https://izotope.com/",
+        "https://izotope.com/collections/all"
+      ],
       "pricing_url": "https://izotope.com/collections/all",
       "price_model": "paid",
       "price_text": "One-time purchases, e.g. RX 12 Elements US$99, RX 12 Standard US$399, Ozone 12 Standard US$219 (list prices; sales vary). Some plug-ins free.",
@@ -735,7 +1200,72 @@
         "**Sales:** the shop showed temporary sale prices below these list prices on the day of checking.",
         "**Subscription:** iZotope also offers a subscription; its price was not recorded on this check."
       ],
-      "unverified": ["subscription price", "operating systems and plug-in formats"]
+      "unverified": [
+        "subscription price",
+        "operating systems and plug-in formats"
+      ]
+    }
+  },
+  {
+    "slug": "murf",
+    "tagline": "An AI voice platform for voiceovers, dubbing, voice agents and a text-to-speech API.",
+    "summary": "Murf generates natural-sounding speech from text. In Murf Studio, creators and businesses write a script, choose from 200+ voices across 30+ languages and accents, and adjust pronunciation, emphasis and pacing to produce voiceovers for training videos, ads, presentations and explainers; it plugs into Canva, PowerPoint and Google Slides. Murf Dubbing translates and re-voices videos, and the Murf API offers fast text-to-speech, speech-to-text, voice changing and translation for developers building voice agents and apps. It serves e-learning teams, marketers, creators and developers.\n\n**Example:** a learning and development team voices a training module in English, then uses Murf to produce the same module in Spanish and German.",
+    "use_cases": [
+      "Voiceovers for e-learning, explainers and ads",
+      "Translating and dubbing training videos",
+      "Adding real-time speech to voice agents through the API"
+    ],
+    "features": [
+      "200+ AI voices in 30+ languages and accents",
+      "Control of pronunciation, emphasis and pacing",
+      "Dubbing and AI translation",
+      "Text-to-speech, speech-to-text and voice changer APIs",
+      "Canva, PowerPoint and Google Slides integrations"
+    ],
+    "platforms": [
+      "web",
+      "api"
+    ],
+    "seo_title": "Murf: AI Voice Generator Features, Pricing and Alternatives",
+    "seo_description": "What Murf does, its Studio plans and per-character API prices from the official pricing page, and the AI voice tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "elevenlabs",
+        "best_for": "Voice cloning, design and multilingual dubbing",
+        "rationale": "ElevenLabs offers text-to-speech in many languages, voice design and consent-based voice cloning, dubbing, sound effects and a platform for voice agents.",
+        "tradeoffs": "Compare per-character pricing and voice licences for your use."
+      },
+      {
+        "slug": "wellsaid",
+        "best_for": "Enterprise voiceover with licensed actor voices",
+        "rationale": "WellSaid builds each voice from a paid, consenting voice actor and puts a licence record on every file, with review and approval workflows for teams.",
+        "tradeoffs": "Prices are custom quotes through sales."
+      }
+    ],
+    "verify": [
+      "Studio plan prices and voice-generation hours",
+      "API per-character prices"
+    ],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": [
+        "https://murf.ai/",
+        "https://murf.ai/pricing"
+      ],
+      "pricing_url": "https://murf.ai/pricing",
+      "price_model": "freemium",
+      "price_text": "Studio: free (10 min, no downloads); Creator US$19/mo and Business US$66/mo billed annually. API: from US$0.01 per 1,000 characters.",
+      "pricing": [
+        "**Studio Free plan:** US$0, 10 minutes of voice generation, no downloads and no commercial rights.",
+        "**Studio Creator:** US$19 per month billed annually (US$228 a year); 24 hours of voice generation a year and commercial rights.",
+        "**Studio Business:** US$66 per month billed annually (US$792 a year); 96 hours of voice generation a year and a business licence.",
+        "**API (usage-based):** free trial with US$10 of API credit; then pay as you go at US$0.01 per 1,000 characters (Falcon 2.1) or US$0.03 per 1,000 characters (Gen3) for text-to-speech; speech-to-text US$0.12 per hour; voice changer US$0.10 per minute; translation US$0.02 per 1,000 characters. Purchased credit never expires.",
+        "**Enterprise:** custom (contact sales). Monthly Studio billing costs more (yearly saves 33%)."
+      ],
+      "unverified": [
+        "monthly-billing Studio prices",
+        "Dub plan prices"
+      ]
     }
   },
   {
@@ -754,7 +1284,9 @@
       "WellSaid Producer for AI assistants and existing tools",
       "48 kHz audio with captions and a license record per file"
     ],
-    "platforms": ["web"],
+    "platforms": [
+      "web"
+    ],
     "seo_title": "WellSaid: AI Voiceover Platform, Pricing and Alternatives",
     "seo_description": "What WellSaid does for team voiceover, how its official site says pricing works, and the AI voice generators worth comparing.",
     "alternatives": [
@@ -771,10 +1303,16 @@
         "tradeoffs": "Compare voice quality and licensing for your content."
       }
     ],
-    "verify": ["voice and language counts", "sales-only pricing statement"],
+    "verify": [
+      "voice and language counts",
+      "sales-only pricing statement"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.wellsaid.io/", "https://www.wellsaid.io/ai-voice-pricing"],
+      "sources": [
+        "https://www.wellsaid.io/",
+        "https://www.wellsaid.io/ai-voice-pricing"
+      ],
       "pricing_url": "https://www.wellsaid.io/ai-voice-pricing",
       "price_model": "contact_sales",
       "pricing": [
@@ -801,7 +1339,9 @@
       "MP3 and MIDI downloads; WAV and all formats on Pro",
       "Full copyright ownership on the Pro plan"
     ],
-    "platforms": ["web"],
+    "platforms": [
+      "web"
+    ],
     "seo_title": "AIVA: AI Music Generator Features, Pricing and Alternatives",
     "seo_description": "What AIVA composes, its plans, prices and licensing from the official site, and the AI music generators worth comparing.",
     "alternatives": [
@@ -818,10 +1358,16 @@
         "tradeoffs": "Compare download limits and distribution rights by plan."
       }
     ],
-    "verify": ["plan prices (EUR, billed annually)", "copyright terms per plan", "monthly prices"],
+    "verify": [
+      "plan prices (EUR, billed annually)",
+      "copyright terms per plan",
+      "monthly prices"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://www.aiva.ai/"],
+      "sources": [
+        "https://www.aiva.ai/"
+      ],
       "pricing_url": "https://www.aiva.ai/",
       "price_model": "freemium",
       "price_text": "Free plan (non-commercial, credit AIVA). Standard €11/month and Pro €33/month, billed annually, plus VAT.",
@@ -831,7 +1377,9 @@
         "**Pro:** €33 per month plus VAT, billed annually; 300 downloads a month, all file formats and full copyright ownership.",
         "Monthly billing is also offered; its prices were not recorded on this check. Student, school and enterprise pricing is by request."
       ],
-      "unverified": ["monthly-billing prices"]
+      "unverified": [
+        "monthly-billing prices"
+      ]
     }
   },
   {
@@ -850,7 +1398,10 @@
       "WAV and stem downloads on Artist plans",
       "API plans for businesses"
     ],
-    "platforms": ["web", "api"],
+    "platforms": [
+      "web",
+      "api"
+    ],
     "seo_title": "Soundraw: AI Music Generator Features, Pricing, Alternatives",
     "seo_description": "What Soundraw creates, its Creator and Artist plan prices from the official pricing page, and the AI music generators worth comparing.",
     "alternatives": [
@@ -867,10 +1418,16 @@
         "tradeoffs": "Copyright ownership requires its Pro plan."
       }
     ],
-    "verify": ["monthly vs annual prices for each plan", "download limits"],
+    "verify": [
+      "monthly vs annual prices for each plan",
+      "download limits"
+    ],
     "researched": {
       "checked_on": "2026-12-08",
-      "sources": ["https://soundraw.io/", "https://soundraw.io/pricing"],
+      "sources": [
+        "https://soundraw.io/",
+        "https://soundraw.io/pricing"
+      ],
       "pricing_url": "https://soundraw.io/pricing",
       "price_model": "subscription",
       "price_text": "Creator US$16.99/month, or US$11.04/month billed annually. Artist plans US$29.99–50/month (US$19.49–32.50 annually). Enterprise: contact.",
@@ -881,7 +1438,9 @@
         "**Artist Unlimited:** US$50 per month, or US$32.50 with annual billing.",
         "**Enterprise (10+ employees):** contact sales. The site offers a free try; no free plan is listed on the pricing page."
       ],
-      "unverified": ["which column is monthly vs annual (page lists both figures per plan)"]
+      "unverified": [
+        "which column is monthly vs annual (page lists both figures per plan)"
+      ]
     }
   }
 ]
