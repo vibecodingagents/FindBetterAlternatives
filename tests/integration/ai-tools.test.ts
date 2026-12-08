@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTestDb, type TestDb } from "../helpers/db";
 import { actors, publishThrough, publishedCategory, readySoftware } from "../helpers/fixtures";
-import { createRecord, getRecord } from "~/lib/content/store";
+import { createRecord, getRecord, softDeleteRecord } from "~/lib/content/store";
 import { ForbiddenError } from "~/lib/auth/permissions";
 import { planAiImport, runAiImport, WORKBOOK } from "~/lib/ai-tools/import";
 import {
@@ -33,6 +33,13 @@ beforeAll(async () => {
     existingIds.push(id);
     before.set(id, { ...(await getRecord(t.db, "software", id)) });
   }
+  // A new workbook tool that was deleted before (as on production: Tabnine, You.com).
+  const binned = WORKBOOK.tools.find((x) => !x.existing && x.slug === "tabnine");
+  if (binned) {
+    const s = readySoftware(binned.slug, homeCat);
+    const id = await createRecord(t.db, "software", s.values, a.editor, s.rel);
+    await softDeleteRecord(t.db, "software", id, Number((await getRecord(t.db, "software", id))?.["version"]), a.admin);
+  }
 });
 afterAll(() => t.dispose());
 
@@ -48,6 +55,7 @@ describe("AI Tools workbook import", () => {
     expect(p.counts.link).toBe(3);
     expect(p.counts.missing).toBe(50);
     expect(p.counts.conflict).toBe(0);
+    expect(p.tools.find((x) => x.slug === "tabnine")?.note).toMatch(/recycle bin/);
   });
 
   it("creates drafts only, in batches, and a second run changes nothing", async () => {
@@ -62,30 +70,32 @@ describe("AI Tools workbook import", () => {
     }
     expect(total).toEqual({ created: 136, linked: 3 });
 
-    const sw = await count("SELECT COUNT(*) AS n FROM software");
+    const sw = await count("SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL");
     const cats = await count("SELECT COUNT(*) AS n FROM categories");
     const again = await runAiImport(t.db, a.publisher, 500);
     expect([again.categoriesCreated, again.toolsCreated, again.toolsLinked, again.remaining]).toEqual([0, 0, 0, 0]);
-    expect(await count("SELECT COUNT(*) AS n FROM software")).toBe(sw);
+    expect(await count("SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL")).toBe(sw);
     expect(await count("SELECT COUNT(*) AS n FROM categories")).toBe(cats);
 
     // Every AI category and every new tool is an unpublished draft; nothing was published.
     expect(await count("SELECT COUNT(*) AS n FROM categories WHERE status <> 'draft' AND slug <> 'productivity'")).toBe(
       0,
     );
-    expect(await count(`SELECT COUNT(*) AS n FROM software WHERE status <> 'draft'`)).toBe(3);
-    expect(await count("SELECT COUNT(*) AS n FROM software WHERE status = 'draft' AND needs_verification = 1")).toBe(
-      136,
-    );
+    expect(await count(`SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL AND status <> 'draft'`)).toBe(3);
+    expect(
+      await count(
+        "SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL AND status = 'draft' AND needs_verification = 1",
+      ),
+    ).toBe(136);
     // No invented content.
     expect(
       await count(
-        "SELECT COUNT(*) AS n FROM software WHERE status = 'draft' AND (summary IS NOT NULL OR tagline IS NOT NULL OR price_text IS NOT NULL OR price_model <> 'unknown')",
+        "SELECT COUNT(*) AS n FROM software WHERE deleted_at IS NULL AND status = 'draft' AND (summary IS NOT NULL OR tagline IS NOT NULL OR price_text IS NOT NULL OR price_model <> 'unknown')",
       ),
     ).toBe(0);
     // No duplicate slugs.
     expect(await count("SELECT COUNT(*) - COUNT(DISTINCT slug) AS n FROM categories")).toBe(0);
-    expect(await count("SELECT COUNT(*) - COUNT(DISTINCT slug) AS n FROM software")).toBe(0);
+    expect(await count("SELECT COUNT(*) - COUNT(DISTINCT slug) AS n FROM software WHERE deleted_at IS NULL")).toBe(0);
   });
 
   it("puts subcategories under AI Tools in workbook order and links multi-category tools to each category", async () => {

@@ -102,14 +102,19 @@ async function loadState(db: D1Database) {
       category_id: number;
     }>()
   ).results;
+  const deleted = (
+    await db
+      .prepare("SELECT slug, name, domain_normalized FROM software WHERE deleted_at IS NOT NULL")
+      .all<{ slug: string; name: string; domain_normalized: string | null }>()
+  ).results;
   const linkMap = new Map<number, Set<number>>();
   for (const l of links) linkMap.set(l.software_id, (linkMap.get(l.software_id) ?? new Set()).add(l.category_id));
-  return { cats, sw, linkMap };
+  return { cats, sw, linkMap, deleted };
 }
 
 /** What an import would do now, without changing anything (the admin "preview" and the post-run report). */
 export async function planAiImport(db: D1Database): Promise<AiImportPlan> {
-  const { cats, sw, linkMap } = await loadState(db);
+  const { cats, sw, linkMap, deleted } = await loadState(db);
   const bySlug = new Map(cats.map((c) => [c.slug, c]));
 
   const rootRow = bySlug.get(AI_ROOT_SLUG);
@@ -185,7 +190,17 @@ export async function planAiImport(db: D1Database): Promise<AiImportPlan> {
         missing,
         note: `Matches the existing profile “${clash.name}” (/software/${clash.slug}/) by name or domain: not imported.`,
       };
-    return { ...base, action: "create", id: null, missing, note: null };
+    // A soft-deleted profile of the same product stays in the recycle bin untouched; say so, so an editor can choose.
+    const binned = deleted.find((d) => d.slug === t.slug || (!!domain && d.domain_normalized === domain));
+    return {
+      ...base,
+      action: "create",
+      id: null,
+      missing,
+      note: binned
+        ? `A deleted profile “${binned.name}” (/software/${binned.slug}/) is in the recycle bin; it stays deleted and a new draft is created.`
+        : null,
+    };
   });
 
   const counts = {
