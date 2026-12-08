@@ -1,9 +1,24 @@
-# AI Tools stage 2, batch 1 gap pages: prices rendered late, behind a tab, or blocked on the first run.
-consensus https://consensus.app/pricing/ https://consensus.app/pricing/|click=Annual
-scispace https://scispace.com/pricing https://typeset.io/pricing
-deepmotion https://www.deepmotion.com/pricing https://www.deepmotion.com/pricing|click=Text%20to%203D%20Animation https://www.deepmotion.com/animate-3d
-autodesk-flow-studio https://www.autodesk.com/products/flow-studio/overview https://wonderdynamics.com/ https://help.autodesk.com/view/WONDR/ENU/
-adobe-podcast https://podcast.adobe.com/en/plans https://helpx.adobe.com/podcast/help/faq.html
-brave-search https://brave.com/search/api/ https://search.brave.com/help/premium
-murf https://murf.ai/pricing|click=Studio
-ideogram https://ideogram.ai/pricing|click=Yearly
+# AI Tools stage 2, batch 2 (AI categories 15–28): official home and pricing pages.
+d-id https://www.d-id.com/ https://www.d-id.com/pricing/
+meshy https://www.meshy.ai/ https://www.meshy.ai/pricing
+tripo https://www.tripo3d.ai/ https://www.tripo3d.ai/pricing
+kaedim https://www.kaedim3d.com/ https://www.kaedim3d.com/pricing
+gamma https://gamma.app/ https://gamma.app/pricing
+beautiful-ai https://www.beautiful.ai/ https://www.beautiful.ai/pricing
+plus-ai https://plusai.com/ https://plusai.com/pricing
+fathom https://fathom.video/ https://fathom.video/pricing
+taskade https://www.taskade.com/ https://www.taskade.com/pricing
+shortwave https://www.shortwave.com/ https://www.shortwave.com/pricing/
+sanebox https://www.sanebox.com/ https://www.sanebox.com/pricing
+trevor-ai https://www.trevorai.com/ https://www.trevorai.com/pricing
+adobe-acrobat https://www.adobe.com/acrobat.html https://www.adobe.com/acrobat/pricing.html
+chatpdf https://www.chatpdf.com/ https://www.chatpdf.com/pricing
+humata https://www.humata.ai/ https://www.humata.ai/pricing
+glean https://www.glean.com/ https://www.glean.com/pricing
+guru https://www.getguru.com/ https://www.getguru.com/pricing
+julius https://julius.ai/ https://julius.ai/pricing
+quadratic https://www.quadratichq.com/ https://www.quadratichq.com/pricing
+ajelix https://ajelix.com/ https://ajelix.com/pricing/
+thoughtspot https://www.thoughtspot.com/ https://www.thoughtspot.com/pricing
+datarobot https://www.datarobot.com/ https://www.datarobot.com/pricing/
+braze https://www.braze.com/ https://www.braze.com/pricing
