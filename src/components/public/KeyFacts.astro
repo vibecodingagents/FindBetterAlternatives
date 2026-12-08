@@ -2,6 +2,8 @@
 import { categoryPath } from "~/lib/ai-tools/paths";
 import { parseJsonArray, type PublicSoftware } from "~/lib/public/content";
 import { PLATFORM_LABELS, PRICE_LABELS, longDate } from "~/lib/public/labels";
+import { linkAttrs } from "~/lib/links";
+import NewTabHint from "./NewTabHint.astro";
 
 /** A product's key facts as a strip of tiles that fills whole rows. */
 interface Props {
@@ -25,7 +27,19 @@ const tile = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5";
 <dl class={`grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 ${wide}`}>
   <div class={tile}>
     <dt class="text-slate-500">Pricing model</dt>
-    <dd class="font-medium">{PRICE_LABELS[sw.price_model] ?? sw.price_model}</dd>
+    <dd class="font-medium">
+      {PRICE_LABELS[sw.price_model] ?? sw.price_model}
+      {sw.pricing_url && (
+        <a
+          href={sw.pricing_url}
+          {...linkAttrs(sw.pricing_url, "nofollow")}
+          class="mt-0.5 block text-xs font-normal text-brand-700 underline"
+        >
+          Official pricing page
+          <NewTabHint />
+        </a>
+      )}
+    </dd>
   </div>
   {sw.price_text && (
     <div class={tile}>

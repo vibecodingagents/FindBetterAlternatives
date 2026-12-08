@@ -30,7 +30,7 @@ const SHARE_COLS =
   "om.r2_key AS og_key, om.alt_text AS og_alt, om.mime AS og_mime, om.width AS og_width, om.height AS og_height";
 const shareJoin = (alias: string) => `LEFT JOIN media om ON om.id = ${alias}.og_media_id AND om.deleted_at IS NULL`;
 
-const SOFTWARE_COLS = `s.id, s.slug, s.name, s.tagline, s.summary, s.body_blocks, s.official_url, s.primary_category_id,
+const SOFTWARE_COLS = `s.id, s.slug, s.name, s.tagline, s.summary, s.body_blocks, s.official_url, s.pricing_url, s.primary_category_id,
   s.price_model, CASE WHEN s.price_verified_at IS NOT NULL THEN s.price_text END AS price_text, s.price_verified_at,
   s.license, s.is_open_source, s.self_hosted, s.platforms, s.source_urls, s.last_verified_at, s.seo_title,
   s.seo_description, s.noindex, s.status, s.published_at, s.updated_at,
@@ -45,6 +45,8 @@ export interface PublicSoftware extends ShareImageCols {
   summary: string | null;
   body_blocks: string | null;
   official_url: string | null;
+  /** The vendor's official pricing page. */
+  pricing_url: string | null;
   primary_category_id: number | null;
   price_model: string;
   price_text: string | null;

@@ -1,0 +1,887 @@
+[
+  {
+    "slug": "lindy",
+    "tagline": "An AI assistant that connects to your work tools and handles follow-ups, leads, meetings and reports.",
+    "summary": "Lindy is an AI assistant that you set up as a virtual team member. You connect it to tools such as Gmail, Outlook, Slack, your calendar and your CRM, describe the work in plain English, and it runs those jobs on a schedule or when something happens: replying to new leads, chasing overdue invoices, sending client reports, or writing up meeting notes and follow-ups. It can join Zoom and Google Meet calls, answer and make calls on its own number, and be messaged from Slack, email, text or the web. Actions that reach outside the company wait for your approval. It suits small businesses, agencies and operations teams that want routine admin handled without building automations step by step.\n\n**Example:** an agency connects Lindy to its inbox, calendar and HubSpot so that every new lead gets a reply within minutes, a call is booked, and the CRM is updated after the call.",
+    "use_cases": [
+      "Replying to new leads and booking calls",
+      "Chasing overdue invoices on a schedule",
+      "Taking meeting notes and sending follow-ups with next steps",
+      "Keeping a CRM up to date after calls and email threads"
+    ],
+    "features": [
+      "Connects to Gmail, Outlook, Slack, calendars and CRMs, with 3,000+ integrations and MCP support",
+      "Joins Zoom and Google Meet calls to take notes and send follow-ups",
+      "Answers and makes phone calls on its own number",
+      "Scheduled routines, persistent memory of your rules, and approvals before outside actions",
+      "Choice of AI model for each task"
+    ],
+    "platforms": ["web", "browser_extension"],
+    "seo_title": "Lindy: AI Assistant Features, Pricing and Alternatives",
+    "seo_description": "What Lindy does, its key features, current pricing from the official site, and the AI automation tools worth comparing it with.",
+    "alternatives": [
+      {
+        "slug": "zapier",
+        "best_for": "Rule-based workflows across thousands of apps",
+        "rationale": "Zapier connects web apps with trigger-and-action workflows that you build step by step, so it suits teams that want precise, predictable automations rather than an assistant that interprets instructions.",
+        "tradeoffs": "You design each workflow yourself; it is not a conversational assistant that joins calls or takes phone calls."
+      },
+      {
+        "slug": "n8n",
+        "best_for": "Technical teams that want self-hosting and code",
+        "rationale": "n8n combines a visual workflow editor with JavaScript or Python steps and can be self-hosted, which suits teams that need control over where their data goes or want to build their own AI agent workflows.",
+        "tradeoffs": "Needs more technical setup than an assistant you instruct in plain English."
+      }
+    ],
+    "verify": ["integration count and phone/meeting features", "Team price and credit allowance", "whether the $50 credit offer still lasts 7 days"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.lindy.ai/", "https://www.lindy.ai/pricing"],
+      "pricing_url": "https://www.lindy.ai/pricing",
+      "price_model": "subscription",
+      "price_text": "Team: US$29.99 per user per month with 3,000 credits; extra credits US$10 per 1,000. Free start: US$50 in credits for 7 days.",
+      "pricing": [
+        "**Free:** US$0 with US$50 in credits that last 7 days. This is a starter credit allowance, not an ongoing free plan.",
+        "**Team:** US$29.99 per month per active user, including 3,000 credits a month. Seats add credits to a shared team pool.",
+        "**Usage charges:** extra credits cost US$10 per 1,000. Everyday requests use about 2–250 credits; larger research or build tasks use 250–2,500.",
+        "**Enterprise:** custom credits and billing (book a demo). Adds HIPAA with a signed BAA, SSO and SCIM, and audit logs."
+      ]
+    }
+  },
+  {
+    "slug": "you-com",
+    "tagline": "Web search and research APIs that give AI applications real-time, cited web data.",
+    "summary": "You.com now focuses on search infrastructure for AI applications. Developers call its APIs to get real-time web and news results, extract the content of web pages and PDFs, get a written answer with its sources in one call, or run multi-step research that reads many pages before answering. A separate Inference Router API runs open-weight AI models through one OpenAI-compatible endpoint with built-in web search. It is aimed at developers and companies building AI agents, chatbots and retrieval (RAG) features, with enterprise options such as zero data retention.\n\n**Example:** a team building a customer-facing AI assistant calls the Web Search API so the assistant's answers are grounded in current web results instead of the model's training data.",
+    "use_cases": [
+      "Giving an AI agent or chatbot live web results",
+      "Extracting clean text from web pages and PDFs for a model",
+      "Generating cited answers or research reports through an API"
+    ],
+    "features": [
+      "Web Search API with real-time web and news results",
+      "Extract API that turns web pages and PDFs into Markdown or HTML",
+      "Answer and Research APIs that return cited answers, with five research depth levels",
+      "Inference Router API for open-weight models with built-in web search",
+      "MCP server, SDKs and enterprise options (zero data retention, SOC 2)"
+    ],
+    "platforms": ["api"],
+    "seo_title": "You.com: Search APIs for AI, Pricing and Alternatives",
+    "seo_description": "What You.com's search and research APIs do, per-call pricing from the official site, and the AI search tools worth comparing it with.",
+    "alternatives": [
+      {
+        "slug": "perplexity",
+        "best_for": "People who want cited answers in a ready-made app",
+        "rationale": "Perplexity is an answer engine people use directly: it writes an answer to a question and shows the sources it used, with follow-up questions and deeper research reports.",
+        "tradeoffs": "It is mainly a consumer and team app, whereas You.com is sold as APIs for developers."
+      },
+      {
+        "slug": "brave-search",
+        "best_for": "An independent index for search and AI grounding",
+        "rationale": "Brave Search serves results from its own web index and offers both a free private search engine and a Search API for grounding AI apps, so it covers people and developers.",
+        "tradeoffs": "Compare API endpoints and per-request costs for your own workload."
+      }
+    ],
+    "verify": ["product focus (APIs only)", "per-call prices for each endpoint", "free MCP query allowance"],
+    "conflict_note": "You.com's consumer search app is no longer the focus of its official site; this profile describes the APIs it now sells.",
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://you.com/", "https://you.com/pricing"],
+      "pricing_url": "https://you.com/pricing",
+      "price_model": "freemium",
+      "price_text": "Pay as you go: Web Search API US$5 per 1,000 calls; Research API US$12–1,200 per 1,000 calls by depth. Free: 100 searches a day via MCP.",
+      "pricing": [
+        "**Free:** up to 100 Web Search queries a day through the MCP server, with no API key, account or card.",
+        "**Pay as you go (usage-based, no subscription):** Web Search API US$5 per 1,000 calls; Answer API US$5 per 1,000 calls; Extract API US$0.90 per 1,000 URLs plus US$0.50 per 1,000 PDF pages at the default setting.",
+        "**Research API:** US$12 (Lite), US$50 (Standard), US$100 (Deep), US$450 (Exhaustive) or US$1,200 (Frontier) per 1,000 calls.",
+        "**New accounts:** US$10 of free credit (about 2,000 searches).",
+        "**Enterprise:** custom pricing, rate limits and support (talk to sales)."
+      ]
+    }
+  },
+  {
+    "slug": "elicit",
+    "tagline": "An AI research assistant that searches academic papers and builds cited reports and systematic reviews.",
+    "summary": "Elicit is an AI assistant for scientific research. It searches more than 138 million academic papers and 545,000 clinical trials using meaning rather than exact keywords, summarises what it finds, and lets you chat with papers. Its research agent and reports pull evidence into cited tables and briefs, with sentence-level citations back to the sources. Paid plans add a systematic review workflow that screens thousands of papers and extracts data into tables. It is used by academic researchers, pharmaceutical and medical-device teams, and policy analysts who need evidence they can trace.\n\n**Example:** a research team runs a systematic review by letting Elicit screen several thousand papers against inclusion criteria and extract the same data points from each into one table.",
+    "use_cases": [
+      "Finding relevant papers on a research question",
+      "Screening and extracting data for systematic literature reviews",
+      "Producing cited research briefs and evidence tables"
+    ],
+    "features": [
+      "Semantic search over 138 million papers and 545,000 clinical trials",
+      "Research reports and agent with sentence-level citations",
+      "Systematic review workflow for screening and data extraction",
+      "Library for saving sources and Routines that track new research",
+      "Zotero import and API/MCP access on paid plans"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Elicit: AI Research Assistant Features, Pricing, Alternatives",
+    "seo_description": "What Elicit does for literature search and systematic reviews, its plans and prices from the official site, and the research tools to compare.",
+    "alternatives": [
+      {
+        "slug": "consensus",
+        "best_for": "Quick, cited answers from peer-reviewed research",
+        "rationale": "Consensus is an academic search engine over 400 million scholarly works that answers research questions with citations and can build tables of studies.",
+        "tradeoffs": "Check whether you need Elicit's dedicated systematic review workflow."
+      },
+      {
+        "slug": "scispace",
+        "best_for": "Reading and understanding individual papers",
+        "rationale": "SciSpace is another AI tool for working with research literature, used to search for and read academic papers.",
+        "tradeoffs": "Compare features and plans on its official site before switching."
+      }
+    ],
+    "verify": ["paper and trial counts", "plan names and annual prices", "monthly prices if needed"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://elicit.com/", "https://elicit.com/pricing"],
+      "pricing_url": "https://elicit.com/pricing",
+      "price_model": "freemium",
+      "price_text": "Basic: free. Pro: US$49 per user/month billed annually (US$588). Scale: US$229 per user/month billed annually (US$2,748). Enterprise: custom.",
+      "pricing": [
+        "**Basic (free plan):** unlimited search, summaries and chat with papers; limited use of the research agent and reports.",
+        "**Pro:** US$49 per user per month, billed annually as US$588. Adds the systematic review workflow (screens up to 5,000 papers) and API access.",
+        "**Scale:** US$229 per user per month, billed annually as US$2,748. Five times Pro's usage, figure extraction and real-time collaboration.",
+        "**Enterprise:** custom pricing (talk to sales).",
+        "Monthly billing is also offered; its prices were not recorded on this check."
+      ],
+      "unverified": ["monthly-billing prices"]
+    }
+  },
+  {
+    "slug": "gptzero",
+    "tagline": "An AI content detector that checks text for AI writing sentence by sentence.",
+    "summary": "GPTZero checks whether text was written by AI. You paste text or upload files and it gives an overall result plus sentence-level highlights of passages that look AI-written, including mixed human and AI text and text run through paraphrasing or \"humanizer\" tools. Beyond detection it offers a plagiarism check, writing replay to show how a document was written, and a Chrome extension that works in Google Docs and Gmail. It is used mainly by teachers and schools, and also by writers, editors and recruiters, with an API for developers.\n\n**Example:** a teacher scans a batch of submitted essays, reviews the highlighted sentences, and uses the writing replay to talk through the result with a student.",
+    "use_cases": [
+      "Checking student essays for AI-written passages",
+      "Reviewing freelance or agency content before publishing",
+      "Showing that your own writing is human-written"
+    ],
+    "features": [
+      "AI detection with sentence-level highlighting",
+      "Detection of mixed AI-human and paraphrased text",
+      "Plagiarism checker and writing replay",
+      "Chrome extension plus Google Classroom and Canvas integrations",
+      "API for developers"
+    ],
+    "platforms": ["web", "browser_extension", "api"],
+    "seo_title": "GPTZero: AI Detector Features, Pricing and Alternatives",
+    "seo_description": "What GPTZero checks, its free and paid plans from the official pricing page, and the AI content detection tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "originality-ai",
+        "best_for": "Publishers and agencies checking web content",
+        "rationale": "Originality.ai combines AI detection with plagiarism, readability and fact-checking tools, and its plans are pitched at writers, agencies and web publishers checking content at volume.",
+        "tradeoffs": "Credit-based plans; compare word allowances with your volume."
+      },
+      {
+        "slug": "hive-moderation",
+        "best_for": "Platforms detecting AI images, video and audio",
+        "rationale": "Hive offers AI-generated content detection for images, video and audio through APIs, alongside content moderation, which suits platforms checking media rather than essays.",
+        "tradeoffs": "Built for developers and trust-and-safety teams, not for checking individual documents."
+      }
+    ],
+    "verify": ["word allowances", "annual vs monthly prices", "integrations list"],
+    "conflict_note": "AI detectors can produce false positives; the page should not present any accuracy claim as verified.",
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://gptzero.me/", "https://gptzero.me/pricing"],
+      "pricing_url": "https://gptzero.me/pricing",
+      "price_model": "freemium",
+      "price_text": "Free: 10,000 words/month. Premium: US$12.99/month billed annually. Professional: US$24.99/month billed annually.",
+      "pricing": [
+        "**Free plan:** US$0 for 10,000 words a month with the basic AI scan.",
+        "**Premium:** US$12.99 per month, billed annually, for 300,000 words a month, the advanced scan and downloadable reports.",
+        "**Professional:** US$24.99 per month, billed annually, for 500,000 words a month, batch uploads of up to 250 files and LMS integration.",
+        "**Professional Team:** US$24.99 per seat per month billed annually, minimum 2 seats.",
+        "Monthly billing is offered at a higher price (annual saves about 45%). The API is priced separately."
+      ],
+      "unverified": ["exact monthly-billing prices", "API prices"]
+    }
+  },
+  {
+    "slug": "originality-ai",
+    "tagline": "AI detection, plagiarism checking and content quality tools for publishers, writers and schools.",
+    "summary": "Originality.ai checks content for AI writing and plagiarism in one scan. You paste text, upload a file or enter a URL, choose the checks (AI detection, plagiarism, readability, grammar, fact checking) and get a score for each, with sentence-level highlights of likely AI text. It is trained to catch text edited by paraphrasing tools, and its browser extension can replay how a Google Doc was written. It is aimed at web publishers, agencies and editors who buy content from writers, and also at teachers, with team management and an API on higher plans.\n\n**Example:** a content agency scans every freelance article for AI text and plagiarism before it goes to the client, and shares the report link with the writer.",
+    "use_cases": [
+      "Checking freelance articles for AI text and plagiarism before publishing",
+      "Scanning whole websites or many documents in bulk",
+      "Proving a document's authorship with a writing replay"
+    ],
+    "features": [
+      "AI detection with sentence-level highlights",
+      "Plagiarism, readability, grammar and fact-checking tools",
+      "Chrome and Firefox extensions with writing replay",
+      "Bulk and full-site scans, team roles and shareable reports",
+      "API access on the Enterprise plan"
+    ],
+    "platforms": ["web", "browser_extension", "api"],
+    "seo_title": "Originality.ai: AI Checker Features, Pricing, Alternatives",
+    "seo_description": "What Originality.ai checks, its credit-based plans and prices from the official site, and the AI detection tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "gptzero",
+        "best_for": "Teachers and schools",
+        "rationale": "GPTZero focuses on education, with Google Classroom and Canvas integrations, writing replay and a free plan of 10,000 words a month.",
+        "tradeoffs": "Compare word allowances and plagiarism features with your workload."
+      },
+      {
+        "slug": "hive-moderation",
+        "best_for": "Detecting AI images, video and audio at scale",
+        "rationale": "Hive detects AI-generated images, deepfakes, video and audio through APIs, which suits platforms moderating user uploads rather than checking articles.",
+        "tradeoffs": "Most of its detection models are priced through sales."
+      }
+    ],
+    "verify": ["plan prices and billing period", "credit allowances", "free plan terms"],
+    "conflict_note": "AI detectors can produce false positives; do not present accuracy claims as verified.",
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://originality.ai/", "https://originality.ai/pricing"],
+      "pricing_url": "https://originality.ai/pricing",
+      "price_model": "freemium",
+      "price_text": "Free: limited credits. Pro: US$12.95/month billed annually (2,000 credits). Enterprise: US$136.58/month billed annually (15,000 credits).",
+      "pricing": [
+        "**Free plan:** US$0, no subscription; a small credit allowance for limited use. One credit covers 100 words.",
+        "**Pro:** US$12.95 per month with annual billing, including 2,000 credits (200,000 words) a month; extra seats US$8.62 a month.",
+        "**Enterprise:** US$136.58 per month with annual billing, including 15,000 credits (1.5 million words) a month, API access and 1-year scan history; extra seats US$19.04 a month.",
+        "**Usage charges:** more credits can be bought on top of a plan. Prices are in US dollars; monthly billing costs more (annual saves up to 23%)."
+      ],
+      "unverified": ["exact free allowance (page lists both 10,000 words one-time and 60 credits a day)", "monthly-billing prices"]
+    }
+  },
+  {
+    "slug": "hive-moderation",
+    "tagline": "AI content moderation and AI-generated content detection APIs for online platforms.",
+    "summary": "Hive Moderation provides AI models, delivered through APIs, that help online platforms find and act on harmful content. Its models classify images, video, GIFs, text, audio and live streams for policy violations such as nudity or hate speech, and other models detect AI-generated images, deepfakes, video and audio, recognise logos and celebrities, and flag child-safety material in partnership with Thorn. Teams can customise models or use prompt-based moderation with its vision language model. It is built for trust and safety teams at social networks, chat apps, streaming and gaming platforms. Hive has renamed its company Deploy; existing customer logins are unchanged.\n\n**Example:** a social app sends every uploaded image and video to Hive's visual moderation API and automatically holds anything flagged as unsafe for human review.",
+    "use_cases": [
+      "Moderating user-uploaded images, video, text and audio",
+      "Detecting AI-generated images, deepfakes and synthetic audio",
+      "Spotting logos, celebrities and other IP in media"
+    ],
+    "features": [
+      "Visual, text and audio moderation APIs with real-time results",
+      "AI-generated image, video, audio and music detection",
+      "Child-safety detection with Thorn",
+      "Custom models and prompt-based moderation with a vision language model",
+      "Logo, celebrity and face detection models"
+    ],
+    "platforms": ["api"],
+    "seo_title": "Hive Moderation: Features, Pricing and Alternatives",
+    "seo_description": "What Hive's moderation and AI-detection APIs do, usage-based prices from the official pricing page, and the tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "gptzero",
+        "best_for": "Checking written documents for AI text",
+        "rationale": "GPTZero checks essays and documents for AI writing with sentence-level highlights, which suits teachers and editors rather than platforms moderating media.",
+        "tradeoffs": "Text only; it does not moderate images, video or audio."
+      },
+      {
+        "slug": "originality-ai",
+        "best_for": "Publishers checking articles for AI and plagiarism",
+        "rationale": "Originality.ai combines AI text detection with plagiarism and readability checks in one scan, aimed at publishers and agencies.",
+        "tradeoffs": "Focused on written content, not on platform-wide media moderation."
+      }
+    ],
+    "verify": ["company rename to Deploy and the product name to use", "per-request prices", "which models are sales-only"],
+    "conflict_note": "Hive's pricing page now redirects to deploy.com after the company renamed itself Deploy; a reviewer should decide whether the profile name changes.",
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://hivemoderation.com/", "https://deploy.com/pricing"],
+      "pricing_url": "https://deploy.com/pricing",
+      "price_model": "paid",
+      "price_text": "Usage-based: Visual Moderation US$3.00 per 1,000 requests; Text Moderation US$0.50 per 1,000 requests. Most other models: contact sales.",
+      "pricing": [
+        "**Developers (pay as you go):** usage billing. Visual Moderation US$3.00 per 1,000 requests and Text Moderation US$0.50 per 1,000 requests, each limited to 100 requests a day at these rates.",
+        "**Contact sales:** higher limits, video processing, audio moderation, AI image/video/audio detection, CSAM detection, logo and celebrity recognition are all listed as \"Contact Sales\".",
+        "**Enterprise:** custom pricing and the highest rate limits."
+      ]
+    }
+  },
+  {
+    "slug": "deepl",
+    "tagline": "An AI translator for text, documents and speech, with business plans and an API.",
+    "summary": "DeepL translates text, whole documents and speech using its own language models. You can type or paste text, or drop in PDF, Word and PowerPoint files and get them back translated with the original formatting. Pro plans add glossaries, style rules, formal or informal tone, and a promise not to train on your data; DeepL Write helps polish writing, and DeepL Voice translates live conversations and meetings. It supports 100+ languages and works in the browser, desktop and mobile apps, Office add-ins, browser extensions and an API. It serves individuals and businesses that translate a lot of text, from legal and finance teams to manufacturers.\n\n**Example:** a sales team translates a product presentation into German with DeepL's document translator, using a shared glossary so product names stay consistent.",
+    "use_cases": [
+      "Translating documents while keeping their formatting",
+      "Translating emails and web pages in the browser",
+      "Adding translation to company systems through the API"
+    ],
+    "features": [
+      "Text, document and speech translation in 100+ languages",
+      "Glossaries, style rules and formal or informal tone",
+      "DeepL Write for writing improvement and DeepL Voice for real-time voice translation",
+      "Apps for Windows, Mac, iOS and Android, browser extensions and Office add-ins",
+      "API for developers"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "browser_extension", "api"],
+    "seo_title": "DeepL: AI Translator Features, Pricing and Alternatives",
+    "seo_description": "What DeepL translates, its free version and Pro plans with prices from the official site, and the translation tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "smartling",
+        "best_for": "Companies managing ongoing localization projects",
+        "rationale": "Smartling is a translation management platform that combines AI translation with human linguists, workflows, translation memory and 50+ connectors, which suits teams localising websites, apps and marketing at scale.",
+        "tradeoffs": "Priced through sales for most teams; more than an individual translator needs."
+      },
+      {
+        "slug": "phrase",
+        "best_for": "Localization teams that need a full TMS",
+        "rationale": "Phrase is a localization platform with a translation management system, software string management and AI translation, built for product and localization teams.",
+        "tradeoffs": "Plans start at a much higher price than a personal translator."
+      }
+    ],
+    "verify": ["plan prices (USD, billed annually)", "character and file limits", "language count"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.deepl.com/en/translator", "https://www.deepl.com/en/pro"],
+      "pricing_url": "https://www.deepl.com/en/pro",
+      "price_model": "freemium",
+      "price_text": "Free version. Individual US$8.74/mo; Team US$28.74/user/mo; Business US$57.49/user/mo (all billed annually). 30-day free trial on Individual and Team.",
+      "pricing": [
+        "**Free version:** 50,000 characters a month and 1 file translation a month.",
+        "**Individual:** US$8.74 per month, billed annually; 300,000 characters and 3 files a month. 30-day free trial.",
+        "**Team:** US$28.74 per user per month, billed annually; 1,000,000 characters per user and 20 files a month, SSO. 30-day free trial.",
+        "**Business:** US$57.49 per user per month, billed annually; unlimited characters (fair use) and 100 files a month.",
+        "**Enterprise:** custom pricing (contact sales). Add-on: Write Pro US$7.49 per user per month billed annually. Monthly billing costs more (annual saves 16%). API and Voice are priced separately."
+      ],
+      "unverified": ["monthly-billing prices", "API and Voice prices"]
+    }
+  },
+  {
+    "slug": "smartling",
+    "tagline": "A translation management platform that combines AI translation with human linguists.",
+    "summary": "Smartling is an enterprise translation and localization platform. Companies connect their websites, apps, content systems and code repositories through 50+ connectors or an API, and content is sent for translation automatically. AI translation does most of the work, with professional linguists stepping in where judgment is needed, and the platform tracks quality on every job, keeps translation memory and glossaries, and reports on cost and speed. It is aimed at marketing, localization and engineering teams in companies that publish in many languages.\n\n**Example:** a software company connects its code repository so new interface strings are translated automatically and returned for each release.",
+    "use_cases": [
+      "Localising websites, apps and product strings automatically",
+      "Translating marketing and learning content with quality checks",
+      "Replacing a pool of translation vendors with one platform"
+    ],
+    "features": [
+      "50+ connectors and an open API",
+      "AI translation with human linguist review",
+      "Automated quality scoring and translation memory",
+      "Glossaries, style guides and customizable workflows",
+      "Reporting on translation cost, speed and quality"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Smartling: Translation Platform Features and Alternatives",
+    "seo_description": "What Smartling does for localization, what its official plans page says about pricing, and the translation tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "phrase",
+        "best_for": "Teams wanting published starting prices",
+        "rationale": "Phrase is a localization platform with a translation management system and string management for software, and it publishes a starting price for its Team plan.",
+        "tradeoffs": "Compare connectors and human translation services."
+      },
+      {
+        "slug": "deepl",
+        "best_for": "Fast machine translation of text and documents",
+        "rationale": "DeepL translates text and documents directly in its apps and API, with published self-serve plans, which suits individuals and teams that do not need a full localization workflow.",
+        "tradeoffs": "No managed human translation services or project workflows."
+      }
+    ],
+    "verify": ["plan names (Core, Enterprise)", "whether Core is a free plan or a free start", "number of connectors"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.smartling.com/", "https://www.smartling.com/plans"],
+      "pricing_url": "https://www.smartling.com/plans",
+      "price_model": "unknown",
+      "pricing": [
+        "**Core:** labelled \"free to start\" for individuals and small teams translating business documents; no price is shown.",
+        "**Enterprise:** for larger teams; the page offers \"Book a meeting\" and shows no price.",
+        "Public prices for paid usage could not be verified on the plans page."
+      ]
+    }
+  },
+  {
+    "slug": "phrase",
+    "tagline": "A localization platform for managing translation of content and software at scale.",
+    "summary": "Phrase is a localization platform for companies that publish in many languages. Its translation management system (Phrase TMS) organises translation projects and vendors, Phrase Strings manages interface text for software and apps, and its AI tools choose a machine translation engine or language model for each piece of content and check quality before it ships. Translation memory, terminology and style guides keep brand voice consistent, and an API-first design connects it to content systems, design tools and code. It is built for localization, product and marketing teams in mid-size and large companies.\n\n**Example:** a product team uses Phrase Strings to send new app text to translators and pull the finished translations back into each release.",
+    "use_cases": [
+      "Managing translation projects across languages and vendors",
+      "Localising software interface strings",
+      "Automating machine translation with quality checks"
+    ],
+    "features": [
+      "Translation management system (Phrase TMS)",
+      "Software string management (Phrase Strings)",
+      "AI engine selection, Auto Adapt and quality evaluation",
+      "Translation memory, terminology and style guides",
+      "Integrations including Figma, Slack and WordPress, plus an API"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Phrase: Localization Platform Features, Pricing, Alternatives",
+    "seo_description": "What Phrase does for translation and localization, its plans and starting price from the official site, and the tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "smartling",
+        "best_for": "Teams that also want managed human translation",
+        "rationale": "Smartling pairs its platform with AI and human translation services and free revisions, so companies can use one provider for both software and translators.",
+        "tradeoffs": "Prices are not published; you book a meeting."
+      },
+      {
+        "slug": "deepl",
+        "best_for": "Individuals and teams that just need to translate",
+        "rationale": "DeepL offers text and document translation with self-serve plans that cost far less than a localization platform.",
+        "tradeoffs": "No project management, string management or vendor workflows."
+      }
+    ],
+    "verify": ["Team plan price and currency", "free trial length", "seat counts"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://phrase.com/", "https://phrase.com/pricing/"],
+      "pricing_url": "https://phrase.com/pricing/",
+      "price_model": "subscription",
+      "price_text": "Team: 1,245 per month billed annually (US dollar view). Business and Enterprise: custom. 14-day free trial.",
+      "pricing": [
+        "**Free trial:** every plan comes with a 14-day free trial of the platform.",
+        "**Team:** 1,245 per month, billed annually (shown with US dollars selected); unlimited TMS seats and 20 Strings seats.",
+        "**Business:** custom price (get in touch); 150 Strings seats and SSO.",
+        "**Enterprise:** custom price; all integrations and a premium success plan.",
+        "Separate Developer & Designer and Freelancer & LSP plans are listed; their prices were not recorded on this check."
+      ],
+      "unverified": ["currency symbol for the Team price (page text showed only the number)", "Developer and Freelancer plan prices"]
+    }
+  },
+  {
+    "slug": "ideogram",
+    "tagline": "An AI image generator known for readable text in images, with editing apps and an API.",
+    "summary": "Ideogram generates and edits images from text prompts. Its models are built to follow prompts closely and to render readable text, which makes it useful for posters, logos, product shots and social graphics, and Ideogram Vector turns prompts or images into editable SVG files. A set of editing apps handles the work after the first image: precise edits of a selected area, background and object removal, upscaling up to 8x and resizing ads to placement sizes. It also gives access to other providers' image and video models, an API and an MCP connection for AI agents. It suits designers, marketers and print-on-demand sellers.\n\n**Example:** a small shop generates a poster with its sale headline spelled correctly, then uses the ad resizer to produce every social media size.",
+    "use_cases": [
+      "Creating posters and graphics with readable text",
+      "Making logos and vector graphics as SVG",
+      "Editing and resizing product and ad images"
+    ],
+    "features": [
+      "Text-to-image models with legible text rendering",
+      "Ideogram Vector for editable SVG output",
+      "Editing apps: precise edit, background and object removal, upscaling, ad resizing",
+      "Access to video models such as Seedance and Kling",
+      "API and MCP connection for agents"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Ideogram: AI Image Generator Features, Pricing, Alternatives",
+    "seo_description": "What Ideogram does, its credit-based plans and prices from the official pricing page, and the AI image generators worth comparing.",
+    "alternatives": [
+      {
+        "slug": "midjourney",
+        "best_for": "Highly stylised, artistic images",
+        "rationale": "Midjourney is a long-established AI image generator widely used for concept art and stylised imagery.",
+        "tradeoffs": "Compare text rendering and editing tools if your images need words in them."
+      },
+      {
+        "slug": "adobe-firefly",
+        "best_for": "Teams already working in Adobe apps",
+        "rationale": "Adobe Firefly is Adobe's generative image model, available in its own app and inside Creative Cloud tools such as Photoshop, which suits designers who edit in Adobe software.",
+        "tradeoffs": "Best value if you already pay for Adobe plans."
+      }
+    ],
+    "verify": ["plan prices and billing period", "credit amounts", "model versions"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://ideogram.ai/", "https://ideogram.ai/pricing/"],
+      "pricing_url": "https://ideogram.ai/pricing/",
+      "price_model": "subscription",
+      "price_text": "Plus US$20/month, Pro US$60/month, Max US$125/month (monthly billing; yearly 20% off). Credit packs from US$10 with no subscription.",
+      "pricing": [
+        "**Pay as you go:** credit packs from US$10 (1 cent per credit), no subscription; unused credits last a year.",
+        "**Plus:** US$20 per month (monthly billing), 2,400 priority credits a month and unlimited relaxed-queue use.",
+        "**Pro:** US$60 per month, 7,500 priority credits a month.",
+        "**Max:** US$125 per month, 16,000 priority credits a month.",
+        "**Usage:** each image uses credits by model and quality. Yearly billing saves 20%. The API is billed per request (per image, SVG or second of video); team and Enterprise plans are separate. Prices exclude tax."
+      ],
+      "unverified": ["whether a free plan exists (none listed on the pricing page)"]
+    }
+  },
+  {
+    "slug": "looka",
+    "tagline": "An AI logo maker that also creates a brand kit of matching marketing templates.",
+    "summary": "Looka designs logos with AI. You enter your business name, pick styles and colours you like, and it generates hundreds of logo options that you can edit in a simple editor and preview on mockups such as T-shirts. After you buy, you get high-resolution and vector files, and the Brand Kit uses your logo, colours and fonts to create 300+ matching templates for business cards, social media profiles and posts, email signatures, invoices and brand guidelines. A higher plan adds an AI-generated website. It is aimed at founders and small businesses without a designer.\n\n**Example:** a new bakery creates its logo in Looka, then uses the Brand Kit to produce matching business cards and Instagram profile images.",
+    "use_cases": [
+      "Designing a logo for a new business",
+      "Creating matching business cards and social media graphics",
+      "Building a simple website from your brand"
+    ],
+    "features": [
+      "AI logo generator with an easy editor and mockups",
+      "Logo files in SVG, PNG, EPS and PDF",
+      "Brand Kit with 300+ branded templates",
+      "Social media, business card and email signature designs",
+      "Optional AI-generated website"
+    ],
+    "platforms": ["web"],
+    "seo_title": "Looka: AI Logo Maker Features, Pricing and Alternatives",
+    "seo_description": "What Looka creates, its logo packages and Brand Kit prices from the official pricing page, and the design tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "canva",
+        "best_for": "Designing many kinds of graphics, not just a logo",
+        "rationale": "Canva is a general design tool with templates for social posts, presentations, documents and print, plus brand kits and AI tools, so it covers far more than logo creation.",
+        "tradeoffs": "You design the logo yourself from templates rather than picking from AI-generated options."
+      },
+      {
+        "slug": "recraft",
+        "best_for": "Designers who want vector graphics from prompts",
+        "rationale": "Recraft generates images and editable vector graphics from text prompts, with custom styles, which gives designers more control over icons, logos and illustrations.",
+        "tradeoffs": "A general design generator; it does not produce a ready-made brand kit of templates."
+      }
+    ],
+    "verify": ["package prices", "subscription terms", "number of templates"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://looka.com/", "https://looka.com/pricing/"],
+      "pricing_url": "https://looka.com/pricing/",
+      "price_model": "paid",
+      "price_text": "Free to design. Logo packages: US$35 (Basic) or US$72 (Premium), one-time. Brand Kit: US$96/year; Brand Kit Web: US$129/year.",
+      "pricing": [
+        "**Free to design:** making and editing logos is free; you pay only when you download.",
+        "**Basic Logo Package:** US$35 one-time, one PNG file.",
+        "**Premium Logo Package:** US$72 one-time, high-resolution and vector files and unlimited post-purchase changes.",
+        "**Brand Kit Subscription:** US$96 per year, billed annually; you keep ownership of the logo after it ends.",
+        "**Brand Kit Web Subscription:** US$129 per year, billed annually; adds an AI-generated website."
+      ]
+    }
+  },
+  {
+    "slug": "recraft",
+    "tagline": "An AI image and vector generator for designers, with custom styles and mockups.",
+    "summary": "Recraft is a design platform built around its own AI image models. It generates images and complex, editable vector graphics from text prompts, and you can create a reusable style simply by uploading a few reference images. Recraft Studio adds editing tools (vectorizing, upscaling, background removal, erasing, mockups) and access to other image and video models. Paid plans give commercial rights and private generations. It is aimed at designers, illustrators, marketers and sellers who need consistent brand graphics, icons and logos, and it offers an API and MCP connection.\n\n**Example:** a designer uploads a few brand illustrations to create a style, then generates a matching icon set as vectors for a website.",
+    "use_cases": [
+      "Generating icons, logos and illustrations as vectors",
+      "Keeping graphics in a consistent brand style",
+      "Creating product mockups and ad images"
+    ],
+    "features": [
+      "Vector generation and an image vectorizer",
+      "Custom styles from your own reference images",
+      "Upscaler, background remover, eraser and mockup generator",
+      "Access to other image and video models on paid plans",
+      "API and MCP connection"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Recraft: AI Design Tool Features, Pricing and Alternatives",
+    "seo_description": "What Recraft generates, its free and paid plans with prices from the official pricing page, and the design tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "canva",
+        "best_for": "All-round design with templates",
+        "rationale": "Canva covers social posts, presentations, documents and print with templates and drag-and-drop editing, plus AI tools, which suits non-designers who need many formats.",
+        "tradeoffs": "Its vector and custom-style generation is less specialised."
+      },
+      {
+        "slug": "looka",
+        "best_for": "Founders who just need a logo and brand kit",
+        "rationale": "Looka generates logo options from your business name and builds matching business cards, social graphics and email signatures from them.",
+        "tradeoffs": "Focused on logos and branding templates, not general image generation."
+      }
+    ],
+    "verify": ["plan prices and credits", "free plan restrictions (public images, no commercial use)"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.recraft.ai/", "https://www.recraft.ai/pricing"],
+      "pricing_url": "https://www.recraft.ai/pricing",
+      "price_model": "freemium",
+      "price_text": "Free plan (personal use). Basic US$10/month, Pro US$16/month, Teams US$18/seat/month, all billed annually. Prices exclude VAT.",
+      "pricing": [
+        "**Free plan:** US$0 with limited daily credits; personal use only, images are public and not licensed for commercial use.",
+        "**Basic:** US$10 per month, billed annually (US$120 a year); 1,000 credits a month and commercial rights.",
+        "**Pro:** US$16 per month, billed annually (US$192 a year); 2,000 credits a month and video generation.",
+        "**Teams:** US$18 per seat per month, billed annually; 2,000 credits per seat, shared workspace and SSO.",
+        "**Usage charges:** top-up credits can be bought and do not expire; monthly credits reset each cycle. Monthly billing costs more (annual saves 20%). Prices exclude VAT. The API is billed separately in API units."
+      ],
+      "unverified": ["monthly-billing prices"]
+    }
+  },
+  {
+    "slug": "krikey-ai",
+    "tagline": "An AI 3D animation app for talking avatars, character animation and animated videos.",
+    "summary": "Krikey AI creates 3D animated videos without rigging or keyframing. You type a prompt or upload a video, and it produces character animation, talking avatar videos with AI voices, music videos with a singing 3D character, or animated podcast clips. It can turn a photo into a rigged 3D character with lip sync, and exports MP4, transparent GIFs and, on paid plans, FBX files for game engines such as Unity and Unreal. It runs in the browser and inside Canva, ChatGPT and Adobe Express. It is aimed at creators, teachers, marketing teams and small businesses.\n\n**Example:** a teacher types a short lesson script and gets a talking-avatar explainer video to share with the class.",
+    "use_cases": [
+      "Making talking-avatar explainer and lesson videos",
+      "Animating custom 3D characters for social media or games",
+      "Turning a blog post into an animated podcast clip"
+    ],
+    "features": [
+      "Text-to-animation and video-to-animation (motion capture)",
+      "AI character creator from a photo, with automatic rigging and lip sync",
+      "Talking avatars with AI voices in 20+ languages",
+      "Music video and podcast video generators",
+      "Exports to MP4, GIF and FBX for Unity and Unreal; runs inside Canva, ChatGPT and Adobe Express"
+    ],
+    "platforms": ["web"],
+    "seo_title": "Krikey AI: 3D Animation Features, Pricing and Alternatives",
+    "seo_description": "What Krikey AI animates, its free and paid plans with prices from the official pricing page, and the AI animation tools to compare.",
+    "alternatives": [
+      {
+        "slug": "deepmotion",
+        "best_for": "Motion capture from video for game and 3D work",
+        "rationale": "DeepMotion turns video into 3D animation (Animate 3D) and text into animation (SayMotion) in the browser, which suits animators who need motion data for their own characters.",
+        "tradeoffs": "Focused on motion capture and animation data rather than finished talking-avatar videos."
+      },
+      {
+        "slug": "autodesk-flow-studio",
+        "best_for": "Adding CG characters to live-action footage",
+        "rationale": "Autodesk Flow Studio is Autodesk's AI tool for animating and placing CG characters into live-action video, aimed at filmmakers and VFX artists.",
+        "tradeoffs": "Check its plans on Autodesk's site; it targets film production more than quick social videos."
+      }
+    ],
+    "verify": ["plan prices and credits", "FBX export plan", "integrations"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.krikey.ai/", "https://www.krikey.ai/pricing"],
+      "pricing_url": "https://www.krikey.ai/pricing",
+      "price_model": "freemium",
+      "price_text": "Free plan (20 one-time credits). Pro US$15/month; Teams US$30/month for 3 seats. Week pass US$6 one-time. Yearly billing saves up to 33%.",
+      "pricing": [
+        "**Free plan:** US$0, 20 one-time credits, 720p exports, non-commercial use.",
+        "**Pro:** US$15 per month (monthly billing), 165 credits a month, watermark removal, 1080p and 4K, FBX export.",
+        "**Teams:** US$30 per month for 3 seats (US$10 per seat, minimum 3), 165 credits per seat a month.",
+        "**Week pass:** US$6 one-time for 50 credits, no subscription.",
+        "**Enterprise:** custom (contact sales). Education discounts on request. Yearly billing saves up to 33%. Credits are used per video, character or voice edit."
+      ]
+    }
+  },
+  {
+    "slug": "auphonic",
+    "tagline": "Automatic audio post-production that cleans up, levels and masters spoken audio.",
+    "summary": "Auphonic is an online service that does audio post-production automatically. You upload an audio or video file and it reduces noise and echo, balances levels between speakers and music, cuts filler words, coughs and silences, and masters to a target loudness for podcasts or broadcast. It can also transcribe speech, generate show notes and chapters, produce video with audiograms and subtitles, and publish results to platforms such as YouTube. Watch folders, an API, a command-line tool and a Zapier integration automate the workflow. It suits podcasters, educators, radio producers and audiobook makers.\n\n**Example:** a podcaster uploads a two-person interview and gets back a levelled, noise-reduced episode at the right loudness, with chapters and a transcript.",
+    "use_cases": [
+      "Cleaning up and levelling podcast episodes",
+      "Improving recorded lectures and training videos",
+      "Meeting broadcast loudness specifications"
+    ],
+    "features": [
+      "Noise and reverb reduction and an intelligent leveller",
+      "Automatic cutting of filler words, coughs and silence",
+      "Multitrack mixdown with ducking and mic bleed removal",
+      "Speech-to-text with automatic show notes and chapters",
+      "API, CLI, watch folders and automatic publishing"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Auphonic: Audio Post-Production Features, Pricing, Alternatives",
+    "seo_description": "What Auphonic does to your audio, its free hours and paid credit prices from the official pricing page, and the audio tools to compare.",
+    "alternatives": [
+      {
+        "slug": "adobe-podcast",
+        "best_for": "One-click speech enhancement and browser editing",
+        "rationale": "Adobe Podcast cleans up voice recordings with Enhance Speech and lets you record and edit audio by editing its transcript, all in the browser.",
+        "tradeoffs": "Less control over loudness targets and automated publishing workflows."
+      },
+      {
+        "slug": "izotope",
+        "best_for": "Hands-on audio repair in a DAW",
+        "rationale": "iZotope makes RX, Ozone and other plug-ins for detailed audio restoration, mixing and mastering, used by audio engineers and post-production studios.",
+        "tradeoffs": "Desktop plug-ins that need audio editing skills rather than an upload-and-process service."
+      }
+    ],
+    "verify": ["free hours per month", "credit plan prices (USD)"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://auphonic.com/", "https://auphonic.com/pricing"],
+      "pricing_url": "https://auphonic.com/pricing",
+      "price_model": "freemium",
+      "price_text": "Free: 2 hours of processed audio per month. Paid by hours of audio: yearly plans from US$11/month (9 h); one-time credits from US$12 (5 h).",
+      "pricing": [
+        "**Free plan:** 2 hours of processed audio a month; productions include an Auphonic jingle; unused hours do not carry over.",
+        "**Recurring credits (billed yearly):** from US$11 per month for 9 hours a month (US$132 a year), up to US$245 per month for 250 hours. Monthly billing is also offered (yearly saves 20%).",
+        "**One-time credits (no subscription):** from US$12 for 5 hours (US$2.40 per hour) to US$171 for 100 hours; they never expire.",
+        "**Billing unit:** hours of processed audio. Prices exclude VAT or sales tax."
+      ]
+    }
+  },
+  {
+    "slug": "izotope",
+    "tagline": "Audio plug-ins for restoration, mixing, mastering and vocals, with AI-assisted features.",
+    "summary": "iZotope makes audio software and plug-ins used in music production and post-production. RX repairs and restores audio (removing noise, clicks and other problems), Ozone masters tracks with an AI assistant, Neutron helps with mixing, Nectar processes vocals, and Photon separates stems and enhances audio with machine-learning models running on your computer's GPU. The tools run inside digital audio workstations, and bundles such as Music Production Suite combine many plug-ins. iZotope has joined Boris FX. It suits musicians, producers, mixing and mastering engineers, and film and TV dialogue editors.\n\n**Example:** a dialogue editor uses RX to remove background noise and mouth clicks from an interview before mixing a documentary.",
+    "use_cases": [
+      "Repairing noisy or damaged recordings",
+      "Mastering music tracks",
+      "Processing vocals and splitting stems"
+    ],
+    "features": [
+      "RX audio repair and restoration suite",
+      "Ozone mastering with an AI assistant",
+      "Neutron mixing and Nectar vocal plug-ins",
+      "Photon stem separation with local machine-learning models",
+      "Free plug-ins such as Ozone Imager and Vocal Doubler"
+    ],
+    "platforms": [],
+    "seo_title": "iZotope: Audio Plug-in Features, Prices and Alternatives",
+    "seo_description": "What iZotope's RX, Ozone, Neutron and Nectar do, list prices from the official shop, and the AI audio tools worth comparing.",
+    "alternatives": [
+      {
+        "slug": "auphonic",
+        "best_for": "Automatic processing without audio skills",
+        "rationale": "Auphonic processes uploaded files automatically (noise reduction, levelling, loudness) and can publish the result, which suits podcasters who do not want to work in a DAW.",
+        "tradeoffs": "Much less hands-on control than iZotope's plug-ins."
+      },
+      {
+        "slug": "adobe-podcast",
+        "best_for": "Quick voice clean-up in the browser",
+        "rationale": "Adobe Podcast's Enhance Speech improves voice recordings in one click and its Studio edits audio by editing the transcript, with nothing to install.",
+        "tradeoffs": "Built for spoken audio, not music mixing or mastering."
+      }
+    ],
+    "verify": ["supported operating systems and plug-in formats", "list prices outside sales", "subscription price"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://izotope.com/", "https://izotope.com/collections/all"],
+      "pricing_url": "https://izotope.com/collections/all",
+      "price_model": "paid",
+      "price_text": "One-time purchases, e.g. RX 12 Elements US$99, RX 12 Standard US$399, Ozone 12 Standard US$219 (list prices; sales vary). Some plug-ins free.",
+      "pricing": [
+        "**One-time purchases (list prices):** RX 12 Elements US$99, RX 12 Standard US$399, RX 12 Advanced US$1,399; Ozone 12 Elements US$55, Standard US$219, Advanced US$499; Neutron 5 US$299; Nectar 5 US$249.",
+        "**Free plug-ins:** Ozone Imager, Vocal Doubler, Vinyl and Trash Lite are free downloads.",
+        "**Sales:** the shop showed temporary sale prices below these list prices on the day of checking.",
+        "**Subscription:** iZotope also offers a subscription; its price was not recorded on this check."
+      ],
+      "unverified": ["subscription price", "operating systems and plug-in formats"]
+    }
+  },
+  {
+    "slug": "wellsaid",
+    "tagline": "An AI voiceover platform for teams, built on licensed voices of real voice actors.",
+    "summary": "WellSaid produces voiceover with AI voices that are each built from recordings of a professional voice actor who consented and is paid when the voice is used. Teams choose from hundreds of voices across languages and accents, then direct pacing, emphasis and pronunciation line by line in WellSaid Studio, keep versions and approvals together, and export 48 kHz audio with captions. WellSaid Producer lets teams create voiceover from AI assistants such as Claude and from their own tools. Every voice is cleared for commercial use with a license record on each file. It is aimed at enterprise teams producing training, e-learning, product marketing and advertising content.\n\n**Example:** a corporate training team voices an e-learning course, then updates one line when a policy changes without booking a new recording session.",
+    "use_cases": [
+      "Voicing e-learning and corporate training courses",
+      "Producing product marketing and explainer voiceovers",
+      "Updating existing voiceovers when scripts change"
+    ],
+    "features": [
+      "Licensed AI voices from consenting, paid voice actors",
+      "Line-by-line control of pacing, emphasis and pronunciation",
+      "Versions, reviewers and approvals in one workflow",
+      "WellSaid Producer for AI assistants and existing tools",
+      "48 kHz audio with captions and a license record per file"
+    ],
+    "platforms": ["web"],
+    "seo_title": "WellSaid: AI Voiceover Platform, Pricing and Alternatives",
+    "seo_description": "What WellSaid does for team voiceover, how its official site says pricing works, and the AI voice generators worth comparing.",
+    "alternatives": [
+      {
+        "slug": "elevenlabs",
+        "best_for": "Self-serve voices, cloning and developer APIs",
+        "rationale": "ElevenLabs offers text-to-speech in many languages, voice design and voice cloning with consent, dubbing and APIs, with plans individuals can buy directly.",
+        "tradeoffs": "Check voice licensing terms for commercial work."
+      },
+      {
+        "slug": "murf",
+        "best_for": "Published per-character API pricing",
+        "rationale": "Murf offers AI voiceovers in a studio, dubbing, and a text-to-speech API with published pay-as-you-go prices per 1,000 characters.",
+        "tradeoffs": "Compare voice quality and licensing for your content."
+      }
+    ],
+    "verify": ["voice and language counts", "sales-only pricing statement"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.wellsaid.io/", "https://www.wellsaid.io/ai-voice-pricing"],
+      "pricing_url": "https://www.wellsaid.io/ai-voice-pricing",
+      "price_model": "contact_sales",
+      "pricing": [
+        "**Contact sales:** WellSaid says every plan is custom-scoped and that you talk to sales for a quote; no prices are published.",
+        "**How plans are priced:** most plans combine a platform fee with usage, measured by how much finished voiceover your team produces in a year, plus the voices you license and whether you use Studio, Producer or both.",
+        "**Not per character or per retake:** auditioning voices and fixing pronunciations do not add to the bill, according to the pricing page. No per-minute rate is published.",
+        "Larger plans include unlimited seats."
+      ]
+    }
+  },
+  {
+    "slug": "aiva",
+    "tagline": "An AI music generator that composes songs in 250+ styles, with editable tracks.",
+    "summary": "AIVA generates original music with AI. You pick a style (it offers more than 250) or upload an audio or MIDI file as an influence, and it composes a track in seconds that you can then edit and download as MP3, MIDI or, on the top plan, WAV and other formats. You can create your own style models. Licensing depends on your plan: on the free and Standard plans AIVA owns the copyright, while the Pro plan gives you full copyright and unrestricted monetisation. It suits content creators, game developers and musicians who need custom background music or a starting point for composing.\n\n**Example:** a YouTuber generates an orchestral background track in a set style and downloads the MIDI to adjust the arrangement.",
+    "use_cases": [
+      "Composing background music for videos and streams",
+      "Creating soundtracks for games",
+      "Generating musical ideas to edit further as MIDI"
+    ],
+    "features": [
+      "Music generation in 250+ styles",
+      "Custom style models from your own audio or MIDI influence",
+      "Track editor for generated compositions",
+      "MP3 and MIDI downloads; WAV and all formats on Pro",
+      "Full copyright ownership on the Pro plan"
+    ],
+    "platforms": ["web"],
+    "seo_title": "AIVA: AI Music Generator Features, Pricing and Alternatives",
+    "seo_description": "What AIVA composes, its plans, prices and licensing from the official site, and the AI music generators worth comparing.",
+    "alternatives": [
+      {
+        "slug": "suno",
+        "best_for": "Full songs with vocals and lyrics",
+        "rationale": "Suno generates complete songs, including sung vocals and lyrics, from a text prompt, whereas AIVA focuses on instrumental composition.",
+        "tradeoffs": "Check its licence terms for commercial use."
+      },
+      {
+        "slug": "soundraw",
+        "best_for": "Royalty-free beats you can customise quickly",
+        "rationale": "Soundraw generates royalty-free tracks you can adjust instrument by instrument, trained on music made by its own team, with commercial use on paid plans.",
+        "tradeoffs": "Compare download limits and distribution rights by plan."
+      }
+    ],
+    "verify": ["plan prices (EUR, billed annually)", "copyright terms per plan", "monthly prices"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://www.aiva.ai/"],
+      "pricing_url": "https://www.aiva.ai/",
+      "price_model": "freemium",
+      "price_text": "Free plan (non-commercial, credit AIVA). Standard €11/month and Pro €33/month, billed annually, plus VAT.",
+      "pricing": [
+        "**Free plan:** €0, 3 downloads a month, tracks up to 3 minutes; AIVA owns the copyright, no monetisation and you must credit AIVA.",
+        "**Standard:** €11 per month plus VAT, billed annually; 15 downloads a month and limited monetisation on YouTube, Twitch, TikTok and Instagram; AIVA owns the copyright.",
+        "**Pro:** €33 per month plus VAT, billed annually; 300 downloads a month, all file formats and full copyright ownership.",
+        "Monthly billing is also offered; its prices were not recorded on this check. Student, school and enterprise pricing is by request."
+      ],
+      "unverified": ["monthly-billing prices"]
+    }
+  },
+  {
+    "slug": "soundraw",
+    "tagline": "An AI music generator for royalty-free beats and background music you can customise.",
+    "summary": "Soundraw generates royalty-free music with AI that was trained on music made by its own in-house team rather than scraped songs. You choose genres, which can be blended, plus mood, energy and length, and then use the mixer to switch instruments on or off and adjust intensity bar by bar without a DAW. Creator plans cover background music for videos, podcasts, apps and games; Artist plans let musicians release and monetise songs on streaming services with WAV and stem downloads. An API is available for businesses.\n\n**Example:** a video editor generates a 90-second lo-fi track, trims it to fit and lowers the intensity under the voiceover.",
+    "use_cases": [
+      "Background music for YouTube videos and podcasts",
+      "Beats for artists to write and release songs over",
+      "Music for apps and games"
+    ],
+    "features": [
+      "Genre blending with mood, energy and length controls",
+      "Mixer to edit instruments and intensity without a DAW",
+      "Trained on music made by Soundraw's own team",
+      "WAV and stem downloads on Artist plans",
+      "API plans for businesses"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Soundraw: AI Music Generator Features, Pricing, Alternatives",
+    "seo_description": "What Soundraw creates, its Creator and Artist plan prices from the official pricing page, and the AI music generators worth comparing.",
+    "alternatives": [
+      {
+        "slug": "suno",
+        "best_for": "Songs with vocals from a text prompt",
+        "rationale": "Suno creates full songs with lyrics and sung vocals from a prompt, which suits people who want finished songs rather than instrumental beds.",
+        "tradeoffs": "Less instrument-by-instrument editing."
+      },
+      {
+        "slug": "aiva",
+        "best_for": "Composed instrumental pieces and MIDI",
+        "rationale": "AIVA composes instrumental music in 250+ styles and exports MIDI, which suits composers and game developers who want to edit the arrangement.",
+        "tradeoffs": "Copyright ownership requires its Pro plan."
+      }
+    ],
+    "verify": ["monthly vs annual prices for each plan", "download limits"],
+    "researched": {
+      "checked_on": "2026-12-08",
+      "sources": ["https://soundraw.io/", "https://soundraw.io/pricing"],
+      "pricing_url": "https://soundraw.io/pricing",
+      "price_model": "subscription",
+      "price_text": "Creator US$16.99/month, or US$11.04/month billed annually. Artist plans US$29.99–50/month (US$19.49–32.50 annually). Enterprise: contact.",
+      "pricing": [
+        "**Creator** (background music for videos and podcasts, unlimited downloads): US$16.99 per month, or US$11.04 per month with annual billing.",
+        "**Artist Starter** (distribute songs, 10 downloads a month): US$29.99 per month, or US$19.49 with annual billing.",
+        "**Artist Pro** (20 downloads a month, WAV and stems): US$35.99 per month, or US$23.39 with annual billing.",
+        "**Artist Unlimited:** US$50 per month, or US$32.50 with annual billing.",
+        "**Enterprise (10+ employees):** contact sales. The site offers a free try; no free plan is listed on the pricing page."
+      ],
+      "unverified": ["which column is monthly vs annual (page lists both figures per plan)"]
+    }
+  }
+]

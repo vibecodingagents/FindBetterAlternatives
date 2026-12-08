@@ -40,7 +40,11 @@ for (const line of lines) {
       }
       if (clickSpec) {
         const label = decodeURIComponent(clickSpec);
-        await page.getByText(label, { exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+        await page
+          .getByText(label, { exact: true })
+          .first()
+          .click({ timeout: 5000 })
+          .catch(() => {});
       }
       await page.waitForTimeout(2500);
       r.status = res?.status() ?? null;

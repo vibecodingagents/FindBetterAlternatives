@@ -40,6 +40,25 @@ interface Profile {
   alternatives: Alt[];
   verify: string[];
   conflict_note?: string;
+  /**
+   * Set when the profile was researched from the vendor's official pages (AI Tools stage 2): the date the pages were
+   * read, and the pages that support the summary, features and pricing. Then pricing may be set too.
+   */
+  researched?: {
+    checked_on: string;
+    sources: string[];
+    pricing_url?: string;
+    price_model?: string;
+    /** Only a price the official pricing page shows; omitted when it could not be verified. */
+    price_text?: string;
+    /** Facts that could not be verified from official pages, listed for the reviewer. */
+    unverified?: string[];
+    /**
+     * Pricing details for the page's Pricing section, one line each (plan, currency, billing unit and period; free plan
+     * vs free trial; subscription vs usage charges). Empty or omitted: the page says public pricing could not be verified.
+     */
+    pricing?: string[];
+  };
 }
 
 const { values: args } = parseArgs({
@@ -128,9 +147,43 @@ function bodyBlocks(name: string, p: Profile) {
     { type: "rich_text", markdown: list(p.use_cases) },
     { type: "heading", level: 2, text: "Key features" },
     { type: "rich_text", markdown: list(p.features) },
+    ...(p.researched ? pricingBlocks(name, p.researched) : []),
   ]);
 }
+function pricingBlocks(name: string, r: NonNullable<Profile["researched"]>) {
+  const when = new Date(`${r.checked_on}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const page = r.pricing_url ? `[${name}'s official pricing page](${r.pricing_url})` : `${name}'s official website`;
+  const lines = r.pricing?.length
+    ? [
+        ...r.pricing.map((x) => `- ${x}`),
+        "",
+        `Checked on ${page} on ${when}. Prices change; confirm them with ${name} before you buy.`,
+      ]
+    : [`Public pricing could not be verified on ${page} (checked ${when}).`];
+  return [
+    { type: "heading", level: 2, text: "Pricing" },
+    { type: "rich_text", markdown: lines.join("\n") },
+  ];
+}
 function notes(existing: string, p: Profile) {
+  if (p.researched) {
+    const r = p.researched;
+    const draft = [
+      `[Draft ${r.checked_on}] Written by Claude (AI assistant) from the official pages listed in Sources, read on ${r.checked_on}.`,
+      `Reviewer: confirm the summary, features, pricing and each alternative against those pages before approving. Checks: ${p.verify.join("; ")}.`,
+      r.price_text
+        ? `Pricing: "${r.price_text}" from ${r.pricing_url ?? "the official pricing page"} on ${r.checked_on}.`
+        : "Pricing: no public price could be verified; price text left empty on purpose.",
+      ...(r.unverified?.length ? [`Not verified: ${r.unverified.join("; ")}.`] : []),
+      ...(p.conflict_note ? [`Neutrality: ${p.conflict_note}`] : []),
+    ].join("\n");
+    return existing ? `${existing}\n\n${draft}` : draft;
+  }
   const draft = [
     `[Draft ${DRAFT_DATE}] Written by Claude (AI assistant) from general knowledge. NOT yet checked against official sources.`,
     `Before approving, verify the summary, use cases, features, platforms and each alternative against the official website. Specific checks: ${p.verify.join("; ")}.`,
@@ -206,18 +259,20 @@ for (const p of profiles) {
     f.set("summary", p.summary);
     f.set("body_blocks", bodyBlocks(name, p));
     f.set("official_url", inputValue(page.text, "official_url") || p.official_url || "");
+    f.set("pricing_url", p.researched?.pricing_url ?? inputValue(page.text, "pricing_url"));
     f.set("primary_category_id", selected(page.text, "primary_category_id"));
     for (const c of checkedValues(page.text, "category_ids")) f.append("category_ids", c);
     f.set("logo_media_id", selected(page.text, "logo_media_id"));
-    f.set("price_model", selected(page.text, "price_model") || "unknown");
-    f.set("price_text", inputValue(page.text, "price_text"));
-    f.set("price_verified_at", inputValue(page.text, "price_verified_at"));
+    const r = p.researched;
+    f.set("price_model", r?.price_model ?? (selected(page.text, "price_model") || "unknown"));
+    f.set("price_text", r ? (r.price_text ?? "") : inputValue(page.text, "price_text"));
+    f.set("price_verified_at", r?.price_text ? r.checked_on : inputValue(page.text, "price_verified_at"));
     f.set("license", p.license ?? inputValue(page.text, "license"));
     if (p.is_open_source ?? checked(page.text, "is_open_source")) f.set("is_open_source", "on");
     if (p.self_hosted ?? checked(page.text, "self_hosted")) f.set("self_hosted", "on");
     for (const pl of p.platforms) f.append("platforms", pl);
-    f.set("source_urls", textarea(page.text, "source_urls"));
-    f.set("last_verified_at", inputValue(page.text, "last_verified_at"));
+    f.set("source_urls", r ? r.sources.join("\n") : textarea(page.text, "source_urls"));
+    f.set("last_verified_at", r ? r.checked_on : inputValue(page.text, "last_verified_at"));
     f.set("needs_verification", "on");
     f.set("editorial_notes", notes(textarea(page.text, "editorial_notes"), p));
     for (const k of ["official_url", "summary_original", "pricing", "platforms", "alternatives", "media_rights"])
