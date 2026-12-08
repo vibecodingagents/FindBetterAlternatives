@@ -1,24 +1,15 @@
-# AI Tools stage 2, batch 2 (AI categories 15–28): official home and pricing pages.
-d-id https://www.d-id.com/ https://www.d-id.com/pricing/
-meshy https://www.meshy.ai/ https://www.meshy.ai/pricing
-tripo https://www.tripo3d.ai/ https://www.tripo3d.ai/pricing
-kaedim https://www.kaedim3d.com/ https://www.kaedim3d.com/pricing
-gamma https://gamma.app/ https://gamma.app/pricing
-beautiful-ai https://www.beautiful.ai/ https://www.beautiful.ai/pricing
-plus-ai https://plusai.com/ https://plusai.com/pricing
-fathom https://fathom.video/ https://fathom.video/pricing
-taskade https://www.taskade.com/ https://www.taskade.com/pricing
-shortwave https://www.shortwave.com/ https://www.shortwave.com/pricing/
-sanebox https://www.sanebox.com/ https://www.sanebox.com/pricing
-trevor-ai https://www.trevorai.com/ https://www.trevorai.com/pricing
-adobe-acrobat https://www.adobe.com/acrobat.html https://www.adobe.com/acrobat/pricing.html
-chatpdf https://www.chatpdf.com/ https://www.chatpdf.com/pricing
-humata https://www.humata.ai/ https://www.humata.ai/pricing
-glean https://www.glean.com/ https://www.glean.com/pricing
-guru https://www.getguru.com/ https://www.getguru.com/pricing
-julius https://julius.ai/ https://julius.ai/pricing
-quadratic https://www.quadratichq.com/ https://www.quadratichq.com/pricing
-ajelix https://ajelix.com/ https://ajelix.com/pricing/
-thoughtspot https://www.thoughtspot.com/ https://www.thoughtspot.com/pricing
-datarobot https://www.datarobot.com/ https://www.datarobot.com/pricing/
-braze https://www.braze.com/ https://www.braze.com/pricing
+# AI Tools stage 2, batch 2 gap run: blocked pages, billing toggles and tabs.
+d-id https://www.d-id.com/pricing/api/ https://www.d-id.com/pricing/studio/|click=Monthly
+meshy https://www.meshy.ai/pricing https://docs.meshy.ai/ https://help.meshy.ai/
+tripo https://www.tripo3d.ai/pricing https://platform.tripo3d.ai/docs/billing
+kaedim https://www.kaedim3d.com/faq
+gamma https://gamma.app/pricing|click=Monthly
+fathom https://www.fathom.ai/pricing|click=Monthly https://www.fathom.ai/pricing|click=Annually
+taskade https://www.taskade.com/pricing|click=Monthly
+shortwave https://www.shortwave.com/pricing/|click=Individual https://www.shortwave.com/docs/guides/billing/
+sanebox https://www.sanebox.com/pricing|click=Monthly
+adobe-acrobat https://www.adobe.com/acrobat/pricing/compare-versions.html https://helpx.adobe.com/acrobat/using/ai-assistant-in-acrobat.html
+chatpdf https://www.chatpdf.com/plus https://www.chatpdf.com/docs/api/backend
+julius https://julius.ai/pricing https://julius.ai/docs
+quadratic https://www.quadratichq.com/pricing|click=Monthly
+ajelix https://ajelix.com/pricing/|click=Yearly
