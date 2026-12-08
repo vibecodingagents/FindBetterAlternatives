@@ -1,11 +1,12 @@
 // Reads vendors' official pages in a real browser so editors can fact-check draft profiles before publishing.
 // Read-only: it only visits public pages. Input: diagnostics/official-pages.txt, one product per line:
 //   slug <space> url [more urls...]      (lines starting with # are ignored)
+// A url may end in "|click=Label" to click a tab or toggle with that visible text before reading (e.g. a pricing tab).
 // Output: out/official-pages.json and out/official-pages.md (uploaded as a workflow artifact).
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const MAX_TEXT = 9000;
+const MAX_TEXT = 20000;
 const STORE =
   /apps\.apple\.com|play\.google\.com|chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoft\.com\/store|apps\.microsoft\.com|addons\.mozilla\.org|marketplace\.visualstudio\.com/;
 
@@ -25,11 +26,22 @@ const context = await browser.newContext({
 const results = [];
 for (const line of lines) {
   const [slug, ...urls] = line.split(/\s+/);
-  for (const url of urls) {
+  for (const spec of urls) {
+    const [url, clickSpec] = spec.split("|click=");
     const page = await context.newPage();
-    const r = { slug, url };
+    const r = { slug, url: spec };
     try {
       const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.waitForTimeout(2500);
+      // Scroll through the page so lazily loaded sections (often the price cards) render, then let them settle.
+      for (let y = 0; y < 12; y++) {
+        await page.mouse.wheel(0, 1200);
+        await page.waitForTimeout(300);
+      }
+      if (clickSpec) {
+        const label = decodeURIComponent(clickSpec);
+        await page.getByText(label, { exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+      }
       await page.waitForTimeout(2500);
       r.status = res?.status() ?? null;
       r.finalUrl = page.url();

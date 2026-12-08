@@ -1,26 +1,9 @@
-# AI Tools stage 2, batch 1 (AI categories 1-14): homepage + pricing page. slug url [url...]
-lindy https://www.lindy.ai/ https://www.lindy.ai/pricing
-you-com https://you.com/ https://you.com/pricing
-brave-search https://search.brave.com/ https://brave.com/search/ https://brave.com/search/api/
-elicit https://elicit.com/ https://elicit.com/pricing
-consensus https://consensus.app/ https://consensus.app/pricing/
-scispace https://scispace.com/ https://scispace.com/pricing
-gptzero https://gptzero.me/ https://gptzero.me/pricing
-originality-ai https://originality.ai/ https://originality.ai/pricing
-hive-moderation https://hivemoderation.com/ https://thehive.ai/pricing
-deepl https://www.deepl.com/en/translator https://www.deepl.com/en/pro
-smartling https://www.smartling.com/ https://www.smartling.com/pricing/
-phrase https://phrase.com/ https://phrase.com/pricing/
-ideogram https://ideogram.ai/ https://ideogram.ai/pricing
-looka https://looka.com/ https://looka.com/pricing/
-recraft https://www.recraft.ai/ https://www.recraft.ai/pricing
-krikey-ai https://www.krikey.ai/ https://www.krikey.ai/pricing
-deepmotion https://www.deepmotion.com/ https://www.deepmotion.com/pricing
-autodesk-flow-studio https://www.autodesk.com/products/flow-studio/overview https://www.autodesk.com/products/flow-studio/pricing
-adobe-podcast https://podcast.adobe.com/ https://podcast.adobe.com/en/pricing
-auphonic https://auphonic.com/ https://auphonic.com/pricing
-izotope https://www.izotope.com/ https://www.izotope.com/en/shop.html
-murf https://murf.ai/ https://murf.ai/pricing
-wellsaid https://wellsaid.io/ https://wellsaid.io/pricing/
-aiva https://www.aiva.ai/ https://www.aiva.ai/pricing
-soundraw https://soundraw.io/ https://soundraw.io/pricing
+# AI Tools stage 2, batch 1 gap pages: prices rendered late, behind a tab, or blocked on the first run.
+consensus https://consensus.app/pricing/ https://consensus.app/pricing/|click=Annual
+scispace https://scispace.com/pricing https://typeset.io/pricing
+deepmotion https://www.deepmotion.com/pricing https://www.deepmotion.com/pricing|click=Text%20to%203D%20Animation https://www.deepmotion.com/animate-3d
+autodesk-flow-studio https://www.autodesk.com/products/flow-studio/overview https://wonderdynamics.com/ https://help.autodesk.com/view/WONDR/ENU/
+adobe-podcast https://podcast.adobe.com/en/plans https://helpx.adobe.com/podcast/help/faq.html
+brave-search https://brave.com/search/api/ https://search.brave.com/help/premium
+murf https://murf.ai/pricing|click=Studio
+ideogram https://ideogram.ai/pricing|click=Yearly
