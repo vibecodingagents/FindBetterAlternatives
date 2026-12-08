@@ -67,6 +67,8 @@ const { values: args } = parseArgs({
     dir: { type: "string", default: "data/launch-profiles" },
     "dry-run": { type: "boolean", default: false },
     "no-submit": { type: "boolean", default: false },
+    /** Comma-separated slugs whose existing (unpublished) summary may be replaced, e.g. after an editor asked for it. */
+    overwrite: { type: "string" },
     only: { type: "string" },
   },
 });
@@ -243,7 +245,14 @@ for (const p of profiles) {
   try {
     const page = await req(path);
     if (page.res.status !== 200) throw new Error(`could not open the edit page (${page.res.status})`);
-    if (textarea(page.text, "summary")) {
+    const status = (page.text.split('id="wf-title"')[1] ?? "").match(/capitalize[^>]*>\s*([a-z ]+?)\s*</)?.[1] ?? "";
+    const overwrite = (args.overwrite ?? "").split(",").includes(p.slug);
+    if (overwrite && !["draft", "in review", "approved"].includes(status)) {
+      console.log(`skip  ${p.slug}: status "${status || "unknown"}"; only unpublished records are overwritten`);
+      summary.skipped++;
+      continue;
+    }
+    if (!overwrite && textarea(page.text, "summary")) {
       console.log(`skip  ${p.slug}: already has a summary (left for the reviewer)`);
       summary.skipped++;
       continue;
@@ -282,7 +291,9 @@ for (const p of profiles) {
     if (checked(page.text, "noindex")) f.set("noindex", "on");
 
     if (args["dry-run"]) {
-      console.log(`plan  ${p.slug} (#${id}): profile + ${p.alternatives.length} alternatives`);
+      console.log(
+        `plan  ${p.slug} (#${id}, ${status || "status unknown"}): profile + ${p.alternatives.length} alternatives`,
+      );
       continue;
     }
     const saved = await req(path, f);
