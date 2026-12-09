@@ -1,0 +1,62 @@
+name: Sync AI Tools content
+
+# Adds the reviewed AI Tools content from staging to production (scripts/sync-ai-tools.mjs) when release/AI_TOOLS_SYNC
+# changes. The last line of that file decides the mode: "trial ..." prints the plan only, "apply ..." copies.
+# Additive only: never deletes and never changes anything already published on production.
+# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (production environment).
+
+on:
+  push:
+    branches: [main, claude/brave-clarke-jwgghd]
+    paths: ["release/AI_TOOLS_SYNC"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://findbetteralternatives.com
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Read the requested mode
+        id: mode
+        run: |
+          line=$(grep -v '^#' release/AI_TOOLS_SYNC | grep -v '^[[:space:]]*$' | tail -n 1)
+          case "$line" in
+            apply*) echo "flag=--apply" >> "$GITHUB_OUTPUT"; echo "Mode: apply ($line)";;
+            trial*) echo "flag=" >> "$GITHUB_OUTPUT"; echo "Mode: trial ($line)";;
+            *) echo "::error::Last line of release/AI_TOOLS_SYNC must start with 'trial' or 'apply'."; exit 1;;
+          esac
+      - name: Sync AI Tools content (staging → production)
+        run: node scripts/sync-ai-tools.mjs --from staging --to production --remote ${{ steps.mode.outputs.flag }}
+      - name: Smoke test production
+        if: steps.mode.outputs.flag == '--apply'
+        run: |
+          for path in / /ai-tools/ /categories/ /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            echo "$path $code"
+            [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
+          done

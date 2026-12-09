@@ -1,0 +1,3 @@
+# Changing this file runs .github/workflows/sync-ai-tools.yml (staging → production AI Tools content).
+# The last line decides the mode: "trial" prints the plan only; "apply" copies. Applying needs the owner's approval.
+trial 2026-12-09 first AI Tools sync: check the plan
