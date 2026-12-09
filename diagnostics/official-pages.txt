@@ -1,3 +1,36 @@
-# AI Tools stage 2, batch 3 gap run 2: Ada docs, TrendSpider pricing and billing help.
-ada https://docs.ada.cx/docs/welcome https://docs.ada.cx/llms.txt
-trendspider https://trendspider.com/pricing/ https://help.trendspider.com/kb/account-management/billing-faq https://trendspider.com/product/
+# AI Tools stage 2, batch 4 run 1: homepages and pricing pages for AI categories 43 and 46–56.
+auditboard https://auditboard.com/ https://auditboard.com/platform
+datasnipper https://www.datasnipper.com/ https://www.datasnipper.com/pricing
+workiva https://www.workiva.com/ https://www.workiva.com/platform
+applitools https://applitools.com/ https://applitools.com/pricing/
+mabl https://www.mabl.com/ https://www.mabl.com/pricing
+testim https://www.testim.io/ https://www.tricentis.com/products/automate-continuous-testing-testim
+crowdstrike https://www.crowdstrike.com/en-us/ https://www.crowdstrike.com/en-us/platform/
+darktrace https://www.darktrace.com/ https://www.darktrace.com/platform
+sentinelone https://www.sentinelone.com/ https://www.sentinelone.com/platform/
+replicate https://replicate.com/ https://replicate.com/pricing
+together-ai https://www.together.ai/ https://www.together.ai/pricing
+encord https://encord.com/ https://encord.com/pricing/
+labelbox https://labelbox.com/ https://labelbox.com/pricing/
+roboflow https://roboflow.com/ https://roboflow.com/pricing
+covariant https://covariant.ai/ https://covariant.ai/covariant-brain/
+intrinsic https://www.intrinsic.ai/ https://www.intrinsic.ai/flowstate
+nvidia-isaac https://developer.nvidia.com/isaac https://developer.nvidia.com/isaac/sim
+khanmigo https://www.khanmigo.ai/ https://www.khanmigo.ai/pricing
+magicschool https://www.magicschool.ai/ https://www.magicschool.ai/pricing
+quizlet https://quizlet.com/ https://quizlet.com/upgrade
+duolingo https://www.duolingo.com/ https://www.duolingo.com/super
+elsa-speak https://elsaspeak.com/en/ https://elsaspeak.com/en/pricing
+speak https://www.speak.com/ https://www.speak.com/pricing
+abridge https://www.abridge.com/ https://www.abridge.com/platform
+aidoc https://www.aidoc.com/ https://www.aidoc.com/platform/
+nabla https://www.nabla.com/ https://www.nabla.com/pricing
+limbic https://limbic.ai/ https://limbic.ai/access
+wysa https://www.wysa.com/ https://www.wysa.com/pricing
+youper https://www.youper.ai/ https://www.youper.ai/pricing
+fitbod https://fitbod.me/ https://fitbod.me/pricing
+foodvisor https://www.foodvisor.io/en/ https://www.foodvisor.io/en/pricing/
+freeletics https://www.freeletics.com/en/ https://www.freeletics.com/en/pricing/
+lily-ai https://www.lily.ai/ https://www.lily.ai/platform/
+perfect-corp https://www.perfectcorp.com/ https://www.perfectcorp.com/business/pricing
+vue-ai https://vue.ai/ https://vue.ai/pricing
