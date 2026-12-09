@@ -2,3 +2,4 @@
 # The last line decides the mode: "trial" prints the plan only; "apply" copies. Applying needs the owner's approval.
 trial 2026-12-09 first AI Tools sync: check the plan
 apply 2026-12-09 first AI Tools sync: owner approved ("go ahead with the copy"); trial plan 65 categories, 74 products, 148 alternatives, 45 images
+trial 2026-12-09 batch 4 sync: 31 AI tools, 12 categories, plus 6 categories published on staging earlier

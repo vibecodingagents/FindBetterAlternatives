@@ -6,6 +6,8 @@
  *
  * Without --apply it only prints the plan (a trial run). It copies:
  *   - the AI Tools root category and its subcategories (same IDs; never replaces a category that exists),
+ *   - for a subcategory that is still a draft or in review at the target but published at the source: its
+ *     description, SEO fields and published status (a category already published at the target is left alone),
  *   - software published at the source that the target does not have (matched by slug; target IDs are its own),
  *   - software that exists at the target only as a draft or in review: its content is replaced by the published
  *     source version and it is published,
@@ -79,14 +81,19 @@ const srcCats = query(
   `SELECT * FROM categories WHERE (id = ${root.id} OR parent_id = ${root.id}) AND deleted_at IS NULL ORDER BY parent_id IS NOT NULL, id`,
 );
 const aiCatIds = new Set(srcCats.map((c) => c.id));
-const tgtCats = new Map(query(args.to, "SELECT id, slug, deleted_at FROM categories").map((c) => [c.id, c]));
+const tgtCats = new Map(query(args.to, "SELECT id, slug, status, deleted_at FROM categories").map((c) => [c.id, c]));
 const tgtCatSlugs = new Set(query(args.to, "SELECT slug FROM categories WHERE deleted_at IS NULL").map((c) => c.slug));
 const newCats = [];
+const catsToPublish = [];
 for (const c of srcCats) {
   const t = tgtCats.get(c.id);
   if (t && t.slug !== c.slug)
     throw new Error(`Category id ${c.id} is "${t.slug}" at ${args.to} but "${c.slug}" at ${args.from}.`);
-  if (t) continue;
+  if (t) {
+    if (!t.deleted_at && c.status === "published" && (t.status === "draft" || t.status === "in_review"))
+      catsToPublish.push(c);
+    continue;
+  }
   if (tgtCatSlugs.has(c.slug)) throw new Error(`Category slug "${c.slug}" already used at ${args.to} with another id.`);
   newCats.push(c);
 }
@@ -161,6 +168,9 @@ console.log(`AI Tools sync ${args.from} → ${args.to} (${args.apply ? "APPLY" :
 console.log(
   `Categories to add (${newCats.length}): ${newCats.map((c) => `${c.slug}[${c.status}]`).join(", ") || "none"}`,
 );
+console.log(
+  `Existing draft categories to publish (${catsToPublish.length}): ${catsToPublish.map((c) => c.slug).join(", ") || "none"}`,
+);
 console.log(`Products to add (${toInsert.length}): ${toInsert.map((s) => s.slug).join(", ") || "none"}`);
 console.log(
   `Draft products to fill in and publish (${toUpdate.length}): ${toUpdate.map((s) => s.slug).join(", ") || "none"}`,
@@ -192,6 +202,10 @@ for (const c of newCats) {
     `INSERT INTO categories (${ks.map(ident).join(", ")}) SELECT ${ks.map((k) => catVal(c, k)).join(", ")} WHERE NOT EXISTS (SELECT 1 FROM categories WHERE id = ${c.id}) AND NOT EXISTS (SELECT 1 FROM categories WHERE slug = ${q(c.slug)} AND deleted_at IS NULL);`,
   );
 }
+for (const c of catsToPublish)
+  lines.push(
+    `UPDATE categories SET description = ${q(c.description)}, seo_title = ${q(c.seo_title)}, seo_description = ${q(c.seo_description)}, status = 'published', published_at = ${q(c.published_at ?? NOW)}, version = version + 1, updated_by = ${q(user(1))}, updated_at = ${q(NOW)} WHERE id = ${c.id} AND slug = ${q(c.slug)} AND status IN ('draft', 'in_review') AND deleted_at IS NULL;`,
+  );
 const swCols = cols(args.to, "software");
 const swVal = (s, k) =>
   k === "logo_media_id" || k === "og_media_id"
@@ -248,10 +262,12 @@ const changedList = [...changed].map(q).join(", ") || "NULL";
 const swSnap = `json_object(${swCols.map((k) => `'${k}', software.${ident(k)}`).join(", ")}, 'category_ids', json((SELECT json_group_array(category_id) FROM software_categories WHERE software_id = software.id)))`;
 const catSnap = `json_object(${catCols.map((k) => `'${k}', categories.${ident(k)}`).join(", ")})`;
 const newCatList = newCats.map((c) => c.id).join(", ") || "NULL";
+const pubCatList = catsToPublish.map((c) => c.id).join(", ") || "NULL";
 lines.push(
-  `INSERT INTO revisions (entity_type, entity_id, version, snapshot, actor_id, created_at) SELECT 'category', id, version, ${catSnap}, ${q(user(1))}, ${q(NOW)} FROM categories WHERE id IN (${newCatList});`,
+  `INSERT INTO revisions (entity_type, entity_id, version, snapshot, actor_id, created_at) SELECT 'category', id, version, ${catSnap}, ${q(user(1))}, ${q(NOW)} FROM categories WHERE id IN (${newCatList}, ${pubCatList});`,
   `INSERT INTO revisions (entity_type, entity_id, version, snapshot, actor_id, created_at) SELECT 'software', id, version, ${swSnap}, ${q(user(1))}, ${q(NOW)} FROM software WHERE slug IN (${changedList}) AND deleted_at IS NULL;`,
   `INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, summary, ip_hash, created_at) SELECT ${q(user(1))}, 'category.create', 'category', id, ${q(NOTE)}, NULL, ${q(NOW)} FROM categories WHERE id IN (${newCatList});`,
+  `INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, summary, ip_hash, created_at) SELECT ${q(user(1))}, 'category.publish', 'category', id, ${q(NOTE)}, NULL, ${q(NOW)} FROM categories WHERE id IN (${pubCatList});`,
   `INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, summary, ip_hash, created_at) SELECT ${q(user(1))}, CASE WHEN slug IN (${toUpdate.map((s) => q(s.slug)).join(", ") || "NULL"}) THEN 'software.update' ELSE 'software.create' END, 'software', id, ${q(NOTE)}, NULL, ${q(NOW)} FROM software WHERE slug IN (${changedList}) AND deleted_at IS NULL;`,
   `DELETE FROM software_fts WHERE software_id IN (SELECT id FROM software WHERE slug IN (${changedList}) AND deleted_at IS NULL);`,
   `INSERT INTO software_fts (software_id, name, tagline, summary) SELECT id, name, coalesce(tagline, ''), coalesce(summary, '') FROM software WHERE slug IN (${changedList}) AND status IN ('published', 'needs_update') AND deleted_at IS NULL;`,
@@ -316,7 +332,7 @@ try {
       `Note: published AI categories hidden by an unpublished listed product: ${hidden.map((h) => h.slug).join(", ")}`,
     );
   console.log(
-    `Done: ${changed.size} products published, ${newCats.length} categories added, ${after.alts - before.alts} alternatives added.`,
+    `Done: ${changed.size} products published, ${newCats.length} categories added, ${catsToPublish.length} categories published, ${after.alts - before.alts} alternatives added.`,
   );
 } finally {
   rmSync(dir, { recursive: true, force: true });
