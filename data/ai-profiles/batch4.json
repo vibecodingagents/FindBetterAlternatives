@@ -1,0 +1,1599 @@
+[
+ {
+  "slug": "auditboard",
+  "tagline": "Optro, formerly AuditBoard: a GRC platform with AI agents for audit, risk, infosec and compliance.",
+  "summary": "AuditBoard now operates as Optro, and auditboard.com redirects to optro.ai. Optro is a governance, risk and compliance (GRC) platform for audit, risk, infosec and compliance teams. It keeps GRC data, taxonomy and business context in one system of record, and its AI agents run control tests, surface emerging risks and draft board-ready reports. Every agent decision is logged and can be reviewed. A library of 30+ frameworks, including SOC 2, ISO 27001 and GDPR, supports continuous compliance, and integrations sync risks and evidence from other systems.\n\n**Example:** an internal audit team lets agents run quarterly control tests and reviews the flagged exceptions before signing off.",
+  "use_cases": [
+   "Running internal audit and SOX control testing",
+   "Managing enterprise and cyber risk registers",
+   "Keeping compliance evidence current across frameworks"
+  ],
+  "features": [
+   "AI agents that execute control tests with full audit trails",
+   "Audit, risk, infosec and compliance modules on one platform",
+   "Preloaded library of 30+ frameworks (SOC 2, ISO 27001, GDPR)",
+   "Custom reports and dashboards",
+   "Integrations for evidence collection and risk sync"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Optro (AuditBoard): AI GRC Platform Features and Alternatives",
+  "seo_description": "What Optro, formerly AuditBoard, does for audit, risk and compliance teams, how pricing works, and AI GRC tools to compare.",
+  "alternatives": [
+   {
+    "slug": "workiva",
+    "best_for": "Financial, GRC and sustainability reporting on one platform",
+    "rationale": "Workiva connects financial reporting, audit and risk, and sustainability reporting on one governed platform with AI agents.",
+    "tradeoffs": "An enterprise reporting platform; no public pricing."
+   },
+   {
+    "slug": "datasnipper",
+    "best_for": "Audit evidence and testing automation for accountants",
+    "rationale": "DataSnipper gives audit and finance teams prebuilt agents for evidence collection, document matching, tick-and-tie checks and financial statement review, with every result traced to its source.",
+    "tradeoffs": "Focused on audit and finance procedures rather than a full GRC system; plans are quoted."
+   }
+  ],
+  "verify": [
+   "Product name on the profile: AuditBoard now trades as Optro (optro.ai)",
+   "Official URL should become https://optro.ai/"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://optro.ai/",
+    "https://optro.ai/platform"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact Optro sales.",
+   "unverified": [
+    "Plan prices: none published"
+   ]
+  }
+ },
+ {
+  "slug": "datasnipper",
+  "tagline": "An agentic automation platform that helps audit and finance teams test, match and trace evidence.",
+  "summary": "DataSnipper is an automation platform for audit and finance teams, used by the top 100 accounting firms. It extracts and matches data from documents, runs tick-and-tie and financial statement checks, and ties every result back to its source document so reviewers can follow the work. More than 100 prebuilt agents cover procedures for internal and external audit, tax, financial control, government audit and advisory. Agent Builder turns a team's own procedures into reusable agents. AI-powered document requests (PBC) let clients upload evidence without logging in.\n\n**Example:** an external audit team uses agents to match invoices to the general ledger and reviews only the exceptions the agents flag.",
+  "use_cases": [
+   "Collecting and structuring audit evidence",
+   "Matching documents to ledgers and testing controls",
+   "Reviewing financial statements for accuracy and consistency"
+  ],
+  "features": [
+   "100+ prebuilt audit and finance agents",
+   "Agent Builder for repeatable procedures",
+   "Document matching and form extraction with source tracing",
+   "Financial statement review (math, consistency, prior period)",
+   "AI-powered client document requests (PBC)"
+  ],
+  "platforms": [
+   "web",
+   "windows"
+  ],
+  "seo_title": "DataSnipper: AI Audit Automation Features, Plans and Alternatives",
+  "seo_description": "What DataSnipper's agents do for audit and finance teams, its Start, Accelerate and Elevate plans, and alternatives to compare.",
+  "alternatives": [
+   {
+    "slug": "auditboard",
+    "best_for": "Agentic GRC for audit, risk and compliance teams",
+    "rationale": "Optro (formerly AuditBoard) runs audit, risk, infosec and compliance work on one GRC platform, with AI agents that test controls and draft reports under human review.",
+    "tradeoffs": "Built for enterprise GRC programmes; no public pricing."
+   },
+   {
+    "slug": "workiva",
+    "best_for": "Financial, GRC and sustainability reporting on one platform",
+    "rationale": "Workiva connects financial reporting, audit and risk, and sustainability reporting on one governed platform with AI agents.",
+    "tradeoffs": "An enterprise reporting platform; no public pricing."
+   }
+  ],
+  "verify": [
+   "Platforms: Windows (Excel add-in) assumed; confirm on the product pages"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.datasnipper.com/",
+    "https://www.datasnipper.com/pricing"
+   ],
+   "price_model": "contact_sales",
+   "pricing_url": "https://www.datasnipper.com/pricing",
+   "price_text": "Start, Accelerate and Elevate plans; prices are not published, so you discuss a plan with sales.",
+   "pricing": [
+    "**Start:** automated matching and extraction.",
+    "**Accelerate:** adds AI in existing workflows, Agent Builder and prebuilt agents.",
+    "**Elevate:** everything in Accelerate, plus agents that run end-to-end procedures in the cloud.",
+    "Prices are not shown; DataSnipper asks you to discuss the right plan."
+   ],
+   "unverified": [
+    "Plan prices: not published"
+   ]
+  }
+ },
+ {
+  "slug": "workiva",
+  "tagline": "A governed AI platform for financial reporting, audit and risk, and sustainability reporting.",
+  "summary": "Workiva is a reporting and compliance platform used by 6,800+ companies for work that gets filed, audited and regulated. Finance teams use it for annual and interim financial reports, multi-entity reporting and financial statement automation, with data linked from source to disclosure. Audit and risk teams manage controls and risks with GRC agents. Sustainability teams collect data, run carbon accounting and draft reports with AI. AI agents can be used as built, tailored to a process, or created by describing the task, and every agent works inside Workiva's permissions and audit trail.\n\n**Example:** a finance team links its ERP data to the annual report so a changed number updates everywhere it appears.",
+  "use_cases": [
+   "Preparing annual, interim and regulatory financial reports",
+   "Managing audit, risk and controls programmes",
+   "Producing sustainability and ESG disclosures"
+  ],
+  "features": [
+   "Linked data from source systems to final disclosures",
+   "Finance agents for tie-outs, roll-forwards and benchmarking",
+   "GRC agents for audit, risk and controls",
+   "Sustainability data collection, carbon accounting and AI drafting",
+   "Real-time collaboration with permissions and audit trails"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Workiva: AI Reporting and GRC Platform Features and Alternatives",
+  "seo_description": "What Workiva does for financial reporting, audit and risk, and sustainability teams, how pricing works, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "auditboard",
+    "best_for": "Agentic GRC for audit, risk and compliance teams",
+    "rationale": "Optro (formerly AuditBoard) runs audit, risk, infosec and compliance work on one GRC platform, with AI agents that test controls and draft reports under human review.",
+    "tradeoffs": "Built for enterprise GRC programmes; no public pricing."
+   },
+   {
+    "slug": "datasnipper",
+    "best_for": "Audit evidence and testing automation for accountants",
+    "rationale": "DataSnipper gives audit and finance teams prebuilt agents for evidence collection, document matching, tick-and-tie checks and financial statement review, with every result traced to its source.",
+    "tradeoffs": "Focused on audit and finance procedures rather than a full GRC system; plans are quoted."
+   }
+  ],
+  "verify": [
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.workiva.com/",
+    "https://www.workiva.com/platform"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact Workiva sales."
+  }
+ },
+ {
+  "slug": "applitools",
+  "tagline": "An AI testing platform that catches visual and functional UI bugs with Visual AI.",
+  "summary": "Applitools is an end-to-end testing platform built around Visual AI, which compares what users actually see rather than raw pixels. One visual check can cover a whole page across browsers and devices, catching layout and functional bugs. Teams can run Applitools inside existing test code, or create no-code tests in natural language with Applitools Autonomous. A Visual AI MCP server gives AI coding agents visual checks so they can fix UI issues they introduce. It integrates with Figma, Storybook and CI/CD pipelines, and includes automated maintenance, root-cause analysis and accessibility testing.\n\n**Example:** a front-end team adds one visual checkpoint per page to its Playwright tests and reviews the highlighted differences after each pull request.",
+  "use_cases": [
+   "Visual regression testing of web and mobile apps",
+   "Component testing with Storybook and Figma comparisons",
+   "Checking UI changes made by AI coding agents"
+  ],
+  "features": [
+   "Visual AI checks across browsers and devices",
+   "No-code, natural-language end-to-end tests",
+   "Visual AI MCP server for coding agents",
+   "Figma and Storybook integrations",
+   "Automated maintenance, root-cause analysis and accessibility checks"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Applitools: Visual AI Testing Features, Pricing and Alternatives",
+  "seo_description": "What Applitools' Visual AI testing does, its Starter, Professional and Enterprise plans from the official pricing page, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "mabl",
+    "best_for": "Agentic test automation across web, mobile and API",
+    "rationale": "mabl creates tests from natural language, heals them as apps change and triages failures across web, mobile, API, accessibility and performance testing.",
+    "tradeoffs": "Credit-based pricing by quote."
+   },
+   {
+    "slug": "testim",
+    "best_for": "AI-stabilised UI tests, including Salesforce apps",
+    "rationale": "Tricentis Testim creates tests from natural language and uses AI locators to keep web, mobile and Salesforce tests stable.",
+    "tradeoffs": "Plans were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Starter price and checkpoint allowance"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://applitools.com/",
+    "https://applitools.com/platform-pricing/"
+   ],
+   "price_model": "subscription",
+   "pricing_url": "https://applitools.com/platform-pricing/",
+   "price_text": "Starter US$667/mo paid annually; Professional and Enterprise are custom.",
+   "pricing": [
+    "**Starter:** US$667 per month, paid annually; unlimited users; 100,000 component checkpoints or 1,000 page checkpoints.",
+    "**Professional:** custom; from 150 active pages or 1,500 components, unlimited executions, AI functional testing, NLP test authoring, codeless API testing.",
+    "**Enterprise:** custom; adds concierge support, scale and security options.",
+    "Private cloud, SSO and more concurrent executions are add-ons."
+   ]
+  }
+ },
+ {
+  "slug": "mabl",
+  "tagline": "An agentic test automation platform for web, mobile and API testing.",
+  "summary": "mabl is a test automation platform whose agents create, run and maintain tests for web apps, mobile apps and APIs. You describe a test in natural language, and mabl builds it, heals it when the app changes and triages failures with root-cause insights. One subscription also covers accessibility and performance testing. Diagnostics are available to external AI agents. Tests run locally, in CI or in mabl's cloud, without extra charges for concurrency.\n\n**Example:** a developer asks mabl to write a test for a new claims form, reviews it, and adds it to the release regression plan.",
+  "use_cases": [
+   "Regression testing web and mobile apps",
+   "API and end-to-end workflow testing",
+   "Accessibility and performance checks in CI"
+  ],
+  "features": [
+   "Natural-language test creation by agents",
+   "Auto-healing and runtime recovery",
+   "Failure triage with root-cause insights",
+   "Web, mobile, API, accessibility and performance testing",
+   "Unlimited local runs, CI runs and cloud concurrency"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "mabl: Agentic Test Automation Features, Pricing and Alternatives",
+  "seo_description": "What mabl's testing agents do across web, mobile and API, how its credit-based pricing works, and AI testing tools to compare.",
+  "alternatives": [
+   {
+    "slug": "applitools",
+    "best_for": "Visual AI checks for web and app UIs",
+    "rationale": "Applitools catches visual and functional bugs with Visual AI, supports no-code end-to-end tests and gives coding agents visual checks through an MCP server.",
+    "tradeoffs": "Starter is billed annually; larger plans are quoted."
+   },
+   {
+    "slug": "testim",
+    "best_for": "AI-stabilised UI tests, including Salesforce apps",
+    "rationale": "Tricentis Testim creates tests from natural language and uses AI locators to keep web, mobile and Salesforce tests stable.",
+    "tradeoffs": "Plans were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Pricing: quote only"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.mabl.com/",
+    "https://www.mabl.com/pricing"
+   ],
+   "price_model": "contact_sales",
+   "pricing_url": "https://www.mabl.com/pricing",
+   "price_text": "Credit-based pricing by quote; credits are shared across all testing types.",
+   "pricing": [
+    "Pricing is credit-based and quoted: request a quote.",
+    "Credits are shared across web, mobile, API, accessibility and performance testing.",
+    "Local runs, CI runs and cloud concurrency are unlimited at no extra cost.",
+    "Includes a customer success manager; a technical account manager is available."
+   ],
+   "unverified": [
+    "Credit prices: not published"
+   ]
+  }
+ },
+ {
+  "slug": "testim",
+  "tagline": "Tricentis Testim: AI-powered test automation for web, mobile and Salesforce apps.",
+  "summary": "Testim, part of Tricentis, automates UI tests for custom web apps, mobile apps and Salesforce. Its agentic test automation builds tests from plain-language descriptions. AI and machine-learning locators identify page elements and learn about your app, which keeps tests stable as the interface changes and cuts the time spent fixing broken tests. Tests plug into code check-ins and release pipelines.\n\n**Example:** a Salesforce admin team describes a lead-conversion flow in plain language and runs the resulting test after each release.",
+  "use_cases": [
+   "Automating regression tests for web apps",
+   "Testing Salesforce customisations after releases",
+   "Mobile app UI testing"
+  ],
+  "features": [
+   "Test creation from natural language",
+   "AI and ML smart locators that reduce maintenance",
+   "Support for web, mobile and Salesforce apps",
+   "CI and release pipeline integration"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Testim: AI Test Automation Features and Alternatives",
+  "seo_description": "What Tricentis Testim does for web, mobile and Salesforce testing, and AI test automation tools to compare.",
+  "alternatives": [
+   {
+    "slug": "mabl",
+    "best_for": "Agentic test automation across web, mobile and API",
+    "rationale": "mabl creates tests from natural language, heals them as apps change and triages failures across web, mobile, API, accessibility and performance testing.",
+    "tradeoffs": "Credit-based pricing by quote."
+   },
+   {
+    "slug": "applitools",
+    "best_for": "Visual AI checks for web and app UIs",
+    "rationale": "Applitools catches visual and functional bugs with Visual AI, supports no-code end-to-end tests and gives coding agents visual checks through an MCP server.",
+    "tradeoffs": "Starter is billed annually; larger plans are quoted."
+   }
+  ],
+  "verify": [
+   "Pricing: plans not read (pricing page not reviewed)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.testim.io/"
+   ],
+   "price_model": "unknown",
+   "pricing_url": "https://www.testim.io/pricing/",
+   "unverified": [
+    "Plans and prices: the pricing page was not reviewed"
+   ]
+  }
+ },
+ {
+  "slug": "crowdstrike",
+  "tagline": "The Falcon platform: AI-native protection for endpoints, identities, cloud and AI agents.",
+  "summary": "CrowdStrike Falcon is a cybersecurity platform that protects laptops, servers, identities, cloud workloads and AI systems from one lightweight sensor and one console. It combines security data, AI detection, automation and threat intelligence. Modules cover endpoint security, identity security, cloud security, exposure management, threat intelligence, next-gen SIEM and managed detection and response. Falcon Guardian discovers and secures AI agents at runtime. Small businesses can buy endpoint plans online; larger deployments go through sales.\n\n**Example:** a 50-person company installs the Falcon sensor on every laptop and server and manages alerts from one console.",
+  "use_cases": [
+   "Endpoint protection and detection and response",
+   "Securing identities and cloud workloads",
+   "Running a security operations centre with SIEM and threat intelligence"
+  ],
+  "features": [
+   "Single lightweight sensor and unified console",
+   "AI-powered endpoint detection and response",
+   "Identity and cloud security modules",
+   "Threat intelligence and next-gen SIEM",
+   "Falcon Guardian for securing AI agents"
+  ],
+  "platforms": [
+   "web",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "seo_title": "CrowdStrike Falcon: AI Cybersecurity Features, Pricing, Alternatives",
+  "seo_description": "What CrowdStrike's Falcon platform covers, its Falcon Go, Pro and Enterprise per-device prices, and AI security tools to compare.",
+  "alternatives": [
+   {
+    "slug": "darktrace",
+    "best_for": "Behaviour-based detection across network, email and cloud",
+    "rationale": "Darktrace learns each organisation's normal behaviour with its Adaptive AI to spot and respond to threats across network, cloud, OT and email.",
+    "tradeoffs": "No public pricing; you start through a demo."
+   }
+  ],
+  "verify": [
+   "Falcon Enterprise billing period",
+   "Platforms supported by the sensor"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.crowdstrike.com/en-us/",
+    "https://www.crowdstrike.com/en-us/platform/"
+   ],
+   "price_model": "subscription",
+   "pricing_url": "https://www.crowdstrike.com/en-us/",
+   "price_text": "Falcon Go US$59.99 and Falcon Pro US$99.99 per device, billed annually; Falcon Enterprise US$184.99 per device.",
+   "pricing": [
+    "**Falcon Go:** US$59.99 per device, billed annually; next-gen antivirus, device control, mobile device protection.",
+    "**Falcon Pro:** US$99.99 per device, billed annually; adds firewall management.",
+    "**Falcon Enterprise:** US$184.99 per device; adds endpoint detection and response and threat hunting.",
+    "Larger platform deployments are sold through sales."
+   ],
+   "unverified": [
+    "Falcon Enterprise billing period: not stated next to the price"
+   ]
+  }
+ },
+ {
+  "slug": "darktrace",
+  "tagline": "Behavioural AI security that learns your organisation to stop threats across network, email, cloud and AI.",
+  "summary": "Darktrace is a cybersecurity platform built on Adaptive AI, which learns the normal behaviour, relationships and patterns of each organisation it protects. Because it looks for unusual behaviour rather than known signatures, it can flag new threats across people, networks, applications, cloud and AI. Its products secure AI systems and agents; hybrid networks including cloud and operational technology (OT); and email and collaboration tools against phishing, account takeover and data exfiltration. Darktrace reports more than 10,000 customers.\n\n**Example:** a manufacturer monitors its office network and factory OT systems with Darktrace and investigates any device that starts behaving unusually.",
+  "use_cases": [
+   "Detecting and responding to network and cloud threats",
+   "Email security against phishing and account takeover",
+   "Monitoring operational technology (OT) environments"
+  ],
+  "features": [
+   "Adaptive AI that learns each organisation's normal behaviour",
+   "Network, cloud and OT detection and response",
+   "Email and collaboration security",
+   "Security for AI systems and agents",
+   "AI-led investigation for security teams"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Darktrace: Behavioural AI Cybersecurity Features and Alternatives",
+  "seo_description": "What Darktrace's Adaptive AI does across network, email, cloud and AI security, how to buy it, and AI security tools to compare.",
+  "alternatives": [
+   {
+    "slug": "crowdstrike",
+    "best_for": "Endpoint-first security platform with published plans",
+    "rationale": "CrowdStrike Falcon protects endpoints, identities and cloud workloads from one lightweight sensor and console, with AI detection and an agentic SOC.",
+    "tradeoffs": "Higher tiers and add-ons such as SIEM are sold separately."
+   }
+  ],
+  "verify": [
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.darktrace.com/",
+    "https://www.darktrace.com/platform"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; start with a demo."
+  }
+ },
+ {
+  "slug": "replicate",
+  "tagline": "Run, fine-tune and deploy AI models through a cloud API with one line of code.",
+  "summary": "Replicate is a cloud API for running machine learning models. Its library holds thousands of community-contributed open-source models plus hosted proprietary ones, covering image, video, audio and language models such as FLUX, Seedream and DeepSeek. You call a model from Node, Python or plain HTTP, fine-tune models on your own data, or package and deploy your own custom models. You pay only for what you use: most models are billed by run time on the hardware they use, and some by input and output.\n\n**Example:** a developer adds image generation to an app by calling a FLUX model on Replicate and pays per generated image.",
+  "use_cases": [
+   "Adding image, video or text generation to an app",
+   "Fine-tuning models on your own data",
+   "Hosting a custom model behind an API"
+  ],
+  "features": [
+   "Thousands of community and proprietary models",
+   "One-line API for Node, Python and HTTP",
+   "Fine-tuning with your own data",
+   "Custom model deployment",
+   "Usage-based billing with per-model cost estimates"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Replicate: Run AI Models via API, Pricing and Alternatives",
+  "seo_description": "What Replicate does for running, fine-tuning and deploying AI models, how its usage-based pricing works, and platforms to compare.",
+  "alternatives": [
+   {
+    "slug": "together-ai",
+    "best_for": "Open-model inference, fine-tuning and GPU clusters",
+    "rationale": "Together AI serves open-source models through serverless and dedicated inference, offers fine-tuning and rents GPU clusters by the hour.",
+    "tradeoffs": "Usage-based billing; large clusters are arranged with sales."
+   },
+   {
+    "slug": "hugging-face",
+    "best_for": "The open model and dataset hub",
+    "rationale": "Hugging Face hosts models, datasets and Spaces for the open AI community, with libraries and hosted inference options.",
+    "tradeoffs": "A hub and community first; hosted compute is one part of it."
+   }
+  ],
+  "verify": [
+   "Platforms value 'api' accepted by the form"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://replicate.com/",
+    "https://replicate.com/pricing"
+   ],
+   "price_model": "paid",
+   "pricing_url": "https://replicate.com/pricing",
+   "price_text": "Pay for what you use: billed by run time on the hardware used, or by input and output for some models.",
+   "pricing": [
+    "Usage-based: you only pay for what you use.",
+    "Most models are billed by the time they run; the price per second depends on the hardware.",
+    "Some models are billed by input and output, such as per image or per token.",
+    "Each model's page shows a cost estimate."
+   ]
+  }
+ },
+ {
+  "slug": "together-ai",
+  "tagline": "An AI cloud for open-model inference, fine-tuning and GPU clusters.",
+  "summary": "Together AI is a cloud platform for building with open-source AI models. Serverless inference serves a large catalogue of text, code, image, video, audio, embedding and moderation models, priced per token or per output. Teams that need fixed capacity can use provisioned throughput or dedicated endpoints. Model shaping covers fine-tuning and post-training. On the compute side it rents NVIDIA GPU clusters (H100, H200, B200 and larger systems) by the hour, along with code sandboxes and managed storage.\n\n**Example:** a startup prototypes on serverless inference, then moves its busiest model to a dedicated endpoint as traffic grows.",
+  "use_cases": [
+   "Serving open-source models in production",
+   "Fine-tuning open models on company data",
+   "Renting GPU clusters for training"
+  ],
+  "features": [
+   "Serverless inference for open-source models",
+   "Dedicated endpoints and provisioned throughput",
+   "Fine-tuning and post-training",
+   "On-demand and reserved NVIDIA GPU clusters",
+   "Code sandbox and managed storage"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Together AI: Inference, Fine-Tuning and GPU Cloud Pricing",
+  "seo_description": "What Together AI offers for open-model inference, fine-tuning and GPU clusters, how its usage pricing works, and platforms to compare.",
+  "alternatives": [
+   {
+    "slug": "replicate",
+    "best_for": "Running hosted models through a simple API",
+    "rationale": "Replicate runs thousands of open-source and proprietary models through one API, with fine-tuning and custom model deployment billed by usage.",
+    "tradeoffs": "Costs vary by model and hardware."
+   },
+   {
+    "slug": "hugging-face",
+    "best_for": "The open model and dataset hub",
+    "rationale": "Hugging Face hosts models, datasets and Spaces for the open AI community, with libraries and hosted inference options.",
+    "tradeoffs": "A hub and community first; hosted compute is one part of it."
+   }
+  ],
+  "verify": [
+   "Platforms value 'api' accepted by the form"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.together.ai/",
+    "https://www.together.ai/pricing"
+   ],
+   "price_model": "paid",
+   "pricing_url": "https://www.together.ai/pricing",
+   "price_text": "Usage-based: serverless models priced per 1M tokens by model; GPUs priced per GPU per hour.",
+   "pricing": [
+    "**Serverless inference:** priced per 1 million input and output tokens, by model.",
+    "**Dedicated inference and provisioned throughput:** fixed capacity for steady workloads.",
+    "**GPU clusters:** priced per GPU per hour, on demand or reserved for a term.",
+    "Larger clusters and longer terms are arranged with sales."
+   ],
+   "unverified": [
+    "Per-model token prices: they vary by model and change often, so they are not listed here"
+   ]
+  }
+ },
+ {
+  "slug": "encord",
+  "tagline": "A multimodal data platform to manage, curate and annotate AI training data.",
+  "summary": "Encord is a data platform for teams training AI on images, video, LiDAR, audio, text and sensor data, especially in physical AI. It manages and curates large datasets, and it annotates them in one workflow with native video annotation, sensor fusion, label lineage and quality controls. It also supports post-training alignment, data agents, performance analytics and model evaluation. Encord says 300+ AI teams use it, including Woven by Toyota, AXA, UiPath and Zipline.\n\n**Example:** a drone company curates the flight videos most likely to improve its model, labels them, and checks label quality before training.",
+  "use_cases": [
+   "Annotating video, images and LiDAR for computer vision",
+   "Curating large multimodal datasets",
+   "Evaluating models against curated data"
+  ],
+  "features": [
+   "Annotation for video, image, LiDAR, audio and text",
+   "Data curation and indexing at scale",
+   "Label lineage and quality controls",
+   "Data agents and performance analytics",
+   "Model evaluation and post-training alignment"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Encord: AI Data Annotation Platform Features, Plans, Alternatives",
+  "seo_description": "What Encord does for multimodal data annotation and curation, its Starter, Team and Enterprise plans, and labelling tools to compare.",
+  "alternatives": [
+   {
+    "slug": "labelbox",
+    "best_for": "Expert data and RL environments for frontier models",
+    "rationale": "Labelbox supplies post-training data, evaluations and RL environments, with expert labellers from its Alignerr network.",
+    "tradeoffs": "Aimed at AI labs and large enterprises; no public pricing."
+   },
+   {
+    "slug": "roboflow",
+    "best_for": "End-to-end computer vision with a free tier",
+    "rationale": "Roboflow covers vision datasets, labelling, model training and deployment in the cloud or on your own hardware.",
+    "tradeoffs": "Paid use is metered in credits."
+   }
+  ],
+  "verify": [
+   "Plan prices: not published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://encord.com/",
+    "https://encord.com/pricing/"
+   ],
+   "price_model": "contact_sales",
+   "pricing_url": "https://encord.com/pricing/",
+   "price_text": "Starter, Team and Enterprise plans; prices are not published.",
+   "pricing": [
+    "**Starter:** for individuals and small teams; image and video annotation toolkit, ontologies, custom workflows, self-serve support.",
+    "**Team:** adds data agents, performance analytics, model evaluation and onboarding support.",
+    "**Enterprise:** contact sales; multiple workspaces, SSO, enterprise SLA, VPC and on-premises deployment."
+   ],
+   "unverified": [
+    "Plan prices: not shown on the pricing page"
+   ]
+  }
+ },
+ {
+  "slug": "labelbox",
+  "tagline": "Training data, evaluations and RL environments for frontier AI, plus agents for engineering teams.",
+  "summary": "Labelbox supplies the data that AI models learn from, and in 2026 its offering has two parts. For frontier AI labs it builds reinforcement-learning environments and evaluations for post-training on reasoning, tool use and computer use. It also creates simulated enterprise apps (WorldSim), egocentric and teleoperated demonstration data, and expert preference labels. Expert judgement comes from Alignerr, a network of 4M+ skill-tested experts across 200+ domains. For enterprises, Recursion runs recurring engineering and research work with AI agents, such as dependency upgrades, flaky-test fixes and data-quality audits.\n\n**Example:** an AI lab commissions graded expert rubrics in law and medicine from Labelbox to evaluate a new model before release.",
+  "use_cases": [
+   "Post-training data and evaluations for large models",
+   "Expert-labelled data in specialist domains",
+   "Automating recurring engineering and research tasks with agents"
+  ],
+  "features": [
+   "RL environments and evals for reasoning, tool use and computer use",
+   "Alignerr network of skill-tested domain experts",
+   "Demonstration data for robotics",
+   "Recursion agents for recurring engineering work"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Labelbox: AI Training Data and Evaluation Features, Alternatives",
+  "seo_description": "What Labelbox offers frontier AI labs and enterprises in 2026, including expert data, RL environments and Recursion agents, plus tools to compare.",
+  "alternatives": [
+   {
+    "slug": "encord",
+    "best_for": "Multimodal annotation and data curation",
+    "rationale": "Encord manages, curates and annotates video, image, LiDAR, audio and text data, with quality controls, data agents and model evaluation.",
+    "tradeoffs": "Plan prices are not published."
+   },
+   {
+    "slug": "roboflow",
+    "best_for": "End-to-end computer vision with a free tier",
+    "rationale": "Roboflow covers vision datasets, labelling, model training and deployment in the cloud or on your own hardware.",
+    "tradeoffs": "Paid use is metered in credits."
+   }
+  ],
+  "verify": [
+   "Product names (Horizon, Recursion, WorldSim, Alignerr) on the official site",
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://labelbox.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; the old pricing page now redirects to the homepage.",
+   "unverified": [
+    "Pricing: labelbox.com/pricing redirects to the homepage"
+   ]
+  }
+ },
+ {
+  "slug": "roboflow",
+  "tagline": "A computer vision platform to label data, train models and deploy them on cameras and streams.",
+  "summary": "Roboflow is a vision AI platform for companies that work in the physical world. Teams upload images and video, label them, train models such as RF-DETR, YOLO and SAM 3, and build Workflows that turn camera feeds into alerts or data. Models run in Roboflow's cloud or on your own hardware with Roboflow Inference. Roboflow Universe shares public datasets and models. Roboflow says more than half of the Fortune 100 and 80,000+ organisations use it, including Rivian, Chobani and BNSF Railway.\n\n**Example:** a food manufacturer trains a model to spot packaging defects and runs it on a line camera to flag bad units.",
+  "use_cases": [
+   "Defect detection in manufacturing",
+   "Monitoring video streams for safety or logistics",
+   "Building custom object-detection models"
+  ],
+  "features": [
+   "Dataset management and labelling",
+   "Model training (RF-DETR, YOLO, SAM 3 and others)",
+   "Workflows for vision pipelines",
+   "Deployment in the cloud or on your own hardware",
+   "Roboflow Universe public datasets and models"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Roboflow: Computer Vision Platform Features, Pricing, Alternatives",
+  "seo_description": "What Roboflow does for labelling, training and deploying vision models, its Free, Core and Enterprise plans, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "encord",
+    "best_for": "Multimodal annotation and data curation",
+    "rationale": "Encord manages, curates and annotates video, image, LiDAR, audio and text data, with quality controls, data agents and model evaluation.",
+    "tradeoffs": "Plan prices are not published."
+   },
+   {
+    "slug": "labelbox",
+    "best_for": "Expert data and RL environments for frontier models",
+    "rationale": "Labelbox supplies post-training data, evaluations and RL environments, with expert labellers from its Alignerr network.",
+    "tradeoffs": "Aimed at AI labs and large enterprises; no public pricing."
+   }
+  ],
+  "verify": [
+   "Unit of the extra-credit prices (per credit)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://roboflow.com/",
+    "https://roboflow.com/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://roboflow.com/pricing",
+   "price_text": "Free Tier with 10 credits a month; Core US$39/mo billed monthly; Enterprise custom.",
+   "pricing": [
+    "**Free Tier:** 10 credits a month.",
+    "**Core:** US$39 per month, billed monthly; 20 credits a month in total.",
+    "**Enterprise:** custom pricing; priority GPU access and volume pricing.",
+    "Extra credits can be bought prepaid or on demand; included credits do not roll over.",
+    "Running models on your own hardware with Roboflow Inference does not use credits."
+   ],
+   "unverified": [
+    "Exact price of extra credits"
+   ]
+  }
+ },
+ {
+  "slug": "intrinsic",
+  "tagline": "Alphabet's robotics software company: Flowstate for building and deploying robot workcells.",
+  "summary": "Intrinsic is a software and AI robotics company at Alphabet. Its Intrinsic Flowstate developer environment takes a robotic automation project from design to deployment. You build a digital twin of the workcell, add hardware from a catalogue or import your own, and calibrate it against the real cell, checking reachability and collisions. Processes are assembled from skills, using Python or C++ or a graphical behaviour-tree editor, with capabilities such as pose estimation and motion planning. You validate in simulation, then move the solution to real hardware. Intrinsic Core is an open-source set of ROS-compatible capabilities for physical AI.\n\n**Example:** an integrator designs a machine-tending cell in simulation, tests failure recovery, then deploys it to the factory robot.",
+  "use_cases": [
+   "Designing and simulating robot workcells",
+   "Programming multi-robot industrial processes",
+   "Moving tested automation from simulation to hardware"
+  ],
+  "features": [
+   "Digital twin of the workcell",
+   "Skills catalogue and custom skills",
+   "Python and C++ SDK plus graphical behaviour trees",
+   "Pose estimation and motion planning",
+   "Sim-to-real transfer"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Intrinsic Flowstate: AI Robotics Platform Features, Alternatives",
+  "seo_description": "What Alphabet's Intrinsic Flowstate does for designing, simulating and deploying robot workcells, and robotics platforms to compare.",
+  "alternatives": [
+   {
+    "slug": "nvidia-isaac",
+    "best_for": "Open robotics simulation and robot-learning frameworks",
+    "rationale": "NVIDIA Isaac provides Isaac Sim, Isaac Lab, Isaac ROS and GR00T for simulating, training and deploying robots on NVIDIA hardware.",
+    "tradeoffs": "Requires robotics engineering skills and NVIDIA GPUs."
+   }
+  ],
+  "verify": [
+   "Pricing and availability: demo request only"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.intrinsic.ai/",
+    "https://www.intrinsic.ai/flowstate"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; request a demo."
+  }
+ },
+ {
+  "slug": "nvidia-isaac",
+  "tagline": "NVIDIA's open robotics platform: simulation, robot learning, ROS libraries and robot foundation models.",
+  "summary": "NVIDIA Isaac is a robotics development platform of simulation and robot-learning frameworks, CUDA-accelerated libraries, AI models and reference workflows. It is used to build autonomous mobile robots, robot arms and humanoids. Isaac Sim, built on NVIDIA Omniverse, is an open-source framework for simulating and testing robots and generating synthetic training data in physically based virtual worlds. Isaac Lab handles robot learning, Isaac ROS is an open-source foundation for ROS 2 robots, Isaac Manipulator targets robot arms, and Isaac GR00T supports humanoid development with GR00T N foundation models.\n\n**Example:** a warehouse robotics team trains a picking policy in Isaac Lab, tests it in Isaac Sim, and deploys it with Isaac ROS.",
+  "use_cases": [
+   "Simulating and testing robots before deployment",
+   "Generating synthetic training data",
+   "Training robot policies with reinforcement learning"
+  ],
+  "features": [
+   "Isaac Sim simulation and synthetic data (open source)",
+   "Isaac Lab for robot learning",
+   "Isaac ROS accelerated ROS 2 packages",
+   "Isaac Manipulator for robot arms",
+   "Isaac GR00T humanoid platform and foundation models"
+  ],
+  "platforms": [
+   "linux",
+   "windows"
+  ],
+  "seo_title": "NVIDIA Isaac: Robotics Simulation and AI Platform, Alternatives",
+  "seo_description": "What NVIDIA Isaac's frameworks (Isaac Sim, Isaac Lab, Isaac ROS, GR00T) do for robot development, how to get them, and platforms to compare.",
+  "alternatives": [
+   {
+    "slug": "intrinsic",
+    "best_for": "A developer environment for industrial robot cells",
+    "rationale": "Intrinsic Flowstate, from Alphabet's Intrinsic, builds robot workcells as digital twins, tests them in simulation and moves them to real hardware.",
+    "tradeoffs": "Access starts with a demo request; no public pricing."
+   }
+  ],
+  "verify": [
+   "Licence terms for each Isaac component",
+   "Supported operating systems"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://developer.nvidia.com/isaac",
+    "https://developer.nvidia.com/isaac/sim"
+   ],
+   "price_model": "open_source",
+   "pricing_url": "https://developer.nvidia.com/isaac/sim",
+   "price_text": "Isaac Sim is open source and downloadable from GitHub; check each component's licence.",
+   "pricing": [
+    "Isaac Sim is an open-source framework, downloaded from GitHub.",
+    "Other Isaac libraries and models are available through NVIDIA's developer site; licence terms vary by component."
+   ],
+   "unverified": [
+    "Licence and cost of each Isaac component other than Isaac Sim"
+   ]
+  }
+ },
+ {
+  "slug": "khanmigo",
+  "tagline": "Khan Academy's AI tutor and teaching assistant, free for teachers.",
+  "summary": "Khanmigo is an AI teaching assistant and tutor built by the nonprofit Khan Academy. Teachers use it free to plan lessons, generate classroom materials and refresh their subject knowledge. Learners get personalised tutoring on Khan Academy's content that guides them toward answers rather than handing them over. Parents can see their children's interactions and get moderation alerts. A Writing Coach supports writing practice and instruction. School districts can add district-wide access, data on student progress, rostering and single sign-on.\n\n**Example:** a maths teacher drafts a differentiated lesson and exit ticket in Khanmigo, then assigns Khan Academy practice that students work through with the tutor.",
+  "use_cases": [
+   "Lesson planning and classroom materials for teachers",
+   "Guided homework help for students",
+   "District-wide AI tutoring with oversight"
+  ],
+  "features": [
+   "Free AI tools for teachers",
+   "Personalised tutoring on Khan Academy content",
+   "Writing Coach",
+   "Parent visibility and moderation alerts",
+   "District tools: rostering, SSO and progress data"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Khanmigo: Khan Academy AI Tutor Features, Pricing and Alternatives",
+  "seo_description": "What Khanmigo does for teachers, learners and parents, its free and paid plans from the official pricing page, and AI tutors to compare.",
+  "alternatives": [
+   {
+    "slug": "magicschool",
+    "best_for": "District-ready AI tools for teachers and students",
+    "rationale": "MagicSchool offers teacher tools and 50+ student tools with school safety settings, SOC 2 and FERPA/COPPA compliance.",
+    "tradeoffs": "The free plan has limits; Plus and Enterprise add more."
+   }
+  ],
+  "verify": [
+   "Mobile apps: confirm Khanmigo is available in the Khan Academy apps"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.khanmigo.ai/",
+    "https://www.khanmigo.ai/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://www.khanmigo.ai/pricing",
+   "price_text": "Free for teachers; learners and parents US$4/month or US$44/year; district pricing on request.",
+   "pricing": [
+    "**Teachers:** free.",
+    "**Learners and parents:** US$4 per month or US$44 per year; tutoring, parent monitoring and college admissions coaching.",
+    "**Districts:** pricing on request; access for teachers and students, data, rostering, SSO and professional learning."
+   ]
+  }
+ },
+ {
+  "slug": "magicschool",
+  "tagline": "An AI platform for schools with teacher tools and safe, teacher-led student tools.",
+  "summary": "MagicSchool is an AI platform built for teachers, schools and districts. Teachers use it to plan lessons, create presentations and resources, and give feedback. Students get 50+ AI tools in teacher-led activities with safety settings designed for schools. The company states that it is SOC 2 certified and compliant with FERPA and COPPA. District plans add custom data-privacy agreements, SIS and LMS integrations (such as Clever, ClassLink, Canvas and Schoology), single sign-on, custom tools, moderation and analytics.\n\n**Example:** a district rolls MagicSchool out to teachers with single sign-on and switches on selected student tools for writing feedback.",
+  "use_cases": [
+   "Lesson planning and resource creation for teachers",
+   "Teacher-led AI activities for students",
+   "District-wide AI rollout with privacy controls"
+  ],
+  "features": [
+   "Teacher tools for planning, slides and feedback",
+   "50+ student tools with safety settings",
+   "SOC 2, FERPA and COPPA compliance",
+   "SIS and LMS integrations and SSO",
+   "District controls, moderation and analytics"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "MagicSchool: AI for Teachers and Schools, Pricing, Alternatives",
+  "seo_description": "What MagicSchool offers teachers, students and districts, its Free, Plus and Enterprise plans from the official pricing page, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "khanmigo",
+    "best_for": "Free AI help for teachers from Khan Academy",
+    "rationale": "Khanmigo, from nonprofit Khan Academy, gives teachers free AI planning tools and offers learners and parents tutoring on Khan Academy.",
+    "tradeoffs": "Learner and parent access is a paid subscription."
+   }
+  ],
+  "verify": [
+   "Plus prices"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.magicschool.ai/",
+    "https://www.magicschool.ai/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://www.magicschool.ai/pricing",
+   "price_text": "Free for teachers; Plus US$8.33/user/mo billed annually or US$12.99/mo billed monthly; Enterprise custom.",
+   "pricing": [
+    "**Free:** for individual teachers; essential teacher and student tools.",
+    "**Plus:** US$8.33 per user per month billed annually, or US$12.99 per month billed monthly; unlimited generations, output history and editing, student learning insights.",
+    "**Enterprise:** custom; data-privacy agreement, SIS and LMS integrations, SSO, district alignment, custom tools and analytics."
+   ]
+  }
+ },
+ {
+  "slug": "duolingo",
+  "tagline": "Free, bite-sized lessons in languages, maths and chess, personalised to each learner.",
+  "summary": "Duolingo teaches languages, maths and chess through short, game-like lessons. It offers 100+ language courses across dozens of languages, from Spanish, French and Japanese to Hindi, Navajo and Welsh. Lessons are built on research-backed teaching methods and adapt to each learner, with points, levels and streaks to keep people practising. The core courses are free. A Super subscription removes ads and adds unlimited mistakes, personalised practice and unlimited Legendary levels; Super Family covers up to six accounts. Duolingo reports 500M+ learners.\n\n**Example:** a traveller practises Japanese for ten minutes a day on the bus, using Duolingo's free course before a trip.",
+  "use_cases": [
+   "Daily language practice for beginners",
+   "Keeping up a language between classes",
+   "Learning basic maths or chess"
+  ],
+  "features": [
+   "100+ language courses",
+   "Personalised, research-backed lessons",
+   "Gamified practice with points, levels and streaks",
+   "Super subscription with no ads and unlimited mistakes",
+   "Super Family plan for up to 6 accounts"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Duolingo: Language Learning App Features, Plans and Alternatives",
+  "seo_description": "What Duolingo offers for language, maths and chess learning, its free and Super plans, and AI language-learning apps to compare.",
+  "alternatives": [
+   {
+    "slug": "speak",
+    "best_for": "Spoken conversation practice with an AI tutor",
+    "rationale": "Speak teaches phrases native speakers use and has you practise them in back-and-forth conversations with its AI tutor.",
+    "tradeoffs": "A smaller set of languages than Duolingo; prices are shown in the app."
+   },
+   {
+    "slug": "elsa-speak",
+    "best_for": "English pronunciation and speaking feedback",
+    "rationale": "ELSA Speak gives instant AI feedback on English pronunciation and fluency, with role-play conversations and a personalised path.",
+    "tradeoffs": "English only."
+   }
+  ],
+  "verify": [
+   "Super prices: not shown on the pages read",
+   "AI features (e.g. Duolingo Max) were not on the pages read"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.duolingo.com/",
+    "https://www.duolingo.com/super"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://www.duolingo.com/super",
+   "price_text": "Free courses; Super and Super Family subscriptions are optional (prices shown in the app).",
+   "pricing": [
+    "**Free:** full learning content with ads.",
+    "**Super:** no ads, unlimited mistakes, personalised practice, unlimited Legendary.",
+    "**Super Family:** Super for up to 6 accounts.",
+    "Prices were not shown on the pages reviewed."
+   ],
+   "unverified": [
+    "Super and Super Family prices"
+   ]
+  }
+ },
+ {
+  "slug": "elsa-speak",
+  "tagline": "An AI English-speaking coach with instant feedback on pronunciation and fluency.",
+  "summary": "ELSA Speak is an AI app for improving spoken English: pronunciation, fluency and confidence. You practise speaking out loud and get instant feedback tuned to your voice, showing what to fix and how. The app builds a learning path from your level, goals, preferred accent and industry. AI role-plays let you rehearse real-world conversations. Beginners can start conversations with a bilingual AI tutor in their own language. Progress dashboards track improvement by skill. ELSA also sells to schools and companies, and reports 90M+ downloads.\n\n**Example:** a job seeker rehearses interview answers in ELSA's role-play and works on the sounds the app flags.",
+  "use_cases": [
+   "Improving English pronunciation and accent",
+   "Practising job interviews and workplace conversations",
+   "English speaking programmes for schools and companies"
+  ],
+  "features": [
+   "Instant AI feedback on pronunciation and fluency",
+   "Personalised learning path by goal, accent and industry",
+   "AI role-play conversations",
+   "Bilingual AI tutor for beginners",
+   "Progress dashboards"
+  ],
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "seo_title": "ELSA Speak: AI English Speaking Coach Features and Alternatives",
+  "seo_description": "What ELSA Speak's AI does for English pronunciation and fluency, how its plans work, and AI language apps to compare.",
+  "alternatives": [
+   {
+    "slug": "speak",
+    "best_for": "Spoken conversation practice with an AI tutor",
+    "rationale": "Speak teaches phrases native speakers use and has you practise them in back-and-forth conversations with its AI tutor.",
+    "tradeoffs": "A smaller set of languages than Duolingo; prices are shown in the app."
+   },
+   {
+    "slug": "duolingo",
+    "best_for": "Free gamified lessons in 40+ languages",
+    "rationale": "Duolingo teaches languages, maths and chess in short personalised lessons, free with an optional Super subscription.",
+    "tradeoffs": "Better for daily practice than for open conversation."
+   }
+  ],
+  "verify": [
+   "Pro membership prices: pricing page unavailable"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://elsaspeak.com/en/"
+   ],
+   "price_model": "freemium",
+   "price_text": "Free to start, with paid Pro memberships; prices were not available on the pricing page.",
+   "unverified": [
+    "Pro membership prices: the pricing page returned an error"
+   ]
+  }
+ },
+ {
+  "slug": "speak",
+  "tagline": "A language app where you practise real conversations with an AI tutor.",
+  "summary": "Speak is a language-learning app built around speaking. Each lesson teaches the phrases native speakers use in real situations. You then practise them until they come naturally, and apply them in a back-and-forth conversation with the Speak Tutor, which gives feedback on what matters for sounding natural. The curriculum is written by experts and personalised by AI. Speak teaches English and courses including Spanish, French, Japanese, Korean, Italian and Chinese. There are two paid plans, Speak Premium and Speak Premium Plus; Premium Plus adds unlimited AI tutor conversations and personalised pronunciation review.\n\n**Example:** a learner preparing to move to Seoul practises ordering, renting and small talk with Speak's AI tutor every evening.",
+  "use_cases": [
+   "Practising spoken conversation without a human tutor",
+   "Preparing for travel or relocation",
+   "Building speaking confidence alongside classes"
+  ],
+  "features": [
+   "AI tutor for open conversation practice",
+   "Expert-written curriculum personalised by AI",
+   "Learn, practise and apply lesson loop",
+   "Pronunciation feedback",
+   "English, Spanish, French, Japanese, Korean, Italian and Chinese"
+  ],
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "seo_title": "Speak: AI Language Tutor App Features, Plans and Alternatives",
+  "seo_description": "What Speak's AI conversation tutor does, its Premium and Premium Plus plans, and AI language-learning apps to compare.",
+  "alternatives": [
+   {
+    "slug": "duolingo",
+    "best_for": "Free gamified lessons in 40+ languages",
+    "rationale": "Duolingo teaches languages, maths and chess in short personalised lessons, free with an optional Super subscription.",
+    "tradeoffs": "Better for daily practice than for open conversation."
+   },
+   {
+    "slug": "elsa-speak",
+    "best_for": "English pronunciation and speaking feedback",
+    "rationale": "ELSA Speak gives instant AI feedback on English pronunciation and fluency, with role-play conversations and a personalised path.",
+    "tradeoffs": "English only."
+   }
+  ],
+  "verify": [
+   "Plan prices are shown only in the app",
+   "Web availability"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.speak.com/",
+    "https://www.speak.com/pricing"
+   ],
+   "price_model": "subscription",
+   "pricing_url": "https://www.speak.com/pricing",
+   "price_text": "Speak Premium and Speak Premium Plus; the current price is shown in the app.",
+   "pricing": [
+    "**Speak Premium:** the core learning experience.",
+    "**Speak Premium Plus:** everything in Premium, plus unlimited AI tutor conversations and personalised pronunciation review.",
+    "Speak says the most accurate price is always shown in the app."
+   ],
+   "unverified": [
+    "Plan prices"
+   ]
+  }
+ },
+ {
+  "slug": "abridge",
+  "tagline": "Enterprise clinical AI that drafts notes from patient conversations and handles the work around each visit.",
+  "summary": "Abridge is a clinical AI platform for health systems, and also works with payers and life sciences organisations. It listens to the clinician-patient conversation and drafts the clinical note during the visit. It also prepares context before the visit and handles downstream tasks after it, with assistants for clinicians, nurses and inpatient care. Abridge reports use by 300+ health systems, including Kaiser Permanente, Johns Hopkins Medicine, Duke Health and Yale New Haven Health, across 40+ specialties and many languages.\n\n**Example:** a primary-care physician talks with the patient as normal and reviews and signs Abridge's draft note before the next appointment.",
+  "use_cases": [
+   "Ambient clinical documentation",
+   "Reducing after-hours charting for clinicians",
+   "Nursing and inpatient documentation"
+  ],
+  "features": [
+   "Ambient note drafting from the patient conversation",
+   "Pre-visit preparation and post-visit task support",
+   "Assistants for clinicians and nurses",
+   "Inpatient workflows",
+   "Enterprise deployment across health systems"
+  ],
+  "platforms": [
+   "web",
+   "ios"
+  ],
+  "seo_title": "Abridge: AI Clinical Documentation Features and Alternatives",
+  "seo_description": "What Abridge's ambient clinical AI does for health systems, how it is sold, and AI clinical documentation tools to compare.",
+  "alternatives": [
+   {
+    "slug": "nabla",
+    "best_for": "Ambient notes, dictation and coding inside the EHR",
+    "rationale": "Nabla captures the clinical conversation as structured notes and suggests E/M and ICD-10 codes inside Epic and other EHRs.",
+    "tradeoffs": "Pricing is not published."
+   },
+   {
+    "slug": "aidoc",
+    "best_for": "FDA-cleared imaging AI and care coordination",
+    "rationale": "Aidoc flags urgent findings in medical imaging and coordinates care teams on its aiOS platform.",
+    "tradeoffs": "Hospital-level deployment; no public pricing."
+   }
+  ],
+  "verify": [
+   "Platforms (mobile app availability)",
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.abridge.com/",
+    "https://www.abridge.com/platform"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; sold to health systems through sales."
+  }
+ },
+ {
+  "slug": "aidoc",
+  "tagline": "Clinical AI for hospitals: imaging triage, FDA-cleared algorithms and care coordination.",
+  "summary": "Aidoc provides clinical AI for hospitals and health systems. Its algorithms analyse medical images and flag urgent findings, so radiologists can prioritise cases and care teams can act sooner. Aidoc says it has the largest portfolio of FDA-cleared algorithms, covering areas such as stroke, brain aneurysm, coronary artery disease, echocardiography, spine and vascular. The aiOS platform connects these algorithms, plus vetted third-party ones, to a hospital's existing IT, and adds care coordination between teams. CARE is Aidoc's clinical foundation model.\n\n**Example:** a CT scan showing a suspected stroke is flagged to the radiologist and the stroke team within minutes of acquisition.",
+  "use_cases": [
+   "Prioritising urgent findings on radiology worklists",
+   "Coordinating stroke and other time-critical care",
+   "Deploying imaging AI across a health system"
+  ],
+  "features": [
+   "FDA-cleared imaging algorithms",
+   "Radiology worklist prioritisation",
+   "aiOS enterprise platform with IT integration",
+   "Care coordination for clinical teams",
+   "CARE clinical foundation model"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Aidoc: Clinical Imaging AI Platform Features and Alternatives",
+  "seo_description": "What Aidoc's clinical AI and aiOS platform do for hospitals, how it is sold, and AI clinical tools to compare.",
+  "alternatives": [
+   {
+    "slug": "abridge",
+    "best_for": "Enterprise ambient documentation for health systems",
+    "rationale": "Abridge turns patient-clinician conversations into notes and handles prep and follow-up tasks, and is used by 300+ health systems.",
+    "tradeoffs": "Sold to health systems; no public pricing."
+   },
+   {
+    "slug": "nabla",
+    "best_for": "Ambient notes, dictation and coding inside the EHR",
+    "rationale": "Nabla captures the clinical conversation as structured notes and suggests E/M and ICD-10 codes inside Epic and other EHRs.",
+    "tradeoffs": "Pricing is not published."
+   }
+  ],
+  "verify": [
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.aidoc.com/",
+    "https://www.aidoc.com/platform/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact Aidoc."
+  }
+ },
+ {
+  "slug": "nabla",
+  "tagline": "A clinical AI layer for ambient notes, dictation and coding support inside the EHR.",
+  "summary": "Nabla is a clinical AI layer for health systems that works inside Epic and other major EHRs. Ambient documentation captures the patient-clinician conversation and generates structured clinical notes. Clinical-grade dictation lets clinicians document by voice. Coding support suggests E/M and ICD-10 codes grounded in the documentation and AMA guidelines, with every final decision left to the clinician. Configuration can be customised to each organisation's workflows.\n\n**Example:** after a visit, a clinician reviews Nabla's structured note and suggested codes in Epic, edits them, and signs.",
+  "use_cases": [
+   "Ambient documentation for outpatient visits",
+   "Voice dictation inside the EHR",
+   "Coding support for E/M and ICD-10"
+  ],
+  "features": [
+   "Ambient note generation",
+   "Clinical-grade dictation in Epic and other EHRs",
+   "E/M and ICD-10 coding suggestions",
+   "Customisable workflows"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Nabla: Ambient Clinical AI Features and Alternatives",
+  "seo_description": "What Nabla's ambient documentation, dictation and coding support do inside the EHR, and AI clinical tools to compare.",
+  "alternatives": [
+   {
+    "slug": "abridge",
+    "best_for": "Enterprise ambient documentation for health systems",
+    "rationale": "Abridge turns patient-clinician conversations into notes and handles prep and follow-up tasks, and is used by 300+ health systems.",
+    "tradeoffs": "Sold to health systems; no public pricing."
+   },
+   {
+    "slug": "aidoc",
+    "best_for": "FDA-cleared imaging AI and care coordination",
+    "rationale": "Aidoc flags urgent findings in medical imaging and coordinates care teams on its aiOS platform.",
+    "tradeoffs": "Hospital-level deployment; no public pricing."
+   }
+  ],
+  "verify": [
+   "Platforms",
+   "Pricing: pricing page not found"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.nabla.com/"
+   ],
+   "price_model": "unknown",
+   "unverified": [
+    "Pricing: nabla.com/pricing returned 404"
+   ]
+  }
+ },
+ {
+  "slug": "limbic",
+  "tagline": "Clinician-overseen AI therapy by phone, and clinical AI for therapy services.",
+  "summary": "Limbic builds AI for mental health care. Unpacked by Limbic is AI therapy based on cognitive behavioural therapy (CBT) that you reach by phone, with no app needed. It is overseen by clinicians and protected under HIPAA. After each call it sends a short summary and a plan for the week, and it remembers earlier sessions. For providers and health plans, Limbic's clinical AI is used by NHS Talking Therapies services. Limbic Access holds an intake conversation and produces a clinical assessment with disorder-specific measures before the first appointment. Limbic says it has supported 900,000+ people. It is not an emergency service.\n\n**Example:** an NHS talking-therapies service uses Limbic Access for self-referrals, so clinicians start the first session with a completed assessment.",
+  "use_cases": [
+   "CBT-based support between or before therapy",
+   "Self-referral and intake for therapy services",
+   "Mental health support for health plan members"
+  ],
+  "features": [
+   "Unpacked: CBT-based AI therapy by phone",
+   "Clinician oversight and HIPAA protection",
+   "Session summaries and weekly plans",
+   "Limbic Access intake and clinical assessment",
+   "Used by NHS Talking Therapies services"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Limbic: AI Therapy and Clinical Mental Health AI, Alternatives",
+  "seo_description": "What Limbic's Unpacked phone therapy and clinical intake AI do, how they are offered, and AI mental health tools to compare.",
+  "alternatives": [
+   {
+    "slug": "wysa",
+    "best_for": "Anonymous CBT-based support for people and organisations",
+    "rationale": "Wysa offers anonymous, CBT-based AI support around the clock, used by employers, insurers and health systems.",
+    "tradeoffs": "Not a replacement for crisis care; pricing was not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Unpacked prices and availability (country)",
+   "Mental-health content: confirm safety wording before publishing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://limbic.ai/",
+    "https://limbic.ai/access"
+   ],
+   "price_model": "unknown",
+   "unverified": [
+    "Unpacked prices: not reviewed"
+   ]
+  }
+ },
+ {
+  "slug": "wysa",
+  "tagline": "Anonymous, CBT-based AI mental health support for individuals, employers and health systems.",
+  "summary": "Wysa offers AI mental health support based on cognitive behavioural therapy (CBT). It is anonymous and available 24/7, so people can vent, talk through negative thoughts and practise coping techniques without stigma. Organisations use it in different ways: employers as a workplace benefit, insurers for members, and health systems for self-help, guided referral and support between therapy sessions. Through a partnership with April Health it supports collaborative care in primary practices. Wysa reports 6M+ users and cites peer-reviewed research, and it is not a crisis service.\n\n**Example:** a health system offers Wysa to patients on a therapy waiting list so they can use CBT exercises before their first appointment.",
+  "use_cases": [
+   "Self-guided CBT support",
+   "Employee and member mental health benefits",
+   "Support between therapy sessions"
+  ],
+  "features": [
+   "Anonymous AI support available 24/7",
+   "CBT-based exercises and conversations",
+   "Programmes for employers, insurers and health systems",
+   "Collaborative care support with April Health",
+   "Peer-reviewed research"
+  ],
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "seo_title": "Wysa: AI Mental Health Support Features and Alternatives",
+  "seo_description": "What Wysa's anonymous, CBT-based AI support offers individuals and organisations, and AI mental health tools to compare.",
+  "alternatives": [
+   {
+    "slug": "limbic",
+    "best_for": "CBT-based AI therapy by phone and NHS intake support",
+    "rationale": "Limbic runs Unpacked, clinician-overseen CBT-based AI therapy by phone, and AI intake for therapy services.",
+    "tradeoffs": "Not an emergency service; pricing was not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Prices: pricing page not reviewed in detail",
+   "Mental-health content: confirm safety wording before publishing"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.wysa.com/",
+    "https://www.wysa.com/pricing"
+   ],
+   "price_model": "unknown",
+   "unverified": [
+    "Individual plan prices"
+   ]
+  }
+ },
+ {
+  "slug": "fitbod",
+  "tagline": "A strength-training app that builds and updates a personalised workout plan for you.",
+  "summary": "Fitbod is a workout planner app for strength training. It creates a personalised routine from your goals, fitness level and available equipment, and updates it as your body recovers and your performance changes, so you know what to do next. Smart tracking records each session and adjusts future recommendations. Fitbod runs on iOS and Android and reports 15M+ downloads and 120M+ workouts logged.\n\n**Example:** a home-gym user enters their dumbbells and bench, and Fitbod plans each session around muscle recovery from the last one.",
+  "use_cases": [
+   "Planning strength workouts without a coach",
+   "Training with limited home-gym equipment",
+   "Tracking lifting progress over time"
+  ],
+  "features": [
+   "Personalised strength plans by goal, level and equipment",
+   "Workouts that adapt to recovery and progress",
+   "Performance tracking",
+   "iOS and Android apps"
+  ],
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "seo_title": "Fitbod: AI Workout Planner App Features and Alternatives",
+  "seo_description": "What Fitbod's personalised strength-training planner does, and AI fitness and nutrition apps to compare.",
+  "alternatives": [
+   {
+    "slug": "freeletics",
+    "best_for": "Personalised HIIT and bodyweight training",
+    "rationale": "Freeletics personalises HIIT, bodyweight, gym and running workouts to your goals and level.",
+    "tradeoffs": "Prices were not reviewed for this page."
+   },
+   {
+    "slug": "foodvisor",
+    "best_for": "Photo-based food logging and diet plans",
+    "rationale": "Foodvisor recognises meals from a photo, estimates portions and nutrition, and offers diet plans and dietitian-checked recipes.",
+    "tradeoffs": "Nutrition only; prices were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Subscription prices: pricing page blocked the reader"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://fitbod.me/"
+   ],
+   "price_model": "subscription",
+   "unverified": [
+    "Subscription prices: fitbod.me/pricing could not be read"
+   ]
+  }
+ },
+ {
+  "slug": "foodvisor",
+  "tagline": "A nutrition app that logs meals from a photo and pairs you with diet plans and dietitians.",
+  "summary": "Foodvisor is a nutrition and weight-loss app. You take a photo of your plate, and it recognises the food items, estimates the quantity and shows the nutrition facts within seconds. You can follow one of 15+ nutrition plans, such as keto or meal planning, cook from recipes validated by its dietitians, and get coaching from the dietitian team.\n\n**Example:** a user photographs lunch, checks the estimated calories and macros, and adjusts dinner to stay on plan.",
+  "use_cases": [
+   "Logging meals quickly with photos",
+   "Following a structured diet plan",
+   "Weight-loss coaching with dietitians"
+  ],
+  "features": [
+   "Photo food recognition with portion and nutrition estimates",
+   "15+ nutrition plans",
+   "Dietitian-validated recipes",
+   "Coaching from a dietitian team"
+  ],
+  "platforms": [
+   "ios",
+   "android"
+  ],
+  "seo_title": "Foodvisor: AI Food Tracking App Features and Alternatives",
+  "seo_description": "What Foodvisor's photo-based food logging, diet plans and dietitian coaching offer, and AI fitness and nutrition apps to compare.",
+  "alternatives": [
+   {
+    "slug": "fitbod",
+    "best_for": "Personalised strength-training plans",
+    "rationale": "Fitbod builds strength workouts around your goals, level and equipment and updates them as you recover and progress.",
+    "tradeoffs": "Focused on strength training; prices were not reviewed for this page."
+   },
+   {
+    "slug": "freeletics",
+    "best_for": "Personalised HIIT and bodyweight training",
+    "rationale": "Freeletics personalises HIIT, bodyweight, gym and running workouts to your goals and level.",
+    "tradeoffs": "Prices were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Subscription prices: pricing page returned 404"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.foodvisor.io/en/"
+   ],
+   "price_model": "unknown",
+   "unverified": [
+    "Prices: foodvisor.io/en/pricing returned 404"
+   ]
+  }
+ },
+ {
+  "slug": "freeletics",
+  "tagline": "A personalised fitness coaching app for HIIT, bodyweight, gym and running workouts.",
+  "summary": "Freeletics is a digital fitness coach. It tailors HIIT, calisthenics and bodyweight, gym, weights, cardio, running, strength and weight-loss workouts to your goals and fitness level, so you can train anywhere. Nutrition guidance and a community forum sit alongside the training. Freeletics says it is trusted by 60 million users and has logged 450 million training sessions.\n\n**Example:** a traveller without gym access follows Freeletics' bodyweight plan in hotel rooms, and the app adjusts each week's sessions.",
+  "use_cases": [
+   "Bodyweight training without equipment",
+   "Structured HIIT and running plans",
+   "Weight-loss training programmes"
+  ],
+  "features": [
+   "Personalised training plans",
+   "HIIT, bodyweight, gym and running workouts",
+   "Nutrition guidance",
+   "Community forum"
+  ],
+  "platforms": [
+   "ios",
+   "android",
+   "web"
+  ],
+  "seo_title": "Freeletics: AI Fitness Coach App Features and Alternatives",
+  "seo_description": "What Freeletics' personalised fitness coaching covers, and AI fitness and nutrition apps to compare.",
+  "alternatives": [
+   {
+    "slug": "fitbod",
+    "best_for": "Personalised strength-training plans",
+    "rationale": "Fitbod builds strength workouts around your goals, level and equipment and updates them as you recover and progress.",
+    "tradeoffs": "Focused on strength training; prices were not reviewed for this page."
+   },
+   {
+    "slug": "foodvisor",
+    "best_for": "Photo-based food logging and diet plans",
+    "rationale": "Foodvisor recognises meals from a photo, estimates portions and nutrition, and offers diet plans and dietitian-checked recipes.",
+    "tradeoffs": "Nutrition only; prices were not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Coach prices: not recorded (page showed a limited-time offer)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.freeletics.com/en/"
+   ],
+   "price_model": "subscription",
+   "unverified": [
+    "Coach subscription prices"
+   ]
+  }
+ },
+ {
+  "slug": "lily-ai",
+  "tagline": "Agentic product intelligence that makes retail catalogues understandable to search, ads and AI agents.",
+  "summary": "Lily AI helps retailers and brands make their product data readable to the systems that decide what shoppers see: search engines, ad platforms such as Google and Meta, onsite search and AI shopping agents. Lily Max scans a catalogue and scores its product intelligence. It then enriches each product with structured and conversational attributes, use cases, trending terms and product Q&A. Where data must come from the merchant, such as size charts, it flags the gap instead of making it up. A catalogue manager, taxonomy tools, experiments and integrations support the work. Its examples focus on apparel.\n\n**Example:** a clothing retailer enriches its trouser listings with fit and occasion attributes so they appear in more conversational AI shopping queries.",
+  "use_cases": [
+   "Improving product feeds for Google Shopping and Meta ads",
+   "Making products visible to AI shopping assistants",
+   "Enriching onsite search and product pages"
+  ],
+  "features": [
+   "Product intelligence scoring",
+   "Attribute, use-case and Q&A enrichment",
+   "Flags data the merchant must supply rather than inventing it",
+   "Catalogue manager, taxonomy and experiments",
+   "Integrations with commerce and ad platforms"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Lily AI: Product Data Enrichment for Retail, Features, Alternatives",
+  "seo_description": "What Lily AI's Lily Max does for retail product data, search, ads and AI shopping, how it is sold, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "vue-ai",
+    "best_for": "Enterprise AI platform with retail use cases",
+    "rationale": "Vue.ai brings data, models and AI agents into one platform, with retail uses such as product tagging, on-model imagery and virtual dressing rooms.",
+    "tradeoffs": "A broad enterprise platform; no public pricing."
+   },
+   {
+    "slug": "perfect-corp",
+    "best_for": "AR try-on and AI skin analysis for beauty brands",
+    "rationale": "Perfect Corp. (YouCam) offers AR makeup and hair try-on, AI skin analysis and APIs for beauty and fashion brands.",
+    "tradeoffs": "Pricing was not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.lily.ai/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; book a demo."
+  }
+ },
+ {
+  "slug": "perfect-corp",
+  "tagline": "YouCam AI from Perfect Corp: AR virtual try-on and AI skin analysis for beauty and fashion brands.",
+  "summary": "Perfect Corp., maker of the YouCam apps, sells AI and AR technology to beauty, skincare and fashion brands. Its tools include AR makeup and hair virtual try-on, AI skin analysis (also offered as a self-service platform for medical aesthetic clinics), a skin shade finder and the Perfect Beauty Agent. Enterprise brands get a full beauty-tech suite and custom services. Smaller online stores can use an AI and AR plug-in, and developers can use an AI API. Brands quoted on its site include M·A·C and Clinique.\n\n**Example:** a cosmetics brand adds virtual lipstick try-on and skin analysis to its product pages so shoppers can test shades with their camera.",
+  "use_cases": [
+   "Virtual makeup and hair try-on in online stores",
+   "AI skin analysis for skincare brands and clinics",
+   "Adding beauty AR to apps through an API"
+  ],
+  "features": [
+   "AR makeup and hair virtual try-on",
+   "AI skin analysis and skin shade finder",
+   "Perfect Beauty Agent",
+   "E-commerce plug-in for smaller brands",
+   "AI API for developers"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Perfect Corp (YouCam AI): AR Beauty Tech Features, Alternatives",
+  "seo_description": "What Perfect Corp's YouCam AI offers beauty and fashion brands, including virtual try-on and skin analysis, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "lily-ai",
+    "best_for": "Product data enrichment for search, ads and AI shopping",
+    "rationale": "Lily AI enriches product attributes and Q&A so search engines, ad platforms and AI shopping agents understand a retailer's catalogue.",
+    "tradeoffs": "No public pricing; you start through a demo."
+   },
+   {
+    "slug": "vue-ai",
+    "best_for": "Enterprise AI platform with retail use cases",
+    "rationale": "Vue.ai brings data, models and AI agents into one platform, with retail uses such as product tagging, on-model imagery and virtual dressing rooms.",
+    "tradeoffs": "A broad enterprise platform; no public pricing."
+   }
+  ],
+  "verify": [
+   "Pricing: the business pricing page returned an error"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://www.perfectcorp.com/"
+   ],
+   "price_model": "unknown",
+   "unverified": [
+    "Prices: perfectcorp.com/business/pricing could not be read"
+   ]
+  }
+ },
+ {
+  "slug": "vue-ai",
+  "tagline": "An enterprise AI orchestration platform with retail tools such as product tagging and virtual dressing rooms.",
+  "summary": "Vue.ai is an enterprise AI platform that brings data, models, workflows and AI agents together in one place. It is organised as a Data Hub, Automation Hub, Customer Hub and Optimization Hub. Its roots are in retail and fashion, and its e-commerce use cases include automated product tagging, AI-generated on-model imagery, virtual dressing rooms, product recommendations, thematic product curation, catalogue assortment views and personalised shopping journeys. It also serves financial services, with document extraction, claims and fraud detection.\n\n**Example:** a fashion retailer uses Vue.ai to tag new arrivals automatically and generate on-model images before the products go live.",
+  "use_cases": [
+   "Automating product tagging and catalogue content",
+   "Generating on-model product imagery",
+   "Personalising e-commerce journeys and recommendations"
+  ],
+  "features": [
+   "Data, automation, customer and optimisation hubs",
+   "Automated product tagging",
+   "AI on-model imagery and virtual dressing rooms",
+   "Product recommendations and personalisation",
+   "AI agents and workflow orchestration"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Vue.ai: Enterprise AI Platform for Retail, Features, Alternatives",
+  "seo_description": "What Vue.ai's enterprise AI platform does, including retail tools such as product tagging and on-model imagery, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "lily-ai",
+    "best_for": "Product data enrichment for search, ads and AI shopping",
+    "rationale": "Lily AI enriches product attributes and Q&A so search engines, ad platforms and AI shopping agents understand a retailer's catalogue.",
+    "tradeoffs": "No public pricing; you start through a demo."
+   },
+   {
+    "slug": "perfect-corp",
+    "best_for": "AR try-on and AI skin analysis for beauty brands",
+    "rationale": "Perfect Corp. (YouCam) offers AR makeup and hair try-on, AI skin analysis and APIs for beauty and fashion brands.",
+    "tradeoffs": "Pricing was not reviewed for this page."
+   }
+  ],
+  "verify": [
+   "Pricing: none published"
+  ],
+  "researched": {
+   "checked_on": "2026-12-09",
+   "sources": [
+    "https://vue.ai/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; request a demo."
+  }
+ }
+]
