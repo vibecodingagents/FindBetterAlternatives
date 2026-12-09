@@ -9,3 +9,4 @@ production-v6 2026-12-05 Google Consent Mode for GA4 on every public page; Cloud
 production-v7 2026-12-07 SEO: full titles fit 60 characters, keyword-led automatic titles and meta descriptions from verified data, "alternatives" kept off software page titles
 production-v8 2026-12-07 collection pages: missing space in the product count fixed; Self-hosted badge no longer repeated on cards
 production-v9 2026-12-07 links that leave the site (official website, affiliate, sponsored, sources, external links in editor content) open in a new tab with a ↗ marker
+production-v10 2026-12-09 AI Tools directory code (pages stay hidden until the AI Tools content is copied), pricing-page link field (migration 0006), admin category pickers group "AI Tools › …" sub-categories, outbound and SEO fixes since v9
