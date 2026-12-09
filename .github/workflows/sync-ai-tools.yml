@@ -19,6 +19,7 @@ concurrency:
 
 env:
   SITE_URL: https://findbetteralternatives.com
+  STAGING_URL: https://findbetteralternatives-staging.raghavendramarena.workers.dev
 
 jobs:
   sync:
@@ -50,13 +51,18 @@ jobs:
             trial*) echo "flag=" >> "$GITHUB_OUTPUT"; echo "Mode: trial ($line)";;
             *) echo "::error::Last line of release/AI_TOOLS_SYNC must start with 'trial' or 'apply'."; exit 1;;
           esac
-      - name: Sync AI Tools content (staging → production)
-        run: node scripts/sync-ai-tools.mjs --from staging --to production --remote ${{ steps.mode.outputs.flag }}
-      - name: Smoke test production
+          # "trial to-staging ..." / "apply to-staging ...": copy published products from production back to staging.
+          case "$line" in
+            *" to-staging"*) echo "from=production" >> "$GITHUB_OUTPUT"; echo "to=staging" >> "$GITHUB_OUTPUT"; echo "url=$STAGING_URL" >> "$GITHUB_OUTPUT";;
+            *) echo "from=staging" >> "$GITHUB_OUTPUT"; echo "to=production" >> "$GITHUB_OUTPUT"; echo "url=$SITE_URL" >> "$GITHUB_OUTPUT";;
+          esac
+      - name: Sync content (${{ steps.mode.outputs.from }} → ${{ steps.mode.outputs.to }})
+        run: node scripts/sync-ai-tools.mjs --from ${{ steps.mode.outputs.from }} --to ${{ steps.mode.outputs.to }} --remote ${{ steps.mode.outputs.flag }}
+      - name: Smoke test the target site
         if: steps.mode.outputs.flag == '--apply'
         run: |
           for path in / /ai-tools/ /categories/ /sitemap.xml; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            code=$(curl -s -o /dev/null -w '%{http_code}' "${{ steps.mode.outputs.url }}$path")
             echo "$path $code"
             [ "$code" = "200" ] || { echo "::error::$path returned $code"; exit 1; }
           done
