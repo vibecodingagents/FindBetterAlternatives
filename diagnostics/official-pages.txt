@@ -1,25 +1,8 @@
-# AI Tools stage 2, batch 5 run 1: homepages and pricing pages for AI categories 57–64.
-layla https://layla.ai/ https://layla.ai/pricing
-mindtrip https://mindtrip.ai/ https://mindtrip.ai/about
-wanderboat https://wanderboat.ai/ https://wanderboat.ai/about
-inworld https://inworld.ai/ https://inworld.ai/pricing
-rosebud-ai https://rosebud.ai/ https://rosebud.ai/pricing
-scenario https://www.scenario.com/ https://www.scenario.com/pricing
-eliseai https://www.eliseai.com/ https://www.eliseai.com/housing
-housecanary https://www.housecanary.com/ https://www.housecanary.com/pricing
-restb-ai https://restb.ai/ https://restb.ai/pricing/
-finch https://www.finch3d.com/ https://www.finch3d.com/pricing
-maket https://www.maket.ai/ https://www.maket.ai/pricing
-planner-5d https://planner5d.com/ https://planner5d.com/pricing
-altair https://altair.com/ https://altair.com/hyperworks
-autodesk-fusion https://www.autodesk.com/products/fusion-360/overview https://www.autodesk.com/products/fusion-360/pricing
-ptc-creo https://www.ptc.com/en/products/creo https://www.ptc.com/en/products/creo/pricing
-augury https://www.augury.com/ https://www.augury.com/machine-health/
-instrumental https://instrumental.com/ https://instrumental.com/platform/
-landing-ai https://landing.ai/ https://landing.ai/pricing
-blue-yonder https://blueyonder.com/ https://blueyonder.com/solutions
-o9-solutions https://o9solutions.com/ https://o9solutions.com/platform/
-project44 https://www.project44.com/ https://www.project44.com/platform
-cropx https://cropx.com/ https://cropx.com/pricing/
-prospera https://prospera.ag/ https://prospera.ag/solutions
-taranis https://www.taranis.com/ https://www.taranis.com/platform
+# AI Tools batch 5 run 2: retry pages that were blocked or rate-limited in run 1, using alternate official URLs.
+scenario https://www.scenario.com/ https://help.scenario.com/ https://docs.scenario.com/
+mindtrip https://mindtrip.ai/ https://mindtrip.ai/faq
+wanderboat https://wanderboat.ai/ https://www.wanderboat.ai/
+restb-ai https://restb.ai/ https://restb.ai/real-estate-ai-solutions/
+autodesk-fusion https://help.autodesk.com/view/fusion360/ENU/ https://www.autodesk.com/products/fusion/overview https://www.autodesk.com/products/fusion-360/pricing
+layla https://layla.ai/pricing https://layla.ai/faq
+prospera https://www.valmont.com/ https://www.valmont.com/irrigation
