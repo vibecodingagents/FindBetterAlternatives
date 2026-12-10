@@ -1,0 +1,121 @@
+[
+ {
+  "slug": "wanderlog",
+  "tagline": "A trip planner that puts your itinerary and map in one view, with AI help, shared planning and expense splitting.",
+  "summary": "Wanderlog is a travel planner from Travelchime Inc. for building trip itineraries on the web or in its mobile app. Your day-by-day plan and a map of every stop sit side by side, and friends can edit the same trip live. You can import places from a social media post or a link, forward flight and hotel confirmations to add them to the plan, track and split costs, keep packing and to-do lists, and get place recommendations based on your itinerary. An AI assistant helps with planning; Wanderlog Pro adds unlimited AI help, offline access, route optimisation, export to Google Maps and automatic Gmail scanning for reservations.\n\n**Example:** three friends planning a road trip add their stops together, let Wanderlog optimise each day's route, and split fuel and hotel costs in the same trip.",
+  "use_cases": [
+   "Building a day-by-day itinerary with every stop on a map",
+   "Planning a group trip or road trip with friends in real time",
+   "Keeping bookings, budgets and packing lists in one place"
+  ],
+  "features": [
+   "Itinerary and map in one view",
+   "Live collaborative editing with tripmates",
+   "Import places from social posts or links",
+   "Flight and hotel reservations added from forwarded emails",
+   "Expense tracking and cost splitting",
+   "Checklists for packing, to-dos and shopping",
+   "Personalised place recommendations",
+   "AI planning assistance (unlimited on Pro)",
+   "Pro: offline access, route optimisation, Google Maps export and automatic Gmail scanning"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Wanderlog: AI Trip Planner, Pricing and Alternatives",
+  "seo_description": "What Wanderlog's trip planner does, from shared itineraries and maps to AI help, what Wanderlog Pro costs, and alternatives.",
+  "alternatives": [
+   {
+    "slug": "stippl",
+    "best_for": "Planning a whole trip from one AI prompt and travelling as a group",
+    "rationale": "Stippl's AI builds a day-by-day route from a description of your trip, and your travel companions can shape the plan with you.",
+    "tradeoffs": "Leans towards social features such as journals and trip reels; Stippl Pro's price is not shown on its website."
+   },
+   {
+    "slug": "layla",
+    "best_for": "Chat-based planning with human advisors who book the trip",
+    "rationale": "Layla plans trips in a chat and hands them to real travel advisors who check details and make the bookings.",
+    "tradeoffs": "Less of a self-service itinerary and map tool; no subscription prices are shown."
+   }
+  ],
+  "verify": [
+   "Confirm Wanderlog Pro price on wanderlog.com/pro"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://wanderlog.com/",
+    "https://wanderlog.com/pro"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://wanderlog.com/pro",
+   "price_text": "Free plan; Wanderlog Pro from US$39.99/year.",
+   "pricing": [
+    "Freemium: US$0, with unlimited places, live collaboration, imported bookings and recommendations.",
+    "Pro Annual: from US$39.99/year, adding offline access, route optimisation, Google Maps export, Gmail scanning and unlimited AI assistance."
+   ]
+  }
+ },
+ {
+  "slug": "stippl",
+  "tagline": "An AI travel planner that builds a day-by-day trip from one prompt, for the people you travel with.",
+  "summary": "Stippl is an AI travel planner from Stippl B.V., available free on iOS, Android and the web. You describe a trip in your own words, and Stippl builds a route and a plan for every day that your travel companions can join and change. You can start from a city guide, a trip someone else took, or a link to a reel, post or blog. Stippl also compares prices on places to stay, sells travel eSIMs for more than 190 countries, and keeps tickets, packing lists and a budget tracker with the trip. During and after the trip it fills a travel journal that you can turn into a trip reel or a printed photo book.\n\n**Example:** a family asks Stippl for ten slow days in Portugal, invites the grandparents to adjust the plan, and books the stays from inside the trip.",
+  "use_cases": [
+   "Turning a short description into a day-by-day trip plan",
+   "Planning a trip together with friends or family",
+   "Keeping stays, tickets, budget and memories with the trip"
+  ],
+  "features": [
+   "AI itinerary and route planning from a prompt",
+   "Group planning with shared trips",
+   "Trips started from city guides, other travellers' trips or a link",
+   "Price comparison for places to stay",
+   "Travel eSIMs for 190+ countries",
+   "Budget tracker, packing list and travel documents",
+   "Travel journal, trip reels and printed photo books",
+   "Planners that work from ChatGPT and Claude"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Stippl: AI Travel Planner Features, Pricing and Alternatives",
+  "seo_description": "How Stippl's AI travel planner builds day-by-day trips for groups, what is free and what Stippl Pro adds, and alternatives.",
+  "alternatives": [
+   {
+    "slug": "wanderlog",
+    "best_for": "Detailed itineraries with a map and shared expenses",
+    "rationale": "Wanderlog shows the itinerary and map side by side, imports bookings from email and splits costs between tripmates.",
+    "tradeoffs": "AI help is limited on the free plan; offline access and route optimisation need Wanderlog Pro."
+   },
+   {
+    "slug": "layla",
+    "best_for": "Chat-based planning with human advisors who book the trip",
+    "rationale": "Layla plans trips in a chat and hands them to real travel advisors who check details and make the bookings.",
+    "tradeoffs": "No group planning tools like Stippl's; no subscription prices are shown."
+   }
+  ],
+  "verify": [
+   "Stippl Pro price not shown on stippl.io (pricing page returned a 'profile not found' page)"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.stippl.io/",
+    "https://www.stippl.io/pricing"
+   ],
+   "price_model": "freemium",
+   "price_text": "Free on iOS, Android and the web; Stippl Pro is a paid upgrade with no price on Stippl's website.",
+   "pricing": [
+    "Free on iOS, Android and the web.",
+    "Stippl Pro: a paid upgrade; Stippl's website shows no price for it."
+   ],
+   "unverified": [
+    "Stippl Pro price"
+   ]
+  }
+ }
+]
