@@ -1,2 +1,8 @@
-# Tabnine profile rewrite run 2: tabnine.com now redirects to Tricentis; read Tabnine's docs and Tricentis pages that mention Tabnine.
-tabnine https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans https://docs.tabnine.com/main/welcome/readme/system-requirements https://docs.tabnine.com/main/getting-started/install https://www.tricentis.com/products https://www.tricentis.com/news
+# AI Travel Planning: candidate AI trip planners to sit alongside Layla (homepages and pricing pages).
+wanderlog https://wanderlog.com/ https://wanderlog.com/pro
+wonderplan https://wonderplan.ai/
+tripplanner-ai https://tripplanner.ai/ https://tripplanner.ai/pricing
+guidegeek https://www.guidegeek.com/
+iplan-ai https://iplan.ai/
+roam-around https://www.roamaround.app/
+stippl https://www.stippl.io/ https://www.stippl.io/pricing
