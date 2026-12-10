@@ -6,3 +6,4 @@ trial 2026-12-09 batch 4 sync: 31 AI tools, 12 categories, plus 6 categories pub
 apply 2026-12-09 batch 4 sync: owner approved ("go ahead with the copy"); trial plan 31 products, 18 categories to publish, 54 alternatives, 22 images
 trial to-staging 2026-12-09 copy products published on the main site back to staging (owner request: "sync staging with the main site")
 apply to-staging 2026-12-09 copy products published on the main site back to staging (owner request); trial plan 270 drafts to fill in, 4 to add, 904 alternatives, 159 images
+trial 2026-12-10 batch 5 sync: 16 AI tools and 7 AI categories from staging to production (read-only plan)

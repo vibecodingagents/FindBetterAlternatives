@@ -1,0 +1,734 @@
+[
+ {
+  "slug": "layla",
+  "tagline": "An AI travel agent that plans trips in chat, with human travel advisors who book them.",
+  "summary": "Layla is an AI travel agent from Layla AI GmbH. You describe the trip you want in a chat, and Layla suggests destinations, builds day-by-day itineraries and plans road trips or last-minute escapes. A real travel advisor then checks every detail, books the trip and stays in touch with you on WhatsApp; Layla says there are no booking fees. The site also offers ready-made multi-city trips, such as rail journeys through Europe or Japan, with per-person prices that exclude flights.\n\n**Example:** a couple asks Layla for ten days in Italy by train, adjusts the itinerary in chat, then hands it to an advisor to book.",
+  "use_cases": [
+   "Planning multi-city trips and itineraries through chat",
+   "Getting destination ideas for a short break",
+   "Handing a planned trip to a human advisor for booking"
+  ],
+  "features": [
+   "Chat-based trip planning and itineraries",
+   "Road-trip and last-minute escape planning",
+   "Human travel advisors who book and support trips on WhatsApp",
+   "Ready-made multi-city trip packages",
+   "Trip planners for couples and families"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Layla: AI Travel Agent Features, How Booking Works, Alternatives",
+  "seo_description": "What Layla's AI travel agent does, how its human advisors book trips, and other AI travel planners to compare.",
+  "alternatives": [],
+  "verify": [
+   "Pricing page was blocked (security checkpoint); no plan prices confirmed"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://layla.ai/"
+   ],
+   "price_model": "unknown",
+   "price_text": "No subscription prices shown; Layla's advisors book trips with no booking fees. Package prices are per person and exclude flights.",
+   "unverified": [
+    "Pricing page blocked"
+   ]
+  }
+ },
+ {
+  "slug": "rosebud-ai",
+  "tagline": "Create playable 2D and 3D web games by describing them to an AI, then share them by link.",
+  "summary": "Rosebud AI lets you create games in the browser without coding. You describe an idea in a sentence, its AI assistant Rosie asks a few questions, and it builds a first playable version with code, art and music. You can then keep editing by chat, generate sprites and images, or remix games other people made. Every game is a real web game that plays in any browser on desktop or mobile, can be shared by link or posted on X, and can be sent to Rosebud Play to find players. Paid plans add private projects, commercial rights, code download and a Windows export for Steam. You can also publish from coding agents such as Claude Code, Codex or Cursor.\n\n**Example:** a hobbyist types \"a cozy garden tycoon\", plays the first version Rosie builds, then asks for new levels and shares the link with friends.",
+  "use_cases": [
+   "Prototyping a game idea without coding",
+   "Making simple multiplayer or puzzle games to share by link",
+   "Exporting a finished game for Steam"
+  ],
+  "features": [
+   "Text-to-game creation in 2D or 3D",
+   "AI assistant Rosie for building and editing games",
+   "Asset generation for images and sprite animations",
+   "Sharing by link and publishing on Rosebud Play",
+   "Code download and Windows export on paid plans"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Rosebud AI: AI Game Maker Features, Plans and Alternatives",
+  "seo_description": "How Rosebud AI turns a text prompt into a playable web game, its free and paid plans, and AI game tools to compare.",
+  "alternatives": [
+   {
+    "slug": "scenario",
+    "best_for": "Consistent game art, 3D, video and audio with custom models",
+    "rationale": "Scenario generates images, 3D models, video and audio for creative teams, trains custom models on your own style and offers an API.",
+    "tradeoffs": "Prices were not confirmed for this page."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://rosebud.ai/",
+    "https://rosebud.ai/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://rosebud.ai/pricing",
+   "price_text": "Free Newbie plan; Indie Dev US$15/month and 10x Dev US$30/month, with higher plans at US$50 and US$100/month. All plans use credits."
+  }
+ },
+ {
+  "slug": "scenario",
+  "tagline": "An AI creative platform for consistent images, 3D models, video and audio, with custom models trained on your style.",
+  "summary": "Scenario is an AI platform for producing visual and audio content with consistency and control, widely used for game assets. It generates images with many models, creates full 3D models with PBR textures from an image, makes video clips, and produces audio including lip-sync, text-to-speech, music and sound effects. You can train custom models on your own dataset so outputs match your art style, then edit, upscale or reframe results. Workflows cover spritesheets, multi-character scenes, textures and 360-degree skyboxes, and a visual environment lets teams build and automate creative pipelines. A workspace organises assets at scale, and the Scenario API gives programmatic access to everything in the web app, including per-user API keys.\n\n**Example:** a game studio trains a custom model on its concept art and generates consistent character sprites and textures for a new level.",
+  "use_cases": [
+   "Generating game sprites, textures and skyboxes in a consistent style",
+   "Turning concept images into textured 3D models",
+   "Automating asset pipelines through an API"
+  ],
+  "features": [
+   "Custom models trained on your own dataset",
+   "Image, video and audio generation with many models",
+   "Image-to-3D with PBR textures",
+   "Visual pipeline builder and one-click Scenario Apps",
+   "API with per-user keys"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Scenario: AI Game Asset Generator Features and Alternatives",
+  "seo_description": "What Scenario does for game and creative teams, from custom style models to 3D, video and audio, and AI tools to compare.",
+  "alternatives": [
+   {
+    "slug": "rosebud-ai",
+    "best_for": "Making browser games from a text prompt",
+    "rationale": "Rosebud AI builds playable 2D and 3D web games from a description, then lets you share them by link or publish them on Rosebud Play.",
+    "tradeoffs": "Commercial rights and code download need a paid plan."
+   }
+  ],
+  "verify": [
+   "Main site and pricing page were blocked; facts come from help.scenario.com and docs.scenario.com",
+   "Pricing not confirmed"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://help.scenario.com/",
+    "https://docs.scenario.com/"
+   ],
+   "price_model": "unknown",
+   "price_text": "Pricing was not confirmed for this page; check Scenario's website.",
+   "unverified": [
+    "Plan prices"
+   ]
+  }
+ },
+ {
+  "slug": "eliseai",
+  "tagline": "Conversational AI that automates leasing, resident communication and operations for housing providers.",
+  "summary": "EliseAI is an AI platform for property management and healthcare. For housing, its assistant handles communication with prospects and residents across SMS, email, website chat and voice, with voice support in seven languages and written replies in 51 languages. VoiceAI answers inbound calls around the clock and can make outbound calls. Elise automates responses, tour scheduling and follow-ups across multifamily and single-family portfolios, so leasing and resident teams can focus on higher-value work. Its healthcare products automate patient communication.\n\n**Example:** a multifamily operator lets Elise answer leasing enquiries overnight and book tours straight into the team's calendar.",
+  "use_cases": [
+   "Answering leasing enquiries and booking tours",
+   "Handling resident requests across text, email and phone",
+   "Automating follow-ups for property management teams"
+  ],
+  "features": [
+   "AI assistant across SMS, email, web chat and voice",
+   "VoiceAI for inbound and outbound calls, 24/7",
+   "Voice in 7 languages, written replies in 51",
+   "Automated scheduling and follow-ups",
+   "Solutions for multifamily and single-family operators"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "EliseAI: AI Leasing Assistant Features and Alternatives",
+  "seo_description": "What EliseAI automates for property managers, from leasing enquiries to resident calls, how pricing works, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "housecanary",
+    "best_for": "Property valuations and data with published plans",
+    "rationale": "HouseCanary provides AVMs, CMAs, forecasts and property data on 136M+ US homes through its platform, bulk files and API.",
+    "tradeoffs": "US residential properties only."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.eliseai.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; request a demo from EliseAI."
+  }
+ },
+ {
+  "slug": "housecanary",
+  "tagline": "AI-powered valuations, property data and forecasts for 136M+ US homes, for agents, lenders and investors.",
+  "summary": "HouseCanary is a residential real estate data and analytics platform. It curates and normalises data from thousands of sources and turns it into automated valuation models (AVMs), comparative market analyses (CMAs) and market forecasts for more than 136 million US properties, each value with a confidence score. Lenders, investors and institutions take the data by API, bulk file or platform. For agents, HouseCanary adds valuations and CMAs inside their workflow, and it powers the Google Listings Program, which brings MLS listings into Google mobile search. The platform includes the CanaryAI assistant.\n\n**Example:** a single-family rental investor screens a list of homes with HouseCanary AVMs before ordering full valuation reports on the best candidates.",
+  "use_cases": [
+   "Valuing residential properties for lending or investment",
+   "Creating CMAs and valuation reports for clients",
+   "Pulling US property data into models through an API"
+  ],
+  "features": [
+   "AVMs with confidence scores on 136M+ US properties",
+   "CMAs, valuation reports and market forecasts",
+   "Data delivery by API, bulk file or platform",
+   "CanaryAI assistant",
+   "Portfolio monitoring on team plans"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "HouseCanary: AI Property Valuations, Plans and Alternatives",
+  "seo_description": "What HouseCanary's AVMs, CMAs and property data offer US agents, lenders and investors, its plan prices, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "eliseai",
+    "best_for": "AI leasing and resident communication for property managers",
+    "rationale": "EliseAI answers prospects and residents by SMS, email, web chat and voice, and automates scheduling and follow-ups for housing operators.",
+    "tradeoffs": "Built for property management companies; no public pricing."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.housecanary.com/",
+    "https://www.housecanary.com/pricing"
+   ],
+   "price_model": "subscription",
+   "pricing_url": "https://www.housecanary.com/pricing",
+   "price_text": "Basic US$19/month, Pro US$79/month and Teams US$199/month, or US$190, US$790 and US$1,990 billed yearly; Enterprise is custom."
+  }
+ },
+ {
+  "slug": "finch",
+  "tagline": "An AI-native building design platform that generates floor plans and test fits with real-time performance data.",
+  "summary": "Finch is an AI-native platform for building design, now part of Chaos. Architects use it to generate building designs grounded in their firm's standards and local codes, test thousands of options and see area, density and feasibility metrics update in real time. It generates buildable floor plans and unit layouts across large projects, keeps vertical alignment for construction, creates test fits from a brief and checks layouts against compliance codes. AI agents take on repetitive work, and Finch delivers detailed floor plans, area calculations and BIM geometry. Scripting, simulations and generative tools support early proposals.\n\n**Example:** a residential architect tests unit mix and density on a new site, then exports the chosen scheme as BIM geometry for detailed design.",
+  "use_cases": [
+   "Testing unit mix and density in early feasibility",
+   "Generating floor plans and test fits from a brief",
+   "Delivering area calculations and BIM geometry faster"
+  ],
+  "features": [
+   "Generative floor plans based on firm standards and codes",
+   "Real-time area, density and feasibility metrics",
+   "Code and compliance checks",
+   "AI agents for repetitive design work",
+   "Custom BIM export and integrations"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Finch: AI Building Design Features, Plans and Alternatives",
+  "seo_description": "What Finch's AI building design platform does for architects, its Free, Basic and Enterprise plans, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "maket",
+    "best_for": "AI floor plans for homeowners and builders",
+    "rationale": "Maket generates editable residential floor plans from your requirements, converts uploaded plans and produces renders.",
+    "tradeoffs": "Residential projects only; usage runs on credits."
+   },
+   {
+    "slug": "planner-5d",
+    "best_for": "Easy 2D/3D home design with AI tools",
+    "rationale": "Planner 5D lets you draw or upload a floor plan, furnish it from a large catalogue and create 4K renders, with AI design tools on web and mobile.",
+    "tradeoffs": "AI credits and 4K renders need a paid plan."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.finch3d.com/",
+    "https://www.finch3d.com/get-started"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://www.finch3d.com/get-started",
+   "price_text": "Free plan for one user; Basic €79/month for one user; Enterprise from €14,500 a year for teams of 3 or more."
+  }
+ },
+ {
+  "slug": "maket",
+  "tagline": "An AI home design studio that generates residential floor plans, edits them by chat and creates renders.",
+  "summary": "Maket is an AI home design platform built for residential projects. You answer a few questions and it generates an editable floor plan in minutes; you can also draw from scratch or upload a PDF or image of an existing plan and convert it into an editable one. Plans can be refined by chat, rooms moved around and options compared on one canvas, and Maket turns a plan into renders so you can compare styles and finishes. Homeowners use it to plan and visualise their own home, while builders and real estate professionals turn client briefs into concept plans and export DXF files their drafters can open.\n\n**Example:** a homeowner generates three layouts for a new build, picks one, then creates renders to compare kitchen styles.",
+  "use_cases": [
+   "Generating floor plan options for a new home",
+   "Converting an existing plan into an editable layout",
+   "Turning client briefs into concept plans and renders"
+  ],
+  "features": [
+   "AI floor plan generation from your requirements",
+   "Plan upload from PDF or image",
+   "Chat-based plan editing and optimisation",
+   "Renders to compare styles and finishes",
+   "PDF, DXF and render exports"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Maket: AI Floor Plan Generator Features, Plans and Alternatives",
+  "seo_description": "How Maket generates and edits residential floor plans with AI, its Free, Homeowner, Pro and Scale plans, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "planner-5d",
+    "best_for": "Easy 2D/3D home design with AI tools",
+    "rationale": "Planner 5D lets you draw or upload a floor plan, furnish it from a large catalogue and create 4K renders, with AI design tools on web and mobile.",
+    "tradeoffs": "AI credits and 4K renders need a paid plan."
+   },
+   {
+    "slug": "finch",
+    "best_for": "Generative building design for architects",
+    "rationale": "Finch, now part of Chaos, generates floor plans and test fits from a brief and gives real-time feedback on area, density and compliance.",
+    "tradeoffs": "Full building generation is on the Enterprise plan."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.maket.ai/",
+    "https://www.maket.ai/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://www.maket.ai/pricing",
+   "price_text": "Free with 30 one-time credits; Homeowner US$20/month; Pro US$100/month; Scale is custom."
+  }
+ },
+ {
+  "slug": "planner-5d",
+  "tagline": "A 2D/3D home design tool with AI design tools, a large furniture catalogue and 4K renders.",
+  "summary": "Planner 5D is home design software for drawing floor plans and designing interiors in 2D and 3D. You can create a plan from scratch or upload an existing one and have it recognised, then furnish it from a catalogue of more than 8,000 items and create realistic 4K renders with adjustable light and shadows. AI tools include an AI Copilot for each room and AI Studio for room looks, while Smart Wizard tools automate project creation. Planner 5D works on the web and mobile, and the company says more than 100 million people have used it. A Professional plan adds 360° panoramas, 3D model uploads and a branded profile for client work.\n\n**Example:** a homeowner uploads a photo of their flat's floor plan, furnishes it in 3D, then renders the living room in two styles.",
+  "use_cases": [
+   "Designing a room or whole home in 2D and 3D",
+   "Turning an existing floor plan into a 3D model",
+   "Creating renders and panoramas for clients"
+  ],
+  "features": [
+   "2D/3D floor plan editor with plan upload",
+   "8,000+ item furniture and decor catalogue",
+   "AI Copilot and AI Studio room design tools",
+   "4K renders and 360° panoramas",
+   "Web and mobile apps"
+  ],
+  "platforms": [
+   "web",
+   "ios",
+   "android"
+  ],
+  "seo_title": "Planner 5D: AI Home Design Tool Features, Plans, Alternatives",
+  "seo_description": "What Planner 5D's 2D/3D home design and AI tools can do, its Free, Premium and Professional plans, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "maket",
+    "best_for": "AI floor plans for homeowners and builders",
+    "rationale": "Maket generates editable residential floor plans from your requirements, converts uploaded plans and produces renders.",
+    "tradeoffs": "Residential projects only; usage runs on credits."
+   },
+   {
+    "slug": "finch",
+    "best_for": "Generative building design for architects",
+    "rationale": "Finch, now part of Chaos, generates floor plans and test fits from a brief and gives real-time feedback on area, density and compliance.",
+    "tradeoffs": "Full building generation is on the Enterprise plan."
+   }
+  ],
+  "verify": [
+   "Platforms: the site says web and mobile; confirm iOS and Android store listings"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://planner5d.com/",
+    "https://planner5d.com/pricing"
+   ],
+   "price_model": "freemium",
+   "pricing_url": "https://planner5d.com/pricing",
+   "price_text": "Free plan; Premium US$59.99/year and Professional US$399.99/year billed yearly, with monthly billing also offered; Team plans available."
+  }
+ },
+ {
+  "slug": "altair",
+  "tagline": "Simulation, high-performance computing and data analytics software, now part of Siemens.",
+  "summary": "Altair has been acquired by Siemens, and altair.com now leads to Siemens. Altair's software has been integrated into the Siemens Xcelerator portfolio: the simulation tools of the Altair HyperWorks platform are now part of the Simcenter simulation and test portfolio, its HPC and cloud products continue under HPCWorks, and its data analytics, AI and machine learning tools continue under RapidMiner. Altair One, a cloud gateway to tools, data and computing resources, and Altair Units, which give flexible access to the software suite, remain available. Siemens describes the combined portfolio as AI-powered industrial software for simulation, HPC, data science and AI.\n\n**Example:** an automotive engineering team runs structural simulations from the former HyperWorks tools, now within Simcenter, on HPC resources managed through Altair One.",
+  "use_cases": [
+   "Running engineering simulation for product design",
+   "Managing HPC and cloud computing for engineering workloads",
+   "Applying data analytics and machine learning to engineering data"
+  ],
+  "features": [
+   "Simulation tools (former HyperWorks) in Siemens Simcenter",
+   "HPCWorks for high-performance and cloud computing",
+   "RapidMiner for data analytics, AI and machine learning",
+   "Altair One cloud gateway",
+   "Altair Units licensing for the software suite"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Altair (Now Siemens): Simulation and AI Software, Alternatives",
+  "seo_description": "What happened to Altair after the Siemens acquisition, where HyperWorks, HPCWorks and RapidMiner now sit, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "ptc-creo",
+    "best_for": "Parametric 3D CAD with generative design and an AI assistant",
+    "rationale": "PTC Creo covers parametric and direct modelling, simulation, generative design and CAM in one associative model, plus the Creo AI Assistant.",
+    "tradeoffs": "A professional CAD suite; prices come from PTC or partners."
+   }
+  ],
+  "verify": [
+   "Product name: Altair is now part of Siemens; consider renaming the profile",
+   "Official URL redirects to siemens.com",
+   "Platforms not stated on the page"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://altair.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; licensing is handled through Siemens."
+  }
+ },
+ {
+  "slug": "ptc-creo",
+  "tagline": "Parametric 3D CAD from PTC with generative design, simulation, CAM and the Creo AI Assistant.",
+  "summary": "PTC Creo is a parametric 3D CAD platform that brings product design, engineering and manufacturing together around one fully associative digital model. Engineers move from concept design to detailed parametric and direct modelling, top-down assembly design, real-time simulation and model-based definition. Advanced modules add AI-powered generative design, composites, schematic design and computational fluid dynamics, and integrated CAM covers CNC machining, additive manufacturing and mould design. The Creo AI Assistant works in three modes: Advise answers general questions from Creo documentation, Assist works in the context of your model to troubleshoot and validate it, and Automate can create geometry and run analysis for your approval. Creo+ is the SaaS version, with cloud licence management and collaboration.\n\n**Example:** a mechanical engineer uses generative design to propose a lighter bracket, checks it with simulation and sends it to CAM without re-modelling.",
+  "use_cases": [
+   "Detailed mechanical design of parts and assemblies",
+   "Exploring lighter designs with generative design",
+   "Linking design to CNC and additive manufacturing"
+  ],
+  "features": [
+   "Parametric and direct 3D modelling",
+   "AI-powered generative design",
+   "Creo AI Assistant (Advise, Assist, Automate)",
+   "Integrated simulation and CAM",
+   "Creo+ SaaS with cloud licensing and collaboration"
+  ],
+  "platforms": [
+   "windows"
+  ],
+  "seo_title": "PTC Creo: 3D CAD with AI and Generative Design, Alternatives",
+  "seo_description": "What PTC Creo offers for 3D CAD, generative design and its AI Assistant, how Creo and Creo+ are sold, and CAD tools to compare.",
+  "alternatives": [
+   {
+    "slug": "altair",
+    "best_for": "Simulation, HPC and data science now inside Siemens",
+    "rationale": "Altair's simulation, HPC and data analytics software is now part of Siemens Xcelerator, with HyperWorks folded into Simcenter.",
+    "tradeoffs": "Products are being renamed under Siemens; no public prices."
+   }
+  ],
+  "verify": [
+   "Platforms: Windows desktop assumed; not stated on the page"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.ptc.com/en/products/creo"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public prices; buy Creo or SaaS Creo+ from PTC or a reseller partner."
+  }
+ },
+ {
+  "slug": "augury",
+  "tagline": "Predictive maintenance and industrial AI agents, built on machine-health sensors and plant data.",
+  "summary": "Augury is an industrial AI company focused on machine health and predictive maintenance. Its sensors monitor machines continuously across more than 200 asset types, including slow-rotating equipment and assets in hazardous areas, and industrial-grade IoT hardware is included in every subscription. AI diagnostics give early warnings of failures, and a context graph connects machine, process and maintenance data so teams can prioritise. Role-based industrial AI agents investigate issues and act with your approval, while Augury's reliability experts review insights and support your team.\n\n**Example:** a food plant gets an early bearing-wear alert on a critical pump and schedules the repair for a planned stop instead of losing a shift.",
+  "use_cases": [
+   "Predicting machine failures before they stop production",
+   "Prioritising maintenance work across a plant",
+   "Monitoring assets in hazardous or hard-to-reach areas"
+  ],
+  "features": [
+   "Continuous machine-health monitoring across 200+ asset types",
+   "AI diagnostics and predictive maintenance alerts",
+   "Context graph linking machine, process and maintenance data",
+   "Industrial AI agents that act with your approval",
+   "Sensors, installation and expert support included"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Augury: AI Predictive Maintenance Features and Alternatives",
+  "seo_description": "How Augury's machine-health sensors, AI diagnostics and industrial AI agents work, how it is sold, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "instrumental",
+    "best_for": "AI visual inspection for electronics assembly",
+    "rationale": "Instrumental keeps an AI visual record of every unit, catches defects before test and analyses factory data to improve yield.",
+    "tradeoffs": "Focused on complex electronics manufacturing; no public prices."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.augury.com/",
+    "https://www.augury.com/machine-health/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "Sold as a subscription that includes the IoT sensors; prices are not published."
+  }
+ },
+ {
+  "slug": "instrumental",
+  "tagline": "A manufacturing acceleration platform that uses AI vision and data analysis to improve electronics yield.",
+  "summary": "Instrumental is a manufacturing acceleration platform for complex electronics. Its Vision Engine keeps an AI-driven visual record of every unit, intercepts defects before test and works with existing AOI and cobot cameras across stations, lines and factories. Its Analysis Engine uses factory data and product context to surface yield improvement opportunities. Teams use it to speed up new product introduction, find root causes faster and reach zero escapes. Customers named on the site include NVIDIA, Meta and Toast.\n\n**Example:** an electronics team catches a connector pin defect in images before final test and traces it to one assembly station.",
+  "use_cases": [
+   "Catching assembly defects before final test",
+   "Speeding up new product introduction for electronics",
+   "Finding root causes of yield problems"
+  ],
+  "features": [
+   "Vision Engine with a visual record of every unit",
+   "Defect detection before test",
+   "Works with existing AOI and cobot cameras",
+   "Analysis Engine for yield improvement",
+   "Data synchronised across stations, lines and factories"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Instrumental: AI Manufacturing Inspection Features, Alternatives",
+  "seo_description": "What Instrumental's AI vision and analysis engines do for electronics manufacturing, how it is sold, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "augury",
+    "best_for": "Predictive maintenance with sensors and AI agents",
+    "rationale": "Augury monitors machine health with industrial IoT sensors and AI diagnostics, and its AI agents help teams investigate and act on issues.",
+    "tradeoffs": "Sold as a subscription with sensors included; no public prices."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://instrumental.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; request a demo."
+  }
+ },
+ {
+  "slug": "blue-yonder",
+  "tagline": "An AI platform for end-to-end supply chain planning, execution, commerce and returns.",
+  "summary": "Blue Yonder is a supply chain management platform for retailers, manufacturers and logistics providers. It connects planning, warehouse management, transportation management, order and commerce services, and returns on one platform and common data cloud, linked to a large network of trading partners. AI and machine learning drive forecasting and decisions, and its agentic AI recommends and takes actions across the supply chain. Retail tools cover category management and merchandise operations, and sustainability data can be weighed against cost and service.\n\n**Example:** a retailer uses Blue Yonder forecasts to plan inventory, then manages fulfilment and returns from the same platform.",
+  "use_cases": [
+   "Demand forecasting and supply chain planning",
+   "Running warehouse and transportation operations",
+   "Managing omnichannel orders and returns"
+  ],
+  "features": [
+   "End-to-end planning and execution suite",
+   "AI/ML forecasting and agentic AI",
+   "Warehouse and transportation management",
+   "Order, commerce and returns management",
+   "Common data cloud and trading partner network"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Blue Yonder: AI Supply Chain Platform Features, Alternatives",
+  "seo_description": "What Blue Yonder's AI supply chain platform covers, from planning to warehouses and returns, how it is sold, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "o9-solutions",
+    "best_for": "Integrated planning on a knowledge-graph platform",
+    "rationale": "o9's Digital Brain connects demand, supply, revenue and financial planning on one platform powered by an Enterprise Knowledge Graph.",
+    "tradeoffs": "An enterprise platform; no public prices."
+   },
+   {
+    "slug": "project44",
+    "best_for": "Shipment visibility and AI decision intelligence",
+    "rationale": "project44's Movement platform tracks shipments across carriers and uses AI agents to detect, decide and act on supply chain exceptions.",
+    "tradeoffs": "An enterprise platform; no public prices."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://blueyonder.com/",
+    "https://blueyonder.com/solutions"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact Blue Yonder."
+  }
+ },
+ {
+  "slug": "o9-solutions",
+  "tagline": "The o9 Digital Brain: AI-powered enterprise planning connecting supply chain, commercial and financial plans.",
+  "summary": "o9 Solutions offers the o9 Digital Brain, an enterprise planning and execution platform. It connects processes that usually run separately, such as demand, supply, revenue, product and financial planning, in one model, with real-time visibility, forecasting, scenario analysis and synchronised decision-making. An Enterprise Knowledge Graph digitises data and know-how across the business and powers its AI. o9 serves companies in more than 30 industries, and its APEX operating model adds self-learning capabilities to planning and execution.\n\n**Example:** a consumer goods company runs demand, supply and financial plans in o9 and tests a disruption scenario before changing production.",
+  "use_cases": [
+   "Integrated business and supply chain planning",
+   "Scenario analysis for disruptions and demand changes",
+   "Merchandise and financial planning"
+  ],
+  "features": [
+   "o9 Digital Brain planning platform",
+   "Enterprise Knowledge Graph-powered AI",
+   "Demand, supply, revenue and financial planning in one model",
+   "Scenario analysis and real-time visibility",
+   "APEX operating model for adaptive planning"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "o9 Solutions: Digital Brain Planning Platform and Alternatives",
+  "seo_description": "What the o9 Digital Brain does for enterprise and supply chain planning, how it is sold, and planning platforms to compare.",
+  "alternatives": [
+   {
+    "slug": "blue-yonder",
+    "best_for": "End-to-end supply chain planning and execution",
+    "rationale": "Blue Yonder connects planning, warehouse, transportation, commerce and returns on one AI platform and data cloud.",
+    "tradeoffs": "An enterprise suite; no public prices."
+   },
+   {
+    "slug": "project44",
+    "best_for": "Shipment visibility and AI decision intelligence",
+    "rationale": "project44's Movement platform tracks shipments across carriers and uses AI agents to detect, decide and act on supply chain exceptions.",
+    "tradeoffs": "An enterprise platform; no public prices."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://o9solutions.com/",
+    "https://o9solutions.com/digital-brain"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact o9."
+  }
+ },
+ {
+  "slug": "project44",
+  "tagline": "Movement, a decision intelligence platform with AI agents for shipment visibility and supply chain exceptions.",
+  "summary": "project44 offers Movement, an AI-powered decision intelligence platform for supply chains. It brings together real-time shipment visibility across carriers, a transportation management system (TMS), yard management (YMS) and eCommerce delivery tools. AI agents detect problems, decide and act: the Network Operations Agent, for example, finds broken data connections, closes carrier onboarding gaps and recovers missing shipment milestones. The site also offers a Tariff Tracker and a program for carriers.\n\n**Example:** a manufacturer gets an alert that an inbound shipment will miss its slot, and project44's agents propose a reroute before detention fees build up.",
+  "use_cases": [
+   "Tracking shipments across carriers and modes",
+   "Detecting and resolving supply chain exceptions",
+   "Managing transportation and yard operations"
+  ],
+  "features": [
+   "Real-time multimodal shipment visibility",
+   "AI agents that detect, decide and act on exceptions",
+   "Transportation management (TMS)",
+   "Yard management (YMS)",
+   "eCommerce delivery tools"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "project44: AI Supply Chain Visibility Features, Alternatives",
+  "seo_description": "What project44's Movement platform and AI agents do for shipment visibility and logistics, how it is sold, and tools to compare.",
+  "alternatives": [
+   {
+    "slug": "blue-yonder",
+    "best_for": "End-to-end supply chain planning and execution",
+    "rationale": "Blue Yonder connects planning, warehouse, transportation, commerce and returns on one AI platform and data cloud.",
+    "tradeoffs": "An enterprise suite; no public prices."
+   },
+   {
+    "slug": "o9-solutions",
+    "best_for": "Integrated planning on a knowledge-graph platform",
+    "rationale": "o9's Digital Brain connects demand, supply, revenue and financial planning on one platform powered by an Enterprise Knowledge Graph.",
+    "tradeoffs": "An enterprise platform; no public prices."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.project44.com/",
+    "https://www.project44.com/platform/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact project44."
+  }
+ },
+ {
+  "slug": "cropx",
+  "tagline": "A digital agronomy platform combining soil sensors, farm management software and AI recommendations.",
+  "summary": "CropX is a digital agronomy platform for growers, advisors and agribusinesses. It brings soil moisture and temperature data, weather, satellite imagery, irrigation systems, machinery and crop observations into one platform, and its AI and agronomic models turn that data into recommendations for irrigation, field operations and crop health. Growers can manage all their farms, fields and crops in one place, and the platform integrates with leading machinery brands for automatic data flow. CropX supports more than 80 crop types, from orchards and vineyards to row crops and vegetables, and offers an advisory and dealer platform. Its team scopes the right mix of hardware, software and services for each operation.\n\n**Example:** a grower uses CropX soil-moisture readings to cut unnecessary irrigation while keeping yields steady.",
+  "use_cases": [
+   "Scheduling irrigation from real-time soil data",
+   "Managing multiple farms and fields in one place",
+   "Giving advisors data-backed recommendations for clients"
+  ],
+  "features": [
+   "Soil moisture and temperature sensors",
+   "Farm management software for fields and crops",
+   "AI agronomic recommendations",
+   "Satellite imagery and weather data",
+   "Machinery integrations and an advisory/dealer platform"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "CropX: Digital Agronomy Platform Features and Alternatives",
+  "seo_description": "What CropX's soil sensors, farm software and AI recommendations do for growers, how it is sold, and agriculture tools to compare.",
+  "alternatives": [
+   {
+    "slug": "taranis",
+    "best_for": "Leaf-level crop scouting for ag advisors",
+    "rationale": "Taranis uses high-resolution field imagery and AI to spot weeds, disease, insect damage and nutrient issues at the leaf level.",
+    "tradeoffs": "Built for agronomic advisors and retailers; no public prices."
+   }
+  ],
+  "verify": [
+   "Platforms: mobile apps not confirmed on the page"
+  ],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://cropx.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; CropX scopes hardware, software and services per operation."
+  }
+ },
+ {
+  "slug": "taranis",
+  "tagline": "AI-powered, leaf-level crop intelligence for agronomic advisors and their growers.",
+  "summary": "Taranis provides crop intelligence for agronomic advisors and ag retailers. It captures high-resolution field imagery and uses AI to identify crop emergence, weed severity, disease, insect damage and nutrient deficiencies at the leaf level, during the season and after. Advisors can scout from anywhere, prioritise the farms that need attention and validate recommendations with growers, while Taranis provides full end-to-end service. Its Ag Assistant is described as the industry's first generative AI-powered agronomy engine, and Taranis Yield Impact links leaf-level insights to yield.\n\n**Example:** an advisor reviews Taranis imagery to find which fields have rising weed pressure and visits those growers first.",
+  "use_cases": [
+   "Remote crop scouting for advisors",
+   "Spotting weeds, disease and pests early in the season",
+   "Showing growers the yield impact of recommendations"
+  ],
+  "features": [
+   "Leaf-level AI crop imagery",
+   "Detection of weeds, disease, insects and nutrient issues",
+   "Ag Assistant generative AI agronomy engine",
+   "Taranis Yield Impact",
+   "Full end-to-end service for advisors"
+  ],
+  "platforms": [
+   "web"
+  ],
+  "seo_title": "Taranis: AI Crop Intelligence Features and Alternatives",
+  "seo_description": "How Taranis uses leaf-level imagery and AI to help agronomic advisors scout crops, how it is sold, and agriculture tools to compare.",
+  "alternatives": [
+   {
+    "slug": "cropx",
+    "best_for": "Soil sensors and agronomy software in one platform",
+    "rationale": "CropX combines soil sensors, weather, satellite imagery and machinery data with agronomic models to guide irrigation and field decisions.",
+    "tradeoffs": "Hardware, software and services are scoped per farm."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-10",
+   "sources": [
+    "https://www.taranis.com/"
+   ],
+   "price_model": "contact_sales",
+   "price_text": "No public pricing; contact Taranis."
+  }
+ }
+]
