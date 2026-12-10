@@ -1,8 +1,2 @@
-# AI Tools batch 5 run 2: retry pages that were blocked or rate-limited in run 1, using alternate official URLs.
-scenario https://www.scenario.com/ https://help.scenario.com/ https://docs.scenario.com/
-mindtrip https://mindtrip.ai/ https://mindtrip.ai/faq
-wanderboat https://wanderboat.ai/ https://www.wanderboat.ai/
-restb-ai https://restb.ai/ https://restb.ai/real-estate-ai-solutions/
-autodesk-fusion https://help.autodesk.com/view/fusion360/ENU/ https://www.autodesk.com/products/fusion/overview https://www.autodesk.com/products/fusion-360/pricing
-layla https://layla.ai/pricing https://layla.ai/faq
-prospera https://www.valmont.com/ https://www.valmont.com/irrigation
+# Tabnine profile rewrite: official homepage, pricing and docs.
+tabnine https://www.tabnine.com/ https://www.tabnine.com/pricing https://docs.tabnine.com/main
