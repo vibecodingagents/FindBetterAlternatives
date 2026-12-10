@@ -1,0 +1,69 @@
+name: Check affiliate programs (read-only)
+
+# Looks for an affiliate, referral or partner program on every product's official website and saves the
+# findings as an artifact. Read-only: the first job only runs SELECTs on the databases; the second job has no
+# secrets and only visits public pages (it never signs up or submits forms). Triggered by changes to
+# diagnostics/affiliate-check.txt.
+
+on:
+  push:
+    branches: [claude/brave-clarke-jwgghd]
+    paths: ["diagnostics/affiliate-check.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: List products (SELECT only)
+        run: node scripts/export-products-for-affiliate-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: products
+          path: out/products.json
+          retention-days: 7
+
+  check:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: products
+          path: in/
+      - name: Install a browser
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Check official websites
+        env:
+          CONCURRENCY: "10"
+        run: node scripts/check-affiliate-programs.mjs in/products.json
+      - name: Print the results (readable from the job log)
+        if: always()
+        run: test -f out/affiliate-programs.json && cat out/affiliate-programs.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affiliate-programs
+          path: out/
+          retention-days: 14

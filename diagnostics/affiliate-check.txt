@@ -1,0 +1,2 @@
+# Changing this file runs .github/workflows/check-affiliate-programs.yml (read-only affiliate program check).
+2026-12-10 first run: all products on the main site and staging
