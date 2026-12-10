@@ -1,2 +1,2 @@
-# Tabnine profile rewrite: official homepage, pricing and docs.
-tabnine https://www.tabnine.com/ https://www.tabnine.com/pricing https://docs.tabnine.com/main
+# Tabnine profile rewrite run 2: tabnine.com now redirects to Tricentis; read Tabnine's docs and Tricentis pages that mention Tabnine.
+tabnine https://docs.tabnine.com/main/welcome/readme/tabnine-subscription-plans https://docs.tabnine.com/main/welcome/readme/system-requirements https://docs.tabnine.com/main/getting-started/install https://www.tricentis.com/products https://www.tricentis.com/news
