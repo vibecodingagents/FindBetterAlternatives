@@ -30,9 +30,10 @@ for (const line of lines) {
       // No SVG: take the site's own apple-touch-icon (usually 180px PNG) as is.
       const touch = icons.find((i) => i.rel === "apple-touch-icon");
       if (!touch) { console.log(`## ${slug} NO_ICON`); continue; }
-      const r = await ctx.request.get(touch.href);
-      const buf = await r.body();
-      if (!r.ok() || buf.subarray(1, 4).toString() !== "PNG") { console.log(`## ${slug} TOUCH_ICON_NOT_PNG ${r.status()}`); continue; }
+      // Open the icon in the same browser tab (keeps the site's session if it uses a bot checkpoint).
+      const res = await page.goto(touch.href, { waitUntil: "load", timeout: 30000 });
+      const buf = res ? await res.body() : Buffer.alloc(0);
+      if (!res?.ok() || buf.subarray(1, 4).toString() !== "PNG") { console.log(`## ${slug} TOUCH_ICON_NOT_PNG ${res?.status()}`); continue; }
       console.log(`## ${slug} SOURCE ${touch.href}`);
       console.log(`## ${slug} PNG_BASE64 ${buf.toString("base64")}`);
       continue;
