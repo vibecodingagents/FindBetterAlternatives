@@ -1,0 +1,29 @@
+name: Official icons to PNG (read-only)
+
+# Renders a product's official SVG website icon to PNG for use as its logo (see scripts/official-icons-to-png.mjs).
+# Read-only: no secrets, no deploys, no writes to the site or database. Triggered by diagnostics/official-icons.txt.
+
+on:
+  push:
+    branches: [claude/brave-clarke-jwgghd]
+    paths: ["diagnostics/official-icons.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install a browser
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Render icons
+        run: node scripts/official-icons-to-png.mjs diagnostics/official-icons.txt
