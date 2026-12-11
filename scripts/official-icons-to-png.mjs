@@ -1,5 +1,5 @@
-// One-off helper for logos: opens each official website, finds its own SVG icon (link rel="icon" / mask-icon /
-// apple-touch-icon) and renders it to a 256×256 PNG in a real browser, printing the PNG as base64 in the job log
+// One-off helper for logos: opens each official website, finds its own icon (link rel="icon" / mask-icon /
+// apple-touch-icon) and renders an SVG to a 256×256 PNG in a real browser (or takes the PNG apple-touch-icon as is), printing the PNG as base64 in the job log
 // so an editor can upload it as the product's logo. Read-only: it only visits public pages.
 // Input (argv[2]): lines "slug url".
 import { chromium } from "playwright";
@@ -26,7 +26,17 @@ for (const line of lines) {
     );
     console.log(`## ${slug} icons: ${JSON.stringify(icons)}`);
     const svg = icons.find((i) => /svg/i.test(i.type) || /\.svg(\?|$)/i.test(i.href));
-    if (!svg) { console.log(`## ${slug} NO_SVG`); continue; }
+    if (!svg) {
+      // No SVG: take the site's own apple-touch-icon (usually 180px PNG) as is.
+      const touch = icons.find((i) => i.rel === "apple-touch-icon");
+      if (!touch) { console.log(`## ${slug} NO_ICON`); continue; }
+      const r = await ctx.request.get(touch.href);
+      const buf = await r.body();
+      if (!r.ok() || buf.subarray(1, 4).toString() !== "PNG") { console.log(`## ${slug} TOUCH_ICON_NOT_PNG ${r.status()}`); continue; }
+      console.log(`## ${slug} SOURCE ${touch.href}`);
+      console.log(`## ${slug} PNG_BASE64 ${buf.toString("base64")}`);
+      continue;
+    }
     const r = await ctx.request.get(svg.href);
     const body = await r.text();
     if (!r.ok() || !/<svg[\s>]/i.test(body)) { console.log(`## ${slug} SVG_FETCH_FAILED ${r.status()}`); continue; }

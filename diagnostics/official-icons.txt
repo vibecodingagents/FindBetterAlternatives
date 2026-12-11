@@ -1,3 +1,4 @@
 # slug official-url — official SVG icons rendered to PNG for logos
 layla https://layla.ai/
 wanderlog https://wanderlog.com/
+# run 2: use PNG apple-touch-icon when no SVG
