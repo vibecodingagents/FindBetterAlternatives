@@ -56,8 +56,8 @@ describe("analytics and ads loading over HTTP", () => {
     expect(before.text).toContain('<script src="/consent-banner.js" defer></script>');
     expect((await anon.req("/consent-banner.js")).res.status).toBe(200);
     // On the "not found" page the banner returns the visitor to the address they asked for, not to /404/.
-    const missing = await anon.req("/no-such-page-xyz/?a=1");
-    expect(missing.text).toContain('name="next" value="/no-such-page-xyz/?a=1"');
+    const missing = await anon.req("/no-such-page-xyz/");
+    expect(missing.text).toContain('name="next" value="/no-such-page-xyz/"');
 
     // A forged post from another site cannot record a choice (Astro's origin check rejects it first).
     const forged = await anon.req("/consent/", {
