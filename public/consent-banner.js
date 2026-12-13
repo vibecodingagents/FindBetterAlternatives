@@ -1,8 +1,8 @@
 // Cookie banner helper. The banner works without this file (its buttons post to /consent/); this only fixes what a
 // visitor sees on pages that are out of date:
 //   - after Accept or Decline, the banner hides at once, so a slow connection doesn't look like a dead button;
-//   - a page opened before the choice (another tab, or one restored with the Back button) hides its banner as soon as
-//     it is shown again, once every purpose the banner asked about has been decided.
+//   - a page opened before the choice (another tab or window, or one restored with the Back button) hides its banner
+//     as soon as it is shown or focused again, once every purpose the banner asked about has been decided.
 (function () {
   var banner = document.querySelector("[data-consent-banner]");
   if (!banner) return;
@@ -21,6 +21,7 @@
   }
   sync();
   window.addEventListener("pageshow", sync);
+  window.addEventListener("focus", sync);
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") sync();
   });
