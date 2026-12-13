@@ -26,7 +26,9 @@ export function writeConsent(cookies: AstroCookies, purpose: Purpose, granted: b
     maxAge: MAX_AGE,
     sameSite: "lax",
     secure,
-    httpOnly: true,
+    // Readable by the banner script so a page opened before the choice (another tab, or one restored by Back) can
+    // hide its stale banner. The value is only "granted"/"denied"; nothing here is secret.
+    httpOnly: false,
   });
 }
 

@@ -22,20 +22,37 @@ const COMMON_PATHS = ["/affiliates", "/affiliate", "/affiliate-program", "/partn
 const PLATFORMS =
   /partnerstack\.com|impact\.com|impactradius|firstpromoter\.com|rewardful\.com|getrewardful|tolt\.(io|com)|shareasale\.com|cj\.com|awin\.com|partnerize|tapfiliate|refersion|dub\.co|affiliatly|post-affiliate|cellxpert|everflow|linkmink|promotekit|reditus|leaddyno|getreditus/i;
 const PROGRAM_TYPES = [
-  ["Affiliate", /affiliate program|affiliate partner|become an affiliate|join (our|the) affiliate|affiliates? (program|programme)|earn (a )?commission|commission on (every|each)|recurring commission/i],
-  ["Referral", /referral program|refer (a friend|friends|your friends)|referral (reward|credit|bonus)|give .{0,20} get /i],
+  [
+    "Affiliate",
+    /affiliate program|affiliate partner|become an affiliate|join (our|the) affiliate|affiliates? (program|programme)|earn (a )?commission|commission on (every|each)|recurring commission/i,
+  ],
+  [
+    "Referral",
+    /referral program|refer (a friend|friends|your friends)|referral (reward|credit|bonus)|give .{0,20} get /i,
+  ],
   ["Ambassador / creator", /ambassador program|creator program|creators program|influencer program/i],
-  ["Partner / reseller", /partner program|partner programme|become a partner|reseller program|solution partner|agency partner|technology partner|partner network/i],
+  [
+    "Partner / reseller",
+    /partner program|partner programme|become a partner|reseller program|solution partner|agency partner|technology partner|partner network/i,
+  ],
 ];
 const SIGNUP_RE = /\b(apply|join|sign ?up|register|become|get started|enroll|enrol)\b/i;
-const COMMISSION_RE =
-  /(\d{1,3}(\.\d+)?\s?%|[$€£]\s?\d[\d,.]*|\d[\d,.]*\s?(USD|EUR|GBP)|up to \d)/i;
-const COMMISSION_CONTEXT = /commission|earn|payout|per (sale|referral|sign ?up|customer|lead)|recurring|revenue share|bounty|reward|credit/i;
+const COMMISSION_RE = /(\d{1,3}(\.\d+)?\s?%|[$€£]\s?\d[\d,.]*|\d[\d,.]*\s?(USD|EUR|GBP)|up to \d)/i;
+const COMMISSION_CONTEXT =
+  /commission|earn|payout|per (sale|referral|sign ?up|customer|lead)|recurring|revenue share|bounty|reward|credit/i;
 
 const sameSite = (a, b) => {
   try {
-    const ha = new URL(a).hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
-    const hb = new URL(b).hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
+    const ha = new URL(a).hostname
+      .replace(/^www\./, "")
+      .split(".")
+      .slice(-2)
+      .join(".");
+    const hb = new URL(b).hostname
+      .replace(/^www\./, "")
+      .split(".")
+      .slice(-2)
+      .join(".");
     return ha === hb;
   } catch {
     return false;
@@ -97,7 +114,9 @@ async function check(context, prod) {
   const home = await readPage(context, prod.official_url);
   if (blocked(home)) {
     r.result = "couldn't check";
-    r.note = home.error ? `Website did not load (${home.error.slice(0, 80)})` : `Website blocked automated reading (HTTP ${home.status ?? "?"})`;
+    r.note = home.error
+      ? `Website did not load (${home.error.slice(0, 80)})`
+      : `Website blocked automated reading (HTTP ${home.status ?? "?"})`;
     return r;
   }
   r.homeFinal = home.finalUrl;
@@ -138,7 +157,12 @@ async function check(context, prod) {
     if (!types.length) continue;
     const signup =
       pg.links.find((l) => PLATFORMS.test(l.href) && SIGNUP_RE.test(l.text))?.href ??
-      pg.links.find((l) => SIGNUP_RE.test(l.text) && /affiliat|partner|referr|ambassador|creator|apply|join/i.test(`${l.text} ${l.href}`) && (sameSite(l.href, pg.finalUrl) || PLATFORMS.test(l.href)))?.href ??
+      pg.links.find(
+        (l) =>
+          SIGNUP_RE.test(l.text) &&
+          /affiliat|partner|referr|ambassador|creator|apply|join/i.test(`${l.text} ${l.href}`) &&
+          (sameSite(l.href, pg.finalUrl) || PLATFORMS.test(l.href)),
+      )?.href ??
       null;
     r.programs.push({
       url: pg.finalUrl,
@@ -183,7 +207,9 @@ async function worker() {
       r = { slug: prod.slug, result: "couldn't check", note: String(e?.message ?? e).split("\n")[0] };
     }
     results[i] = { ...prod, ...r };
-    console.log(`${i + 1}/${products.length} ${prod.slug}: ${r.result}${r.programs?.length ? ` (${r.programs.map((p) => p.url).join(", ")})` : r.note ? ` (${r.note})` : ""}`);
+    console.log(
+      `${i + 1}/${products.length} ${prod.slug}: ${r.result}${r.programs?.length ? ` (${r.programs.map((p) => p.url).join(", ")})` : r.note ? ` (${r.note})` : ""}`,
+    );
   }
   await context.close();
 }

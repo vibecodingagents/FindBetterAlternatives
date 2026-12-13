@@ -51,6 +51,13 @@ describe("analytics and ads loading over HTTP", () => {
     expect(csp(before.res)).toContain("https://*.googletagmanager.com");
     expect(before.res.headers.getSetCookie().some((c) => c.startsWith("_ga"))).toBe(false);
     expect(before.text).toContain('href="/consent/"'); // footer "Cookie settings"
+    // The helper that hides a stale banner (another tab, a page restored with Back) once the choice is made.
+    expect(before.text).toContain('data-cookies="fba_analytics"');
+    expect(before.text).toContain('<script src="/consent-banner.js" defer></script>');
+    expect((await anon.req("/consent-banner.js")).res.status).toBe(200);
+    // On the "not found" page the banner returns the visitor to the address they asked for, not to /404/.
+    const missing = await anon.req("/no-such-page-xyz/?a=1");
+    expect(missing.text).toContain('name="next" value="/no-such-page-xyz/?a=1"');
 
     // A forged post from another site cannot record a choice (Astro's origin check rejects it first).
     const forged = await anon.req("/consent/", {
@@ -70,6 +77,8 @@ describe("analytics and ads loading over HTTP", () => {
     });
     expect(stripped.status).toBe(303);
     expect(stripped.headers.getSetCookie().some((c) => c.startsWith("fba_analytics=granted"))).toBe(true);
+    // Readable by the banner script (the value is only the choice).
+    expect(stripped.headers.getSetCookie().find((c) => c.startsWith("fba_analytics="))).not.toMatch(/HttpOnly/i);
     expect(accept.res.status).toBe(303);
     expect(anon.cookies.get("fba_analytics")).toBe("granted");
 
