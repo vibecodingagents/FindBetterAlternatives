@@ -1,0 +1,428 @@
+[
+  {
+    "slug": "livekit",
+    "tagline": "An open-source framework and cloud platform for building, deploying and running real-time voice and video AI agents.",
+    "summary": "LiveKit gives developers an open-source Agents framework for Python and Node.js, plus LiveKit Cloud to deploy, scale and observe the agents in production. An agent joins a real-time session as a participant, listens to the user over a web or mobile app, a browser or a phone call, runs your business logic and speaks back. The framework works with any speech-to-text, language model and text-to-speech provider, and LiveKit Inference lets you call popular models without separate API keys. LiveKit Cloud adds phone numbers and SIP for telephony, turn detection and interruption handling, session recordings, simulations and evals. Agent Builder lets you prototype an agent in the browser without code, and you can also run agents in your own environment.\n\n**Example:** a clinic's developers build an appointment-booking voice agent in Python, connect a phone number through LiveKit's telephony, and test it with audio simulations before putting it live on LiveKit Cloud.",
+    "use_cases": [
+      "Building custom voice agents that answer or make phone calls",
+      "Adding a voice or video AI assistant to a web or mobile app",
+      "Running and monitoring voice agents in production at scale"
+    ],
+    "features": [
+      "Open-source Agents framework for Python and Node.js",
+      "Works with any speech-to-text, LLM and text-to-speech provider",
+      "LiveKit Inference for calling popular AI models without separate API keys",
+      "Phone numbers and SIP integration for telephony",
+      "Automatic turn detection and interruption handling",
+      "LiveKit Cloud for deploying, scaling and observing agents",
+      "Agent Builder for prototyping agents in the browser without code",
+      "Session recordings, text and audio simulations, and evals",
+      "Deploy to LiveKit Cloud or your own infrastructure"
+    ],
+    "platforms": ["web", "api", "self_hosted"],
+    "is_open_source": true,
+    "self_hosted": true,
+    "seo_title": "LiveKit: Voice AI Agent Framework, Pricing and Alternatives",
+    "seo_description": "What LiveKit's open-source agent framework and LiveKit Cloud do for voice and video AI agents, what the plans cost, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "pipecat",
+        "best_for": "Teams that want a fully open-source Python framework with any hosting",
+        "rationale": "Pipecat is an open-source Python framework for voice and multimodal agents that runs on your own servers or on Daily's Pipecat Cloud.",
+        "tradeoffs": "Managed hosting comes from a separate service, Pipecat Cloud, rather than an all-in-one platform."
+      },
+      {
+        "slug": "vapi",
+        "best_for": "Developers who want a hosted voice agent API rather than a framework",
+        "rationale": "Vapi is a developer platform for building and running voice agents through its API and dashboard, without hosting the agent runtime yourself.",
+        "tradeoffs": "Less control over the agent's code and infrastructure than an open-source framework."
+      }
+    ],
+    "verify": ["Confirm the licence of the LiveKit Agents framework on GitHub"],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://livekit.com/", "https://livekit.com/pricing", "https://docs.livekit.io/agents/"],
+      "price_model": "freemium",
+      "pricing_url": "https://livekit.com/pricing",
+      "price_text": "Free Build plan; Ship from US$50/month, Scale US$500/month, Enterprise custom.",
+      "pricing": [
+        "Build: US$0/month, with agent deployment, observability, simulations, inference credits and one free phone number.",
+        "Ship: from US$50/month, adding team collaboration, custom voices, instant rollback and email support.",
+        "Scale: US$500/month, adding role-based access, metrics export, region pinning, private links and HIPAA security reports.",
+        "Enterprise: custom pricing with volume rates, SSO and a support SLA.",
+        "Agent session minutes are billed at US$0.01/min on the Build and Ship plans; model and telephony usage is extra."
+      ],
+      "unverified": ["Licence of the open-source Agents framework"]
+    }
+  },
+  {
+    "slug": "pipecat",
+    "tagline": "An open-source Python framework for building real-time voice and multimodal AI agents with any model and any hosting.",
+    "summary": "Pipecat is an open-source framework for building voice and multimodal AI agents, maintained by Daily with its developer community. You compose a pipeline of speech, language and vision services from more than 150 integrated providers, connect it over WebRTC, SIP or the phone network, and give the agent tools to call. Audio streams through the pipeline as it is produced, so the agent can start answering quickly, and it handles interruptions and turn detection. Pipecat Flows helps when a conversation must follow a set path, and client SDKs for JavaScript, React, React Native, iOS, Android and C++ connect users from web and mobile apps. The framework is free under the BSD-2-Clause licence: you self-host it wherever Python runs or deploy to Pipecat Cloud, and pay only for the AI services you choose. The Pipecat team has announced it is joining Deepgram, with the framework staying open source and vendor neutral.\n\n**Example:** a developer scaffolds a flower-shop ordering agent with the Pipecat CLI, swaps in their preferred speech and language models, and connects it to a phone line over SIP.",
+    "use_cases": [
+      "Building voice agents in Python with full control over each step",
+      "Mixing speech, language and vision models from different providers",
+      "Self-hosting voice agents on your own infrastructure"
+    ],
+    "features": [
+      "Open-source Python framework under the BSD-2-Clause licence",
+      "Pipelines that combine voice, video, text and images",
+      "More than 150 integrated AI services, swappable in code",
+      "WebRTC, SIP and phone network transports",
+      "Interruption handling and turn detection",
+      "Pipecat Flows for structured conversations and multi-agent handoffs",
+      "Client SDKs for JavaScript, React, React Native, iOS, Android and C++",
+      "Metrics, traces and OpenTelemetry support",
+      "CLI that scaffolds projects; self-host or deploy to Pipecat Cloud"
+    ],
+    "platforms": ["api", "self_hosted"],
+    "license": "BSD-2-Clause",
+    "is_open_source": true,
+    "self_hosted": true,
+    "seo_title": "Pipecat: Open-Source Voice Agent Framework and Alternatives",
+    "seo_description": "What Pipecat's open-source framework does for building voice and multimodal AI agents, how hosting works, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "livekit",
+        "best_for": "Teams that want an open-source framework with its own managed cloud",
+        "rationale": "LiveKit pairs an open-source agents framework with LiveKit Cloud for deployment, telephony, observability and model access in one platform.",
+        "tradeoffs": "The managed platform is paid beyond the free Build plan, and agents run inside LiveKit's real-time session model."
+      },
+      {
+        "slug": "vapi",
+        "best_for": "Getting a voice agent live without writing pipeline code",
+        "rationale": "Vapi hosts the voice agent for you and exposes it through an API and dashboard, so there is no framework to run.",
+        "tradeoffs": "Not open source, with less control over each step of the pipeline."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://www.pipecat.ai/", "https://docs.pipecat.ai/overview/introduction", "https://github.com/pipecat-ai/pipecat"],
+      "price_model": "open_source",
+      "pricing_url": "https://docs.pipecat.ai/overview/introduction",
+      "price_text": "Free and open source (BSD-2-Clause); you pay only for the AI services and hosting you choose.",
+      "pricing": [
+        "Framework: free and open source under the BSD-2-Clause licence.",
+        "Pipecat Cloud managed hosting from Daily is a separate paid service; no prices are shown on pipecat.ai."
+      ],
+      "unverified": ["Pipecat Cloud pricing"]
+    }
+  },
+  {
+    "slug": "cartesia",
+    "tagline": "Real-time voice AI models for text-to-speech and speech-to-text, plus a platform for phone voice agents.",
+    "summary": "Cartesia builds real-time voice AI: Sonic for text-to-speech, Ink for streaming speech-to-text, and Managed Agents for building voice agents that answer and make phone calls. Sonic produces expressive voices with first audio in under 90 milliseconds, can add laughter and other non-verbal cues written into the script, reads numbers such as order codes precisely, and covers dozens of languages from one model. You can clone a voice instantly or with a professional clone, localise a voice into other accents and set custom pronunciations. Cartesia's models run on State Space Model architectures built for low latency, and can be deployed in the cloud, on-premise or on-device. Enterprise plans add data processing agreements and BAAs for compliance.\n\n**Example:** a property management company runs its phone agent on Cartesia's Sonic voice so callers hear a natural, quick reply when they ask about rent or maintenance.",
+    "use_cases": [
+      "Giving a voice agent a fast, natural-sounding voice",
+      "Real-time transcription for live conversations",
+      "Building phone voice agents on one vendor's models"
+    ],
+    "features": [
+      "Sonic text-to-speech with first audio in under 90 ms",
+      "Ink streaming speech-to-text",
+      "Managed Agents for phone voice agents",
+      "Non-verbal expressions such as laughter from the script",
+      "Instant and professional voice cloning",
+      "Voice localisation and custom pronunciation dictionaries",
+      "Dozens of languages from one model",
+      "Cloud, on-premise and on-device deployment",
+      "DPAs and BAAs on the Enterprise plan"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Cartesia: Real-Time Text-to-Speech, Pricing and Alternatives",
+    "seo_description": "What Cartesia's Sonic text-to-speech, Ink speech-to-text and Managed Agents do for voice AI, what the plans cost, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "elevenlabs",
+        "best_for": "A wide voice library and creative audio as well as voice agents",
+        "rationale": "ElevenLabs offers realistic text-to-speech, voice cloning and a voice agent platform, with tools that also suit narration and dubbing.",
+        "tradeoffs": "Broader creative focus; compare latency and per-minute agent costs for phone use."
+      },
+      {
+        "slug": "deepgram",
+        "best_for": "Speech-to-text first, with agents and text-to-speech on the same API",
+        "rationale": "Deepgram is known for speech recognition and also offers text-to-speech and a Voice Agent API that runs the whole conversation.",
+        "tradeoffs": "Usage-based pricing without a monthly plan ladder; voice cloning options differ."
+      }
+    ],
+    "verify": ["Confirm current Managed Agents per-minute rate on cartesia.ai/pricing"],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://www.cartesia.ai/", "https://www.cartesia.ai/pricing", "https://www.cartesia.ai/sonic"],
+      "price_model": "freemium",
+      "pricing_url": "https://www.cartesia.ai/pricing",
+      "price_text": "Free plan; paid plans from US$5/month (Pro), Startup US$49/month, Scale US$299/month, Enterprise custom.",
+      "pricing": [
+        "Free: US$0/month with 20K credits a month.",
+        "Pro: US$5/month with 100K credits a month, a commercial use licence and instant voice cloning.",
+        "Startup: US$49/month with 1.25M credits a month and professional voice cloning.",
+        "Scale: US$299/month with 8M credits a month, priority support and higher concurrency.",
+        "Enterprise: custom credits and volume pricing, SSO, DPAs and BAAs.",
+        "Managed Agents are billed per minute, plus LLM and telephony costs."
+      ],
+      "unverified": ["Managed Agents per-minute rate (shown as a reduced launch price, so left out)"]
+    }
+  },
+  {
+    "slug": "deepgram",
+    "tagline": "Speech-to-text, text-to-speech and a Voice Agent API for building real-time voice AI, billed by usage.",
+    "summary": "Deepgram provides APIs for the whole voice AI stack. Its Nova and Flux speech-to-text models transcribe streaming and recorded audio in many languages, with speaker diarization, smart formatting, redaction and keyterm prompting. Flux text-to-speech gives agents natural voices, and the Voice Agent API runs speech-to-text, language model orchestration and text-to-speech through one WebSocket, handling end-of-turn detection, barge-in, function calling and fallback when a model fails. You can bring your own language model or voices, choose global, EU, India or Australia endpoints, and add audio intelligence features. Deepgram states SOC 2 Type 1 and Type 2 certification, HIPAA compliance with BAAs for Enterprise customers, GDPR with EU data residency, CCPA and PCI compliance. The team behind the open-source Pipecat framework has announced it is joining Deepgram.\n\n**Example:** a contact-centre software company streams live calls to Deepgram for real-time transcripts and uses the Voice Agent API to answer routine questions automatically.",
+    "use_cases": [
+      "Real-time transcription of calls and meetings",
+      "Building voice agents through one API",
+      "Adding speech recognition and spoken replies to an app"
+    ],
+    "features": [
+      "Nova and Flux speech-to-text for streaming and recorded audio",
+      "Speaker diarization, redaction, keyterm prompting and smart formatting",
+      "Flux text-to-speech",
+      "Voice Agent API with turn detection, barge-in and function calling",
+      "Bring your own LLM or third-party voices",
+      "Automatic fallback when an LLM or voice fails mid-call",
+      "Global, EU, India and Australia endpoints",
+      "Audio intelligence features",
+      "SOC 2, HIPAA (BAA for Enterprise), GDPR, CCPA and PCI compliance"
+    ],
+    "platforms": ["api"],
+    "seo_title": "Deepgram: Speech-to-Text and Voice Agent API, Alternatives",
+    "seo_description": "What Deepgram's speech-to-text, text-to-speech and Voice Agent API do for voice AI apps, how pricing works, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "cartesia",
+        "best_for": "Very low-latency voices with a monthly plan ladder",
+        "rationale": "Cartesia offers Sonic text-to-speech, Ink speech-to-text and Managed Agents, with plans that start free and rise in fixed monthly steps.",
+        "tradeoffs": "Credit-based plans rather than straight pay-as-you-go; check language coverage for transcription."
+      },
+      {
+        "slug": "elevenlabs",
+        "best_for": "Expressive voices and voice cloning alongside an agent platform",
+        "rationale": "ElevenLabs focuses on lifelike text-to-speech and voice cloning and also offers tools to build conversational voice agents.",
+        "tradeoffs": "Speech recognition is less central to the product than it is at Deepgram."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://deepgram.com/", "https://deepgram.com/pricing", "https://deepgram.com/product/voice-agents"],
+      "price_model": "paid",
+      "pricing_url": "https://deepgram.com/pricing",
+      "price_text": "Pay as you go by usage with no minimums; Growth from US$4,000/year in prepaid credits; Enterprise custom.",
+      "pricing": [
+        "Pay as you go: usage-based rates billed per second of audio, per 1,000 characters or per minute of connection, with no minimums.",
+        "Growth: from US$4,000 a year in prepaid credits, used against actual usage.",
+        "Enterprise: custom pricing for large volumes, deployment requirements or support needs."
+      ],
+      "unverified": ["Per-model rates (some are shown as promotional prices, so left out)"]
+    }
+  },
+  {
+    "slug": "bland-ai",
+    "tagline": "An enterprise voice AI platform for phone agents, running on its own speech recognition, language and voice models.",
+    "summary": "Bland AI is a platform for building, deploying and monitoring AI phone agents, aimed at regulated, high-volume calls in areas such as healthcare, insurance and financial services. Unlike platforms that combine models from several vendors, Bland runs its own speech recognition, language model and text-to-speech on its own infrastructure, so no call data goes to a third-party model provider. Agents follow conversational pathways with required disclosures, identity checks, guardrails and escalation to a human, and can work over phone, SMS and web chat while connecting to your systems. Bland Speech can clone a voice from about 10 seconds of audio. On the compliance side Bland lists SOC 2 Type II, HIPAA business associate agreements, PCI DSS (self-attested), GDPR data processing agreements and FedRAMP 20x Class C (Moderate).\n\n**Example:** an insurer replaces its phone menu with a Bland agent that verifies callers, answers claim-status questions and transfers complex cases to a staff member.",
+    "use_cases": [
+      "Automating inbound customer service calls",
+      "Outbound calls for scheduling, reminders and lead qualification",
+      "Replacing a phone menu (IVR) with a conversational agent"
+    ],
+    "features": [
+      "Own speech recognition, language and text-to-speech models",
+      "Self-hosted models with no third-party model providers",
+      "Conversational pathways with guardrails and escalation",
+      "Phone, SMS and web chat channels",
+      "Warm and live transfers to people",
+      "Voice cloning from about 10 seconds of audio",
+      "Call monitoring, alarms and outcomes",
+      "Knowledge bases and integrations",
+      "SOC 2 Type II, HIPAA BAAs, PCI DSS, GDPR and FedRAMP 20x"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Bland AI: Enterprise AI Phone Agents, Pricing, Alternatives",
+    "seo_description": "What Bland AI's phone agent platform does for regulated, high-volume calls, what it costs per minute, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "vapi",
+        "best_for": "Developers who want to choose their own speech and language models",
+        "rationale": "Vapi lets you assemble a voice agent from the speech-to-text, LLM and voice providers you prefer, through an API and dashboard.",
+        "tradeoffs": "Combining several model vendors means more parties handle call data than with Bland's own models."
+      },
+      {
+        "slug": "retell-ai",
+        "best_for": "Building phone agents quickly with a visual builder",
+        "rationale": "Retell AI offers a voice agent platform with a builder, telephony and call analytics for support and sales calls.",
+        "tradeoffs": "Relies on third-party models; check compliance coverage for your industry."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://www.bland.ai/", "https://www.bland.ai/pricing"],
+      "price_model": "paid",
+      "pricing_url": "https://www.bland.ai/pricing",
+      "price_text": "Start: US$0.14/min with no platform fee; Build: US$0.12/min plus US$299/month; Enterprise custom.",
+      "pricing": [
+        "Start: US$0.14 per minute of talk time and US$0.05 per transfer minute, with no platform fee; up to 10 concurrent calls and 100 calls a day.",
+        "Build: US$0.12 per minute and US$0.04 per transfer minute, plus a US$299/month platform fee; up to 50 concurrent calls and 2,000 calls a day.",
+        "Enterprise: custom pricing with dedicated infrastructure, BAA, SSO and data residency.",
+        "The per-minute rate includes the language model, speech-to-text and text-to-speech."
+      ]
+    }
+  },
+  {
+    "slug": "telnyx",
+    "tagline": "A licensed carrier and communications platform with voice, messaging, SIP and AI voice agents on its own network and GPUs.",
+    "summary": "Telnyx is a licensed telecoms carrier that runs its own private network, edge compute and NVIDIA GPU infrastructure. Developers use its APIs for programmable voice, SIP trunking, messaging, email, wireless and IoT SIM cards, private networking and AI inference. Its Voice AI Agents product runs the agent's speech-to-text, language model and text-to-speech close to where the call lands, with turn-taking, interruption handling, tool calling and knowledge base retrieval, in more than 80 languages. Because Telnyx is the originating carrier, it signs US and Canadian calls at A-level STIR/SHAKEN attestation, which helps outbound agent calls get answered. You can build an agent on Telnyx or buy each part, such as telephony or inference, on its own, all on one invoice.\n\n**Example:** a healthcare provider runs a prescription-refill voice agent on Telnyx so the phone number, call handling, speech models and LLM all sit with one vendor.",
+    "use_cases": [
+      "Running AI voice agents on carrier-grade telephony",
+      "Programmable calling and SMS for apps",
+      "SIP trunking and phone numbers for a voice AI stack"
+    ],
+    "features": [
+      "Voice AI Agents with orchestration, speech-to-text and text-to-speech",
+      "Voice API, SIP trunking and phone numbers",
+      "SMS, MMS and email messaging APIs",
+      "A-level STIR/SHAKEN attestation for US and Canadian calls",
+      "More than 80 languages for voice agents",
+      "LLM inference on Telnyx-operated NVIDIA GPUs or frontier models",
+      "Tool calling and knowledge base retrieval during calls",
+      "Wireless, IoT SIM and private networking",
+      "One invoice for telephony, models and agent runtime"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Telnyx: Voice API and AI Voice Agents, Pricing, Alternatives",
+    "seo_description": "What Telnyx's carrier network, voice and messaging APIs and Voice AI Agents do, how per-minute pricing works, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "twilio",
+        "best_for": "The widest range of communication APIs and integrations",
+        "rationale": "Twilio offers voice, messaging, email and identity APIs, with Conversation Relay for AI voice agents and tools to bring your own AI.",
+        "tradeoffs": "Relies on carrier partners rather than owning its network and GPUs; AI agent pieces are priced separately."
+      },
+      {
+        "slug": "vapi",
+        "best_for": "A voice agent platform that works with your chosen telephony",
+        "rationale": "Vapi focuses on building and running voice agents, with its own phone numbers or numbers you bring from Twilio, Vonage or Telnyx.",
+        "tradeoffs": "The agent platform and the phone network can come from different vendors, so there may be more than one to manage."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://telnyx.com/", "https://telnyx.com/pricing/voice-ai-agents", "https://telnyx.com/products/voice-ai-agents"],
+      "price_model": "paid",
+      "pricing_url": "https://telnyx.com/pricing/voice-ai-agents",
+      "price_text": "Voice AI Agents from US$0.05/min (orchestration, speech-to-text and text-to-speech); LLM tokens and telephony billed separately.",
+      "pricing": [
+        "Voice AI Agents: from US$0.05 per minute, covering orchestration, speech-to-text and text-to-speech.",
+        "LLM tokens: billed per token on Telnyx GPUs or at Anthropic and OpenAI model rates.",
+        "Telephony: carrier rates from US$0.0032 per minute.",
+        "Each part is also sold separately on pay-as-you-go rates."
+      ]
+    }
+  },
+  {
+    "slug": "twilio",
+    "tagline": "Communication APIs for voice, SMS, WhatsApp and email, with Conversation Relay and tools for running AI voice agents.",
+    "summary": "Twilio is a cloud communications platform whose APIs let developers make and receive phone calls, send SMS, RCS, WhatsApp and MMS messages, deliver email through Twilio SendGrid, verify users and unify customer data. For AI calling, Twilio Conversations brings together Conversation Relay for low-latency voice agents with natural turn-taking and interruptions, Conversation Memory for persistent customer context, Conversation Orchestrator for carrying a conversation across channels, and Conversation Intelligence for analysing calls and messages. Agent Connect links your own AI agents, built with tools such as OpenAI, Amazon Bedrock or LangChain, to Twilio's voice and messaging channels. Twilio describes the platform as AI-neutral, so you can bring your own models or use its partners.\n\n**Example:** a retailer connects its existing AI support agent to Twilio Voice with Conversation Relay, so customers can call a phone number and talk to the same agent that answers its chat.",
+    "use_cases": [
+      "Adding phone calls and SMS to an app",
+      "Connecting an AI agent to a phone number",
+      "Customer engagement across voice, messaging and email"
+    ],
+    "features": [
+      "Programmable Voice for making and receiving calls",
+      "Messaging APIs for SMS, RCS, WhatsApp and MMS",
+      "Email API through Twilio SendGrid",
+      "Conversation Relay for real-time AI voice agents",
+      "Conversation Memory and Conversation Orchestrator across channels",
+      "Conversation Intelligence for call and message analysis",
+      "Agent Connect to link your own AI agents",
+      "User verification and identity lookup",
+      "Phone numbers, SIP trunking and branded calls"
+    ],
+    "platforms": ["web", "api"],
+    "seo_title": "Twilio: Voice and Messaging APIs for AI Calls, Alternatives",
+    "seo_description": "What Twilio's voice, messaging and Conversation Relay APIs do for AI calling and customer engagement, voice pricing, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "telnyx",
+        "best_for": "Voice AI agents and telephony from a carrier that owns its network",
+        "rationale": "Telnyx is a licensed carrier with its own network and GPUs, offering voice, SIP, messaging and Voice AI Agents on one platform.",
+        "tradeoffs": "A smaller catalogue of non-voice products and integrations than Twilio."
+      },
+      {
+        "slug": "livekit",
+        "best_for": "Developers building custom voice agents with telephony built in",
+        "rationale": "LiveKit combines an open-source agents framework with a cloud platform that includes phone numbers and SIP.",
+        "tradeoffs": "Focused on real-time agents and media, not messaging, email or customer data."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://www.twilio.com/en-us", "https://www.twilio.com/en-us/voice/pricing/us", "https://www.twilio.com/en-us/products/conversational-ai"],
+      "price_model": "paid",
+      "pricing_url": "https://www.twilio.com/en-us/voice/pricing/us",
+      "price_text": "Pay as you go; US local calls from US$0.0140/min outbound and US$0.0085/min inbound; Conversation Relay US$0.07/min.",
+      "pricing": [
+        "Pay as you go: billed per minute to make and receive calls.",
+        "US local calls: US$0.0140/min to make and US$0.0085/min to receive.",
+        "US local phone numbers: US$1.15/month.",
+        "Conversation Relay for AI voice agents: US$0.07/min.",
+        "Rates for other countries and products are listed on Twilio's pricing pages."
+      ]
+    }
+  },
+  {
+    "slug": "quo",
+    "tagline": "A shared business phone system for small teams, with calls, texts and contacts in one place and an AI agent that answers calls.",
+    "summary": "Quo, formerly OpenPhone, is a business phone system for small businesses. Each user gets a new or ported local or toll-free number, and teams can share numbers so calls and texts land in one shared inbox with contacts and history. Call routing sends incoming calls to the right person, analytics show call activity, and integrations sync calls and texts with other tools. The Sona AI agent answers calls when the team can't, around the clock, captures the caller's details and hands the conversation back to staff. Recorded calls come back transcribed and summarised, AI suggests message replies, and you can connect assistants such as ChatGPT or Claude through one-click connectors, a public MCP server and an API to look up customers, send texts or place calls. Quo runs on iOS, Android, macOS, Windows and the web.\n\n**Example:** a small law firm shares one number across its team and lets Sona answer after-hours calls, so every new enquiry gets a reply and a summary in the morning.",
+    "use_cases": [
+      "A shared business number for a small team",
+      "Answering calls after hours with an AI agent",
+      "Keeping calls, texts and contacts in one place"
+    ],
+    "features": [
+      "Business phone numbers, new or ported, local or toll-free",
+      "Shared numbers and a shared inbox for calls and texts",
+      "Call routing and phone menus",
+      "Sona AI agent that answers calls 24/7",
+      "AI call transcripts and summaries",
+      "AI-suggested message replies",
+      "Connectors, MCP server and API for AI assistants",
+      "Analytics and integrations",
+      "Apps for iOS, Android, macOS, Windows and web"
+    ],
+    "platforms": ["web", "windows", "macos", "ios", "android", "api"],
+    "seo_title": "Quo (formerly OpenPhone): Pricing, AI Agent and Alternatives",
+    "seo_description": "What Quo's shared business phone system and Sona AI agent do for small teams, what each plan costs, and alternatives.",
+    "alternatives": [
+      {
+        "slug": "ringcentral",
+        "best_for": "Larger teams that want phone, video and contact centre in one suite",
+        "rationale": "RingCentral offers business phone, messaging and video meetings, with options that scale to large organisations and contact centres.",
+        "tradeoffs": "A broader suite, with contact centre and meetings, than a small team may need."
+      },
+      {
+        "slug": "dialpad",
+        "best_for": "AI transcription and coaching across sales and support calls",
+        "rationale": "Dialpad is a cloud phone system with built-in AI for live transcription, call summaries and agent assistance.",
+        "tradeoffs": "Leans towards contact centres and larger customer-service teams."
+      }
+    ],
+    "verify": [],
+    "researched": {
+      "checked_on": "2026-12-17",
+      "sources": ["https://www.quo.com/", "https://www.quo.com/pricing"],
+      "price_model": "subscription",
+      "pricing_url": "https://www.quo.com/pricing",
+      "price_text": "From US$15 per user/month billed annually (Starter); Business US$23 and Scale US$35 per user/month billed annually.",
+      "pricing": [
+        "Starter: US$15 per user per month, billed annually at US$180; includes one phone number per user and the Sona AI agent.",
+        "Business: US$23 per user per month, billed annually at US$276; adds AI call summaries and transcripts.",
+        "Scale: US$35 per user per month, billed annually at US$420; adds AI call tags and advanced automations.",
+        "Extra phone numbers: US$5/month each. US text messaging requires a one-time US$19.50 carrier registration fee."
+      ]
+    }
+  }
+]
