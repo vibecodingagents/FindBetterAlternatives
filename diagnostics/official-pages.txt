@@ -1,9 +1,3 @@
-# AI calling tools: homepages, pricing and product pages for 8 new profiles.
-livekit https://livekit.com/ https://livekit.com/pricing https://docs.livekit.io/agents/
-pipecat https://www.pipecat.ai/ https://docs.pipecat.ai/getting-started/introduction https://github.com/pipecat-ai/pipecat
-cartesia https://cartesia.ai/ https://cartesia.ai/pricing https://cartesia.ai/sonic
-deepgram https://deepgram.com/ https://deepgram.com/pricing https://deepgram.com/product/voice-agent-api
-bland-ai https://www.bland.ai/ https://www.bland.ai/pricing
-telnyx https://telnyx.com/ https://telnyx.com/pricing/voice-ai-agents https://telnyx.com/products/voice-ai-agents
-twilio https://www.twilio.com/ https://www.twilio.com/en-us/voice/pricing/us https://www.twilio.com/en-us/products/conversational-ai
-quo https://www.quo.com/ https://www.quo.com/pricing
+# AI calling tools, part 2: Bolna and Fine-Tuner.ai (homepages, pricing and product pages).
+bolna https://www.bolna.ai/ https://www.bolna.ai/pricing https://www.bolna.ai/docs/introduction
+fine-tuner https://fine-tuner.ai/ https://fine-tuner.ai/pricing
