@@ -56,6 +56,8 @@ const jsonLd: Record<string, unknown>[] = [
     name: sw.name,
     ...(ldDescription ? { description: ldDescription } : {}),
     ...(official ? { url: official } : {}),
+    // The product's logo (from the media library), as an absolute URL so search engines can pick it up as the image.
+    ...(sw.logo_key ? { image: new URL(mediaUrl(sw.logo_key), Astro.url.origin).href } : {}),
     ...(primary ? { applicationCategory: primary.name } : {}),
     ...(platforms.length ? { operatingSystem: platforms.map((p) => PLATFORM_LABELS[p] ?? p).join(", ") } : {}),
   },

@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTestDb, type TestDb } from "../helpers/db";
-import { actors, publishedCategory, readySoftware } from "../helpers/fixtures";
+import { actors, publishThrough, publishedCategory, readySoftware } from "../helpers/fixtures";
 import { deleteMedia, getMediaByKey, listMedia, sniffImage, uploadMedia } from "~/lib/media";
 import { createRecord, getRecord } from "~/lib/content/store";
 import { uploadSoftwareLogo } from "~/lib/content/logo";
-import { getSoftwareBySlug, resolveBlocks } from "~/lib/public/content";
+import { getSoftwareBySlug, resolveBlocks, sitemapEntries, sitemapXml } from "~/lib/public/content";
 import { ForbiddenError } from "~/lib/auth/permissions";
 import { ConflictError, ValidationError, WorkflowError } from "~/lib/errors";
 
@@ -84,6 +84,35 @@ describe("media library", () => {
     const spare = await uploadMedia(t.db, t.bucket, { filename: "s.png", bytes: PNG, alt: "S", rights: "R" }, a.editor);
     await deleteMedia(t.db, spare, a.editor);
     expect((await listMedia(t.db)).rows.some((r) => r.id === spare)).toBe(false);
+  });
+
+  it("lists a published profile's logo as an image in the sitemap, and only that profile's", async () => {
+    const logo = await uploadMedia(
+      t.db,
+      t.bucket,
+      { filename: "map.png", bytes: PNG, alt: "Mappy logo", rights: "Vendor" },
+      a.editor,
+    );
+    const cat = await publishedCategory(t.db, a, "sitemap-logo-cat");
+    const withLogo = readySoftware("mappy", cat);
+    const id = await createRecord(
+      t.db,
+      "software",
+      { ...withLogo.values, logo_media_id: logo },
+      a.editor,
+      withLogo.rel,
+    );
+    await publishThrough(t.db, "software", id, a);
+    const plain = readySoftware("plainly", cat);
+    await publishThrough(t.db, "software", await createRecord(t.db, "software", plain.values, a.editor, plain.rel), a);
+
+    const entries = await sitemapEntries(t.db);
+    const key = (await getSoftwareBySlug(t.db, "mappy"))?.logo_key;
+    expect(entries.find((e) => e.path === "/software/mappy/")?.images).toEqual([`/media/${key}`]);
+    expect(entries.find((e) => e.path === "/software/plainly/")?.images).toBeUndefined();
+    const xml = sitemapXml("https://example.com", entries);
+    expect(xml).toContain('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+    expect(xml).toContain(`<image:image><image:loc>https://example.com/media/${key}</image:loc></image:image>`);
   });
 
   it("uploads a logo and attaches it to a profile in one step, refusing stale or unauthorised forms", async () => {

@@ -1,5 +1,5 @@
 import { mediaIdsIn, readBlocks, softwareSlugsIn, type Block } from "../blocks";
-import { mediaByIds } from "../media";
+import { mediaByIds, mediaUrl } from "../media";
 import { PUBLIC_STATUS_SQL } from "../workflow";
 import { ROOT_COLLECTIONS } from "../content/entities";
 import {
@@ -420,6 +420,8 @@ export async function searchSoftware(db: D1Database, q: string, limit = 30): Pro
 export interface SitemapEntry {
   path: string;
   lastmod: string;
+  /** Site-relative image paths shown on the page (a product's logo), listed as Google image sitemap entries. */
+  images?: string[];
 }
 
 /** Canonical, indexable, live URLs only (SEO_CONTENT.md). */
@@ -429,14 +431,19 @@ export async function sitemapEntries(db: D1Database): Promise<SitemapEntry[]> {
     await db
       .prepare(
         `SELECT s.slug, s.updated_at,
+           (SELECT r2_key FROM media WHERE id = s.logo_media_id AND deleted_at IS NULL) AS logo_key,
            EXISTS (SELECT 1 FROM alternatives a JOIN software c ON c.id = a.candidate_software_id
                    WHERE a.source_software_id = s.id AND a.status = 'published' AND ${live("c", false)}) AS has_alts
          FROM software s WHERE ${live("s", false)} AND s.noindex = 0`,
       )
-      .all<{ slug: string; updated_at: string; has_alts: number }>()
+      .all<{ slug: string; updated_at: string; logo_key: string | null; has_alts: number }>()
   ).results;
   for (const s of sw) {
-    out.push({ path: `/software/${s.slug}/`, lastmod: s.updated_at });
+    out.push({
+      path: `/software/${s.slug}/`,
+      lastmod: s.updated_at,
+      ...(s.logo_key ? { images: [mediaUrl(s.logo_key)] } : {}),
+    });
     if (s.has_alts) out.push({ path: `/alternatives/${s.slug}/`, lastmod: s.updated_at });
   }
   const cats = (
@@ -493,10 +500,12 @@ export async function sitemapEntries(db: D1Database): Promise<SitemapEntry[]> {
 }
 
 export function sitemapXml(origin: string, entries: SitemapEntry[]): string {
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const images = (e: SitemapEntry) =>
+    (e.images ?? []).map((i) => `<image:image><image:loc>${esc(origin + i)}</image:loc></image:image>`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries.map((e) => `  <url><loc>${esc(origin + e.path)}</loc><lastmod>${e.lastmod.slice(0, 10)}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entries.map((e) => `  <url><loc>${esc(origin + e.path)}</loc><lastmod>${e.lastmod.slice(0, 10)}</lastmod>${images(e)}</url>`).join("\n")}
 </urlset>
 `;
 }
