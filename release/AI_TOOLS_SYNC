@@ -11,3 +11,4 @@ apply 2026-12-10 batch 5 sync: owner approved ("go ahead with the copy"); trial 
 trial 2026-12-10 travel sync: Wanderlog, Stippl, Layla and AI Travel Planning from staging to production (read-only plan)
 apply 2026-12-10 travel sync: owner approved ("go ahead with the copy"); trial plan 3 products, 1 category to publish, 6 alternatives, 0 images
 trial 2026-12-17 AI calling tools: 8 new products (LiveKit, Pipecat, Cartesia, Deepgram, Bland AI, Telnyx, Twilio, Quo), new AI Calling Tools category (85), 16 alternatives, 8 logos; Vapi, Retell AI, ElevenLabs and RingCentral linked to the new category
+apply 2026-12-17 AI calling tools: owner approved ("Go ahead with the copy"); trial plan 8 products, 1 category to add (calling-tools), 16 alternatives, 8 images, Vapi/Retell AI/ElevenLabs/RingCentral linked to the category
