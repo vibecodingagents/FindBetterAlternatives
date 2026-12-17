@@ -1,0 +1,67 @@
+[
+ {
+  "slug": "bolna",
+  "tagline": "A multilingual voice AI platform for building phone agents that answer and make calls, with strong support for Indian languages.",
+  "summary": "Bolna is a conversational voice AI platform for building AI agents that answer inbound calls and make outbound calls at scale. Agents speak more than 20 languages, including Hindi, Tamil, Telugu and Bengali, and can switch language mid-call. You can build an agent without code in Agent Studio or from a template, or use the REST API, SDKs, webhooks, a CLI or an MCP server. Agents can run calling campaigns with retries and follow-ups, use knowledge bases and tool calls, update your CRM, and hand a caller to a person. Bolna connects to telephony through Twilio, Plivo, Vobiz or SIP trunks, lets you bring your own model, voice or API keys, and can be deployed in your own cloud or on-premise. Bolna is made by Whismurwave Inc.\n\n**Example:** a lender uses a Bolna agent to call borrowers in Hindi before a payment date, answer account questions and send a payment link, within calling-hours rules.",
+  "use_cases": [
+   "Outbound calling campaigns such as payment reminders and lead qualification",
+   "An AI receptionist that answers inbound calls in the caller's language",
+   "Candidate screening and other high-volume calls in Indian languages"
+  ],
+  "features": [
+   "Voice agents in more than 20 languages, including Hindi, Tamil, Telugu and Bengali",
+   "No-code Agent Studio and agent templates",
+   "REST API, SDKs, webhooks, CLI and MCP server",
+   "Inbound and outbound calls, batch calling and campaigns",
+   "Knowledge bases, tool calling and workflows",
+   "Call analytics and agent monitoring",
+   "Telephony via Twilio, Plivo, Vobiz or SIP trunks",
+   "Bring your own model, voice or API keys",
+   "Deployment in your own cloud or on-premise"
+  ],
+  "platforms": [
+   "web",
+   "api"
+  ],
+  "seo_title": "Bolna: Multilingual AI Voice Agents, Pricing, Alternatives",
+  "seo_description": "What Bolna's multilingual AI phone agents do, how its per-minute pricing works, and alternatives for voice AI calling.",
+  "alternatives": [
+   {
+    "slug": "vapi",
+    "best_for": "Developers who want fine control over each part of the voice pipeline",
+    "rationale": "Vapi is an API-first voice agent platform where you pick the speech-to-text, language model and voice providers yourself.",
+    "tradeoffs": "Fewer ready-made templates and less focus on Indian languages than Bolna."
+   },
+   {
+    "slug": "retell-ai",
+    "best_for": "Teams that want a visual builder for support and sales phone agents",
+    "rationale": "Retell AI offers a voice agent builder with telephony, call analytics and integrations for customer calls.",
+    "tradeoffs": "Check language and local telephony coverage if most of your calls are in Indian languages."
+   },
+   {
+    "slug": "synthflow",
+    "best_for": "Businesses that want no-code phone agents with ready integrations",
+    "rationale": "Synthflow lets non-technical teams build AI phone agents for booking, support and lead calls without writing code.",
+    "tradeoffs": "Less control over the underlying models than an API-first platform."
+   }
+  ],
+  "verify": [],
+  "researched": {
+   "checked_on": "2026-12-17",
+   "sources": [
+    "https://www.bolna.ai/",
+    "https://www.bolna.ai/pricing",
+    "https://www.bolna.ai/docs/introduction"
+   ],
+   "price_model": "paid",
+   "pricing_url": "https://www.bolna.ai/pricing",
+   "price_text": "Pay-as-you-go from US$0.04 (₹3.68) per minute; Pilot pack from about US$0.042/min; Enterprise custom.",
+   "pricing": [
+    "Pay-as-you-go: credits from US$10 to US$5,000. Value models US$0.04 (₹3.68) per minute, Standard models US$0.06 (₹5.52) per minute, other models billed by usage. Up to 10 concurrent calls.",
+    "Pilot: a one-time pack of US$300 or US$500 at a fixed ₹3.83 to ₹4.25 (about US$0.042 to US$0.046) per minute, up to 25 concurrent calls, with WhatsApp support and weekly calls for a month.",
+    "Enterprise: custom committed-volume contracts, from about ₹1.5 (about US$0.016) per minute, with a dedicated account manager.",
+    "Speech-to-text, the language model and text-to-speech are included in the rate when the agent uses Bolna's bundled models; you can also bring your own API keys."
+   ]
+  }
+ }
+]
