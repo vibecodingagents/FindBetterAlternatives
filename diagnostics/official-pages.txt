@@ -1,3 +1,34 @@
-# AI calling tools, part 2: Bolna and Fine-Tuner.ai (homepages, pricing and product pages).
-bolna https://www.bolna.ai/ https://www.bolna.ai/pricing https://www.bolna.ai/docs/introduction
-fine-tuner https://fine-tuner.ai/ https://fine-tuner.ai/pricing
+# Thin AI categories, round 1: candidates for the 11 categories with only 2 tools (homepages and pricing pages).
+cascadeur https://cascadeur.com/ https://cascadeur.com/plans
+move-ai https://www.move.ai/ https://www.move.ai/pricing
+plask https://plask.ai/ https://plask.ai/en-US/pricing
+smallpdf https://smallpdf.com/ https://smallpdf.com/pricing
+updf https://updf.com/ https://updf.com/pricing/
+askyourpdf https://askyourpdf.com/ https://askyourpdf.com/pricing
+vectra-ai https://www.vectra.ai/ https://www.vectra.ai/products/vectra-ai-platform
+abnormal-ai https://abnormal.ai/ https://abnormal.ai/platform
+cortex-xsiam https://www.paloaltonetworks.com/cortex/cortex-xsiam
+viam https://www.viam.com/ https://www.viam.com/pricing
+formant https://formant.io/ https://formant.io/pricing
+standard-bots https://standardbots.com/ https://standardbots.com/pricing
+brisk-teaching https://www.briskteaching.com/ https://www.briskteaching.com/pricing
+curipod https://curipod.com/ https://curipod.com/pricing
+diffit https://web.diffit.me/ https://web.diffit.me/pricing
+headspace https://www.headspace.com/ https://www.headspace.com/ebb
+earkick https://earkick.com/ https://earkick.com/pricing
+rosebud-journal https://www.rosebud.app/ https://www.rosebud.app/pricing
+ludo-ai https://ludo.ai/ https://ludo.ai/pricing
+layer-ai https://www.layer.ai/ https://www.layer.ai/pricing
+convai https://convai.com/ https://convai.com/pricing
+virtual-staging-ai https://www.virtualstagingai.app/ https://www.virtualstagingai.app/prices
+rechat https://rechat.com/ https://rechat.com/pricing/
+ylopo https://www.ylopo.com/
+ntop https://www.ntop.com/ https://www.ntop.com/software/products/ntop/
+onshape https://www.onshape.com/en/ https://www.onshape.com/en/pricing
+simscale https://www.simscale.com/ https://www.simscale.com/product/pricing/
+sight-machine https://sightmachine.com/ https://sightmachine.com/product/
+elementary https://www.elementaryml.com/ https://www.elementaryml.com/platform
+tulip https://tulip.co/ https://tulip.co/pricing/
+climate-fieldview https://climate.com/en-us.html https://climate.com/en-us/pricing.html
+semios https://semios.com/ https://semios.com/pricing/
+arable https://www.arable.com/ https://www.arable.com/pricing/
