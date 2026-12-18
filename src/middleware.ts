@@ -20,7 +20,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const { request, url, locals } = context;
   const path = url.pathname;
   const toApex = wwwRedirect(url, env.PUBLIC_SITE_URL);
-  if (toApex) return new Response(null, { status: 301, headers: { Location: toApex } });
+  // 308 keeps the method and body of a form post; GET and HEAD use the classic permanent 301.
+  if (toApex)
+    return new Response(null, { status: isSafeMethod(request.method) ? 301 : 308, headers: { Location: toApex } });
   const isPrivate = isPrivatePath(path);
   locals.user = null;
   locals.session = null;

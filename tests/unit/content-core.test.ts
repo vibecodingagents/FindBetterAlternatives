@@ -129,6 +129,18 @@ describe("www redirect", () => {
       "https://findbetteralternatives.com/about/?x=1",
     );
   });
+  it("sends plain HTTP on the site's own hosts to HTTPS, admin pages included", () => {
+    expect(wwwRedirect(new URL("http://findbetteralternatives.com/admin/login/?next=%2Fadmin%2F"), site)).toBe(
+      "https://findbetteralternatives.com/admin/login/?next=%2Fadmin%2F",
+    );
+    expect(wwwRedirect(new URL("http://www.findbetteralternatives.com/software/notion/"), site)).toBe(
+      "https://findbetteralternatives.com/software/notion/",
+    );
+  });
+  it("leaves plain HTTP alone on other hosts and when the site itself is HTTP (local development)", () => {
+    expect(wwwRedirect(new URL("http://localhost:4321/admin/login/"), "http://localhost:4321")).toBeNull();
+    expect(wwwRedirect(new URL("http://example.com/"), site)).toBeNull();
+  });
   it("leaves every other host alone", () => {
     expect(wwwRedirect(new URL("https://findbetteralternatives.com/"), site)).toBeNull();
     expect(wwwRedirect(new URL("https://findbetteralternatives.raghavendramarena.workers.dev/"), site)).toBeNull();
