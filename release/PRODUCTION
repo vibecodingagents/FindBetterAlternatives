@@ -12,3 +12,4 @@ production-v9 2026-12-07 links that leave the site (official website, affiliate,
 production-v10 2026-12-09 AI Tools directory code (pages stay hidden until the AI Tools content is copied), pricing-page link field (migration 0006), admin category pickers group "AI Tools › …" sub-categories, outbound and SEO fixes since v9
 production-v11 2026-12-13 cookie banner: hides at once on Accept/Decline; tabs and Back pages opened before the choice hide their banner; not-found page keeps the visitor's address (no database changes)
 production-v12 2026-12-18 SEO: product logos listed as Google image sitemap entries and as the image in each software page's SoftwareApplication structured data (no database changes)
+production-v13 2026-12-18 security: plain-HTTP requests to findbetteralternatives.com and www redirect to HTTPS (301 for GET/HEAD, 308 for form posts), admin sign-in included (no database changes)
